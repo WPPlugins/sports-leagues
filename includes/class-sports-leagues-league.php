@@ -131,17 +131,18 @@ class Sports_Leagues_League {
 
 		$cmb->add_field(
 			[
-				'name'       => esc_html__( 'Priority', 'sports-leagues' ),
-				'id'         => $prefix . 'priority',
-				'type'       => 'text_small',
-				'default'    => '',
-				'column'     => [
+				'name'        => esc_html__( 'Priority', 'sports-leagues' ),
+				'id'          => $prefix . 'priority',
+				'type'        => 'text_small',
+				'default'     => '',
+				'description' => 'from 1 to 20, default: 10',
+				'column'      => [
 					'position' => 5,
 				],
-				'attributes' => [
+				'attributes'  => [
 					'type' => 'number',
-					'min'  => '0',
-					'max'  => '10',
+					'min'  => '1',
+					'max'  => '20',
 				],
 			]
 		);
@@ -316,6 +317,14 @@ class Sports_Leagues_League {
 	 */
 	public function get_league_priority( int $league_id ): string {
 
+		return $this->get_all_league_priority()[ $league_id ] ?? '';
+	}
+
+	/**
+	 * @return array|null
+	 */
+	private function get_all_league_priority() {
+
 		static $output_data = null;
 
 		if ( null === $output_data ) {
@@ -327,13 +336,40 @@ class Sports_Leagues_League {
 				FROM $wpdb->termmeta
 				WHERE meta_key = '_sl_priority' AND meta_value != ''
 				"
-			);
+			) ? : [];
 
 			foreach ( $codes as $code ) {
 				$output_data[ $code->term_id ] = $code->meta_value;
 			}
 		}
 
-		return $output_data[ $league_id ] ?? '';
+		return $output_data;
+	}
+
+	/**
+	 * Sort Matches by competition order and ID
+	 *
+	 * @param $games
+	 *
+	 * @return array
+	 */
+	public function sort_games_by_league_priority( $games ) {
+
+		if ( empty( $games ) || ! is_array( $games ) || empty( $this->get_all_league_priority() ) ) {
+			return $games;
+		}
+
+		foreach ( $games as $game_index => $game ) {
+			$game->league_priority = '' === sports_leagues()->league->get_league_priority( $game->league_id ) ? 10 : (int) sports_leagues()->league->get_league_priority( $game->league_id );
+			$game->pre_sort_index  = $game_index;
+		}
+
+		return wp_list_sort(
+			$games,
+			[
+				'league_priority' => 'ASC',
+				'pre_sort_index'  => 'ASC',
+			]
+		);
 	}
 }

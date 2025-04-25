@@ -76,7 +76,7 @@ class Sports_Leagues_Staff {
 			'query_var'          => true,
 			'rewrite'            => [ 'slug' => $permalink_slug ],
 			'capability_type'    => 'post',
-			'has_archive'        => false,
+			'has_archive'        => 'yes' === Sports_Leagues_Options::get_value( 'post_type_archives__staff' ),
 			'hierarchical'       => false,
 			'supports'           => [ 'title', 'thumbnail', 'comments' ],
 		];

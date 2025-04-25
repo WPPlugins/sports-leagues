@@ -79,7 +79,7 @@ class Sports_Leagues_Player {
 			'query_var'          => true,
 			'rewrite'            => [ 'slug' => $permalink_slug ],
 			'capability_type'    => 'post',
-			'has_archive'        => false,
+			'has_archive'        => 'yes' === Sports_Leagues_Options::get_value( 'post_type_archives__player' ),
 			'hierarchical'       => false,
 			'supports'           => [ 'title', 'thumbnail', 'comments' ],
 		];
@@ -172,7 +172,7 @@ class Sports_Leagues_Player {
 		);
 
 		register_rest_route(
-			'sports-leagues/v1',
+			'sports-leagues/public',
 			'/players/get_stat/',
 			[
 				'methods'             => 'GET',

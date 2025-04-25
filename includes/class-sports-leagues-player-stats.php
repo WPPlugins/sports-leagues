@@ -1558,7 +1558,7 @@ class Sports_Leagues_Player_Stats {
 
 			case 'simple':
 				$stats_value = empty( $player_stats[ $column->id ] ) ? 0 : $player_stats[ $column->id ];
-				$output      = number_format( floatval( $stats_value ), absint( $column->digits ), '.', '' );
+				$output      = is_numeric( $stats_value ) ? number_format( floatval( $stats_value ), absint( $column->digits ), '.', '' ) : $stats_value;
 
 				if ( ! empty( $column->prefix ) && ! $raw_value ) {
 					$output = $column->prefix . $output;

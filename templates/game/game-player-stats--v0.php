@@ -110,7 +110,7 @@ foreach ( $stats_players_home_data as $player_data ) {
 			$time_arr = explode( ':', $column_value );
 
 			$stats_players_home_totals[ $column_id ] += ( ( $time_arr[0] * 60 ) + ( $time_arr[1] ?? 0 ) );
-		} else {
+		} elseif( is_numeric( $column_value ) ) {
 			$stats_players_home_totals[ $column_id ] += $column_value;
 		}
 	}
@@ -130,7 +130,7 @@ foreach ( $stats_players_away_data as $player_data ) {
 			$time_arr = explode( ':', $column_value );
 
 			$stats_players_away_totals[ $column_id ] += ( ( $time_arr[0] * 60 ) + ( $time_arr[1] ?? 0 ) );
-		} else {
+		} elseif ( is_numeric( $column_value )) {
 			$stats_players_away_totals[ $column_id ] += $column_value;
 		}
 	}

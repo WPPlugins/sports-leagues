@@ -67,7 +67,7 @@ class Sports_Leagues_Game {
 
 		$args = [
 			'capability_type'    => 'post',
-			'has_archive'        => false,
+			'has_archive'        => 'yes' === Sports_Leagues_Options::get_value( 'post_type_archives__game' ),
 			'hierarchical'       => false,
 			'labels'             => $labels,
 			'menu_position'      => 46,
@@ -469,12 +469,10 @@ class Sports_Leagues_Game {
 			} else {
 				$query .= " ORDER BY game_day $game_day_order";
 			}
-		} else {
-			if ( 'asc' === $options->sort_by_date ) {
-				$query .= ' ORDER BY CASE WHEN kickoff = "0000-00-00 00:00:00" THEN 1 ELSE 0 END, kickoff ASC, game_id ASC';
-			} elseif ( 'desc' === $options->sort_by_date ) {
-				$query .= ' ORDER BY CASE WHEN kickoff = "0000-00-00 00:00:00" THEN 1 ELSE 0 END, kickoff DESC, game_id DESC';
-			}
+		} elseif ( 'asc' === $options->sort_by_date ) {
+			$query .= ' ORDER BY CASE WHEN kickoff = "0000-00-00 00:00:00" THEN 1 ELSE 0 END, kickoff ASC, game_id ASC';
+		} elseif ( 'desc' === $options->sort_by_date ) {
+			$query .= ' ORDER BY CASE WHEN kickoff = "0000-00-00 00:00:00" THEN 1 ELSE 0 END, kickoff DESC, game_id DESC';
 		}
 
 		/*

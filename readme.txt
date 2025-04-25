@@ -4,8 +4,8 @@ Donate link:       https://anwp.pro/
 Tags:              basketball, hockey, rugby, sport, team sport
 Requires at least: 5.9
 Requires PHP:      7.0
-Tested up to:      6.7
-Stable tag:        0.13.7
+Tested up to:      6.8
+Stable tag:        0.13.8
 License:           GPLv2 or later
 License URI:       http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -150,6 +150,10 @@ The plugin works with most classic themes out of the box, but Full Site Editing 
 18. Sports Configurator
 
 == Changelog ==
+
+= 0.13.8 - 2025-04-25 =
+* added: option to enable post type archives (Sports Settings > Display)
+* fixed: error on non-numeric value in Game Player stats
 
 = 0.13.7 - 2025-03-27 =
 * improved: Game Player Stats - added total row in the footer and removed zero values for the better readability

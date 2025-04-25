@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 0.13.8 - 2025-04-25 =
+* added: option to enable post type archives (Sports Settings > Display)
+* fixed: error on non-numeric value in Game Player stats
+
 = 0.13.7 - 2025-03-27 =
 * improved: Game Player Stats - added total row in the footer and removed zero values for the better readability
 * fixed: Import Tool errors

@@ -6,7 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-03-27 11:21+0000\n"
+"POT-Creation-Date: 2025-04-25 09:31+0000\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
 "X-Poedit-SearchPath-0: .\n"
@@ -389,15 +389,15 @@ msgstr ""
 msgid "Player Statistics"
 msgstr ""
 
-#: sports-leagues/admin/views/configurator.php:324, sports-leagues/class-sports-leagues.php:953, sports-leagues/class-sports-leagues.php:954, sports-leagues/includes/class-sports-leagues-game.php:749
+#: sports-leagues/admin/views/configurator.php:324, sports-leagues/class-sports-leagues.php:953, sports-leagues/class-sports-leagues.php:954, sports-leagues/includes/class-sports-leagues-game.php:747
 msgid "Game Events"
 msgstr ""
 
-#: sports-leagues/admin/views/configurator.php:334, sports-leagues/includes/class-sports-leagues-data.php:434, sports-leagues/includes/class-sports-leagues-game.php:710, sports-leagues/includes/class-sports-leagues-standing.php:1015, sports-leagues/includes/class-sports-leagues-team.php:258
+#: sports-leagues/admin/views/configurator.php:334, sports-leagues/includes/class-sports-leagues-data.php:434, sports-leagues/includes/class-sports-leagues-game.php:708, sports-leagues/includes/class-sports-leagues-standing.php:1015, sports-leagues/includes/class-sports-leagues-team.php:258
 msgid "Save"
 msgstr ""
 
-#: sports-leagues/admin/views/configurator.php:343, sports-leagues/includes/class-sports-leagues-data.php:388, sports-leagues/includes/class-sports-leagues-game.php:719
+#: sports-leagues/admin/views/configurator.php:343, sports-leagues/includes/class-sports-leagues-data.php:388, sports-leagues/includes/class-sports-leagues-game.php:717
 msgid "General Info"
 msgstr ""
 
@@ -469,7 +469,7 @@ msgstr ""
 msgid "Game Events Configurator"
 msgstr ""
 
-#: sports-leagues/admin/views/player-stats.php:168, sports-leagues/admin/views/tutorials.php:117, sports-leagues/admin/views/tutorials.php:140, sports-leagues/admin/views/tutorials.php:148, sports-leagues/admin/views/tutorials.php:175, sports-leagues/admin/views/tutorials.php:220, sports-leagues/class-sports-leagues.php:773, sports-leagues/class-sports-leagues.php:826, sports-leagues/includes/class-sports-leagues-options.php:513, sports-leagues/includes/class-sports-leagues-options.php:522, sports-leagues/includes/class-sports-leagues-options.php:767, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:999
+#: sports-leagues/admin/views/player-stats.php:168, sports-leagues/admin/views/tutorials.php:117, sports-leagues/admin/views/tutorials.php:140, sports-leagues/admin/views/tutorials.php:148, sports-leagues/admin/views/tutorials.php:175, sports-leagues/admin/views/tutorials.php:220, sports-leagues/class-sports-leagues.php:773, sports-leagues/class-sports-leagues.php:826, sports-leagues/includes/class-sports-leagues-options.php:513, sports-leagues/includes/class-sports-leagues-options.php:522, sports-leagues/includes/class-sports-leagues-options.php:909, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:999
 msgid "Documentation"
 msgstr ""
 
@@ -548,7 +548,7 @@ msgctxt "support page"
 msgid "List of DB tables"
 msgstr ""
 
-#: sports-leagues/admin/views/tools-import.php:30, sports-leagues/includes/class-sports-leagues-game.php:1543, sports-leagues/includes/class-sports-leagues-helper.php:2058, sports-leagues/includes/class-sports-leagues-helper.php:2101, sports-leagues/includes/class-sports-leagues-player.php:491
+#: sports-leagues/admin/views/tools-import.php:30, sports-leagues/includes/class-sports-leagues-game.php:1541, sports-leagues/includes/class-sports-leagues-helper.php:2058, sports-leagues/includes/class-sports-leagues-helper.php:2101, sports-leagues/includes/class-sports-leagues-player.php:491
 msgid "Player Name"
 msgstr ""
 
@@ -568,7 +568,7 @@ msgstr ""
 msgid "Height"
 msgstr ""
 
-#: sports-leagues/admin/views/tools-import.php:57, sports-leagues/includes/class-sports-leagues-data.php:423, sports-leagues/includes/class-sports-leagues-game.php:1544, sports-leagues/includes/class-sports-leagues-player.php:697, sports-leagues/includes/class-sports-leagues-player.php:1003, sports-leagues/includes/class-sports-leagues-text.php:327, sports-leagues/includes/class-sports-leagues-text.php:930, sports-leagues/templates/player/player-header.php:118, sports-leagues/templates/shortcode-roster--grid.php:111, sports-leagues/templates/shortcode-roster-summary--grid.php:150
+#: sports-leagues/admin/views/tools-import.php:57, sports-leagues/includes/class-sports-leagues-data.php:423, sports-leagues/includes/class-sports-leagues-game.php:1542, sports-leagues/includes/class-sports-leagues-player.php:697, sports-leagues/includes/class-sports-leagues-player.php:1003, sports-leagues/includes/class-sports-leagues-text.php:327, sports-leagues/includes/class-sports-leagues-text.php:930, sports-leagues/templates/player/player-header.php:118, sports-leagues/templates/shortcode-roster--grid.php:111, sports-leagues/templates/shortcode-roster-summary--grid.php:150
 msgid "Position"
 msgstr ""
 
@@ -596,7 +596,7 @@ msgstr ""
 msgid "Country of Birth"
 msgstr ""
 
-#: sports-leagues/admin/views/tools-import.php:103, sports-leagues/admin/views/tools-import.php:246, sports-leagues/admin/views/tools-import.php:385, sports-leagues/includes/class-sports-leagues-game.php:1541, sports-leagues/includes/class-sports-leagues-official.php:203, sports-leagues/includes/class-sports-leagues-player.php:747, sports-leagues/includes/class-sports-leagues-staff.php:283, sports-leagues/includes/class-sports-leagues-text.php:291, sports-leagues/includes/class-sports-leagues-text.php:372, sports-leagues/includes/class-sports-leagues-text.php:498, sports-leagues/includes/class-sports-leagues-text.php:921, sports-leagues/includes/class-sports-leagues-text.php:957, sports-leagues/templates/official/official-header.php:88, sports-leagues/templates/player/player-header.php:136, sports-leagues/templates/shortcode-roster--grid.php:125, sports-leagues/templates/shortcode-roster-summary--grid.php:164, sports-leagues/templates/shortcode-roster-summary.php:160, sports-leagues/templates/shortcode-roster.php:119, sports-leagues/templates/shortcode-staff-roster--grid.php:108, sports-leagues/templates/shortcode-staff-roster.php:102, sports-leagues/templates/staff/staff-header.php:94
+#: sports-leagues/admin/views/tools-import.php:103, sports-leagues/admin/views/tools-import.php:246, sports-leagues/admin/views/tools-import.php:385, sports-leagues/includes/class-sports-leagues-game.php:1539, sports-leagues/includes/class-sports-leagues-official.php:203, sports-leagues/includes/class-sports-leagues-player.php:747, sports-leagues/includes/class-sports-leagues-staff.php:283, sports-leagues/includes/class-sports-leagues-text.php:291, sports-leagues/includes/class-sports-leagues-text.php:372, sports-leagues/includes/class-sports-leagues-text.php:498, sports-leagues/includes/class-sports-leagues-text.php:921, sports-leagues/includes/class-sports-leagues-text.php:957, sports-leagues/templates/official/official-header.php:88, sports-leagues/templates/player/player-header.php:136, sports-leagues/templates/shortcode-roster--grid.php:125, sports-leagues/templates/shortcode-roster-summary--grid.php:164, sports-leagues/templates/shortcode-roster-summary.php:160, sports-leagues/templates/shortcode-roster.php:119, sports-leagues/templates/shortcode-staff-roster--grid.php:108, sports-leagues/templates/shortcode-staff-roster.php:102, sports-leagues/templates/staff/staff-header.php:94
 msgid "Nationality"
 msgstr ""
 
@@ -652,7 +652,7 @@ msgstr ""
 msgid "Venue External ID"
 msgstr ""
 
-#: sports-leagues/admin/views/tools-import.php:214, sports-leagues/includes/class-sports-leagues-game.php:1551, sports-leagues/includes/class-sports-leagues-staff.php:508
+#: sports-leagues/admin/views/tools-import.php:214, sports-leagues/includes/class-sports-leagues-game.php:1549, sports-leagues/includes/class-sports-leagues-staff.php:508
 msgid "Staff Name"
 msgstr ""
 
@@ -692,7 +692,7 @@ msgstr ""
 msgid "Team External ID"
 msgstr ""
 
-#: sports-leagues/admin/views/tools-import.php:365, sports-leagues/includes/class-sports-leagues-game.php:1542, sports-leagues/includes/class-sports-leagues-official.php:379
+#: sports-leagues/admin/views/tools-import.php:365, sports-leagues/includes/class-sports-leagues-game.php:1540, sports-leagues/includes/class-sports-leagues-official.php:379
 msgid "Official Name"
 msgstr ""
 
@@ -827,7 +827,7 @@ msgstr ""
 msgid "start typing name or title ..."
 msgstr ""
 
-#: sports-leagues/class-sports-leagues.php:2021, sports-leagues/includes/class-sports-leagues-customizer.php:555, sports-leagues/includes/class-sports-leagues-data.php:456, sports-leagues/includes/class-sports-leagues-helper.php:2060, sports-leagues/includes/class-sports-leagues-helper.php:2103, sports-leagues/includes/class-sports-leagues-options.php:556, sports-leagues/includes/class-sports-leagues-staff.php:350, sports-leagues/includes/class-sports-leagues-text.php:885, sports-leagues/includes/class-sports-leagues-text.php:984, sports-leagues/includes/class-sports-leagues-text.php:1083, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:550, sports-leagues/includes/widgets/class-sports-leagues-widget-birthdays.php:68, sports-leagues/includes/widgets/class-sports-leagues-widget-last-game.php:63, sports-leagues/includes/widgets/class-sports-leagues-widget-next-game.php:68, sports-leagues/includes/widgets/class-sports-leagues-widget-players-stats.php:108, sports-leagues/includes/widgets/class-sports-leagues-widget-video.php:63, sports-leagues/templates/player/player-total-stats--v1.php:83, sports-leagues/templates/player/player-total-stats--v2.php:97, sports-leagues/templates/player/player-total-stats.php:97, sports-leagues/templates/shortcode-player-card.php:82, sports-leagues/templates/shortcode-standing--mini.php:123, sports-leagues/templates/shortcode-standing.php:143
+#: sports-leagues/class-sports-leagues.php:2021, sports-leagues/includes/class-sports-leagues-customizer.php:555, sports-leagues/includes/class-sports-leagues-data.php:456, sports-leagues/includes/class-sports-leagues-helper.php:2060, sports-leagues/includes/class-sports-leagues-helper.php:2103, sports-leagues/includes/class-sports-leagues-options.php:558, sports-leagues/includes/class-sports-leagues-options.php:698, sports-leagues/includes/class-sports-leagues-staff.php:350, sports-leagues/includes/class-sports-leagues-text.php:885, sports-leagues/includes/class-sports-leagues-text.php:984, sports-leagues/includes/class-sports-leagues-text.php:1083, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:550, sports-leagues/includes/widgets/class-sports-leagues-widget-birthdays.php:68, sports-leagues/includes/widgets/class-sports-leagues-widget-last-game.php:63, sports-leagues/includes/widgets/class-sports-leagues-widget-next-game.php:68, sports-leagues/includes/widgets/class-sports-leagues-widget-players-stats.php:108, sports-leagues/includes/widgets/class-sports-leagues-widget-video.php:63, sports-leagues/templates/player/player-total-stats--v1.php:83, sports-leagues/templates/player/player-total-stats--v2.php:97, sports-leagues/templates/player/player-total-stats.php:97, sports-leagues/templates/shortcode-player-card.php:82, sports-leagues/templates/shortcode-standing--mini.php:123, sports-leagues/templates/shortcode-standing.php:143
 msgid "Team"
 msgstr ""
 
@@ -843,11 +843,11 @@ msgstr ""
 msgid "Team B"
 msgstr ""
 
-#: sports-leagues/class-sports-leagues.php:2045, sports-leagues/includes/class-sports-leagues-data.php:437, sports-leagues/includes/class-sports-leagues-game.php:652, sports-leagues/includes/class-sports-leagues-game.php:1621, sports-leagues/includes/class-sports-leagues-helper.php:2470, sports-leagues/includes/class-sports-leagues-helper.php:2494, sports-leagues/includes/class-sports-leagues-helper.php:2575, sports-leagues/includes/class-sports-leagues-helper.php:2599, sports-leagues/includes/class-sports-leagues-helper.php:2648, sports-leagues/includes/class-sports-leagues-helper.php:2670, sports-leagues/includes/class-sports-leagues-standing.php:552, sports-leagues/includes/class-sports-leagues-tournament.php:195, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:505, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:697, sports-leagues/includes/widgets/class-sports-leagues-widget-last-game.php:87, sports-leagues/includes/widgets/class-sports-leagues-widget-next-game.php:92, sports-leagues/includes/widgets/class-sports-leagues-widget-players-stats.php:92
+#: sports-leagues/class-sports-leagues.php:2045, sports-leagues/includes/class-sports-leagues-data.php:437, sports-leagues/includes/class-sports-leagues-game.php:650, sports-leagues/includes/class-sports-leagues-game.php:1619, sports-leagues/includes/class-sports-leagues-helper.php:2470, sports-leagues/includes/class-sports-leagues-helper.php:2494, sports-leagues/includes/class-sports-leagues-helper.php:2575, sports-leagues/includes/class-sports-leagues-helper.php:2599, sports-leagues/includes/class-sports-leagues-helper.php:2648, sports-leagues/includes/class-sports-leagues-helper.php:2670, sports-leagues/includes/class-sports-leagues-standing.php:552, sports-leagues/includes/class-sports-leagues-tournament.php:195, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:505, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:697, sports-leagues/includes/widgets/class-sports-leagues-widget-last-game.php:87, sports-leagues/includes/widgets/class-sports-leagues-widget-next-game.php:92, sports-leagues/includes/widgets/class-sports-leagues-widget-players-stats.php:92
 msgid "Season"
 msgstr ""
 
-#: sports-leagues/class-sports-leagues.php:2051, sports-leagues/includes/class-sports-leagues-data.php:394, sports-leagues/includes/class-sports-leagues-game.php:646, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:516, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:708, sports-leagues/includes/widgets/class-sports-leagues-widget-players-stats.php:100
+#: sports-leagues/class-sports-leagues.php:2051, sports-leagues/includes/class-sports-leagues-data.php:394, sports-leagues/includes/class-sports-leagues-game.php:644, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:516, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:708, sports-leagues/includes/widgets/class-sports-leagues-widget-players-stats.php:100
 msgid "League"
 msgstr ""
 
@@ -983,7 +983,7 @@ msgstr ""
 msgid "Hover Background"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-customizer.php:359, sports-leagues/includes/class-sports-leagues-official.php:320, sports-leagues/includes/class-sports-leagues-options.php:363, sports-leagues/includes/class-sports-leagues-options.php:755, sports-leagues/includes/class-sports-leagues-player.php:576, sports-leagues/includes/class-sports-leagues-staff.php:445, sports-leagues/includes/class-sports-leagues-team.php:268, sports-leagues/includes/class-sports-leagues-team.php:513, sports-leagues/includes/class-sports-leagues-venue.php:165
+#: sports-leagues/includes/class-sports-leagues-customizer.php:359, sports-leagues/includes/class-sports-leagues-official.php:320, sports-leagues/includes/class-sports-leagues-options.php:363, sports-leagues/includes/class-sports-leagues-options.php:897, sports-leagues/includes/class-sports-leagues-player.php:576, sports-leagues/includes/class-sports-leagues-staff.php:445, sports-leagues/includes/class-sports-leagues-team.php:268, sports-leagues/includes/class-sports-leagues-team.php:513, sports-leagues/includes/class-sports-leagues-venue.php:165
 msgid "General"
 msgstr ""
 
@@ -991,7 +991,7 @@ msgstr ""
 msgid "Load alternative page layout"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-customizer.php:385, sports-leagues/includes/class-sports-leagues-customizer.php:441, sports-leagues/includes/class-sports-leagues-customizer.php:468, sports-leagues/includes/class-sports-leagues-customizer.php:633, sports-leagues/includes/class-sports-leagues-customizer.php:717, sports-leagues/includes/class-sports-leagues-customizer.php:744, sports-leagues/includes/class-sports-leagues-customizer.php:782, sports-leagues/includes/class-sports-leagues-customizer.php:809, sports-leagues/includes/class-sports-leagues-customizer.php:836, sports-leagues/includes/class-sports-leagues-customizer.php:863, sports-leagues/includes/class-sports-leagues-customizer.php:1085, sports-leagues/includes/class-sports-leagues-data.php:396, sports-leagues/includes/class-sports-leagues-options.php:440, sports-leagues/includes/class-sports-leagues-options.php:630, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:291, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:363, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:595, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:604, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:613, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:622, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:631, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:640, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:649, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:657, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:849, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:858, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:867, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:908, sports-leagues/includes/widgets/class-sports-leagues-widget-player.php:89, sports-leagues/includes/widgets/class-sports-leagues-widget-players-stats.php:142, sports-leagues/includes/widgets/class-sports-leagues-widget-teams.php:119
+#: sports-leagues/includes/class-sports-leagues-customizer.php:385, sports-leagues/includes/class-sports-leagues-customizer.php:441, sports-leagues/includes/class-sports-leagues-customizer.php:468, sports-leagues/includes/class-sports-leagues-customizer.php:633, sports-leagues/includes/class-sports-leagues-customizer.php:717, sports-leagues/includes/class-sports-leagues-customizer.php:744, sports-leagues/includes/class-sports-leagues-customizer.php:782, sports-leagues/includes/class-sports-leagues-customizer.php:809, sports-leagues/includes/class-sports-leagues-customizer.php:836, sports-leagues/includes/class-sports-leagues-customizer.php:863, sports-leagues/includes/class-sports-leagues-customizer.php:1085, sports-leagues/includes/class-sports-leagues-data.php:396, sports-leagues/includes/class-sports-leagues-options.php:440, sports-leagues/includes/class-sports-leagues-options.php:546, sports-leagues/includes/class-sports-leagues-options.php:565, sports-leagues/includes/class-sports-leagues-options.php:584, sports-leagues/includes/class-sports-leagues-options.php:603, sports-leagues/includes/class-sports-leagues-options.php:622, sports-leagues/includes/class-sports-leagues-options.php:641, sports-leagues/includes/class-sports-leagues-options.php:660, sports-leagues/includes/class-sports-leagues-options.php:772, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:291, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:363, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:595, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:604, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:613, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:622, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:631, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:640, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:649, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:657, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:849, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:858, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:867, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:908, sports-leagues/includes/widgets/class-sports-leagues-widget-player.php:89, sports-leagues/includes/widgets/class-sports-leagues-widget-players-stats.php:142, sports-leagues/includes/widgets/class-sports-leagues-widget-teams.php:119
 msgid "No"
 msgstr ""
 
@@ -1019,7 +1019,7 @@ msgstr ""
 msgid "it depends on your theme and sometimes wouldn't work"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-customizer.php:442, sports-leagues/includes/class-sports-leagues-customizer.php:469, sports-leagues/includes/class-sports-leagues-customizer.php:634, sports-leagues/includes/class-sports-leagues-customizer.php:718, sports-leagues/includes/class-sports-leagues-customizer.php:745, sports-leagues/includes/class-sports-leagues-customizer.php:783, sports-leagues/includes/class-sports-leagues-customizer.php:810, sports-leagues/includes/class-sports-leagues-customizer.php:837, sports-leagues/includes/class-sports-leagues-customizer.php:864, sports-leagues/includes/class-sports-leagues-customizer.php:1084, sports-leagues/includes/class-sports-leagues-data.php:472, sports-leagues/includes/class-sports-leagues-options.php:444, sports-leagues/includes/class-sports-leagues-options.php:634, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:290, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:362, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:594, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:603, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:612, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:621, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:630, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:639, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:648, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:658, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:848, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:857, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:866, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:907, sports-leagues/includes/widgets/class-sports-leagues-widget-player.php:90, sports-leagues/includes/widgets/class-sports-leagues-widget-players-stats.php:143, sports-leagues/includes/widgets/class-sports-leagues-widget-teams.php:120
+#: sports-leagues/includes/class-sports-leagues-customizer.php:442, sports-leagues/includes/class-sports-leagues-customizer.php:469, sports-leagues/includes/class-sports-leagues-customizer.php:634, sports-leagues/includes/class-sports-leagues-customizer.php:718, sports-leagues/includes/class-sports-leagues-customizer.php:745, sports-leagues/includes/class-sports-leagues-customizer.php:783, sports-leagues/includes/class-sports-leagues-customizer.php:810, sports-leagues/includes/class-sports-leagues-customizer.php:837, sports-leagues/includes/class-sports-leagues-customizer.php:864, sports-leagues/includes/class-sports-leagues-customizer.php:1084, sports-leagues/includes/class-sports-leagues-data.php:472, sports-leagues/includes/class-sports-leagues-options.php:444, sports-leagues/includes/class-sports-leagues-options.php:550, sports-leagues/includes/class-sports-leagues-options.php:569, sports-leagues/includes/class-sports-leagues-options.php:588, sports-leagues/includes/class-sports-leagues-options.php:607, sports-leagues/includes/class-sports-leagues-options.php:626, sports-leagues/includes/class-sports-leagues-options.php:645, sports-leagues/includes/class-sports-leagues-options.php:664, sports-leagues/includes/class-sports-leagues-options.php:776, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:290, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:362, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:594, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:603, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:612, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:621, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:630, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:639, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:648, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:658, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:848, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:857, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:866, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:907, sports-leagues/includes/widgets/class-sports-leagues-widget-player.php:90, sports-leagues/includes/widgets/class-sports-leagues-widget-players-stats.php:143, sports-leagues/includes/widgets/class-sports-leagues-widget-teams.php:120
 msgid "Yes"
 msgstr ""
 
@@ -1071,7 +1071,7 @@ msgstr ""
 msgid "Grid"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-customizer.php:607, sports-leagues/includes/class-sports-leagues-data.php:469, sports-leagues/includes/class-sports-leagues-options.php:569, sports-leagues/includes/class-sports-leagues-text.php:669, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:539, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:759, sports-leagues/templates/team/team-header.php:140
+#: sports-leagues/includes/class-sports-leagues-customizer.php:607, sports-leagues/includes/class-sports-leagues-data.php:469, sports-leagues/includes/class-sports-leagues-options.php:615, sports-leagues/includes/class-sports-leagues-options.php:711, sports-leagues/includes/class-sports-leagues-text.php:669, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:539, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:759, sports-leagues/templates/team/team-header.php:140
 msgid "Venue"
 msgstr ""
 
@@ -1099,7 +1099,7 @@ msgstr ""
 msgid "Show \"full screen\" link"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-customizer.php:756, sports-leagues/includes/class-sports-leagues-game.php:576, sports-leagues/includes/class-sports-leagues-game.php:1752
+#: sports-leagues/includes/class-sports-leagues-customizer.php:756, sports-leagues/includes/class-sports-leagues-game.php:574, sports-leagues/includes/class-sports-leagues-game.php:1750, sports-leagues/includes/class-sports-leagues-options.php:577
 msgid "Game"
 msgstr ""
 
@@ -1163,7 +1163,7 @@ msgstr ""
 msgid "full title"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-customizer.php:968, sports-leagues/includes/class-sports-leagues-game.php:848, sports-leagues/includes/class-sports-leagues-game.php:637, sports-leagues/includes/class-sports-leagues-game.php:1750, sports-leagues/includes/class-sports-leagues-helper.php:2469, sports-leagues/includes/class-sports-leagues-helper.php:2493, sports-leagues/includes/class-sports-leagues-standing.php:548, sports-leagues/includes/class-sports-leagues-standing.php:961, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:341, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:483, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:675, sports-leagues/includes/widgets/class-sports-leagues-widget-games.php:68, sports-leagues/includes/widgets/class-sports-leagues-widget-last-game.php:71, sports-leagues/includes/widgets/class-sports-leagues-widget-next-game.php:76, sports-leagues/includes/widgets/class-sports-leagues-widget-players-stats.php:76, sports-leagues/includes/widgets/class-sports-leagues-widget-video.php:71
+#: sports-leagues/includes/class-sports-leagues-customizer.php:968, sports-leagues/includes/class-sports-leagues-game.php:846, sports-leagues/includes/class-sports-leagues-game.php:635, sports-leagues/includes/class-sports-leagues-game.php:1748, sports-leagues/includes/class-sports-leagues-helper.php:2469, sports-leagues/includes/class-sports-leagues-helper.php:2493, sports-leagues/includes/class-sports-leagues-options.php:596, sports-leagues/includes/class-sports-leagues-standing.php:548, sports-leagues/includes/class-sports-leagues-standing.php:961, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:341, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:483, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:675, sports-leagues/includes/widgets/class-sports-leagues-widget-games.php:68, sports-leagues/includes/widgets/class-sports-leagues-widget-last-game.php:71, sports-leagues/includes/widgets/class-sports-leagues-widget-next-game.php:76, sports-leagues/includes/widgets/class-sports-leagues-widget-players-stats.php:76, sports-leagues/includes/widgets/class-sports-leagues-widget-video.php:71
 msgid "Tournament"
 msgstr ""
 
@@ -2619,7 +2619,7 @@ msgstr ""
 msgid "edit player number"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-data.php:375, sports-leagues/includes/class-sports-leagues-game.php:1706
+#: sports-leagues/includes/class-sports-leagues-data.php:375, sports-leagues/includes/class-sports-leagues-game.php:1704
 msgid "Please fill final scores and outcomes for finished game!"
 msgstr ""
 
@@ -2627,7 +2627,7 @@ msgstr ""
 msgid "Final Score"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-data.php:377, sports-leagues/includes/class-sports-leagues-game.php:1806
+#: sports-leagues/includes/class-sports-leagues-data.php:377, sports-leagues/includes/class-sports-leagues-game.php:1804
 msgid "finished"
 msgstr ""
 
@@ -2647,7 +2647,7 @@ msgstr ""
 msgid "Full-time win"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-data.php:382, sports-leagues/includes/class-sports-leagues-game.php:1636, sports-leagues/includes/class-sports-leagues-game.php:1935, sports-leagues/includes/class-sports-leagues-game.php:3424, sports-leagues/includes/class-sports-leagues-text.php:129, sports-leagues/includes/class-sports-leagues-text.php:732, sports-leagues/includes/class-sports-leagues-text.php:876, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:570, sports-leagues/templates/game/game.php:75, sports-leagues/templates/shortcode-games.php:158, sports-leagues/templates/tournament/tournament-stage.php:249
+#: sports-leagues/includes/class-sports-leagues-data.php:382, sports-leagues/includes/class-sports-leagues-game.php:1634, sports-leagues/includes/class-sports-leagues-game.php:1933, sports-leagues/includes/class-sports-leagues-game.php:3422, sports-leagues/includes/class-sports-leagues-text.php:129, sports-leagues/includes/class-sports-leagues-text.php:732, sports-leagues/includes/class-sports-leagues-text.php:876, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:570, sports-leagues/templates/game/game.php:75, sports-leagues/templates/shortcode-games.php:162, sports-leagues/templates/tournament/tournament-stage.php:249
 msgid "Game Day"
 msgstr ""
 
@@ -2663,11 +2663,11 @@ msgstr ""
 msgid "Game Setup"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-data.php:387, sports-leagues/includes/class-sports-leagues-game.php:729
+#: sports-leagues/includes/class-sports-leagues-data.php:387, sports-leagues/includes/class-sports-leagues-game.php:727
 msgid "Game Team Stats"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-data.php:389, sports-leagues/includes/class-sports-leagues-game.php:1539, sports-leagues/includes/class-sports-leagues-official.php:173, sports-leagues/includes/class-sports-leagues-official.php:411, sports-leagues/includes/class-sports-leagues-standing.php:551, sports-leagues/includes/class-sports-leagues-standing.php:978
+#: sports-leagues/includes/class-sports-leagues-data.php:389, sports-leagues/includes/class-sports-leagues-game.php:1537, sports-leagues/includes/class-sports-leagues-official.php:173, sports-leagues/includes/class-sports-leagues-official.php:411, sports-leagues/includes/class-sports-leagues-standing.php:551, sports-leagues/includes/class-sports-leagues-standing.php:978
 msgid "Group"
 msgstr ""
 
@@ -2711,7 +2711,7 @@ msgstr ""
 msgid "official not exists"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-data.php:402, sports-leagues/includes/class-sports-leagues-game.php:744
+#: sports-leagues/includes/class-sports-leagues-data.php:402, sports-leagues/includes/class-sports-leagues-game.php:742
 msgid "Officials"
 msgstr ""
 
@@ -2767,7 +2767,7 @@ msgstr ""
 msgid "place"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-data.php:417, sports-leagues/includes/class-sports-leagues-game.php:734
+#: sports-leagues/includes/class-sports-leagues-data.php:417, sports-leagues/includes/class-sports-leagues-game.php:732
 msgid "Players List"
 msgstr ""
 
@@ -2819,7 +2819,7 @@ msgstr ""
 msgid "You can remove only empty Round! Please delete all attached groups/pairs first."
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-data.php:432, sports-leagues/includes/class-sports-leagues-game.php:857, sports-leagues/includes/class-sports-leagues-game.php:658, sports-leagues/includes/class-sports-leagues-game.php:1629, sports-leagues/includes/class-sports-leagues-standing.php:624, sports-leagues/includes/class-sports-leagues-standing.php:972
+#: sports-leagues/includes/class-sports-leagues-data.php:432, sports-leagues/includes/class-sports-leagues-game.php:855, sports-leagues/includes/class-sports-leagues-game.php:656, sports-leagues/includes/class-sports-leagues-game.php:1627, sports-leagues/includes/class-sports-leagues-standing.php:624, sports-leagues/includes/class-sports-leagues-standing.php:972
 msgid "Round"
 msgstr ""
 
@@ -2859,7 +2859,7 @@ msgstr ""
 msgid "Show all teams ignoring group structure (not recommended)"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-data.php:445, sports-leagues/includes/class-sports-leagues-game.php:852, sports-leagues/includes/class-sports-leagues-game.php:641, sports-leagues/includes/class-sports-leagues-game.php:1614, sports-leagues/includes/class-sports-leagues-standing.php:550, sports-leagues/includes/class-sports-leagues-standing.php:966, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:840, sports-leagues/includes/widgets/class-sports-leagues-widget-games.php:108
+#: sports-leagues/includes/class-sports-leagues-data.php:445, sports-leagues/includes/class-sports-leagues-game.php:850, sports-leagues/includes/class-sports-leagues-game.php:639, sports-leagues/includes/class-sports-leagues-game.php:1612, sports-leagues/includes/class-sports-leagues-standing.php:550, sports-leagues/includes/class-sports-leagues-standing.php:966, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:840, sports-leagues/includes/widgets/class-sports-leagues-widget-games.php:108
 msgid "Stage"
 msgstr ""
 
@@ -2879,7 +2879,7 @@ msgstr ""
 msgid "Standing Table Colors"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-data.php:451, sports-leagues/includes/class-sports-leagues-game.php:1805
+#: sports-leagues/includes/class-sports-leagues-data.php:451, sports-leagues/includes/class-sports-leagues-game.php:1803
 msgid "Status"
 msgstr ""
 
@@ -2935,7 +2935,7 @@ msgstr ""
 msgid "Tournament Title"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-data.php:467, sports-leagues/includes/class-sports-leagues-game.php:1807
+#: sports-leagues/includes/class-sports-leagues-data.php:467, sports-leagues/includes/class-sports-leagues-game.php:1805
 msgid "upcoming"
 msgstr ""
 
@@ -3003,255 +3003,255 @@ msgstr ""
 msgid "No Games found in Trash."
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:545, sports-leagues/includes/class-sports-leagues-game.php:662
+#: sports-leagues/includes/class-sports-leagues-game.php:543, sports-leagues/includes/class-sports-leagues-game.php:660
 msgid "Edit structure"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:597
+#: sports-leagues/includes/class-sports-leagues-game.php:595
 msgid "Please, create a Tournament first."
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:843
+#: sports-leagues/includes/class-sports-leagues-game.php:841
 msgid "Use the Game Structure editing with caution."
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:844
+#: sports-leagues/includes/class-sports-leagues-game.php:842
 msgid "Save Game data on the next step to recalculate statistic."
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:847
+#: sports-leagues/includes/class-sports-leagues-game.php:845
 msgid "Old Structure"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:642, sports-leagues/includes/class-sports-leagues-tournament.php:1468
+#: sports-leagues/includes/class-sports-leagues-game.php:640, sports-leagues/includes/class-sports-leagues-tournament.php:1468
 msgid "- no title -"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:672, sports-leagues/includes/class-sports-leagues-game.php:685, sports-leagues/includes/class-sports-leagues-team.php:67
+#: sports-leagues/includes/class-sports-leagues-game.php:670, sports-leagues/includes/class-sports-leagues-game.php:683, sports-leagues/includes/class-sports-leagues-team.php:67
 msgid "Edit Team"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:696
+#: sports-leagues/includes/class-sports-leagues-game.php:694
 msgid "Your Game Structure is invalid."
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:697
+#: sports-leagues/includes/class-sports-leagues-game.php:695
 msgid "Game should have published Tournament, Season and League."
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:724
+#: sports-leagues/includes/class-sports-leagues-game.php:722
 msgid "Outcome & Points"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:739
+#: sports-leagues/includes/class-sports-leagues-game.php:737
 msgid "Staff List"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:754, sports-leagues/includes/class-sports-leagues-text.php:210, sports-leagues/templates/game/game-player-stats--v0.php:144, sports-leagues/templates/game/game-player-stats--v1.php:82, sports-leagues/templates/game/game-player-stats--v2.php:79
+#: sports-leagues/includes/class-sports-leagues-game.php:752, sports-leagues/includes/class-sports-leagues-text.php:210, sports-leagues/templates/game/game-player-stats--v0.php:144, sports-leagues/templates/game/game-player-stats--v1.php:82, sports-leagues/templates/game/game-player-stats--v2.php:79
 msgid "Players Statistics"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:759
+#: sports-leagues/includes/class-sports-leagues-game.php:757
 msgid "Game Sidelines"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:764, sports-leagues/includes/class-sports-leagues-game.php:2169
+#: sports-leagues/includes/class-sports-leagues-game.php:762, sports-leagues/includes/class-sports-leagues-game.php:2167
 msgid "Text Content"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:769, sports-leagues/includes/class-sports-leagues-game.php:2220
+#: sports-leagues/includes/class-sports-leagues-game.php:767, sports-leagues/includes/class-sports-leagues-game.php:2218
 msgid "Media"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:1533
+#: sports-leagues/includes/class-sports-leagues-game.php:1531
 msgid "Add official as text string without creating its profile in the site database."
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:1534
+#: sports-leagues/includes/class-sports-leagues-game.php:1532
 msgid "Add player as text string without creating its profile in the site database."
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:1535
+#: sports-leagues/includes/class-sports-leagues-game.php:1533
 msgid "Add staff as text string without creating its profile in the site database."
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:1536
+#: sports-leagues/includes/class-sports-leagues-game.php:1534
 msgid "Add Temporary Official"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:1537
+#: sports-leagues/includes/class-sports-leagues-game.php:1535
 msgid "Add Temporary Player"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:1538
+#: sports-leagues/includes/class-sports-leagues-game.php:1536
 msgid "Add Temporary Staff"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:1540, sports-leagues/includes/class-sports-leagues-staff.php:540, sports-leagues/includes/class-sports-leagues-text.php:480, sports-leagues/includes/class-sports-leagues-text.php:966, sports-leagues/templates/shortcode-staff-roster--grid.php:94, sports-leagues/templates/staff/staff-header.php:84
+#: sports-leagues/includes/class-sports-leagues-game.php:1538, sports-leagues/includes/class-sports-leagues-staff.php:540, sports-leagues/includes/class-sports-leagues-text.php:480, sports-leagues/includes/class-sports-leagues-text.php:966, sports-leagues/templates/shortcode-staff-roster--grid.php:94, sports-leagues/templates/staff/staff-header.php:84
 msgid "Job"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:1545
+#: sports-leagues/includes/class-sports-leagues-game.php:1543
 msgid "Saved Official"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:1546
+#: sports-leagues/includes/class-sports-leagues-game.php:1544
 msgid "Saved Players"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:1547
+#: sports-leagues/includes/class-sports-leagues-game.php:1545
 msgid "Saved Staff"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:1548
+#: sports-leagues/includes/class-sports-leagues-game.php:1546
 msgid "Select from the list of officials saved on the site."
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:1549
+#: sports-leagues/includes/class-sports-leagues-game.php:1547
 msgid "Select from the list of players saved on the site."
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:1550
+#: sports-leagues/includes/class-sports-leagues-game.php:1548
 msgid "Select from the list of staff saved on the site."
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:1552
+#: sports-leagues/includes/class-sports-leagues-game.php:1550
 msgid "Temporary Official"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:1553
+#: sports-leagues/includes/class-sports-leagues-game.php:1551
 msgid "Temporary Player"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:1554
+#: sports-leagues/includes/class-sports-leagues-game.php:1552
 msgid "Temporary Staff"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:1751
+#: sports-leagues/includes/class-sports-leagues-game.php:1749
 msgid "Kick Off"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:1753, sports-leagues/includes/class-sports-leagues-helper.php:2471, sports-leagues/includes/class-sports-leagues-helper.php:2495, sports-leagues/includes/class-sports-leagues-helper.php:2576, sports-leagues/includes/class-sports-leagues-helper.php:2600, sports-leagues/includes/class-sports-leagues-helper.php:2649, sports-leagues/includes/class-sports-leagues-helper.php:2671, sports-leagues/includes/class-sports-leagues-league.php:181, sports-leagues/includes/class-sports-leagues-official.php:412, sports-leagues/includes/class-sports-leagues-player.php:1005, sports-leagues/includes/class-sports-leagues-season.php:298, sports-leagues/includes/class-sports-leagues-staff.php:541, sports-leagues/includes/class-sports-leagues-standing.php:554, sports-leagues/includes/class-sports-leagues-team.php:996, sports-leagues/includes/class-sports-leagues-tournament.php:1061, sports-leagues/includes/class-sports-leagues-venue.php:526
+#: sports-leagues/includes/class-sports-leagues-game.php:1751, sports-leagues/includes/class-sports-leagues-helper.php:2471, sports-leagues/includes/class-sports-leagues-helper.php:2495, sports-leagues/includes/class-sports-leagues-helper.php:2576, sports-leagues/includes/class-sports-leagues-helper.php:2600, sports-leagues/includes/class-sports-leagues-helper.php:2649, sports-leagues/includes/class-sports-leagues-helper.php:2671, sports-leagues/includes/class-sports-leagues-league.php:182, sports-leagues/includes/class-sports-leagues-official.php:412, sports-leagues/includes/class-sports-leagues-player.php:1005, sports-leagues/includes/class-sports-leagues-season.php:298, sports-leagues/includes/class-sports-leagues-staff.php:541, sports-leagues/includes/class-sports-leagues-standing.php:554, sports-leagues/includes/class-sports-leagues-team.php:996, sports-leagues/includes/class-sports-leagues-tournament.php:1061, sports-leagues/includes/class-sports-leagues-venue.php:526
 msgid "ID"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:1824, sports-leagues/includes/class-sports-leagues-league.php:51, sports-leagues/includes/class-sports-leagues-standing.php:331, sports-leagues/includes/class-sports-leagues-tournament.php:440
+#: sports-leagues/includes/class-sports-leagues-game.php:1822, sports-leagues/includes/class-sports-leagues-league.php:51, sports-leagues/includes/class-sports-leagues-standing.php:331, sports-leagues/includes/class-sports-leagues-tournament.php:440
 msgid "All Leagues"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:1848, sports-leagues/includes/class-sports-leagues-season.php:50, sports-leagues/includes/class-sports-leagues-standing.php:359, sports-leagues/includes/class-sports-leagues-tournament.php:468
+#: sports-leagues/includes/class-sports-leagues-game.php:1846, sports-leagues/includes/class-sports-leagues-season.php:50, sports-leagues/includes/class-sports-leagues-standing.php:359, sports-leagues/includes/class-sports-leagues-tournament.php:468
 msgid "All Seasons"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:1868
+#: sports-leagues/includes/class-sports-leagues-game.php:1866
 msgid "Tournament ID"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:1886
+#: sports-leagues/includes/class-sports-leagues-game.php:1884
 msgid "Stage ID"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:1901, sports-leagues/includes/class-sports-leagues-player.php:519, sports-leagues/includes/class-sports-leagues-staff.php:163, sports-leagues/includes/class-sports-leagues-team.php:69
+#: sports-leagues/includes/class-sports-leagues-game.php:1899, sports-leagues/includes/class-sports-leagues-player.php:519, sports-leagues/includes/class-sports-leagues-staff.php:163, sports-leagues/includes/class-sports-leagues-team.php:69
 msgid "All Teams"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:1920, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:432, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:732
+#: sports-leagues/includes/class-sports-leagues-game.php:1918, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:432, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:732
 msgid "Date From"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:1922, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:441, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:741
+#: sports-leagues/includes/class-sports-leagues-game.php:1920, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:441, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:741
 msgid "Date To"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:2152
+#: sports-leagues/includes/class-sports-leagues-game.php:2150
 msgid "Text 1"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:2152, sports-leagues/includes/class-sports-leagues-text.php:192, sports-leagues/templates/game/game-summary.php:42
+#: sports-leagues/includes/class-sports-leagues-game.php:2150, sports-leagues/includes/class-sports-leagues-text.php:192, sports-leagues/templates/game/game-summary.php:42
 msgid "Game Summary"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:2178
+#: sports-leagues/includes/class-sports-leagues-game.php:2176
 msgid "Text 2"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:2178
+#: sports-leagues/includes/class-sports-leagues-game.php:2176
 msgid "Custom Content"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:2203, sports-leagues/includes/class-sports-leagues-game.php:2316
+#: sports-leagues/includes/class-sports-leagues-game.php:2201, sports-leagues/includes/class-sports-leagues-game.php:2314
 msgid "Video Source"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:2208, sports-leagues/includes/class-sports-leagues-game.php:2321
+#: sports-leagues/includes/class-sports-leagues-game.php:2206, sports-leagues/includes/class-sports-leagues-game.php:2319
 msgid "- select source -"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:2209, sports-leagues/includes/class-sports-leagues-game.php:2322
+#: sports-leagues/includes/class-sports-leagues-game.php:2207, sports-leagues/includes/class-sports-leagues-game.php:2320
 msgid "Media Library"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:2210, sports-leagues/includes/class-sports-leagues-game.php:2323
+#: sports-leagues/includes/class-sports-leagues-game.php:2208, sports-leagues/includes/class-sports-leagues-game.php:2321
 msgid "Youtube"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:2211, sports-leagues/includes/class-sports-leagues-game.php:2324
+#: sports-leagues/includes/class-sports-leagues-game.php:2209, sports-leagues/includes/class-sports-leagues-game.php:2322
 msgid "Vimeo"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:2229, sports-leagues/includes/class-sports-leagues-game.php:2332
+#: sports-leagues/includes/class-sports-leagues-game.php:2227, sports-leagues/includes/class-sports-leagues-game.php:2330
 msgid "Video ID (or URL)"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:2233, sports-leagues/includes/class-sports-leagues-game.php:2336
+#: sports-leagues/includes/class-sports-leagues-game.php:2231, sports-leagues/includes/class-sports-leagues-game.php:2334
 msgid "for Youtube or Vimeo"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:2239, sports-leagues/includes/class-sports-leagues-game.php:2343
+#: sports-leagues/includes/class-sports-leagues-game.php:2237, sports-leagues/includes/class-sports-leagues-game.php:2341
 msgid "Video File"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:2243, sports-leagues/includes/class-sports-leagues-game.php:2347
+#: sports-leagues/includes/class-sports-leagues-game.php:2241, sports-leagues/includes/class-sports-leagues-game.php:2345
 msgid "for Media Library"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:2248, sports-leagues/includes/class-sports-leagues-game.php:2352
+#: sports-leagues/includes/class-sports-leagues-game.php:2246, sports-leagues/includes/class-sports-leagues-game.php:2350
 msgid "Open Media Library"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:2259, sports-leagues/includes/class-sports-leagues-game.php:2364
+#: sports-leagues/includes/class-sports-leagues-game.php:2257, sports-leagues/includes/class-sports-leagues-game.php:2362
 msgid "Video Description"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:2268, sports-leagues/includes/class-sports-leagues-player.php:584, sports-leagues/includes/class-sports-leagues-player.php:814, sports-leagues/includes/class-sports-leagues-team.php:288, sports-leagues/includes/class-sports-leagues-team.php:878, sports-leagues/includes/class-sports-leagues-team.php:891, sports-leagues/includes/class-sports-leagues-text.php:246, sports-leagues/includes/class-sports-leagues-text.php:255, sports-leagues/includes/class-sports-leagues-text.php:264, sports-leagues/includes/class-sports-leagues-venue.php:177, sports-leagues/includes/class-sports-leagues-venue.php:358, sports-leagues/templates/game/game-gallery.php:47, sports-leagues/templates/player/player-gallery.php:50, sports-leagues/templates/team/team-gallery.php:55
+#: sports-leagues/includes/class-sports-leagues-game.php:2266, sports-leagues/includes/class-sports-leagues-player.php:584, sports-leagues/includes/class-sports-leagues-player.php:814, sports-leagues/includes/class-sports-leagues-team.php:288, sports-leagues/includes/class-sports-leagues-team.php:878, sports-leagues/includes/class-sports-leagues-team.php:891, sports-leagues/includes/class-sports-leagues-text.php:246, sports-leagues/includes/class-sports-leagues-text.php:255, sports-leagues/includes/class-sports-leagues-text.php:264, sports-leagues/includes/class-sports-leagues-venue.php:177, sports-leagues/includes/class-sports-leagues-venue.php:358, sports-leagues/templates/game/game-gallery.php:47, sports-leagues/templates/player/player-gallery.php:50, sports-leagues/templates/team/team-gallery.php:55
 msgid "Gallery"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:2285, sports-leagues/includes/class-sports-leagues-player.php:831, sports-leagues/includes/class-sports-leagues-team.php:901, sports-leagues/includes/class-sports-leagues-venue.php:375
+#: sports-leagues/includes/class-sports-leagues-game.php:2283, sports-leagues/includes/class-sports-leagues-player.php:831, sports-leagues/includes/class-sports-leagues-team.php:901, sports-leagues/includes/class-sports-leagues-venue.php:375
 msgid "Text below gallery"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:2302
+#: sports-leagues/includes/class-sports-leagues-game.php:2300
 msgid "Additional videos"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:2304
+#: sports-leagues/includes/class-sports-leagues-game.php:2302
 msgid "Additional Video"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:2305
+#: sports-leagues/includes/class-sports-leagues-game.php:2303
 msgid "Add Another Video"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:2306
+#: sports-leagues/includes/class-sports-leagues-game.php:2304
 msgid "Remove Video"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:2308
+#: sports-leagues/includes/class-sports-leagues-game.php:2306
 msgid "Are you sure you want to remove?"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-game.php:2393
+#: sports-leagues/includes/class-sports-leagues-game.php:2391
 msgid "Please re-save untrashed game to update statistics and events."
 msgstr ""
 
@@ -3420,7 +3420,7 @@ msgstr ""
 msgid "Used on Data Import"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-official.php:245, sports-leagues/includes/class-sports-leagues-official.php:328, sports-leagues/includes/class-sports-leagues-options.php:371, sports-leagues/includes/class-sports-leagues-options.php:760, sports-leagues/includes/class-sports-leagues-player.php:592, sports-leagues/includes/class-sports-leagues-player.php:933, sports-leagues/includes/class-sports-leagues-staff.php:387, sports-leagues/includes/class-sports-leagues-staff.php:457, sports-leagues/includes/class-sports-leagues-team.php:293, sports-leagues/includes/class-sports-leagues-team.php:915, sports-leagues/includes/class-sports-leagues-team.php:923, sports-leagues/includes/class-sports-leagues-venue.php:173, sports-leagues/includes/class-sports-leagues-venue.php:345
+#: sports-leagues/includes/class-sports-leagues-official.php:245, sports-leagues/includes/class-sports-leagues-official.php:328, sports-leagues/includes/class-sports-leagues-options.php:371, sports-leagues/includes/class-sports-leagues-options.php:902, sports-leagues/includes/class-sports-leagues-player.php:592, sports-leagues/includes/class-sports-leagues-player.php:933, sports-leagues/includes/class-sports-leagues-staff.php:387, sports-leagues/includes/class-sports-leagues-staff.php:457, sports-leagues/includes/class-sports-leagues-team.php:293, sports-leagues/includes/class-sports-leagues-team.php:915, sports-leagues/includes/class-sports-leagues-team.php:923, sports-leagues/includes/class-sports-leagues-venue.php:173, sports-leagues/includes/class-sports-leagues-venue.php:345
 msgid "Custom Fields"
 msgstr ""
 
@@ -3507,7 +3507,7 @@ msgstr ""
 msgid "Display"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-options.php:375, sports-leagues/includes/class-sports-leagues-options.php:613
+#: sports-leagues/includes/class-sports-leagues-options.php:375, sports-leagues/includes/class-sports-leagues-options.php:755
 msgid "Service Links"
 msgstr ""
 
@@ -3587,59 +3587,63 @@ msgstr ""
 msgid "Custom Game Time format"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-options.php:537
-msgid "Set Custom Fields for"
+#: sports-leagues/includes/class-sports-leagues-options.php:530
+msgid "Enable post type archives"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-options.php:542, sports-leagues/includes/class-sports-leagues-text.php:219, sports-leagues/includes/class-sports-leagues-text.php:714, sports-leagues/includes/class-sports-leagues-text.php:849, sports-leagues/includes/widgets/class-sports-leagues-widget-player.php:26, sports-leagues/templates/game/game-player-stats--v0.php:162, sports-leagues/templates/game/game-player-stats--v0.php:266, sports-leagues/templates/game/game-player-stats--v1.php:164, sports-leagues/templates/game/game-player-stats--v1.php:101, sports-leagues/templates/game/game-player-stats--v1.php:303, sports-leagues/templates/game/game-player-stats--v1.php:240, sports-leagues/templates/game/game-player-stats--v2.php:102, sports-leagues/templates/game/game-player-stats--v2.php:188, sports-leagues/templates/shortcode-players-stats.php:82, sports-leagues/templates/shortcode-team-players-stats--v0.php:88, sports-leagues/templates/shortcode-team-players-stats--v0.php:164, sports-leagues/templates/shortcode-team-players-stats--v1.php:164, sports-leagues/templates/shortcode-team-players-stats--v1.php:233, sports-leagues/templates/shortcode-team-players-stats--v1.php:77, sports-leagues/templates/shortcode-team-players-stats--v1.php:145, sports-leagues/templates/shortcode-team-players-stats--v2.php:94, sports-leagues/templates/shortcode-team-players-stats--v2.php:165
+#: sports-leagues/includes/class-sports-leagues-options.php:539, sports-leagues/includes/class-sports-leagues-options.php:684, sports-leagues/includes/class-sports-leagues-text.php:219, sports-leagues/includes/class-sports-leagues-text.php:714, sports-leagues/includes/class-sports-leagues-text.php:849, sports-leagues/includes/widgets/class-sports-leagues-widget-player.php:26, sports-leagues/templates/game/game-player-stats--v0.php:162, sports-leagues/templates/game/game-player-stats--v0.php:266, sports-leagues/templates/game/game-player-stats--v1.php:164, sports-leagues/templates/game/game-player-stats--v1.php:101, sports-leagues/templates/game/game-player-stats--v1.php:303, sports-leagues/templates/game/game-player-stats--v1.php:240, sports-leagues/templates/game/game-player-stats--v2.php:102, sports-leagues/templates/game/game-player-stats--v2.php:188, sports-leagues/templates/shortcode-players-stats.php:82, sports-leagues/templates/shortcode-team-players-stats--v0.php:88, sports-leagues/templates/shortcode-team-players-stats--v0.php:164, sports-leagues/templates/shortcode-team-players-stats--v1.php:164, sports-leagues/templates/shortcode-team-players-stats--v1.php:233, sports-leagues/templates/shortcode-team-players-stats--v1.php:77, sports-leagues/templates/shortcode-team-players-stats--v1.php:145, sports-leagues/templates/shortcode-team-players-stats--v2.php:94, sports-leagues/templates/shortcode-team-players-stats--v2.php:165
 msgid "Player"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-options.php:548, sports-leagues/includes/class-sports-leagues-options.php:561, sports-leagues/includes/class-sports-leagues-options.php:574, sports-leagues/includes/class-sports-leagues-options.php:587, sports-leagues/includes/class-sports-leagues-options.php:600
-msgid "Add field"
-msgstr ""
-
-#: sports-leagues/includes/class-sports-leagues-options.php:582, sports-leagues/includes/class-sports-leagues-team.php:308, sports-leagues/includes/class-sports-leagues-text.php:183, sports-leagues/includes/class-sports-leagues-text.php:939, sports-leagues/templates/game/game-staff.php:65, sports-leagues/templates/shortcode-staff-roster--grid.php:52, sports-leagues/templates/shortcode-staff-roster.php:52
-msgid "Staff"
-msgstr ""
-
-#: sports-leagues/includes/class-sports-leagues-options.php:595
+#: sports-leagues/includes/class-sports-leagues-options.php:634, sports-leagues/includes/class-sports-leagues-options.php:737
 msgid "Official"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-options.php:623
+#: sports-leagues/includes/class-sports-leagues-options.php:653, sports-leagues/includes/class-sports-leagues-options.php:724, sports-leagues/includes/class-sports-leagues-team.php:308, sports-leagues/includes/class-sports-leagues-text.php:183, sports-leagues/includes/class-sports-leagues-text.php:939, sports-leagues/templates/game/game-staff.php:65, sports-leagues/templates/shortcode-staff-roster--grid.php:52, sports-leagues/templates/shortcode-staff-roster.php:52
+msgid "Staff"
+msgstr ""
+
+#: sports-leagues/includes/class-sports-leagues-options.php:679
+msgid "Set Custom Fields for"
+msgstr ""
+
+#: sports-leagues/includes/class-sports-leagues-options.php:690, sports-leagues/includes/class-sports-leagues-options.php:703, sports-leagues/includes/class-sports-leagues-options.php:716, sports-leagues/includes/class-sports-leagues-options.php:729, sports-leagues/includes/class-sports-leagues-options.php:742
+msgid "Add field"
+msgstr ""
+
+#: sports-leagues/includes/class-sports-leagues-options.php:765
 msgid "Load Gutenberg Blocks"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-options.php:642
+#: sports-leagues/includes/class-sports-leagues-options.php:784
 msgid "Plugin Cache System"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-options.php:649
+#: sports-leagues/includes/class-sports-leagues-options.php:791
 msgid "Disabled"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-options.php:653, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:387
+#: sports-leagues/includes/class-sports-leagues-options.php:795, sports-leagues/includes/shortcodes/class-sports-leagues-shortcode.php:387
 msgid "Active"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-options.php:696
+#: sports-leagues/includes/class-sports-leagues-options.php:838
 msgid "Only use it if you know what you're doing."
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-options.php:699
+#: sports-leagues/includes/class-sports-leagues-options.php:841
 msgid "Recalculate Sports Leagues DB index tables"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-options.php:722
+#: sports-leagues/includes/class-sports-leagues-options.php:864
 msgid "Flush plugin cache (transients)"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-options.php:750, sports-leagues/includes/class-sports-leagues-options.php:755, sports-leagues/includes/class-sports-leagues-options.php:760, sports-leagues/includes/class-sports-leagues-standing.php:156, sports-leagues/includes/class-sports-leagues-standing.php:157
+#: sports-leagues/includes/class-sports-leagues-options.php:892, sports-leagues/includes/class-sports-leagues-options.php:897, sports-leagues/includes/class-sports-leagues-options.php:902, sports-leagues/includes/class-sports-leagues-standing.php:156, sports-leagues/includes/class-sports-leagues-standing.php:157
 msgid "Settings"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-options.php:750
+#: sports-leagues/includes/class-sports-leagues-options.php:892
 msgid "Display Tab"
 msgstr ""
 
@@ -4477,7 +4481,7 @@ msgstr ""
 msgid "Standing Tables"
 msgstr ""
 
-#: sports-leagues/includes/class-sports-leagues-text.php:1236, sports-leagues/templates/shortcode-games.php:214
+#: sports-leagues/includes/class-sports-leagues-text.php:1236, sports-leagues/templates/shortcode-games.php:218
 msgid "Load More"
 msgstr ""
 

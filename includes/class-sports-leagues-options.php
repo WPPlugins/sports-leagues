@@ -522,7 +522,149 @@ class Sports_Leagues_Options {
 				'label_help' => '<a target="_blank" href="https://codex.wordpress.org/Formatting_Date_and_Time">' . esc_html__( 'Documentation', 'sports-leagues' ) . '</a>',
 				'id'         => 'custom_game_time_format',
 				'type'       => 'text_small',
-				'after_row'  => '</div>',
+			]
+		);
+
+		$cmb->add_field(
+			[
+				'name'      => esc_html__( 'Enable post type archives', 'sports-leagues' ) . '*',
+				'type'      => 'title',
+				'id'        => 'section_display_enable_post_type_archives',
+				'after_row' => '* After making changes, go to the "Settings" > "Permalinks" and click "Save Changes" button.',
+			]
+		);
+
+		$cmb->add_field(
+			[
+				'name'    => esc_html__( 'Player', 'sports-leagues' ),
+				'id'      => 'post_type_archives__player',
+				'type'    => 'anwp_sl_simple_trigger',
+				'default' => 'no',
+				'options' => [
+					'no'  => [
+						'color' => 'neutral',
+						'text'  => esc_html__( 'No', 'sports-leagues' ),
+					],
+					'yes' => [
+						'color' => 'success',
+						'text'  => esc_html__( 'Yes', 'sports-leagues' ),
+					],
+				],
+			]
+		);
+
+		$cmb->add_field(
+			[
+				'name'    => esc_html__( 'Team', 'sports-leagues' ),
+				'id'      => 'post_type_archives__team',
+				'type'    => 'anwp_sl_simple_trigger',
+				'default' => 'no',
+				'options' => [
+					'no'  => [
+						'color' => 'neutral',
+						'text'  => esc_html__( 'No', 'sports-leagues' ),
+					],
+					'yes' => [
+						'color' => 'success',
+						'text'  => esc_html__( 'Yes', 'sports-leagues' ),
+					],
+				],
+			]
+		);
+
+		$cmb->add_field(
+			[
+				'name'    => esc_html__( 'Game', 'sports-leagues' ),
+				'id'      => 'post_type_archives__game',
+				'type'    => 'anwp_sl_simple_trigger',
+				'default' => 'no',
+				'options' => [
+					'no'  => [
+						'color' => 'neutral',
+						'text'  => esc_html__( 'No', 'sports-leagues' ),
+					],
+					'yes' => [
+						'color' => 'success',
+						'text'  => esc_html__( 'Yes', 'sports-leagues' ),
+					],
+				],
+			]
+		);
+
+		$cmb->add_field(
+			[
+				'name'    => esc_html__( 'Tournament', 'sports-leagues' ),
+				'id'      => 'post_type_archives__tournament',
+				'type'    => 'anwp_sl_simple_trigger',
+				'default' => 'no',
+				'options' => [
+					'no'  => [
+						'color' => 'neutral',
+						'text'  => esc_html__( 'No', 'sports-leagues' ),
+					],
+					'yes' => [
+						'color' => 'success',
+						'text'  => esc_html__( 'Yes', 'sports-leagues' ),
+					],
+				],
+			]
+		);
+
+		$cmb->add_field(
+			[
+				'name'    => esc_html__( 'Venue', 'sports-leagues' ),
+				'id'      => 'post_type_archives__venue',
+				'type'    => 'anwp_sl_simple_trigger',
+				'default' => 'no',
+				'options' => [
+					'no'  => [
+						'color' => 'neutral',
+						'text'  => esc_html__( 'No', 'sports-leagues' ),
+					],
+					'yes' => [
+						'color' => 'success',
+						'text'  => esc_html__( 'Yes', 'sports-leagues' ),
+					],
+				],
+			]
+		);
+
+		$cmb->add_field(
+			[
+				'name'    => esc_html__( 'Official', 'sports-leagues' ),
+				'id'      => 'post_type_archives__official',
+				'type'    => 'anwp_sl_simple_trigger',
+				'default' => 'no',
+				'options' => [
+					'no'  => [
+						'color' => 'neutral',
+						'text'  => esc_html__( 'No', 'sports-leagues' ),
+					],
+					'yes' => [
+						'color' => 'success',
+						'text'  => esc_html__( 'Yes', 'sports-leagues' ),
+					],
+				],
+			]
+		);
+
+		$cmb->add_field(
+			[
+				'name'      => esc_html__( 'Staff', 'sports-leagues' ),
+				'id'        => 'post_type_archives__staff',
+				'type'      => 'anwp_sl_simple_trigger',
+				'default'   => 'no',
+				'options'   => [
+					'no'  => [
+						'color' => 'neutral',
+						'text'  => esc_html__( 'No', 'sports-leagues' ),
+					],
+					'yes' => [
+						'color' => 'success',
+						'text'  => esc_html__( 'Yes', 'sports-leagues' ),
+					],
+				],
+				'after_row' => '</div>',
 			]
 		);
 

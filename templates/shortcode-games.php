@@ -69,7 +69,7 @@ if ( $show_load_more && ( ! absint( $args->limit ) || $args->include_ids ) ) {
 }
 
 if ( $show_load_more ) {
-	$args->limit ++;
+	++$args->limit;
 }
 
 // Get games
@@ -77,7 +77,7 @@ $games = sports_leagues()->game->get_games_extended( $args );
 
 // Post getting grid posts
 if ( $show_load_more ) {
-	$args->limit --;
+	--$args->limit;
 	$show_load_more = count( $games ) > $args->limit;
 
 	if ( $show_load_more ) {
@@ -94,6 +94,10 @@ if ( empty( $games ) ) {
 
 if ( ! in_array( $args->header_style, [ 'header', 'subheader' ], true ) ) {
 	$args->header_style = 'header';
+}
+
+if ( 'tournament' === $args->group_by ) {
+	$games = sports_leagues()->league->sort_games_by_league_priority( $args->group_by );
 }
 ?>
 <div class="anwp-b-wrap game-list game-list--<?php echo esc_attr( $args->context ); ?> <?php echo esc_attr( $args->class ); ?>">

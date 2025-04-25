@@ -65,7 +65,7 @@ final class Sports_Leagues {
 	 * @var    string
 	 * @since  0.1.0
 	 */
-	const VERSION = '0.13.7';
+	const VERSION = '0.13.8';
 
 	/**
 	 * Current DB structure version.

@@ -78,7 +78,7 @@ class Sports_Leagues_Tournament {
 			'menu_icon'          => $plugin::SVG_CUP,
 			'query_var'          => true,
 			'capability_type'    => 'post',
-			'has_archive'        => false,
+			'has_archive'        => 'yes' === Sports_Leagues_Options::get_value( 'post_type_archives__tournament' ),
 			'hierarchical'       => true,
 			'show_in_rest'       => true,
 			'rest_base'          => 'sl_tournaments',

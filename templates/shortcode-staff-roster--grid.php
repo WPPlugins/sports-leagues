@@ -123,7 +123,17 @@ $default_photo = sports_leagues()->helper->get_default_player_photo();
 						</div>
 					<?php endif; ?>
 				</div>
-				<a href="<?php echo esc_url( get_permalink( $item_key ) ); ?>" class="anwp-link-without-effects anwp-link-cover"></a>
+				<?php
+				// Build descriptive aria-label for better screen reader accessibility.
+				$staff_aria_label = $roster_item['name'];
+				if ( $roster_item['job'] ) {
+					$staff_aria_label .= ' - ' . $roster_item['job'];
+				}
+				/* translators: %s: Staff name with optional job title */
+				$staff_aria_label = sprintf( __( 'View %s profile', 'sports-leagues' ), $staff_aria_label );
+				?>
+				<a href="<?php echo esc_url( get_permalink( $item_key ) ); ?>" class="anwp-link-without-effects anwp-link-cover"
+					aria-label="<?php echo esc_attr( $staff_aria_label ); ?>"></a>
 			</div>
 			<?php
 

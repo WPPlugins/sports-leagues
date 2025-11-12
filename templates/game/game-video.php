@@ -58,10 +58,10 @@ wp_enqueue_style( 'plyr' );
 	<div class="game__video mt-2">
 
 		<?php if ( 'youtube' === Sports_Leagues_Options::get_value( 'preferred_video_player' ) || ( 'mixed' === Sports_Leagues_Options::get_value( 'preferred_video_player' ) && 'youtube' === $data->video_source && $data->video_id ) ) : ?>
-			<div class="embed-responsive embed-responsive-16by9">
-				<div id="anwp-sl-iframe-yt-match-video"
-					data-video="<?php echo esc_attr( sports_leagues()->helper->get_youtube_id( $data->video_id ) ); ?>"
-					data-origin="<?php echo esc_url( get_site_url() ); ?>"></div>
+			<div class="anwp-sl-v-video__item position-relative anwp-cursor-pointer"
+				data-url="<?php echo esc_attr( sports_leagues()->helper->get_youtube_id( $data->video_id ) ); ?>">
+				<img class="w-100" src="https://i.ytimg.com/vi/<?php echo esc_attr( sports_leagues()->helper->get_youtube_id( $data->video_id ) ); ?>/maxresdefault.jpg" alt="youtube video" />
+				<div class="anwp-sl-v-playbtn"><span class="anwp-sl-v-playbtn__visually-hidden">Play</span></div>
 			</div>
 		<?php else : ?>
 
@@ -107,9 +107,10 @@ wp_enqueue_style( 'plyr' );
 						if ( 'youtube' === Sports_Leagues_Options::get_value( 'preferred_video_player' ) || ( 'mixed' === Sports_Leagues_Options::get_value( 'preferred_video_player' ) && 'youtube' === $data->video_source && $data->video_id ) ) :
 							$video_id = sports_leagues()->helper->get_youtube_id( $additional_video['video_id'] );
 							?>
-							<div class="embed-responsive embed-responsive-16by9 anwp-sl-yt-video"
-								style="background-image: url('https://img.youtube.com/vi/<?php echo esc_attr( $video_id ); ?>/0.jpg')"
-								data-video="<?php echo esc_attr( $video_id ); ?>">
+							<div class="anwp-sl-v-video__item position-relative anwp-cursor-pointer"
+								data-url="<?php echo esc_attr( $video_id ); ?>">
+								<img class="w-100" src="https://i.ytimg.com/vi_webp/<?php echo esc_attr( $video_id ); ?>/mqdefault.webp" alt="youtube video" />
+								<div class="anwp-sl-v-playbtn"><span class="anwp-sl-v-playbtn__visually-hidden">Play</span></div>
 							</div>
 						<?php else : ?>
 

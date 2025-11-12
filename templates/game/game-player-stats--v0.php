@@ -110,7 +110,7 @@ foreach ( $stats_players_home_data as $player_data ) {
 			$time_arr = explode( ':', $column_value );
 
 			$stats_players_home_totals[ $column_id ] += ( ( $time_arr[0] * 60 ) + ( $time_arr[1] ?? 0 ) );
-		} elseif( is_numeric( $column_value ) ) {
+		} elseif ( is_numeric( $column_value ) ) {
 			$stats_players_home_totals[ $column_id ] += $column_value;
 		}
 	}
@@ -130,11 +130,15 @@ foreach ( $stats_players_away_data as $player_data ) {
 			$time_arr = explode( ':', $column_value );
 
 			$stats_players_away_totals[ $column_id ] += ( ( $time_arr[0] * 60 ) + ( $time_arr[1] ?? 0 ) );
-		} elseif ( is_numeric( $column_value )) {
+		} elseif ( is_numeric( $column_value ) ) {
 			$stats_players_away_totals[ $column_id ] += $column_value;
 		}
 	}
 }
+
+wp_enqueue_style( 'anwp-data-tables' );
+wp_enqueue_script( 'anwp-data-tables' );
+wp_enqueue_script( 'sl-data-tables' );
 
 ?>
 <div class="anwp-section game__player-stats game__player-stats--v0">
@@ -150,7 +154,21 @@ foreach ( $stats_players_away_data as $player_data ) {
 	echo sports_leagues()->helper->render_team_header( $data->home_logo, $data->home_title, $data->home_team, true );
 
 	foreach ( $stat_groups as $stat_group ) :
-		if ( count( $stat_groups ) > 1 ) :
+
+		$group_has_stats = false;
+
+		foreach ( $stats_players_home_data as $player_id => $player_data ) {
+			if ( ! empty( $stats_players_home_data->{$player_id} ) && ! empty( $stat_group_ids_map[ $stat_group->id ] ) && ! empty( array_intersect( $stat_group_ids_map[ $stat_group->id ], array_keys( $stats_players_home_data->{$player_id} ) ) ) ) {
+				$group_has_stats = true;
+				break;
+			}
+		}
+
+		if ( ! $group_has_stats ) {
+			continue;
+		}
+
+		if ( count( $stat_groups ) > 1 && esc_html( $stat_group->name ) ) :
 			?>
 			<div class="game-player-group mb-1 anwp-bg-gray-300"><?php echo esc_html( $stat_group->name ); ?></div>
 		<?php endif; ?>
@@ -255,7 +273,21 @@ foreach ( $stats_players_away_data as $player_data ) {
 	echo sports_leagues()->helper->render_team_header( $data->away_logo, $data->away_title, $data->away_team, false );
 
 	foreach ( $stat_groups as $stat_group ) :
-		if ( count( $stat_groups ) > 1 ) :
+
+		$group_has_stats = false;
+
+		foreach ( $stats_players_away_data as $player_id => $player_data ) {
+			if ( ! empty( $stats_players_away_data->{$player_id} ) && ! empty( $stat_group_ids_map[ $stat_group->id ] ) && ! empty( array_intersect( $stat_group_ids_map[ $stat_group->id ], array_keys( $stats_players_away_data->{$player_id} ) ) ) ) {
+				$group_has_stats = true;
+				break;
+			}
+		}
+
+		if ( ! $group_has_stats ) {
+			continue;
+		}
+
+		if ( count( $stat_groups ) > 1 && $stat_group->name ) :
 			?>
 			<div class="game-player-group mb-1 anwp-bg-gray-300"><?php echo esc_html( $stat_group->name ); ?></div>
 		<?php endif; ?>

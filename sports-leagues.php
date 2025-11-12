@@ -3,11 +3,12 @@
  * Plugin Name: AnWP Sports Leagues
  * Plugin URI:  https://anwp.pro/
  * Description: Full-featured solution for any team sports website. Manage players, games, teams, rosters, tournaments, standings and leagues with ease.
- * Version:     0.13.8
+ * Version:     0.14.0
  * Author:      Andrei Strekozov <anwppro>
  * Author URI:  https://anwp.pro
  * License:     GPLv2+
- * Requires PHP: 7.0
+ * Requires PHP: 7.4
+ * Requires at least: 5.9
  * Text Domain: sports-leagues
  * Domain Path: /languages
  *
@@ -38,10 +39,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	die;
 }
 
-define( 'ANWP_SPORTS_LEAGUES_VERSION', '0.13.8' );
+define( 'ANWP_SPORTS_LEAGUES_VERSION', '0.14.0' );
 
 // Check for required PHP version
-if ( version_compare( PHP_VERSION, '7.0', '<' ) ) {
+if ( version_compare( PHP_VERSION, '7.4', '<' ) ) {
 
 	add_action( 'admin_notices', 'sports_leagues_php_not_met' );
 
@@ -67,7 +68,7 @@ if ( version_compare( PHP_VERSION, '7.0', '<' ) ) {
 function sports_leagues_php_not_met() {
 	?>
 	<div id="message" class="error">
-		<p><?php esc_html_e( 'Sports Leagues cannot run on PHP versions older than 7.0. Please contact your hosting provider to update your site.', 'sports-leagues' ); ?></p>
+		<p><?php esc_html_e( 'Sports Leagues cannot run on PHP versions older than 7.4. Please contact your hosting provider to update your site.', 'sports-leagues' ); ?></p>
 	</div>
 	<?php
 }

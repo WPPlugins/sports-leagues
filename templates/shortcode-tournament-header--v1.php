@@ -29,6 +29,7 @@ $data = (object) wp_parse_args(
 		'tournament_id' => '',
 		'stage_id'      => '',
 		'breadcrumbs'   => 0,
+		'class'         => '',
 	]
 );
 
@@ -48,7 +49,7 @@ if ( Sports_Leagues::string_to_bool( $data->title_as_link ) ) {
 $tournament_post = get_post( $data->tournament_id );
 $stage_post      = intval( $data->stage_id ) ? get_post( $data->stage_id ) : false;
 ?>
-<div class="anwp-b-wrap sl-tournament-header <?php echo esc_attr( $link_post_id ? 'sl-tournament-header__link' : '' ); ?>">
+<div class="anwp-b-wrap sl-tournament-header <?php echo esc_attr( $link_post_id ? 'sl-tournament-header__link' : '' ); ?> <?php echo esc_attr( $data->class ); ?>">
 	<div class="position-relative sl-tournament-header__wrapper anwp-sl-border">
 		<div class="d-flex align-items-center">
 			<?php if ( $logo ) : ?>
@@ -73,7 +74,7 @@ $stage_post      = intval( $data->stage_id ) ? get_post( $data->stage_id ) : fal
 				<?php endif; ?>
 			</div>
 			<?php if ( $link_post_id ) : ?>
-				<a href="<?php echo esc_url( get_permalink( $link_post_id ) ); ?>" class="anwp-link-cover anwp-link-without-effects"></a>
+				<a href="<?php echo esc_url( get_permalink( $link_post_id ) ); ?>" class="anwp-link-cover anwp-link-without-effects" aria-label="<?php echo esc_attr( $stage_post ? $stage_post->post_title : $tournament_post->post_title ); ?>"></a>
 			<?php endif; ?>
 		</div>
 	</div>

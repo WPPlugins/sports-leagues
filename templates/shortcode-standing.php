@@ -120,8 +120,7 @@ if ( $data->partial ) {
 			<div><?php echo esc_html( $data->subheader_text ); ?></div>
 
 			<?php if ( 'no' !== Sports_Leagues_Customizer::get_value( 'standing', 'show_standing_full_screen_link' ) ) : ?>
-				<a class="ml-auto text-muted small modaal d-none d-sm-block text-right" href="#<?php echo esc_attr( $wrapper_id ); ?>"
-					data-modaal-type="inline" data-modaal-fullscreen="true" data-modaal-custom-class="anwp-b-wrap">
+				<a class="ml-auto text-muted small anwp-sl-modal-full-open d-none d-sm-block text-right" href="#" data-target="#<?php echo esc_attr( $wrapper_id ); ?>">
 					<?php echo esc_html( Sports_Leagues_Text::get_value( 'shortcode__standing__show_in_full_screen', __( 'show in full screen', 'sports-leagues' ) ) ); ?>
 				</a>
 			<?php endif; ?>
@@ -129,8 +128,7 @@ if ( $data->partial ) {
 	<?php endif; ?>
 
 	<?php if ( 'no' !== Sports_Leagues_Customizer::get_value( 'standing', 'show_standing_full_screen_link' ) && ! $data->subheader_text ) : ?>
-		<a class="text-muted small modaal mt-n3 d-none d-sm-block text-right" href="#<?php echo esc_attr( $wrapper_id ); ?>"
-			data-modaal-type="inline" data-modaal-fullscreen="true" data-modaal-custom-class="anwp-b-wrap">
+		<a class="text-muted small anwp-sl-modal-full-open mt-n3 d-none d-sm-block text-right" href="#" data-target="#<?php echo esc_attr( $wrapper_id ); ?>">
 			<?php echo esc_html( Sports_Leagues_Text::get_value( 'shortcode__standing__show_in_full_screen', __( 'show in full screen', 'sports-leagues' ) ) ); ?>
 		</a>
 	<?php endif; ?>

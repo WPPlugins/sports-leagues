@@ -45,7 +45,7 @@ if ( 'legacy' === sports_leagues()->customizer->get_value( 'general', 'flags' ) 
 static $flags_url = null;
 
 if ( null === $flags_url ) {
-	$flags_url = apply_filters( 'sports-leagues/media/modify_url_svg_sprite', Sports_Leagues::url( 'public/img/flags.svg' ) );
+	$flags_url = apply_filters( 'sports-leagues/media/modify_url_svg_sprite', Sports_Leagues::url( 'public/img/flags-v2.svg' ) );
 }
 
 /*

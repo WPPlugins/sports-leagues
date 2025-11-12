@@ -84,6 +84,10 @@ class Sports_Leagues_Block_Games {
 			$shortcode_attr[ $boolean_attr ] = Sports_Leagues::string_to_bool( $shortcode_attr[ $boolean_attr ] );
 		}
 
+		if ( Sports_Leagues::is_editing_block_on_backend() ) {
+			$shortcode_attr['class'] .= ' anwp-sl-disable-link ';
+		}
+
 		$html_output = sports_leagues()->template->shortcode_loader( 'games', $shortcode_attr );
 
 		if ( empty( $html_output ) && Sports_Leagues::is_editing_block_on_backend() ) {

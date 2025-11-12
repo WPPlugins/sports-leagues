@@ -95,7 +95,7 @@ class Sports_Leagues_Template extends Gamajo_Template_Loader {
 
 		global $post;
 
-		if ( $post && in_array( $post->post_type, $this->plugin->get_post_types(), true ) && is_singular() && is_main_query() ) {
+		if ( $post && in_array( $post->post_type, $this->plugin->get_post_types(), true ) && is_singular() && in_the_loop() && is_main_query() ) {
 
 			if ( apply_filters( 'sports-leagues/template/load_default_template', true, $post->post_type, $post ) ) {
 				// Prepare layout

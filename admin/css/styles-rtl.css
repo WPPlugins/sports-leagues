@@ -8203,104 +8203,50 @@ section: Utilities
   line-height: 13px;
 }
 
-.anwp-b-wrap table.jexcel {
-  border-collapse: separate;
+.anwp-sl-stats-table {
+  width: auto !important;
+}
+.anwp-sl-stats-table td {
+  padding: 0 !important;
+  width: 70px;
+  text-align: center;
+}
+.anwp-sl-stats-table th {
+  padding: 7px !important;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.1;
+}
+.anwp-sl-stats-table input {
+  width: 70px;
+  border-style: dotted;
+}
+.anwp-sl-stats-table input[type=checkbox] {
+  width: auto;
+  margin-top: 3px;
 }
 
-.anwp-b-wrap .jcontextmenu {
-  display: none;
+.anwp-sl-game-edit--player-stats td:first-child {
+  position: sticky !important;
+  right: 0;
+  background-color: #f9f9f9;
+  padding-left: 5px !important;
+  vertical-align: middle;
+  border: 1px solid #dee2e6 !important;
+  z-index: 3;
+}
+.anwp-sl-game-edit--player-stats th:first-child {
+  position: sticky !important;
+  right: 0;
+  background-color: #f7fafc;
+  vertical-align: middle;
 }
 
-.anwp-b-wrap .jexcel > thead > tr > td {
-  white-space: normal;
+#anwp-sl-batch-import-tool {
+  max-height: 80vh;
 }
-
-.anwp-b-wrap .anwp-sl-jexcel-first-col-th table.jexcel td.readonly:nth-child(2) {
-  color: #444;
-  background-color: #f3f3f3;
-}
-
-.anwp-b-wrap .anwp-sl-jexcel-stats-table table.jexcel {
-  table-layout: auto !important;
-}
-.anwp-b-wrap .anwp-sl-jexcel-stats-table--players table.jexcel thead > tr > td:nth-child(-n+4) {
-  vertical-align: bottom;
-  padding: 5px 10px;
-}
-.anwp-b-wrap .anwp-sl-jexcel-stats-table--players table.jexcel tbody > tr > td:nth-child(-n+4) {
-  padding: 5px 10px;
-}
-.anwp-b-wrap .anwp-sl-jexcel-stats-table--players table.jexcel thead > tr > td:nth-child(n+4) {
-  -webkit-writing-mode: vertical-rl;
-      -ms-writing-mode: tb-rl;
-          writing-mode: vertical-rl;
-  min-width: 40px;
-  padding: 5px 10px;
-  text-align: right !important;
-  -webkit-transform: rotate(-180deg);
-          transform: rotate(-180deg);
-  border-bottom: 1px solid #ccc !important;
-  border-left: 1px solid #ccc !important;
-  border-right: 1px solid transparent !important;
-  border-top: 1px solid transparent !important;
-}
-.anwp-b-wrap .anwp-sl-jexcel-stats-table--players table.jexcel tbody td {
-  font-size: 16px;
-}
-.anwp-b-wrap .anwp-sl-jexcel-stats-table--players td.readonly:nth-child(2), .anwp-b-wrap .anwp-sl-jexcel-stats-table--players td.readonly:nth-child(3) {
-  color: #444;
-  background-color: #f3f3f3;
-}
-.anwp-b-wrap .anwp-sl-jexcel-stats-table--vert-3 table.jexcel thead > tr > td:nth-child(n+3) {
-  -webkit-writing-mode: vertical-rl;
-      -ms-writing-mode: tb-rl;
-          writing-mode: vertical-rl;
-  min-width: 40px;
-  padding: 5px 10px;
-  text-align: right !important;
-  -webkit-transform: rotate(-180deg);
-          transform: rotate(-180deg);
-  border-bottom: 1px solid #ccc !important;
-  border-left: 1px solid #ccc !important;
-  border-right: 1px solid transparent !important;
-  border-top: 1px solid transparent !important;
-}
-.anwp-b-wrap .anwp-sl-jexcel-stats-table--vert-3 table.jexcel tbody > tr > td:nth-child(2) {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
-  white-space: nowrap !important;
-}
-.anwp-b-wrap .anwp-sl-jexcel-stats-table--vert-3 table.jexcel tbody td {
-  font-size: 16px;
-}
-.anwp-b-wrap .anwp-sl-jexcel-stats-table--vert-4 table.jexcel thead > tr > td:nth-child(n+4) {
-  -webkit-writing-mode: vertical-rl;
-      -ms-writing-mode: tb-rl;
-          writing-mode: vertical-rl;
-  min-width: 40px;
-  padding: 5px 10px;
-  text-align: right !important;
-  -webkit-transform: rotate(-180deg);
-          transform: rotate(-180deg);
-  border-bottom: 1px solid #ccc !important;
-  border-left: 1px solid #ccc !important;
-  border-right: 1px solid transparent !important;
-  border-top: 1px solid transparent !important;
-}
-.anwp-b-wrap .anwp-sl-jexcel-stats-table--vert-4 table.jexcel tbody > tr > td:nth-child(2) {
-  white-space: nowrap !important;
-  text-align: right !important;
-}
-.anwp-b-wrap .anwp-sl-jexcel-stats-table--vert-4 table.jexcel tbody td {
-  font-size: 16px;
-}
-
-.anwp-b-wrap .jexcel > tbody > tr > td > select, .anwp-b-wrap .jexcel > tbody > tr > td > input, .anwp-b-wrap .jexcel > tbody > tr > td > textarea {
-  border: 1px solid #7e8993;
+#anwp-sl-batch-import-tool .tabulator .tabulator-tableholder {
+  overflow: visible;
 }
 
 .anwp-sl-parent-of-dependent--hidden {
@@ -11037,20 +10983,6 @@ body.wp-admin.post-type-sl_standing #post-body-content {
 #sl_cmb2_standing_metabox .inside {
   margin: 0;
   padding: 0;
-}
-
-#anwp-team-stats-excel table.jexcel {
-  border-left: none !important;
-}
-#anwp-team-stats-excel table.jexcel thead td {
-  background: none !important;
-  position: relative;
-}
-#anwp-team-stats-excel table.jexcel thead td[data-x="0"] {
-  visibility: hidden !important;
-}
-#anwp-team-stats-excel table.jexcel tbody tr td:not(.highlight-right):last-child {
-  border-left: 1px solid #ccc;
 }
 
 .anwp-sl-icon--shirt-number {

@@ -110,6 +110,7 @@ CREATE TABLE {$wpdb->prefix}sl_games (
   `home_outcome` varchar(10) NOT NULL DEFAULT '',
   `away_outcome` varchar(10) NOT NULL DEFAULT '',
   `special_status` varchar(20) NOT NULL DEFAULT '',
+  `extra_info` longtext NOT NULL,
   PRIMARY KEY  (`game_id`),
   KEY `tournament_id` (`tournament_id`),
   KEY `stage_id` (`stage_id`),
@@ -267,6 +268,18 @@ CREATE TABLE {$wpdb->prefix}sl_player_statistics (
 			[
 				'methods'             => 'POST',
 				'callback'            => [ $this, 'run_migrate_table_sl_player_stats' ],
+				'permission_callback' => function () {
+					return current_user_can( 'manage_options' );
+				},
+			]
+		);
+
+		register_rest_route(
+			'sports-leagues/api-toolbox-updater',
+			'/hide/',
+			[
+				'methods'             => 'POST',
+				'callback'            => [ $this, 'hide_migrate_notice' ],
 				'permission_callback' => function () {
 					return current_user_can( 'manage_options' );
 				},
@@ -735,4 +748,15 @@ CREATE TABLE {$wpdb->prefix}sl_player_statistics (
 		return rest_ensure_response( [] );
 	}
 
+	/**
+	 * Force hide v0.13.0 migration notice.
+	 */
+	public function hide_migrate_notice() {
+		if ( 13 > absint( get_option( 'sl_data_schema' ) ) ) {
+			sports_leagues()->cache->flush_all_cache();
+			update_option( 'sl_data_schema', 13, true );
+		}
+
+		return rest_ensure_response( [] );
+	}
 }

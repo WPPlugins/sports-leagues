@@ -10,7 +10,7 @@
  * @package       Sports-Leagues/Templates
  * @since         0.1.0
  *
- * @version       0.13.5
+ * @version       0.14.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -28,6 +28,7 @@ $data = (object) wp_parse_args(
 		'team_id'   => '',
 		'season_id' => '',
 		'class'     => '',
+		'title'     => '',
 		'header'    => true,
 	]
 );
@@ -41,10 +42,10 @@ $default_photo = sports_leagues()->helper->get_default_player_photo();
 <div class="anwp-b-wrap roster roster--shortcode <?php echo esc_attr( $data->class ); ?>">
 
 	<?php
-	if ( Sports_Leagues::string_to_bool( $data->header ) ) {
+	if ( Sports_Leagues::string_to_bool( $data->header ) || $data->title ) {
 		sports_leagues()->load_partial(
 			[
-				'text' => Sports_Leagues_Text::get_value( 'shortcode__roster__roster', __( 'Roster', 'sports-leagues' ) ),
+				'text' => esc_html( $data->title ) ? : Sports_Leagues_Text::get_value( 'shortcode__roster__roster', __( 'Roster', 'sports-leagues' ) ),
 			],
 			'general/header'
 		);

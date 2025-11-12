@@ -56,7 +56,7 @@ $player_roster_group = '';
 	?>
 
 	<?php if ( ! empty( $player_stats ) && is_array( $player_stats ) ) : ?>
-		<table class="table table-bordered anwp-stats-table table-sm anwp-sl-player-total-stats w-100 my-0 nowrap">
+		<table class="table table-bordered anwp-stats-table table-sm anwp-sl-player-total-stats anwp-sl-player-total-stats--v1 w-100 my-0 nowrap">
 			<?php
 			$thead_loaded = false;
 

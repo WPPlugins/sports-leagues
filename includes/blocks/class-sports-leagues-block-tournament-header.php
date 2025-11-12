@@ -83,6 +83,10 @@ class Sports_Leagues_Block_Tournament_Header {
 			'title'           => $attr['title'],
 		];
 
+		if ( Sports_Leagues::is_editing_block_on_backend() ) {
+			$tournament_shortcode_attr['class'] .= ' anwp-sl-disable-link ';
+		}
+
 		return sports_leagues()->template->shortcode_loader( 'tournament-header', $tournament_shortcode_attr );
 	}
 }

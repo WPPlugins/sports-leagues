@@ -10,7 +10,7 @@
  * @package       Sports-Leagues/Templates
  * @since         0.6.0
  *
- * @version       0.13.0
+ * @version       0.14.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -27,20 +27,24 @@ $data = (object) wp_parse_args(
 	]
 );
 
-$stats_columns = json_decode( get_option( 'sl_columns_game' ) );
+/*
+|--------------------------------------------------------------------
+| Prepare Stats Data (using centralized preparation method)
+|--------------------------------------------------------------------
+*/
+$template_data = sports_leagues()->player_stats->prepare_player_stats_template_data( $data );
 
-if ( empty( $stats_columns ) ) {
+if ( false === $template_data ) {
 	return;
 }
 
-/*
-|--------------------------------------------------------------------
-| Prepare Stats Data
-|--------------------------------------------------------------------
-*/
-$player_stats = sports_leagues()->player_stats->get_player_stats( $data->player_id, $data->season_id );
-
-$custom_date_format = sports_leagues()->get_option_value( 'custom_game_date_format' );
+// Extract prepared data
+$stats_columns       = $template_data->stats_columns;
+$player_stats        = $template_data->player_stats;
+$game_permalinks     = $template_data->game_permalinks;
+$teams_data          = $template_data->teams_data;
+$custom_date_format  = $template_data->custom_date_format;
+$stats_class         = $template_data->stats_class;
 
 /**
  * Hook: sports-leagues/tmpl-player/player_stats_before
@@ -51,7 +55,9 @@ $custom_date_format = sports_leagues()->get_option_value( 'custom_game_date_form
  */
 do_action( 'sports-leagues/tmpl-player/player_stats_before', $data );
 
-$stats_class = 'yes' === Sports_Leagues_Customizer::get_value( 'general', 'stats_text_monospace' ) ? ' anwp-text-monospace ' : 'anwp-text-sm';
+wp_enqueue_style( 'anwp-data-tables' );
+wp_enqueue_script( 'anwp-data-tables' );
+wp_enqueue_script( 'sl-data-tables' );
 ?>
 <div class="anwp-section player_stats player_stats--v1">
 
@@ -64,35 +70,15 @@ $stats_class = 'yes' === Sports_Leagues_Customizer::get_value( 'general', 'stats
 			'general/header'
 		);
 	}
-	?>
 
-	<?php
 	if ( ! empty( $player_stats ) && is_array( $player_stats ) ) :
-
-		/*
-		|--------------------------------------------------------------------
-		| Prepare game permalinks
-		|--------------------------------------------------------------------
-		*/
-		$game_permalinks = [];
-
-		if ( 'no' !== Sports_Leagues_Customizer::get_value( 'player', 'link_to_the_game_player_stats' ) ) {
-
-			$game_ids = [];
-
-			foreach ( $player_stats as $team_id => $team_data ) {
-				$game_ids = array_merge( $game_ids, array_keys( $team_data ) );
-			}
-
-			$game_permalinks = sports_leagues()->game->get_permalinks_by_ids( $game_ids );
-		}
 
 		foreach ( $player_stats as $team_id => $team_data ) :
 
 			$roster_group = sports_leagues()->player_stats->get_player_season_roster_group( $team_id, $data->season_id, $data->player_id );
 
-			// Team data
-			$team = sports_leagues()->team->get_team_by_id( $team_id );
+			// Team data (use pre-fetched team data for performance)
+			$team = $teams_data[ $team_id ] ?? sports_leagues()->team->get_team_by_id( $team_id );
 
 			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			echo sports_leagues()->helper->render_team_header( $team->logo, $team->title, $team_id, true );
@@ -119,38 +105,23 @@ $stats_class = 'yes' === Sports_Leagues_Customizer::get_value( 'general', 'stats
 				foreach ( $team_data as $game_id => $game_data ) :
 					$game_date = date_i18n( $custom_date_format ?: 'j M Y', strtotime( $game_data['data']->kickoff ) );
 
-					// Get opposite team
+					// Get opposite team (use pre-fetched data)
 					$team_id_opp = absint( $game_data['data']->home_team ) === $team_id ? absint( $game_data['data']->away_team ) : absint( $game_data['data']->home_team );
-					$team_opp    = sports_leagues()->team->get_team_by_id( $team_id_opp );
+					$team_opp    = $teams_data[ $team_id_opp ] ?? sports_leagues()->team->get_team_by_id( $team_id_opp );
 					?>
 					<tr>
 						<td class="text-left text-nowrap align-middle small text-right anwp-w-30"><?php echo esc_html( $game_date ); ?></td>
 						<td class="anwp-text-center text-nowrap small">
-							<?php if ( ! empty( $game_permalinks[ $game_id ] ) ) : ?>
-								<a href="<?php echo esc_url( $game_permalinks[ $game_id ] ); ?>" class="anwp-link-without-effects p-0 m-0 d-flex align-items-center">
-									<?php if ( ! empty( $team_opp->logo ) ) : ?>
-										<div class="team-logo__cover team-logo__cover--small mr-1" style="background-image: url('<?php echo esc_attr( $team_opp->logo ); ?>')"></div>
-									<?php endif; ?>
-
-									<?php if ( ! empty( $team_opp->abbr ) ) : ?>
-										<span><?php echo esc_html( $team_opp->abbr ); ?></span>
-									<?php elseif ( ! empty( $team_opp->title ) ) : ?>
-										<span><?php echo esc_html( $team_opp->title ); ?></span>
-									<?php endif; ?>
-								</a>
-							<?php else : ?>
-								<div class="p-0 m-0 d-flex align-items-center">
-									<?php if ( ! empty( $team_opp->logo ) ) : ?>
-										<div class="team-logo__cover team-logo__cover--small mr-1" style="background-image: url('<?php echo esc_attr( $team_opp->logo ); ?>')"></div>
-									<?php endif; ?>
-
-									<?php if ( ! empty( $team_opp->abbr ) ) : ?>
-										<span><?php echo esc_html( $team_opp->abbr ); ?></span>
-									<?php elseif ( ! empty( $team_opp->title ) ) : ?>
-										<span><?php echo esc_html( $team_opp->title ); ?></span>
-									<?php endif; ?>
-								</div>
-							<?php endif; ?>
+							<?php
+							// Use partial template for opponent cell
+							sports_leagues()->load_partial(
+								[
+									'team_opp'       => $team_opp,
+									'game_permalink' => $game_permalinks[ $game_id ] ?? '',
+								],
+								'player/player-stats-opponent-cell'
+							);
+							?>
 						</td>
 						<?php
 						foreach ( $stats_columns as $column ) :
@@ -159,23 +130,7 @@ $stats_class = 'yes' === Sports_Leagues_Customizer::get_value( 'general', 'stats
 							}
 
 							$cell_value = sports_leagues()->player_stats->render_player_game_stats( $game_data['stats'], $column );
-
-							$data_order = '';
-
-							if ( 'time' === $column->type ) {
-								$data_order = str_replace( ':', '', $cell_value );
-							} elseif ( ( isset( $column->prefix ) && '' !== $column->prefix ) || ( isset( $column->postfix ) && '' !== $column->postfix ) ) {
-
-								$data_order = $cell_value;
-
-								if ( isset( $column->prefix ) && '' !== $column->prefix ) {
-									$data_order = ltrim( $data_order, $column->prefix );
-								}
-
-								if ( isset( $column->postfix ) && '' !== $column->postfix ) {
-									$data_order = rtrim( $data_order, $column->postfix );
-								}
-							}
+							$data_order = sports_leagues()->player_stats->calculate_data_order( $cell_value, $column );
 							?>
 							<td class="text-right anwp-w-15 <?php echo esc_attr( $stats_class ); ?>" <?php echo $data_order ? sprintf( 'data-order="%s"', esc_attr( $data_order ) ) : ''; ?>>
 								<?php echo esc_html( $cell_value ); ?>

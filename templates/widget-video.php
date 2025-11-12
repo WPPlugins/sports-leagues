@@ -85,9 +85,10 @@ wp_enqueue_style( 'plyr' );
 			if ( 'youtube' === Sports_Leagues_Options::get_value( 'preferred_video_player' ) || ( 'mixed' === Sports_Leagues_Options::get_value( 'preferred_video_player' ) && 'youtube' === $video_source && $video_id ) ) :
 				$video_id = sports_leagues()->helper->get_youtube_id( $video_id );
 				?>
-				<div class="embed-responsive embed-responsive-16by9 anwp-sl-yt-video"
-					style="background-image: url('https://img.youtube.com/vi/<?php echo esc_attr( $video_id ); ?>/0.jpg')"
-					data-video="<?php echo esc_attr( $video_id ); ?>">
+				<div class="anwp-fl-v-video__item position-relative anwp-cursor-pointer"
+					data-url="<?php echo esc_attr( $video_id ); ?>">
+					<img class="w-100" src="https://i.ytimg.com/vi_webp/<?php echo esc_attr( $video_id ); ?>/mqdefault.webp" alt="youtube video" />
+					<div class="anwp-sl-v-playbtn"><span class="anwp-sl-v-playbtn__visually-hidden">Play</span></div>
 				</div>
 			<?php else : ?>
 

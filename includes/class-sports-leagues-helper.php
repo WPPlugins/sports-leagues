@@ -10,11 +10,10 @@ class Sports_Leagues_Helper {
 
 	/**
 	 * Parent plugin class.
-	 *
-	 * @var Sports_Leagues
-	 * @since  0.1.0
 	 */
-	protected $plugin = null;
+	protected ?Sports_Leagues $plugin = null;
+
+	private static array $selector_context = [ 'player', 'team', 'game', 'tournament', 'season', 'stage' ];
 
 	/**
 	 * Constructor.
@@ -37,9 +36,6 @@ class Sports_Leagues_Helper {
 	 */
 	public function hooks() {
 		add_action( 'rest_api_init', [ $this, 'add_rest_routes' ] );
-
-		add_action( 'wp_ajax_anwp_sl_selector_data', [ $this, 'get_selector_data' ] );
-		add_action( 'wp_ajax_anwp_sl_selector_initial', [ $this, 'get_selector_initial' ] );
 
 		// Modify CMB2 metabox form
 		add_filter( 'cmb2_get_metabox_form_format', [ $this, 'modify_cmb2_metabox_form_format' ], 10, 3 );
@@ -96,6 +92,42 @@ class Sports_Leagues_Helper {
 			[
 				'methods'             => 'POST',
 				'callback'            => [ $this, 'save_sport' ],
+				'permission_callback' => function () {
+					return current_user_can( 'manage_options' );
+				},
+			]
+		);
+
+		register_rest_route(
+			'sports-leagues',
+			'/helper/get-selector-global-options',
+			[
+				'methods'             => 'GET',
+				'callback'            => [ $this, 'get_selector_global_options' ],
+				'permission_callback' => function () {
+					return current_user_can( 'manage_options' );
+				},
+			]
+		);
+
+		register_rest_route(
+			'sports-leagues',
+			'/helper/get-selector-data/(?P<args>[a-zA-Z0-9-_~%:,]+)',
+			[
+				'methods'             => 'GET',
+				'callback'            => [ $this, 'get_selector_data' ],
+				'permission_callback' => function () {
+					return current_user_can( 'manage_options' );
+				},
+			]
+		);
+
+		register_rest_route(
+			'sports-leagues',
+			'/helper/get-selector-initial/(?P<args>[a-zA-Z0-9-_~%:,]+)',
+			[
+				'methods'             => 'GET',
+				'callback'            => [ $this, 'get_selector_initial' ],
 				'permission_callback' => function () {
 					return current_user_can( 'manage_options' );
 				},
@@ -1109,7 +1141,6 @@ class Sports_Leagues_Helper {
 		|--------------------------------------------------------------------
 		*/
 		if ( 'yes' === Sports_Leagues_Options::get_value( 'hide_not_used_seasons' ) && ! empty( $filter['context'] ) && absint( $filter['id'] ) ) {
-
 			$season_slugs     = $this->get_filtered_seasons( $filter['context'], absint( $filter['id'] ) );
 			$filtered_options = [];
 
@@ -1223,7 +1254,7 @@ class Sports_Leagues_Helper {
 				[
 					'numberposts' => - 1,
 					'post_type'   => 'sl_game',
-					'post_status' => 'publish',
+					'post_status' => [ 'publish', 'sl-hidden' ],
 				]
 			);
 
@@ -1294,7 +1325,7 @@ class Sports_Leagues_Helper {
 				[
 					'numberposts' => - 1,
 					'post_type'   => 'sl_game',
-					'post_status' => 'publish',
+					'post_status' => [ 'publish', 'sl-hidden' ],
 					'fields'      => 'ids',
 				]
 			);
@@ -1316,7 +1347,7 @@ class Sports_Leagues_Helper {
 				[
 					'numberposts' => - 1,
 					'post_type'   => 'sl_game',
-					'post_status' => 'publish',
+					'post_status' => [ 'publish', 'sl-hidden' ],
 					'include'     => $ids,
 				]
 			);
@@ -1798,114 +1829,96 @@ class Sports_Leagues_Helper {
 	/**
 	 * Get Instance Selector Data
 	 *
-	 * @since 0.9.0
+	 * @param WP_REST_Request $request
+	 *
+	 * @return WP_Error|WP_HTTP_Response|WP_REST_Response
 	 */
-	public function get_selector_data() {
+	public function get_selector_data( WP_REST_Request $request ) {
 
-		// Check if our nonce is set.
-		if ( ! isset( $_POST['nonce'] ) ) {
-			wp_send_json_error( 'Error : Unauthorized action' );
-		}
+		$params = $request->get_params();
+		$args   = self::parse_rest_url_params( $params['args'] );
 
-		// Verify that the nonce is valid.
-		if ( ! wp_verify_nonce( $_POST['nonce'], 'ajax_anwpsl_nonce' ) ) {
-			wp_send_json_error( 'Error : Unauthorized action' );
-		}
-
-		// Check the user's permissions.
-		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( 'Error : Unauthorized action' );
-		}
-
-		// Get POST search data
-		$search_data = wp_parse_args(
-			isset( $_POST['search_data'] ) ? $this->recursive_sanitize( $_POST['search_data'] ) : [],
+		$args = wp_parse_args(
+			$args,
 			[
-				'context' => '',
-				's'       => '',
-				'team'    => '',
-				'country' => '',
-				'team_a'  => '',
-				'team_b'  => '',
-				'season'  => '',
-				'league'  => '',
+				'context'   => '',
+				's'         => '',
+				'teams'     => '',
+				'countries' => '',
+				'team_a'    => '',
+				'team_b'    => '',
+				'seasons'   => '',
+				'leagues'   => '',
 			]
 		);
 
-		if ( ! in_array( $search_data['context'], [ 'player', 'team', 'game', 'tournament', 'season', 'stage' ], true ) ) {
-			wp_send_json_error();
+		if ( ! in_array( $args['context'], self::$selector_context, true ) ) {
+			return rest_ensure_response( [] );
 		}
 
-		$html_output = '';
+		$items = [];
 
-		switch ( $search_data['context'] ) {
+		switch ( $args['context'] ) {
 			case 'player':
-				$html_output = $this->get_selector_player_data( $search_data );
+				$items = $this->get_selector_player_data( $args );
 				break;
 
 			case 'team':
-				$html_output = $this->get_selector_team_data( $search_data );
+				$items = $this->get_selector_team_data( $args );
 				break;
 
 			case 'game':
-				$html_output = $this->get_selector_game_data( $search_data );
+				$items = $this->get_selector_game_data( $args );
 				break;
 
 			case 'tournament':
-				$html_output = $this->get_selector_tournament_data( $search_data );
+				$items = $this->get_selector_tournament_data( $args );
 				break;
 
 			case 'stage':
-				$html_output = $this->get_selector_stage_data( $search_data );
+				$items = $this->get_selector_stage_data( $args );
 				break;
 
 			case 'season':
-				$html_output = $this->get_selector_season_data( $search_data );
+				$items = $this->get_selector_season_data( $args );
 				break;
 		}
 
-		wp_send_json_success( [ 'html' => $html_output ] );
+		return rest_ensure_response( $items );
 	}
 
 	/**
 	 * Get Instance Selector Data
 	 *
-	 * @since 0.9.0
+	 * @param WP_REST_Request $request
+	 *
+	 * @return WP_Error|WP_HTTP_Response|WP_REST_Response
 	 */
-	public function get_selector_initial() {
+	public function get_selector_initial( WP_REST_Request $request ) {
 
-		// Check if our nonce is set.
-		if ( ! isset( $_POST['nonce'] ) ) {
-			wp_send_json_error( 'Error : Unauthorized action' );
+		$params = $request->get_params();
+		$args   = self::parse_rest_url_params( $params['args'] );
+
+		$args = wp_parse_args(
+			$args,
+			[
+				'context' => '',
+				'initial' => '',
+			]
+		);
+
+		if ( ! in_array( $args['context'], self::$selector_context, true ) ) {
+			return rest_ensure_response( [] );
 		}
 
-		// Verify that the nonce is valid.
-		if ( ! wp_verify_nonce( $_POST['nonce'], 'ajax_anwpsl_nonce' ) ) {
-			wp_send_json_error( 'Error : Unauthorized action' );
+		if ( empty( trim( $args['initial'] ) ) ) {
+			return rest_ensure_response( [] );
 		}
 
-		// Check the user's permissions.
-		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( 'Error : Unauthorized action' );
-		}
+		$data_initial = wp_parse_id_list( $args['initial'] );
+		$output       = '';
 
-		// Get context
-		$data_context = isset( $_POST['data_context'] ) ? sanitize_text_field( $_POST['data_context'] ) : '';
-
-		if ( ! in_array( $data_context, [ 'player', 'team', 'game', 'tournament', 'season', 'stage' ], true ) ) {
-			wp_send_json_error();
-		}
-
-		// Initial
-		$data_initial = isset( $_POST['initial'] ) ? wp_parse_id_list( $_POST['initial'] ) : [];
-
-		if ( empty( $data_initial ) ) {
-			wp_send_json_error();
-		}
-
-		$output = '';
-
-		switch ( $data_context ) {
+		switch ( $args['context'] ) {
 			case 'player':
 				$output = $this->get_selector_player_initial( $data_initial );
 				break;
@@ -1931,7 +1944,7 @@ class Sports_Leagues_Helper {
 				break;
 		}
 
-		wp_send_json_success( [ 'items' => $output ] );
+		return rest_ensure_response( [ 'items' => $output ] );
 	}
 
 	/**
@@ -1942,7 +1955,7 @@ class Sports_Leagues_Helper {
 	 * @return array
 	 * @since 0.9.0
 	 */
-	private function get_selector_player_initial( $data_initial ) {
+	private function get_selector_player_initial( array $data_initial ): array {
 
 		$query_args = [
 			'post_type'               => [ 'sl_player' ],
@@ -1951,6 +1964,7 @@ class Sports_Leagues_Helper {
 			'cache_results'           => false,
 			'update_post_meta_cache'  => false,
 			'update_post_term_cache ' => false,
+			'post_status'             => [ 'publish', 'sl-hidden' ],
 		];
 
 		$results = get_posts( $query_args );
@@ -1963,8 +1977,8 @@ class Sports_Leagues_Helper {
 
 		foreach ( $results as $result_item ) {
 			$output[] = [
-				'id'   => $result_item->ID,
-				'name' => $result_item->post_title,
+				'id'    => $result_item->ID,
+				'title' => $result_item->post_title,
 			];
 		}
 
@@ -1979,7 +1993,7 @@ class Sports_Leagues_Helper {
 	 * @return array
 	 * @since 0.9.0
 	 */
-	private function get_selector_team_initial( $data_initial ) {
+	private function get_selector_team_initial( array $data_initial ): array {
 
 		$query_args = [
 			'post_type'               => [ 'sl_team' ],
@@ -1988,6 +2002,7 @@ class Sports_Leagues_Helper {
 			'cache_results'           => false,
 			'update_post_meta_cache'  => false,
 			'update_post_term_cache ' => false,
+			'post_status'             => [ 'publish', 'sl-hidden' ],
 		];
 
 		$results = get_posts( $query_args );
@@ -2000,8 +2015,9 @@ class Sports_Leagues_Helper {
 
 		foreach ( $results as $result_item ) {
 			$output[] = [
-				'id'   => $result_item->ID,
-				'name' => $result_item->post_title,
+				'id'    => $result_item->ID,
+				'title' => $result_item->post_title,
+				'img'   => sports_leagues()->team->get_team_by_id( $result_item->ID )->logo ?: sports_leagues()->team->get_team_by_id( $result_item->ID )->logo_small,
 			];
 		}
 
@@ -2016,27 +2032,28 @@ class Sports_Leagues_Helper {
 	 * @return false|string
 	 * @since 0.9.0
 	 */
-	private function get_selector_player_data( $search_data ) {
+	private function get_selector_player_data( array $search_data ): array {
 
 		$query_args = [
 			'post_type'      => [ 'sl_player' ],
 			'posts_per_page' => 30,
+			'post_status'    => [ 'publish', 'sl-hidden' ],
 			's'              => $search_data['s'],
 		];
 
 		$meta_query = [];
 
-		if ( ! empty( $search_data['team'] ) && absint( $search_data['team'] ) ) {
+		if ( ! empty( $search_data['teams'] ) && absint( $search_data['teams'] ) ) {
 			$meta_query[] = [
 				'key'   => '_sl_current_team',
-				'value' => absint( $search_data['team'] ),
+				'value' => absint( $search_data['teams'] ),
 			];
 		}
 
-		if ( ! empty( $search_data['country'] ) ) {
+		if ( ! empty( $search_data['countries'] ) ) {
 			$meta_query[] = [
 				'key'     => '_sl_nationality',
-				'value'   => '"' . sanitize_text_field( $search_data['country'] ) . '"',
+				'value'   => '"' . sanitize_text_field( $search_data['countries'] ) . '"',
 				'compare' => 'LIKE',
 			];
 		}
@@ -2047,70 +2064,60 @@ class Sports_Leagues_Helper {
 
 		$results = get_posts( $query_args );
 
-		ob_start();
+		$output = [
+			'columns' => [
+				[
+					'slug'  => 'title',
+					'title' => esc_html__( 'Player Name', 'sports-league' ),
+				],
+				[
+					'slug'  => 'date_of_birth',
+					'title' => esc_html__( 'Date of Birth', 'sports-league' ),
+				],
+				[
+					'slug'  => 'team',
+					'title' => esc_html__( 'Team', 'sports-league' ),
+				],
+				[
+					'slug'  => 'flag',
+					'title' => esc_html__( 'Country', 'sports-league' ),
+				],
+				[
+					'slug'  => 'id',
+					'title' => esc_html__( 'ID', 'sports-league' ),
+				],
+			],
+			'rows'    => [],
+		];
 
-		if ( ! empty( $results ) ) :
-			?>
-			<table class="wp-list-table widefat striped table-view-list">
-				<thead>
-				<tr>
-					<td class="manage-column check-column"></td>
-					<td class="manage-column"><?php echo esc_html__( 'Player Name', 'sports-leagues' ); ?></td>
-					<td class="manage-column column-format"><?php echo esc_html__( 'Date of Birth', 'sports-leagues' ); ?></td>
-					<td class="manage-column column-format"><?php echo esc_html__( 'Team', 'sports-leagues' ); ?></td>
-					<td class="manage-column column-format"><?php echo esc_html__( 'Country', 'sports-leagues' ); ?></td>
-				</tr>
-				</thead>
+		foreach ( $results as $player ) {
+			$country_code = maybe_unserialize( get_post_meta( $player->ID, '_sl_nationality', true ) )[0] ?? '';
+			$code_parsed  = '';
 
-				<tbody>
-				<?php foreach ( $results as $player ) : ?>
-					<tr data-id="<?php echo absint( $player->ID ); ?>" data-name="<?php echo esc_html( $player->post_title ); ?>">
-						<td>
-							<button type="button" class="button button-small anwp-sl-selector-action">
-								<span class="dashicons dashicons-plus"></span>
-							</button>
-						</td>
-						<td><?php echo esc_html( $player->post_title ); ?></td>
-						<td><?php echo esc_html( get_post_meta( $player->ID, '_sl_date_of_birth', true ) ); ?></td>
-						<td>
-							<?php
-							$team_id       = (int) get_post_meta( $player->ID, '_sl_current_team', true );
-							$teams_options = $this->plugin->team->get_team_options();
+			$team_id       = (int) get_post_meta( $player->ID, '_sl_current_team', true );
+			$teams_options = $this->plugin->team->get_team_options();
 
-							if ( ! empty( $teams_options[ $team_id ] ) ) {
-								echo esc_html( $teams_options[ $team_id ] );
-							}
-							?>
-						</td>
-						<td style="text-transform: uppercase;">
-							<?php
-							$nationality = maybe_unserialize( get_post_meta( $player->ID, '_sl_nationality', true ) );
+			if ( $country_code ) {
+				$code_parsed = mb_strtolower( str_replace( '_', '-', $country_code ) );
 
-							if ( ! empty( $nationality ) && is_array( $nationality ) ) {
-								echo esc_html( implode( ', ', $nationality ) );
-							}
-							?>
-						</td>
-					</tr>
-				<?php endforeach; ?>
-				</tbody>
+				if ( in_array( $country_code, [ '__Africa', '__Asia', '__NC_America', '__Oceania', '__South_America' ], true ) ) {
+					$code_parsed = '--world';
+				} elseif ( ! in_array( $country_code, sports_leagues()->data->get_available_circle_flags(), true ) ) {
+					$code_parsed = 'xx';
+				}
+			}
 
-				<tfoot>
-				<tr>
-					<td class="manage-column check-column"></td>
-					<td class="manage-column"><?php echo esc_html__( 'Player Name', 'sports-leagues' ); ?></td>
-					<td class="manage-column column-format"><?php echo esc_html__( 'Date of Birth', 'sports-leagues' ); ?></td>
-					<td class="manage-column column-format"><?php echo esc_html__( 'Team', 'sports-leagues' ); ?></td>
-					<td class="manage-column column-format"><?php echo esc_html__( 'Country', 'sports-leagues' ); ?></td>
-				</tr>
-				</tfoot>
-			</table>
-		<?php else : ?>
-			<div class="anwp-alert-warning">- <?php echo esc_html__( 'nothing found', 'sports-leagues' ); ?> -</div>
-			<?php
-		endif;
+			$output['rows'][] = [
+				'title'         => $player->post_title,
+				'id'            => $player->ID,
+				'date_of_birth' => get_post_meta( $player->ID, '_sl_date_of_birth', true ),
+				'flag'          => $country_code ? ( Sports_Leagues::url( 'public/img/flags-v2.svg' ) . '#sl-flag--' . $code_parsed ) : '',
+				'country'       => $country_code ? ( sports_leagues()->data->get_country_by_code( $country_code ) ) : '',
+				'team'          => $teams_options[ $team_id ] ?? '',
+			];
+		}
 
-		return ob_get_clean();
+		return $output;
 	}
 
 	/**
@@ -2121,74 +2128,52 @@ class Sports_Leagues_Helper {
 	 * @return false|string
 	 * @since 0.9.2
 	 */
-	private function get_selector_game_data( $search_data ) {
+	private function get_selector_game_data( array $search_data ): array {
 
 		$args = [
-			'season_id'    => absint( $search_data['season'] ) ?: '',
+			'season_id'    => absint( $search_data['seasons'] ) ?: '',
 			'team_a'       => absint( $search_data['team_a'] ),
 			'team_b'       => absint( $search_data['team_b'] ),
 			'sort_by_date' => 'asc',
 			'limit'        => 50,
 		];
 
+		if ( ! empty( $search_data['date'] ) ) {
+			$args['date_to']   = sanitize_text_field( $search_data['date'] );
+			$args['date_from'] = sanitize_text_field( $search_data['date'] );
+		}
+
 		$games = sports_leagues()->game->get_games_extended( $args, 'stats' );
 
-		ob_start();
+		$output = [
+			'columns' => [
+				[
+					'slug'  => 'title',
+					'title' => '',
+				],
+				[
+					'slug'  => 'id',
+					'title' => esc_html__( 'ID', 'sports-leagues' ),
+				],
+			],
+			'rows'    => [],
+		];
 
-		if ( ! empty( $games ) ) :
-			?>
-			<table class="wp-list-table widefat striped table-view-list">
-				<thead>
-				<tr>
-					<td class="manage-column check-column"></td>
-					<td class="manage-column"><?php echo esc_html__( 'Team A', 'sports-leagues' ); ?></td>
-					<td class="manage-column"><?php echo esc_html__( 'Team B', 'sports-leagues' ); ?></td>
-					<td class="manage-column column-format"><?php echo esc_html__( 'Date', 'sports-leagues' ); ?></td>
-					<td class="manage-column column-format"><?php echo esc_html__( 'Scores', 'sports-leagues' ); ?></td>
-				</tr>
-				</thead>
+		foreach ( $games as $game ) {
 
-				<tbody>
-				<?php
-				foreach ( $games as $game ) :
+			$team_a_title = sports_leagues()->team->get_team_by_id( $game->home_team )->title;
+			$team_b_title = sports_leagues()->team->get_team_by_id( $game->away_team )->title;
+			$game_scores  = absint( $game->finished ) ? ( $game->home_scores . ':' . $game->away_scores ) : '?:?';
+			$game_date    = explode( ' ', $game->kickoff )[0];
+			$game_title   = $team_a_title . ' - ' . $team_b_title . ' - ' . $game_date . ' - ' . $game_scores;
 
-					$team_a_title = sports_leagues()->team->get_team_by_id( $game->home_team )->title;
-					$team_b_title = sports_leagues()->team->get_team_by_id( $game->away_team )->title;
-					$game_scores = absint( $game->finished ) ? ( $game->home_scores . ':' . $game->away_scores ) : '?:?';
-					$game_date = explode( ' ', $game->kickoff )[0];
-					$game_title = $team_a_title . ' - ' . $team_b_title . ' - ' . $game_date . ' - ' . $game_scores;
+			$output['rows'][] = [
+				'title' => $game_title,
+				'id'    => $game->game_id,
+			];
+		}
 
-					?>
-					<tr data-id="<?php echo absint( $game->game_id ); ?>" data-name="<?php echo esc_html( $game_title ); ?>">
-						<td>
-							<button type="button" class="button button-small anwp-sl-selector-action">
-								<span class="dashicons dashicons-plus"></span>
-							</button>
-						</td>
-						<td><?php echo esc_html( $team_a_title ); ?></td>
-						<td><?php echo esc_html( $team_b_title ); ?></td>
-						<td><?php echo esc_html( $game_date ); ?></td>
-						<td><?php echo esc_html( $game_scores ); ?></td>
-					</tr>
-				<?php endforeach; ?>
-				</tbody>
-
-				<tfoot>
-				<tr>
-					<td class="manage-column check-column"></td>
-					<td class="manage-column"><?php echo esc_html__( 'Team A', 'sports-leagues' ); ?></td>
-					<td class="manage-column"><?php echo esc_html__( 'Team B', 'sports-leagues' ); ?></td>
-					<td class="manage-column column-format"><?php echo esc_html__( 'Date', 'sports-leagues' ); ?></td>
-					<td class="manage-column column-format"><?php echo esc_html__( 'Scores', 'sports-leagues' ); ?></td>
-				</tr>
-				</tfoot>
-			</table>
-		<?php else : ?>
-			<div class="anwp-alert-warning">- <?php echo esc_html__( 'nothing found', 'sports-leagues' ); ?> -</div>
-		<?php
-		endif;
-
-		return ob_get_clean();
+		return $output;
 	}
 
 	/**
@@ -2199,11 +2184,7 @@ class Sports_Leagues_Helper {
 	 * @return array
 	 * @since 0.9.2
 	 */
-	private function get_selector_game_initial( $data_initial ) {
-
-		if ( empty( $data_initial ) || ! is_array( $data_initial ) ) {
-			return [];
-		}
+	private function get_selector_game_initial( array $data_initial ): array {
 
 		$args = [
 			'include_ids'  => implode( ',', $data_initial ),
@@ -2226,8 +2207,8 @@ class Sports_Leagues_Helper {
 			$game_date    = explode( ' ', $game->kickoff )[0];
 
 			$output[] = [
-				'id'   => $game->game_id,
-				'name' => $team_a_title . ' - ' . $team_b_title . ' - ' . $game_date . ' - ' . $game_scores,
+				'id'    => $game->game_id,
+				'title' => $team_a_title . ' - ' . $team_b_title . ' - ' . $game_date . ' - ' . $game_scores,
 			];
 		}
 
@@ -2239,23 +2220,26 @@ class Sports_Leagues_Helper {
 	 *
 	 * @param array $search_data
 	 *
-	 * @return false|string
+	 * @return array
 	 * @since 0.9.0
 	 */
-	private function get_selector_team_data( $search_data ) {
+	private function get_selector_team_data( array $search_data ): array {
 
 		$query_args = [
 			'post_type'      => [ 'sl_team' ],
 			'posts_per_page' => 30,
 			's'              => $search_data['s'],
+			'orderby'        => 'title',
+			'order'          => 'ASC',
+			'post_status'    => [ 'publish', 'sl-hidden' ],
 		];
 
 		$meta_query = [];
 
-		if ( ! empty( $search_data['country'] ) ) {
+		if ( ! empty( $search_data['countries'] ) ) {
 			$meta_query[] = [
 				'key'   => '_sl_nationality',
-				'value' => sanitize_text_field( $search_data['country'] ),
+				'value' => sanitize_text_field( $search_data['countries'] ),
 			];
 		}
 
@@ -2265,54 +2249,58 @@ class Sports_Leagues_Helper {
 
 		$results = get_posts( $query_args );
 
-		ob_start();
+		$output = [
+			'columns' => [
+				[
+					'slug'  => 'img',
+					'title' => '',
+				],
+				[
+					'slug'  => 'title',
+					'title' => esc_html__( 'Team Title', 'sports-leagues' ),
+				],
+				[
+					'slug'  => 'city',
+					'title' => esc_html__( 'City', 'sports-leagues' ),
+				],
+				[
+					'slug'  => 'flag',
+					'title' => esc_html__( 'Country', 'sports-leagues' ),
+				],
+				[
+					'slug'  => 'id',
+					'title' => esc_html__( 'ID', 'sports-leagues' ),
+				],
+			],
+			'rows'    => [],
+		];
 
-		if ( ! empty( $results ) ) :
-			?>
-			<table class="wp-list-table widefat striped table-view-list">
-				<thead>
-				<tr>
-					<td class="manage-column check-column"></td>
-					<td class="manage-column"><?php echo esc_html__( 'Team Title', 'sports-leagues' ); ?></td>
-					<td class="manage-column column-format"><?php echo esc_html__( 'City', 'sports-leagues' ); ?></td>
-					<td class="manage-column column-format"><?php echo esc_html__( 'Country', 'sports-leagues' ); ?></td>
-				</tr>
-				</thead>
+		/** @var WP_Post $team */
+		foreach ( $results as $team ) {
+			$country_code = get_post_meta( $team->ID, '_sl_nationality', true );
+			$code_parsed  = '';
 
-				<tbody>
-				<?php foreach ( $results as $team ) : ?>
-					<tr data-id="<?php echo absint( $team->ID ); ?>" data-name="<?php echo esc_html( $team->post_title ); ?>">
-						<td>
-							<button type="button" class="button button-small anwp-sl-selector-action">
-								<span class="dashicons dashicons-plus"></span>
-							</button>
-						</td>
-						<td><?php echo esc_html( $team->post_title ); ?></td>
-						<td>
-							<?php echo esc_html( get_post_meta( $team->ID, '_sl_city', true ) ); ?>
-						</td>
-						<td style="text-transform: uppercase;">
-							<?php echo esc_html( get_post_meta( $team->ID, '_sl_nationality', true ) ); ?>
-						</td>
-					</tr>
-				<?php endforeach; ?>
-				</tbody>
+			if ( $country_code ) {
+				$code_parsed = mb_strtolower( str_replace( '_', '-', $country_code ) );
 
-				<tfoot>
-				<tr>
-					<td class="manage-column check-column"></td>
-					<td class="manage-column"><?php echo esc_html__( 'Team Title', 'sports-leagues' ); ?></td>
-					<td class="manage-column column-format"><?php echo esc_html__( 'City', 'sports-leagues' ); ?></td>
-					<td class="manage-column column-format"><?php echo esc_html__( 'Country', 'sports-leagues' ); ?></td>
-				</tr>
-				</tfoot>
-			</table>
-		<?php else : ?>
-			<div class="anwp-alert-warning">- <?php echo esc_html__( 'nothing found', 'sports-leagues' ); ?> -</div>
-			<?php
-		endif;
+				if ( in_array( $country_code, [ '__Africa', '__Asia', '__NC_America', '__Oceania', '__South_America' ], true ) ) {
+					$code_parsed = '--world';
+				} elseif ( ! in_array( $country_code, sports_leagues()->data->get_available_circle_flags(), true ) ) {
+					$code_parsed = 'xx';
+				}
+			}
 
-		return ob_get_clean();
+			$output['rows'][] = [
+				'title'   => $team->post_title,
+				'id'      => $team->ID,
+				'city'    => esc_html( get_post_meta( $team->ID, '_sl_city', true ) ),
+				'flag'    => $country_code ? ( Sports_Leagues::url( 'public/img/flags-v2.svg' ) . '#sl-flag--' . $code_parsed ) : '',
+				'country' => $country_code ? ( sports_leagues()->data->get_country_by_code( $country_code ) ) : '',
+				'img'     => sports_leagues()->team->get_team_by_id( $team->ID )->logo_small ?: sports_leagues()->team->get_team_by_id( $team->ID )->logo,
+			];
+		}
+
+		return $output;
 	}
 
 	/**
@@ -2323,36 +2311,19 @@ class Sports_Leagues_Helper {
 	 * @return array
 	 * @since 0.12.4
 	 */
-	private function get_selector_tournament_initial( $data_initial ) {
-
-		if ( empty( $data_initial ) || ! is_array( $data_initial ) ) {
-			return [];
-		}
-
-		$query_args = [
-			'post_type'               => [ 'sl_tournament' ],
-			'posts_per_page'          => 50,
-			'include'                 => $data_initial,
-			'cache_results'           => false,
-			'update_post_meta_cache'  => false,
-			'update_post_term_cache ' => false,
-			'post_parent'             => 0,
-		];
-
-		$results = get_posts( $query_args );
-
-		if ( empty( $results ) || ! is_array( $results ) ) {
-			return [];
-		}
+	private function get_selector_tournament_initial( array $data_initial ): array {
 
 		$output = [];
+		foreach ( $data_initial as $id ) {
+			$tournament_obj = sports_leagues()->tournament->get_tournament( $id );
 
-		/** @var $result_item WP_Post */
-		foreach ( $results as $result_item ) {
-			$output[] = [
-				'id'   => $result_item->ID,
-				'name' => $result_item->post_title,
-			];
+			if ( $tournament_obj->id ?? 0 ) {
+				$output[] = [
+					'id'    => $tournament_obj->id,
+					'title' => $tournament_obj->title,
+					'img'   => $tournament_obj->logo ?: '',
+				];
+			}
 		}
 
 		return $output;
@@ -2366,7 +2337,7 @@ class Sports_Leagues_Helper {
 	 * @return array
 	 * @since 0.12.4
 	 */
-	private function get_selector_stage_initial( $data_initial ) {
+	private function get_selector_stage_initial( array $data_initial ): array {
 
 		if ( empty( $data_initial ) || ! is_array( $data_initial ) ) {
 			return [];
@@ -2375,6 +2346,7 @@ class Sports_Leagues_Helper {
 		$query_args = [
 			'post_type'               => [ 'sl_tournament' ],
 			'posts_per_page'          => 50,
+			'post_status'             => [ 'publish', 'sl-hidden' ],
 			'include'                 => $data_initial,
 			'cache_results'           => false,
 			'update_post_meta_cache'  => false,
@@ -2393,8 +2365,9 @@ class Sports_Leagues_Helper {
 		/** @var $result_item WP_Post */
 		foreach ( $results as $result_item ) {
 			$output[] = [
-				'id'   => $result_item->ID,
-				'name' => sports_leagues()->tournament->get_tournament( $result_item->post_parent )->title . ' - ' . $result_item->post_title,
+				'id'    => $result_item->ID,
+				'title' => sports_leagues()->tournament->get_tournament( $result_item->post_parent )->title . ' - ' . $result_item->post_title,
+				'img'   => sports_leagues()->tournament->get_tournament( $result_item->post_parent )->logo ?: '',
 			];
 		}
 
@@ -2406,10 +2379,10 @@ class Sports_Leagues_Helper {
 	 *
 	 * @param array $search_data
 	 *
-	 * @return false|string
+	 * @return array
 	 * @since 0.12.4
 	 */
-	private function get_selector_tournament_data( $search_data ) {
+	private function get_selector_tournament_data( array $search_data ): array {
 
 		$query_args = [
 			'post_type'   => [ 'sl_tournament' ],
@@ -2419,23 +2392,24 @@ class Sports_Leagues_Helper {
 			'order'       => 'ASC',
 			'fields'      => 'ids',
 			'post_parent' => 0,
+			'post_status' => [ 'publish', 'sl-hidden' ],
 		];
 
 		$tax_query = [];
 
-		if ( ! empty( $search_data['season'] ) && absint( $search_data['season'] ) ) {
+		if ( ! empty( $search_data['seasons'] ) && absint( $search_data['seasons'] ) ) {
 			$tax_query[] =
 				[
 					'taxonomy' => 'sl_season',
-					'terms'    => absint( $search_data['season'] ),
+					'terms'    => absint( $search_data['seasons'] ),
 				];
 		}
 
-		if ( ! empty( $search_data['league'] ) && absint( $search_data['league'] ) ) {
+		if ( ! empty( $search_data['leagues'] ) && absint( $search_data['leagues'] ) ) {
 			$tax_query[] =
 				[
 					'taxonomy' => 'sl_league',
-					'terms'    => absint( $search_data['league'] ),
+					'terms'    => absint( $search_data['leagues'] ),
 				];
 		}
 
@@ -2444,64 +2418,43 @@ class Sports_Leagues_Helper {
 		}
 
 		$tournament_ids = get_posts( $query_args );
-		$output_data    = [];
+
+		$output = [
+			'columns' => [
+				[
+					'slug'  => 'img',
+					'title' => '',
+				],
+				[
+					'slug'  => 'title',
+					'title' => esc_html__( 'Tournament', 'sports-leagues' ),
+				],
+				[
+					'slug'  => 'season',
+					'title' => esc_html__( 'Season', 'sports-leagues' ),
+				],
+				[
+					'slug'  => 'id',
+					'title' => esc_html__( 'ID', 'sports-leagues' ),
+				],
+			],
+			'rows'    => [],
+		];
 
 		foreach ( $tournament_ids as $tournament_id ) {
 			$tournament_obj = sports_leagues()->tournament->get_tournament( $tournament_id );
 
 			if ( $tournament_obj ) {
-				$output_data[] = (object) [
-					'id'     => $tournament_obj->id,
+				$output['rows'][] = [
 					'title'  => $tournament_obj->title,
 					'season' => $tournament_obj->season_text,
+					'id'     => $tournament_obj->id,
+					'img'    => $tournament_obj->logo ?: '',
 				];
 			}
 		}
 
-		ob_start();
-
-		if ( ! empty( $output_data ) ) :
-			?>
-			<table class="wp-list-table widefat striped table-view-list">
-				<thead>
-				<tr>
-					<td class="manage-column check-column"></td>
-					<td class="manage-column"><?php echo esc_html__( 'Tournament', 'sports-leagues' ); ?></td>
-					<td class="manage-column column-format"><?php echo esc_html__( 'Season', 'sports-leagues' ); ?></td>
-					<td class="manage-column column-format"><?php echo esc_html__( 'ID', 'sports-leagues' ); ?></td>
-				</tr>
-				</thead>
-
-				<tbody>
-				<?php foreach ( $output_data as $tournament ) : ?>
-					<tr data-id="<?php echo absint( $tournament->id ); ?>" data-name="<?php echo esc_html( $tournament->title ); ?>">
-						<td>
-							<button type="button" class="button button-small anwp-sl-selector-action">
-								<span class="dashicons dashicons-plus"></span>
-							</button>
-						</td>
-						<td><?php echo esc_html( $tournament->title ); ?></td>
-						<td><?php echo esc_html( $tournament->season ); ?></td>
-						<td><?php echo esc_html( $tournament->id ); ?></td>
-					</tr>
-				<?php endforeach; ?>
-				</tbody>
-
-				<tfoot>
-				<tr>
-					<td class="manage-column check-column"></td>
-					<td class="manage-column"><?php echo esc_html__( 'Tournament', 'sports-leagues' ); ?></td>
-					<td class="manage-column column-format"><?php echo esc_html__( 'Season', 'sports-leagues' ); ?></td>
-					<td class="manage-column column-format"><?php echo esc_html__( 'ID', 'sports-leagues' ); ?></td>
-				</tr>
-				</tfoot>
-			</table>
-		<?php else : ?>
-			<div class="anwp-alert-warning">- <?php echo esc_html__( 'nothing found', 'sports-leagues' ); ?> -</div>
-			<?php
-		endif;
-
-		return ob_get_clean();
+		return $output;
 	}
 
 	/**
@@ -2509,10 +2462,10 @@ class Sports_Leagues_Helper {
 	 *
 	 * @param array $search_data
 	 *
-	 * @return false|string
+	 * @return array
 	 * @since 0.12.4
 	 */
-	private function get_selector_stage_data( $search_data ) {
+	private function get_selector_stage_data( array $search_data ): array {
 
 		$query_args = [
 			'post_type'   => [ 'sl_tournament' ],
@@ -2522,6 +2475,7 @@ class Sports_Leagues_Helper {
 			'order'       => 'ASC',
 			'fields'      => 'ids',
 			'post_parent' => 0,
+			'post_status' => [ 'publish', 'sl-hidden' ],
 		];
 
 		$tax_query = [];
@@ -2547,66 +2501,45 @@ class Sports_Leagues_Helper {
 		}
 
 		$tournament_ids = get_posts( $query_args );
-		$output_data    = [];
+
+		$output = [
+			'columns' => [
+				[
+					'slug'  => 'img',
+					'title' => '',
+				],
+				[
+					'slug'  => 'title',
+					'title' => esc_html__( 'Tournament', 'sports-leagues' ),
+				],
+				[
+					'slug'  => 'season',
+					'title' => esc_html__( 'Season', 'sports-leagues' ),
+				],
+				[
+					'slug'  => 'id',
+					'title' => esc_html__( 'ID', 'sports-leagues' ),
+				],
+			],
+			'rows'    => [],
+		];
 
 		foreach ( $tournament_ids as $tournament_id ) {
 			$tournament_obj = sports_leagues()->tournament->get_tournament( $tournament_id );
 
 			if ( $tournament_obj && ! empty( $tournament_obj->stages ) ) {
 				foreach ( $tournament_obj->stages as $stage ) {
-					$output_data[] = (object) [
-						'id'     => $stage->id,
+					$output['rows'][] = [
 						'title'  => $tournament_obj->title . ' - ' . $stage->title,
 						'season' => $tournament_obj->season_text,
+						'id'     => $stage->id,
+						'img'    => $tournament_obj->logo ?: '',
 					];
 				}
 			}
 		}
 
-		ob_start();
-
-		if ( ! empty( $output_data ) ) :
-			?>
-			<table class="wp-list-table widefat striped table-view-list">
-				<thead>
-				<tr>
-					<td class="manage-column check-column"></td>
-					<td class="manage-column"><?php echo esc_html__( 'Tournament Stage', 'sports-leagues' ); ?></td>
-					<td class="manage-column column-format"><?php echo esc_html__( 'Season', 'sports-leagues' ); ?></td>
-					<td class="manage-column column-format"><?php echo esc_html__( 'ID', 'sports-leagues' ); ?></td>
-				</tr>
-				</thead>
-
-				<tbody>
-				<?php foreach ( $output_data as $tournament ) : ?>
-					<tr data-id="<?php echo absint( $tournament->id ); ?>" data-name="<?php echo esc_html( $tournament->title ); ?>">
-						<td>
-							<button type="button" class="button button-small anwp-sl-selector-action">
-								<span class="dashicons dashicons-plus"></span>
-							</button>
-						</td>
-						<td><?php echo esc_html( $tournament->title ); ?></td>
-						<td><?php echo esc_html( $tournament->season ); ?></td>
-						<td><?php echo esc_html( $tournament->id ); ?></td>
-					</tr>
-				<?php endforeach; ?>
-				</tbody>
-
-				<tfoot>
-				<tr>
-					<td class="manage-column check-column"></td>
-					<td class="manage-column"><?php echo esc_html__( 'Tournament Stage', 'sports-leagues' ); ?></td>
-					<td class="manage-column column-format"><?php echo esc_html__( 'Season', 'sports-leagues' ); ?></td>
-					<td class="manage-column column-format"><?php echo esc_html__( 'ID', 'sports-leagues' ); ?></td>
-				</tr>
-				</tfoot>
-			</table>
-		<?php else : ?>
-			<div class="anwp-alert-warning">- <?php echo esc_html__( 'nothing found', 'sports-leagues' ); ?> -</div>
-			<?php
-		endif;
-
-		return ob_get_clean();
+		return $output;
 	}
 
 	/**
@@ -2614,11 +2547,10 @@ class Sports_Leagues_Helper {
 	 *
 	 * @param array $search_data
 	 *
-	 * @return false|string
+	 * @return array
 	 * @since 0.12.4
 	 */
-	private function get_selector_season_data( $search_data ) {
-		$output_data = [];
+	private function get_selector_season_data( array $search_data ): array {
 		$all_seasons = get_terms(
 			[
 				'number'     => 50,
@@ -2629,55 +2561,28 @@ class Sports_Leagues_Helper {
 			]
 		);
 
-		/** @var WP_Term $season_obj */
+		$output = [
+			'columns' => [
+				[
+					'slug'  => 'title',
+					'title' => esc_html__( 'Season', 'sports-leagues' ),
+				],
+				[
+					'slug'  => 'id',
+					'title' => esc_html__( 'ID', 'sports-leagues' ),
+				],
+			],
+			'rows'    => [],
+		];
+
 		foreach ( $all_seasons as $season_obj ) {
-			$output_data[] = (object) [
-				'id'   => $season_obj->term_id,
-				'name' => $season_obj->name,
+			$output['rows'][] = [
+				'id'    => $season_obj->term_id,
+				'title' => $season_obj->name,
 			];
 		}
 
-		ob_start();
-
-		if ( ! empty( $output_data ) ) :
-			?>
-			<table class="wp-list-table widefat striped table-view-list">
-				<thead>
-				<tr>
-					<td class="manage-column check-column"></td>
-					<td class="manage-column"><?php echo esc_html__( 'Season', 'sports-leagues' ); ?></td>
-					<td class="manage-column"><?php echo esc_html__( 'ID', 'sports-leagues' ); ?></td>
-				</tr>
-				</thead>
-
-				<tbody>
-				<?php foreach ( $output_data as $season ) : ?>
-					<tr data-id="<?php echo absint( $season->id ); ?>" data-name="<?php echo esc_html( $season->name ); ?>">
-						<td>
-							<button type="button" class="button button-small anwp-sl-selector-action">
-								<span class="dashicons dashicons-plus"></span>
-							</button>
-						</td>
-						<td><?php echo esc_html( $season->name ); ?></td>
-						<td><?php echo esc_html( $season->id ); ?></td>
-					</tr>
-				<?php endforeach; ?>
-				</tbody>
-
-				<tfoot>
-				<tr>
-					<td class="manage-column check-column"></td>
-					<td class="manage-column"><?php echo esc_html__( 'Season', 'sports-leagues' ); ?></td>
-					<td class="manage-column"><?php echo esc_html__( 'ID', 'sports-leagues' ); ?></td>
-				</tr>
-				</tfoot>
-			</table>
-		<?php else : ?>
-			<div class="anwp-alert-warning">- <?php echo esc_html__( 'nothing found', 'sports-leagues' ); ?> -</div>
-			<?php
-		endif;
-
-		return ob_get_clean();
+		return $output;
 	}
 
 	/**
@@ -2688,7 +2593,7 @@ class Sports_Leagues_Helper {
 	 * @return array
 	 * @since 0.12.4
 	 */
-	private function get_selector_season_initial( $data_initial ) {
+	private function get_selector_season_initial( array $data_initial ): array {
 
 		$query_args = [
 			'number'     => 50,
@@ -2708,8 +2613,8 @@ class Sports_Leagues_Helper {
 
 		foreach ( $results as $season_obj ) {
 			$output[] = [
-				'id'   => $season_obj->term_id,
-				'name' => $season_obj->name,
+				'id'    => $season_obj->term_id,
+				'title' => $season_obj->name,
 			];
 		}
 
@@ -2952,6 +2857,7 @@ class Sports_Leagues_Helper {
 			[
 				'numberposts' => - 1,
 				'post_type'   => 'sl_player',
+				'post_status' => [ 'publish', 'sl-hidden' ],
 			]
 		);
 
@@ -3034,10 +2940,12 @@ class Sports_Leagues_Helper {
 		header( 'Expires: 0' );
 		header( 'Pragma: public' );
 
-		fputcsv( $fh, $header_row );
+		$safe_header = array_map( [ $this, 'csv_sanitize_cell' ], $header_row );
+		fputcsv( $fh, $safe_header );
 
 		foreach ( $data_rows as $data_row ) {
-			fputcsv( $fh, $data_row );
+			$safe_row = array_map( [ $this, 'csv_sanitize_cell' ], $data_row );
+			fputcsv( $fh, $safe_row );
 		}
 
 		fclose( $fh ); // phpcs:ignore
@@ -3061,5 +2969,119 @@ class Sports_Leagues_Helper {
 		}
 
 		return wp_kses_post( $value );
+	}
+
+	/**
+	 * Get Global Selector Data
+	 *
+	 * @return WP_Error|WP_HTTP_Response|WP_REST_Response
+	 */
+	public function get_selector_global_options() {
+
+		$options = [];
+
+		// Seasons
+		$options['seasons'] = sports_leagues()->helper->get_select2_formatted_options( sports_leagues()->season->get_season_options() );
+
+		// Leagues
+		$options['leagues'] = [];
+		foreach ( sports_leagues()->league->get_league_options() as $league_id => $league_title ) {
+			$country = sports_leagues()->data->get_country_by_code( sports_leagues()->league->get_league_country_code( $league_id ) );
+
+			$options['leagues'][] = [
+				'id'   => $league_id,
+				'text' => $league_title . ( $country ? " ($country)" : '' ),
+			];
+		}
+
+		$options['leagues'] = wp_list_sort( $options['leagues'], 'text' );
+
+		// Countries
+		$options['countries'] = [];
+		foreach ( sports_leagues()->data->get_countries() as $option_key => $option_text ) {
+			$code_parsed = mb_strtolower( str_replace( '_', '-', $option_key ) );
+
+			if ( in_array( $option_key, [ '__Africa', '__Asia', '__NC_America', '__Oceania', '__South_America' ], true ) ) {
+				$code_parsed = '--world';
+			} elseif ( ! in_array( $option_key, sports_leagues()->data->get_available_circle_flags(), true ) ) {
+				$code_parsed = 'xx';
+			}
+
+			$options['countries'][] = [
+				'id'   => $option_key,
+				'text' => $option_text,
+				'flag' => Sports_Leagues::url( 'public/img/flags-v2.svg' ) . '#sl-flag--' . $code_parsed,
+			];
+		}
+
+		$options['countries'] = wp_list_sort( $options['countries'], 'text' );
+
+		// teams
+		$options['teams'] = [];
+		foreach ( sports_leagues()->team->get_team_options() as $option_key => $option_text ) {
+			$options['teams'][] = [
+				'id'   => $option_key,
+				'text' => $option_text,
+				'img'  => sports_leagues()->team->get_team_by_id( $option_key )->logo ?: sports_leagues()->team->get_team_by_id( $option_key )->logo_small,
+			];
+		}
+
+		$options['teams'] = wp_list_sort( $options['teams'], 'text' );
+
+		return rest_ensure_response( [ 'options' => $options ] );
+	}
+
+	/**
+	 * Parse Url params from WP Json request and return array with params.
+	 *
+	 * @param string $params_string
+	 *
+	 * @return array
+	 */
+	public static function parse_rest_url_params( string $params_string ): array {
+
+		$args = [];
+
+		foreach ( explode( '~', $params_string ) as $arg_string ) {
+			$arg_parsed = explode( ':', $arg_string, 2 );
+
+			if ( isset( $arg_parsed[1] ) ) {
+				$args[ sanitize_key( $arg_parsed[0] ) ] = sanitize_text_field( urldecode( $arg_parsed[1] ) );
+			}
+		}
+
+		return $args;
+	}
+
+	/**
+	 * Neutralize spreadsheet formula injection in CSV cells.
+	 * If a value begins (after optional whitespace) with =, +, -, or @,
+	 * prefix it with a single quote to force literal interpretation.
+	 *
+	 * @param mixed $value
+	 *
+	 * @return string
+	 */
+	private function csv_sanitize_cell( $value ): string {
+		// Normalize to string
+		if ( is_null( $value ) ) {
+			$value = '';
+		} elseif ( is_bool( $value ) ) {
+			$value = $value ? '1' : '0';
+		} elseif ( is_array( $value ) || is_object( $value ) ) {
+			$value = (string) wp_json_encode( $value );
+		} else {
+			$value = (string) $value;
+		}
+
+		// Remove any NUL bytes
+		$value = str_replace( "\0", '', $value );
+
+		// If the value starts with optional whitespace followed by a formula-triggering character, neutralize it
+		if ( preg_match( '/^\s*[=\+\-@]/u', $value ) ) {
+			$value = "'" . $value;
+		}
+
+		return $value;
 	}
 }

@@ -32,6 +32,7 @@ spl_autoload_register( 'sports_leagues_autoload_classes' );
 /**
  * Main initiation class.
  *
+ * @property-read Sports_Leagues_Assets       $assets
  * @property-read Sports_Leagues_Blocks       $blocks
  * @property-read Sports_Leagues_Cache        $cache
  * @property-read Sports_Leagues_Config       $config
@@ -57,7 +58,7 @@ spl_autoload_register( 'sports_leagues_autoload_classes' );
  *
  * @since  0.1.0
  */
-final class Sports_Leagues {
+final class Sports_Leagues { // phpcs:ignore
 
 	/**
 	 * Current version.
@@ -65,7 +66,7 @@ final class Sports_Leagues {
 	 * @var    string
 	 * @since  0.1.0
 	 */
-	const VERSION = '0.13.8';
+	const VERSION = '0.14.0';
 
 	/**
 	 * Current DB structure version.
@@ -73,7 +74,7 @@ final class Sports_Leagues {
 	 * @var    int
 	 * @since  0.1.0
 	 */
-	const DB_VERSION = 9;
+	const DB_VERSION = 10;
 
 	/**
 	 * Menu Icon.
@@ -284,6 +285,11 @@ final class Sports_Leagues {
 	protected $blocks;
 
 	/**
+	 * Instance of Sports_Leagues_Assets
+	 */
+	protected Sports_Leagues_Assets $assets;
+
+	/**
 	 * Plugin Post Types
 	 *
 	 * @since 0.1.0
@@ -367,6 +373,7 @@ final class Sports_Leagues {
 		$this->staff      = new Sports_Leagues_Staff( $this );
 
 		// Others
+		$this->assets     = new Sports_Leagues_Assets( $this );
 		$this->data       = new Sports_Leagues_Data( $this );
 		$this->template   = new Sports_Leagues_Template( $this );
 		$this->helper     = new Sports_Leagues_Helper( $this );
@@ -384,6 +391,7 @@ final class Sports_Leagues {
 		require self::dir( 'includes/shortcodes/class-sports-leagues-shortcode-tournament-list.php' );
 		require self::dir( 'includes/shortcodes/class-sports-leagues-shortcode-games.php' );
 		require self::dir( 'includes/shortcodes/class-sports-leagues-shortcode-players-stats.php' );
+		require self::dir( 'includes/shortcodes/class-sports-leagues-shortcode-roster.php' );
 	}
 
 	/**
@@ -410,34 +418,6 @@ final class Sports_Leagues {
 		 */
 		add_action( 'admin_menu', [ $this, 'register_menus' ], 5 );
 		add_action( 'admin_menu', [ $this, 'register_alt_menus' ], 11 );
-
-		/**
-		 * Enqueue admin scripts
-		 *
-		 * @since 0.1.0
-		 */
-		add_action( 'admin_enqueue_scripts', [ $this, 'admin_enqueue_scripts' ] );
-
-		/**
-		 * Add svg icons to the footer
-		 *
-		 * @since 0.1.0
-		 */
-		add_action( 'admin_footer', [ $this, 'include_admin_svg_icons' ], 99 );
-
-		/**
-		 * Add svg icons to the public side
-		 *
-		 * @since 0.1.0
-		 */
-		add_action( 'wp_footer', [ $this, 'include_public_svg_icons' ], 99 );
-
-		/**
-		 * Enqueue public scripts & styles
-		 *
-		 * @since 0.1.0
-		 */
-		add_action( 'wp_enqueue_scripts', [ $this, 'public_enqueue_scripts' ] );
 
 		/**
 		 * Add body classes
@@ -562,6 +542,7 @@ final class Sports_Leagues {
 				[
 					'post_type'      => 'sl_tournament',
 					'posts_per_page' => - 1,
+					'post_status'    => [ 'publish', 'sl-hidden' ],
 					'tax_query'      => [
 						[
 							'taxonomy' => $taxonomy,
@@ -1225,544 +1206,6 @@ final class Sports_Leagues {
 	}
 
 	/**
-	 * Add SVG definitions to the admin footer.
-	 *
-	 * @since 0.1.0
-	 */
-	public function include_admin_svg_icons() {
-
-		// Define SVG sprite file.
-		$svg_icons = self::dir( 'admin/img/svg-icons.svg' );
-
-		// If it exists, include it.
-		if ( file_exists( $svg_icons ) ) {
-			require_once $svg_icons;
-		}
-	}
-
-	/**
-	 * Add SVG definitions to the public footer.
-	 *
-	 * @since 0.1.0
-	 */
-	public function include_public_svg_icons() {
-
-		// Define SVG sprite file.
-		$svg_icons = self::dir( 'public/img/svg-icons.svg' );
-
-		// If it exists, include it.
-		if ( file_exists( $svg_icons ) ) {
-			require_once $svg_icons;
-		}
-	}
-
-	/**
-	 * Load admin scripts and styles
-	 *
-	 * @since 0.1.0
-	 */
-	public function public_enqueue_scripts() {
-
-		/*
-		|--------------------------------------------------------------------------
-		| Basic Styles
-		|--------------------------------------------------------------------------
-		*/
-		$dynamic_css = $this->customizer->get_customizer_css();
-
-		if ( is_rtl() ) {
-			wp_enqueue_style( 'sl_styles_rtl', self::url( 'public/css/styles-rtl.css' ), [], self::VERSION );
-			wp_enqueue_style( 'sl_styles_rtl_extra', self::url( 'public/css/styles-rtl-extra.css' ), [], self::VERSION );
-
-			if ( $dynamic_css ) {
-				wp_add_inline_style( 'sl_styles_rtl', wp_strip_all_tags( $dynamic_css ) );
-			}
-		} else {
-			wp_enqueue_style( 'sl_styles', self::url( 'public/css/styles.min.css' ), [], self::VERSION );
-
-			if ( $dynamic_css ) {
-				wp_add_inline_style( 'sl_styles', wp_strip_all_tags( $dynamic_css ) );
-			}
-		}
-
-		/*
-		|--------------------------------------------------------------------------
-		| World Flags Sprite
-		|--------------------------------------------------------------------------
-		*/
-		if ( 'legacy' === sports_leagues()->customizer->get_value( 'general', 'flags' ) ) {
-			wp_enqueue_style( 'sl_flags', self::url( 'vendor/world-flags-sprite/stylesheets/flags32.css' ), [], self::VERSION );
-			wp_enqueue_style( 'sl_flags_16', self::url( 'vendor/world-flags-sprite/stylesheets/flags16.css' ), [], self::VERSION );
-		}
-
-		/*
-		|--------------------------------------------------------------------------
-		| Modaal
-		|
-		| @license  MIT
-		| @link     https://github.com/humaan/Modaal
-		|--------------------------------------------------------------------------
-		*/
-		wp_enqueue_script( 'modaal', self::url( 'vendor/modaal/modaal.min.js' ), [ 'jquery' ], self::VERSION, false );
-		wp_enqueue_style( 'modaal', self::url( 'vendor/modaal/modaal.min.css' ), [], self::VERSION );
-
-		if ( in_array( Sports_Leagues_Options::get_value( 'preferred_video_player' ), [ 'youtube', 'mixed' ], true ) ) {
-			wp_enqueue_script( 'sl-yt-video', self::url( 'public/js/anwp-yt-video.js' ), [ 'jquery', 'underscore' ], self::VERSION, true );
-		}
-
-		/*
-		|--------------------------------------------------------------------------
-		| Plyr
-		| @licence - MIT
-		| @url - https://plyr.io/
-		|--------------------------------------------------------------------------
-		*/
-		if ( apply_filters( 'sports-leagues/config/load_plyr', true ) && 'youtube' !== Sports_Leagues_Options::get_value( 'preferred_video_player' ) ) {
-			wp_register_script( 'plyr', self::url( 'vendor/plyr/plyr.polyfilled.min.js' ), [], '3.7.8', false );
-			wp_register_style( 'plyr', self::url( 'vendor/plyr/plyr.css' ), [], '3.7.8' );
-		}
-
-		/*
-		|--------------------------------------------------------------------------
-		| Justified Gallery
-		|--------------------------------------------------------------------------
-		*/
-		wp_register_script( 'anwp-sl-justified-gallery', self::url( 'vendor/flickr-justified-gallery/fjGallery.min.js' ), [], self::VERSION, true );
-		wp_register_script( 'anwp-sl-justified-gallery-modal', self::url( 'vendor/baguette-box/baguetteBox.min.js' ), [], self::VERSION, true );
-
-		/*
-		|--------------------------------------------------------------------------
-		| Data Tables
-		| @license: MIT - https://datatables.net/
-		|--------------------------------------------------------------------------
-		*/
-		if ( apply_filters( 'sports-leagues/config/load_datatables', true ) ) {
-			wp_enqueue_style( 'anwp-data-tables', self::url( 'vendor/datatables/datatables.min.css' ), [], self::VERSION );
-			wp_enqueue_script( 'anwp-data-tables', self::url( 'vendor/datatables/datatables.min.js' ), [ 'jquery' ], self::VERSION, false );
-		}
-
-		/*
-		|--------------------------------------------------------------------------
-		| Main JS
-		|--------------------------------------------------------------------------
-		*/
-		wp_enqueue_script( 'anwp-sl-public', self::url( 'public/js/sl-public.min.js' ), [ 'jquery' ], self::VERSION, true );
-
-		// sl_l10n
-		wp_add_inline_script(
-			'anwp-sl-public',
-			'window.AnWPSL = ' . wp_json_encode(
-				[
-					'ajax_url'     => admin_url( 'admin-ajax.php' ),
-					'spinner_url'  => admin_url( '/images/spinner.gif' ),
-					'loader'       => includes_url( 'js/tinymce/skins/lightgray/img/loader.gif' ),
-					'public_nonce' => wp_create_nonce( 'sl-public-nonce' ),
-					'rest_root'    => esc_url_raw( rest_url() ),
-				]
-			),
-			'before'
-		);
-
-		/*
-		|--------------------------------------------------------------------------
-		| Micromodal
-		|
-		| @license  MIT
-		| @link     https://github.com/ghosh/Micromodal
-		|--------------------------------------------------------------------------
-		*/
-		wp_enqueue_script( 'micromodal', self::url( 'vendor/micromodal/micromodal.min.js' ), [], '0.4.10', false );
-
-		/*
-		|--------------------------------------------------------------------------
-		| Modaal
-		|
-		| @license     MIT
-		| @link        https://github.com/humaan/Modaal
-		| @deprecated  will be replaced with micromodal soon
-		|--------------------------------------------------------------------------
-		*/
-		wp_enqueue_script( 'modaal', self::url( 'vendor/modaal/modaal.min.js' ), [ 'jquery' ], self::VERSION, false );
-		wp_enqueue_style( 'modaal', self::url( 'vendor/modaal/modaal.min.css' ), [], self::VERSION );
-	}
-
-	/**
-	 * Load admin scripts and styles
-	 *
-	 * @since 0.1.0
-	 */
-	public function admin_enqueue_scripts() {
-
-		// Load global styles
-		if ( is_rtl() ) {
-			wp_enqueue_style( 'sl_styles_global_rtl', self::url( 'admin/css/global-rtl.css' ), [], self::VERSION );
-			wp_enqueue_style( 'sl_styles_global_rtl_extra', self::url( 'admin/css/global-rtl-extra.css' ), [], self::VERSION );
-		} else {
-			wp_enqueue_style( 'sl_styles_global', self::url( 'admin/css/global.css' ), [], self::VERSION );
-		}
-
-		/*
-		|--------------------------------------------------------------------------
-		| Modaal
-		|
-		| @license  MIT
-		| @link     https://github.com/humaan/Modaal
-		|--------------------------------------------------------------------------
-		*/
-		wp_enqueue_script( 'modaal', self::url( 'vendor/modaal/modaal.min.js' ), [ 'jquery', 'underscore' ], self::VERSION, false );
-
-		/*
-		|--------------------------------------------------------------------------
-		| Global JS
-		|--------------------------------------------------------------------------
-		*/
-		wp_enqueue_script( 'anwp-sl-js-global', self::url( 'admin/js/anwp-sl-global.js' ), [ 'jquery', 'underscore', 'modaal' ], self::VERSION, false );
-
-		wp_localize_script(
-			'anwp-sl-js-global',
-			'anwpslGlobals',
-			[
-				'ajaxNonce'    => wp_create_nonce( 'ajax_anwpsl_nonce' ),
-				'selectorHtml' => $this->include_selector_modaal(),
-				'countries'    => sports_leagues()->helper->get_select2_formatted_options( sports_leagues()->data->get_countries() ),
-				'teams'        => sports_leagues()->helper->get_select2_formatted_options( sports_leagues()->team->get_team_options() ),
-				'seasons'      => sports_leagues()->helper->get_select2_formatted_options( sports_leagues()->season->get_season_options() ),
-				'leagues'      => sports_leagues()->helper->get_select2_formatted_options( sports_leagues()->league->get_league_options() ),
-			]
-		);
-
-		/*
-		|--------------------------------------------------------------------------
-		| Select2 - 4.0.13
-		|
-		| @license  MIT
-		| @link     https://select2.github.io
-		|--------------------------------------------------------------------------
-		*/
-		wp_enqueue_script( 'anwp-select2', self::url( 'vendor/select2/select2.full.min.js' ), [ 'jquery' ], '4.0.13', false );
-		wp_enqueue_style( 'anwp-select2', self::url( 'vendor/select2/select2.min.css' ), [], '4.0.13' );
-
-		// Load styles and scripts (limit to plugin pages)
-		$current_screen = get_current_screen();
-
-		$page_prefix          = sanitize_title( _x( 'Sports Leagues', 'admin menu title', 'sports-leagues' ) );
-		$page_settings_prefix = sanitize_title( _x( 'Sports Settings', 'admin menu title', 'sports-leagues' ) );
-
-		$plugin_pages = [
-			'sl_player',
-			'sl_team',
-			'sl_venue',
-			'sl_tournament',
-			'sl_standing',
-			'sl_game',
-			'sl_official',
-			'sl_staff',
-			'toplevel_page_sports-leagues',
-
-			// Settings
-			'toplevel_page_sports_leagues_settings',
-			'sl_standing_page_sl-standing-settings',
-
-			'sports-settings_page_sports_leagues_config',
-			$page_settings_prefix . '_page_sports_leagues_config',
-
-			// toolbox
-			'sports-leagues_page_sl-toolbox',
-			$page_prefix . '_page_sl-toolbox',
-
-			// Text Options
-			'sports-settings_page_sports_leagues_text',
-			$page_settings_prefix . '_page_sports_leagues_text',
-
-			// Game Events
-			'sports-settings_page_sports_leagues_event',
-			$page_settings_prefix . '_page_sports_leagues_event',
-
-			'sports-leagues_page_sl-plugin-customize',
-			$page_prefix . '_page_sl-plugin-customize',
-
-			'sports-leagues_page_sl-import-tool',
-			$page_prefix . '_page_sl-import-tool',
-
-			// Player Stats
-			'sports-settings_page_sl-player-stats',
-			$page_settings_prefix . '_page_sl-player-stats',
-
-			// Shortcodes page
-			'sports-leagues_page_sl-shortcodes',
-			$page_prefix . '_page_sl-shortcodes',
-
-			// Configurator page
-			'sports-settings_page_sl-configurator',
-			$page_settings_prefix . '_page_sl-configurator',
-
-			// Game Admin List
-			'edit-sl_game',
-
-			// Tournament Admin List
-			'edit-sl_tournament',
-		];
-
-		/**
-		 * Filters plugin pages.
-		 *
-		 * @param array $plugin_pages List of plugin pages to load styles.
-		 *
-		 * @since 0.1.0
-		 */
-		$plugin_pages = apply_filters( 'sports-leagues/admin/plugin_pages', $plugin_pages );
-
-		if ( in_array( $current_screen->id, [ 'sports-settings_page_sports_leagues_event', $page_settings_prefix . '_page_sports_leagues_event' ], true ) ) {
-			wp_enqueue_media();
-		}
-
-		// Load Common files
-		if ( in_array( $current_screen->id, $plugin_pages, true ) ) {
-
-			/*
-			|--------------------------------------------------------------------------
-			| CSS Styles
-			|--------------------------------------------------------------------------
-			*/
-			if ( is_rtl() ) {
-				wp_enqueue_style( 'sl_styles_rtl', self::url( 'admin/css/styles-rtl.css' ), [], self::VERSION );
-			} else {
-				wp_enqueue_style( 'sl_styles', self::url( 'admin/css/styles.min.css' ), [], self::VERSION );
-			}
-
-			wp_enqueue_style( 'microtip', self::url( 'admin/css/microtip.min.css' ), [], self::VERSION );
-
-			/*
-			|--------------------------------------------------------------------------
-			| World Flags Sprite
-			|--------------------------------------------------------------------------
-			*/
-			wp_enqueue_style( 'sl_flags', self::url( 'vendor/world-flags-sprite/stylesheets/flags32.css' ), [], self::VERSION );
-			wp_enqueue_style( 'sl_flags_16', self::url( 'vendor/world-flags-sprite/stylesheets/flags16.css' ), [], self::VERSION );
-
-			/*
-			|--------------------------------------------------------------------------
-			| FlatPickr Styles
-			|--------------------------------------------------------------------------
-			*/
-			wp_enqueue_style( 'sl_flatpickr', self::url( 'admin/css/flatpickr.min.css' ), [], '4.6.3' );
-			wp_enqueue_style( 'sl_flatpickr_theme', self::url( 'admin/css/flatpickr_airbnb.css' ), [], '4.6.3' );
-
-			/*
-			|--------------------------------------------------------------------------
-			| jExcel
-			| * Author: Paul Hodel <paul.hodel@gmail.com>
-			| * Website: https://bossanova.uk/jspreadsheet/v4/
-			| * MIT License
-			|--------------------------------------------------------------------------
-			*/
-			wp_enqueue_style( 'jexcel-v4', self::url( 'vendor/jexcel/jexcel.css' ), [], '4.11.1' );
-			wp_enqueue_script( 'jexcel-v4', self::url( 'vendor/jexcel/jexcel.js' ), [ 'jexcel-suites-v4' ], '4.11.1', true );
-			wp_enqueue_style( 'jexcel-suites-v4', self::url( 'vendor/jexcel/jsuites.css' ), [], '5.0.14' );
-			wp_enqueue_script( 'jexcel-suites-v4', self::url( 'vendor/jexcel/jsuites.js' ), [], '5.0.14', true );
-
-			/*
-			|--------------------------------------------------------------------------
-			| Toastr
-			|
-			| @license  MIT
-			| @link     https://github.com/CodeSeven/toastr
-			|--------------------------------------------------------------------------
-			*/
-			wp_enqueue_script( 'toastr', self::url( 'vendor/toastr/toastr.min.js' ), [], '2.1.4', false ); // ToDo deprecated - will be removed soon (replaced with notyf)
-
-			/*
-			|--------------------------------------------------------------------------
-			| notyf
-			|
-			| @license  MIT
-			| @link     https://github.com/caroso1222/notyf
-			|--------------------------------------------------------------------------
-			*/
-			wp_enqueue_script( 'notyf', self::url( 'vendor/notyf/notyf.min.js' ), [], '3.10.0', false );
-
-			/*
-			|--------------------------------------------------------------------------
-			| Tippy.js
-			| * (c) atomiks
-			| * MIT
-			|--------------------------------------------------------------------------
-			*/
-			wp_enqueue_script( 'tippy', self::url( 'vendor/tippy/tippy-bundle.umd.min.js' ), [ 'popperjs' ], '6.2.3', true );
-			wp_enqueue_style( 'tippy-light-border', self::url( 'vendor/tippy/light-border.css' ), [], '6.1.1' );
-
-			/*
-			|--------------------------------------------------------------------------
-			| Popper.js (UMD)
-			| * (c) Federico Zivolo
-			| * MIT
-			|--------------------------------------------------------------------------
-			*/
-			wp_enqueue_script( 'popperjs', self::url( 'vendor/popperjs/popper.min.js' ), [], '2.2.3', true );
-
-			/*
-			|--------------------------------------------------------------------------
-			| Main admin JS
-			|--------------------------------------------------------------------------
-			*/
-			wp_enqueue_script( 'sl_admin', self::url( 'admin/js/sl-admin.min.js' ), [ 'jquery', 'underscore', 'jquery-ui-sortable' ], self::VERSION, true );
-
-			wp_localize_script(
-				'sl_admin',
-				'anwp',
-				[
-					'rest_root'   => esc_url_raw( rest_url() ),
-					'rest_nonce'  => wp_create_nonce( 'wp_rest' ),
-					'admin_url'   => admin_url(),
-					'spinner_url' => admin_url( '/images/spinner.gif' ),
-				]
-			);
-
-			wp_localize_script( 'sl_admin', 'sl_admin_l10n', $this->data->get_l10n_admin() );
-
-			/*
-			|--------------------------------------------------------------------------
-			| Load Apps
-			|--------------------------------------------------------------------------
-			*/
-			$this->app_scripts_loader( $current_screen->id );
-		}
-
-		// Load Google Maps only for Venue page
-		if ( 'sl_venue' === $current_screen->id ) {
-
-			if ( Sports_Leagues_Options::get_value( 'google_maps_api' ) ) {
-				$google_maps_api_key = '?key=' . Sports_Leagues_Options::get_value( 'google_maps_api' );
-
-				wp_enqueue_script( 'google-maps-api-3', '//maps.googleapis.com/maps/api/js' . $google_maps_api_key . '&libraries=places', [], 3, false );
-			}
-		}
-
-		if ( 'edit-sl_game' === $current_screen->id ) {
-			wp_enqueue_script( 'jquery-ui-datepicker' );
-		}
-	}
-
-	public function app_scripts_loader( $current_screen_id ) {
-
-		wp_register_script( 'vuejs-sl-3', self::url( 'vendor/vuejs/vue.runtime.global.prod.min.js' ), [], '3.3.4', false );
-
-		$loader_data     = [];
-		$page_prefix     = sanitize_title( _x( 'Sports Leagues', 'admin menu title', 'sports-leagues' ) );
-		$settings_prefix = sanitize_title( _x( 'Sports Settings', 'admin menu title', 'sports-leagues' ) );
-
-		if ( in_array( $current_screen_id, [ 'sports-settings_page_sl-player-stats', $settings_prefix . '_page_sl-player-stats' ], true ) ) {
-			/*
-			|--------------------------------------------------------------------------
-			| Player Stats
-			|--------------------------------------------------------------------------
-			*/
-			$loader_data['src']  = self::url( 'admin/js/app/player-stats.min.js' );
-			$loader_data['deps'] = [ 'vuejs-sl-3' ];
-
-		} elseif ( in_array( $current_screen_id, [ 'sports-settings_page_sl-configurator', $settings_prefix . '_page_sl-configurator' ], true ) ) {
-			/*
-			|--------------------------------------------------------------------------
-			| Configurator
-			|--------------------------------------------------------------------------
-			*/
-			$loader_data['src']  = self::url( 'admin/js/app/configurator.min.js' );
-			$loader_data['deps'] = [ 'vuejs-sl-3' ];
-
-		} elseif ( 'sl_game' === $current_screen_id ) {
-			/*
-			|--------------------------------------------------------------------------
-			| Game Edit
-			|--------------------------------------------------------------------------
-			*/
-			$loader_data['src']  = self::url( 'admin/js/app/game.min.js' );
-			$loader_data['deps'] = [ 'vuejs-sl-3', 'sl_admin', 'jexcel-v4' ];
-
-		} elseif ( 'sl_team' === $current_screen_id ) {
-			/*
-			|--------------------------------------------------------------------------
-			| Team Edit
-			|--------------------------------------------------------------------------
-			*/
-			$loader_data['src'] = self::url( 'admin/js/app/roster.min.js' );
-		} elseif ( 'sl_standing_page_sl-standing-settings' === $current_screen_id ) {
-			/*
-			|--------------------------------------------------------------------------
-			| Standing Settings
-			|--------------------------------------------------------------------------
-			*/
-			$loader_data['src'] = self::url( 'admin/js/app/standing-settings.min.js' );
-		} elseif ( 'sl_tournament' === $current_screen_id ) {
-			/*
-			|--------------------------------------------------------------------------
-			| Game Edit
-			|--------------------------------------------------------------------------
-			*/
-			$loader_data['src'] = self::url( 'admin/js/app/tournament.min.js' );
-		} elseif ( 'sl_standing' === $current_screen_id ) {
-			/*
-			|--------------------------------------------------------------------------
-			| Standing
-			|--------------------------------------------------------------------------
-			*/
-			if ( 'yes' !== get_post_meta( get_the_ID(), '_sl_fixed', true ) ) {
-				$loader_data['src'] = self::url( 'admin/js/app/standing-setup.min.js' );
-			} else {
-				$loader_data['src']  = self::url( 'admin/js/app/standing.min.js' );
-				$loader_data['deps'] = [ 'vuejs-sl-3', 'sl_admin', 'wp-color-picker' ];
-				wp_enqueue_style( 'wp-color-picker' );
-			}
-		}
-
-		/**
-		 * Modify App loader scripts and data
-		 *
-		 * @since 0.11.1
-		 *
-		 * @param array $loader_data
-		 * @param string $current_screen_id
-		 */
-		$loader_data = apply_filters( 'sports-leagues/admin/app_js_loader', $loader_data, $current_screen_id );
-
-		/*
-		|--------------------------------------------------------------------------
-		| Try to load script
-		|--------------------------------------------------------------------------
-		*/
-		if ( is_array( $loader_data ) && ! empty( $loader_data['src'] ) ) {
-			$script_data = wp_parse_args(
-				$loader_data,
-				[
-					'src'       => '',
-					'deps'      => [ 'vuejs-sl-3', 'sl_admin' ],
-					'in_footer' => true,
-				]
-			);
-
-			wp_enqueue_script( 'sl-admin-vue', $script_data['src'], $script_data['deps'], self::VERSION, $script_data['in_footer'] );
-		}
-
-		/*
-		|--------------------------------------------------------------------------
-		| Admin App
-		|--------------------------------------------------------------------------
-		*/
-		$admin_app_pages = [
-			$page_prefix . '_page_sl-import-tool',
-			'sports-leagues_page_sl-import-tool',
-			$page_prefix . '_page_sl-toolbox',
-			'sports-leagues_page_sl-toolbox',
-			'toplevel_page_sports-leagues',
-			'sports-settings_page_sports_leagues_event',
-			$settings_prefix . '_page_sports_leagues_event',
-		];
-
-		if ( in_array( $current_screen_id, $admin_app_pages, true ) ) {
-			wp_enqueue_script( 'sl-admin-core-app', self::url( 'admin/js/admin-core.min.js' ), [], self::VERSION, true );
-		}
-	}
-
-	/**
 	 * Register widgets.
 	 *
 	 * @since 0.1.0
@@ -1831,6 +1274,7 @@ final class Sports_Leagues {
 			case 'url':
 			case 'venue':
 			case 'blocks':
+			case 'assets':
 				return $this->$field;
 			default:
 				throw new Exception( 'Invalid ' . __CLASS__ . ' property: ' . $field );
@@ -2000,79 +1444,6 @@ final class Sports_Leagues {
 	}
 
 	/**
-	 * Load selector modal
-	 *
-	 * @return string
-	 * @since 0.9.0
-	 */
-	public function include_selector_modaal() {
-		ob_start();
-		?>
-		<div id="anwp-sl-selector-modaal">
-			<div class="anwp-sl-shortcode-modal__header">
-				<h3 style="margin: 0">AnWP Selector: <span id="anwp-sl-selector-modaal__header-context"></span></h3>
-			</div>
-			<div class="anwp-sl-shortcode-modal__content" id="anwp-sl-selector-modaal__search-bar">
-				<div class="anwp-sl-selector-modaal__bar-group d-none anwp-sl-selector-modaal__bar-group--player anwp-sl-selector-modaal__bar-group--team anwp-sl-selector-modaal__bar-group--tournament anwp-mr-2 anwp-mt-2">
-					<label for="anwp-sl-selector-modaal__search"><?php echo esc_html__( 'start typing name or title ...', 'sports-leagues' ); ?></label>
-					<input name="s" type="text" id="anwp-sl-selector-modaal__search" value="" class="sl-shortcode-attr code">
-				</div>
-				<div class="anwp-sl-selector-modaal__bar-group d-none anwp-sl-selector-modaal__bar-group--player anwp-mr-2 anwp-mt-2">
-					<label for="anwp-sl-selector-modaal__search-team"><?php echo esc_html__( 'Team', 'sports-leagues' ); ?></label>
-					<select name="teams" id="anwp-sl-selector-modaal__search-team" class="anwp-selector-select2">
-						<option value="">- select -</option>
-					</select>
-				</div>
-				<div class="anwp-sl-selector-modaal__bar-group d-none anwp-sl-selector-modaal__bar-group--player anwp-sl-selector-modaal__bar-group--team anwp-mr-2 anwp-mt-2">
-					<label for="anwp-sl-selector-modaal__search-country"><?php echo esc_html__( 'Country/Nationality', 'sports-leagues' ); ?></label>
-					<select name="countries" id="anwp-sl-selector-modaal__search-country" class="anwp-selector-select2">
-						<option value="">- select -</option>
-					</select>
-				</div>
-				<div class="anwp-sl-selector-modaal__bar-group d-none anwp-sl-selector-modaal__bar-group--game anwp-mr-2 anwp-mt-2">
-					<label for="anwp-sl-selector-modaal__search-team-a"><?php echo esc_html__( 'Team A', 'sports-leagues' ); ?></label>
-					<select name="teams" id="anwp-sl-selector-modaal__team-a" class="anwp-selector-select2">
-						<option value="">- select -</option>
-					</select>
-				</div>
-				<div class="anwp-sl-selector-modaal__bar-group d-none anwp-sl-selector-modaal__bar-group--game anwp-mr-2 anwp-mt-2">
-					<label for="anwp-sl-selector-modaal__search-team-b"><?php echo esc_html__( 'Team B', 'sports-leagues' ); ?></label>
-					<select name="teams" id="anwp-sl-selector-modaal__search-team-b" class="anwp-selector-select2">
-						<option value="">- select -</option>
-					</select>
-				</div>
-				<div class="anwp-sl-selector-modaal__bar-group d-none anwp-sl-selector-modaal__bar-group--game anwp-sl-selector-modaal__bar-group--tournament anwp-mr-2 anwp-mt-2">
-					<label for="anwp-sl-selector-modaal__search-season"><?php echo esc_html__( 'Season', 'sports-leagues' ); ?></label>
-					<select name="seasons" id="anwp-sl-selector-modaal__search-season" class="anwp-selector-select2">
-						<option value="">- select -</option>
-					</select>
-				</div>
-				<div class="anwp-sl-selector-modaal__bar-group d-none anwp-sl-selector-modaal__bar-group--tournament anwp-mr-2 anwp-mt-2">
-					<label for="anwp-sl-selector-modaal__search-league"><?php echo esc_html__( 'League', 'sports-leagues' ); ?></label>
-					<select name="leagues" id="anwp-sl-selector-modaal__search-league" class="anwp-selector-select2">
-						<option value="">- select -</option>
-					</select>
-				</div>
-			</div>
-			<div class="anwp-sl-shortcode-modal__footer">
-				<h4 style="margin: 0"><?php echo esc_html__( 'Selected Values', 'sports-leagues' ); ?>:
-					<span class="spinner" id="anwp-sl-selector-modaal__initial-spinner" style="float: none; margin-top: 0;"></span>
-				</h4>
-				<div id="anwp-sl-selector-modaal__selected"></div>
-				<div id="anwp-sl-selector-modaal__selected-none">- <?php echo esc_html__( 'none', 'sports-leagues' ); ?> -</div>
-			</div>
-			<div class="anwp-sl-shortcode-modal__content" id="anwp-sl-selector-modaal__content"></div>
-			<span class="spinner" id="anwp-sl-selector-modaal__search-spinner"></span>
-			<div class="anwp-sl-shortcode-modal__footer" id="anwp-sl-selector-modaal__footer">
-				<button id="anwp-sl-selector-modaal__cancel" class="button"><?php echo esc_html__( 'Cancel', 'sports-leagues' ); ?></button>
-				<button id="anwp-sl-selector-modaal__insert" class="button button-primary"><?php echo esc_html__( 'Insert', 'sports-leagues' ); ?></button>
-			</div>
-		</div>
-		<?php
-		return ob_get_clean();
-	}
-
-	/**
 	 * Get active season.
 	 *
 	 * @param int    $instance_id
@@ -2119,6 +1490,19 @@ final class Sports_Leagues {
 	 * @since 0.12.4
 	 */
 	public function add_modal_wrappers() {
+		if ( in_array( Sports_Leagues_Options::get_value( 'preferred_video_player' ), [ 'youtube', 'mixed' ], true ) ) {
+			?>
+			<div id="anwp-sl-v-modal" class="anwp-sl-v-modal" aria-hidden="true">
+				<div class="anwp-sl-v-modal__overlay" tabindex="-1" data-micromodal-close>
+					<div class="anwp-sl-v-modal__container" role="dialog" aria-modal="true">
+						<button class="anwp-sl-v-modal__close" aria-label="Close modal" type="button" data-micromodal-close></button>
+						<div id="anwp-sl-v-spinner"></div>
+						<figure id="anwp-sl-v-modal__container"></figure>
+					</div>
+				</div>
+			</div>
+			<?php
+		}
 		?>
 		<div id="anwp-sl-modal--stat-players" class="anwp-sl-modal" aria-hidden="true">
 			<div class="anwp-sl-modal__overlay" tabindex="-1" data-micromodal-close>
@@ -2137,10 +1521,16 @@ final class Sports_Leagues {
 				</div>
 			</div>
 		</div>
+		<div id="anwp-sl-modal-full" class="anwp-sl-modal" aria-hidden="true">
+			<div class="anwp-sl-modal__container anwp-sl-modal__container--full anwp-b-wrap anwp-overflow-y-auto" role="dialog" aria-modal="true">
+				<button tabindex="-1" class="anwp-sl-modal__close" aria-label="Close modal" type="button" data-micromodal-close></button>
+				<div id="anwp-sl-modal-full__container" class="anwp-sl-modal-full__container"></div>
+			</div>
+		</div>
 		<?php
 	}
 
-	public static function is_editing_block_on_backend() {
+	public static function is_editing_block_on_backend(): bool {
 		return defined( 'REST_REQUEST' ) && true === REST_REQUEST && 'edit' === filter_input( INPUT_GET, 'context', FILTER_SANITIZE_SPECIAL_CHARS );
 	}
 
@@ -2172,6 +1562,4 @@ final class Sports_Leagues {
 			<?php
 		}
 	}
-
-
 }

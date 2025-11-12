@@ -815,7 +815,7 @@ class Sports_Leagues_Options {
 				[
 					'numberposts' => - 1,
 					'post_type'   => 'sl_game',
-					'post_status' => 'publish',
+					'post_status' => [ 'publish', 'sl-hidden' ],
 					'fields'      => 'ids',
 				]
 			);

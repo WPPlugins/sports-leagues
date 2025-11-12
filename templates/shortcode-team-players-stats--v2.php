@@ -60,6 +60,10 @@ foreach ( $player_stats_grouped as $group ) {
 }
 
 $stats_class = 'yes' === Sports_Leagues_Customizer::get_value( 'general', 'stats_text_monospace' ) ? ' anwp-text-monospace ' : 'anwp-text-sm';
+
+wp_enqueue_style( 'anwp-data-tables' );
+wp_enqueue_script( 'anwp-data-tables' );
+wp_enqueue_script( 'sl-data-tables' );
 ?>
 <div class="anwp-b-wrap team-players-stats team-players-stats--v2">
 

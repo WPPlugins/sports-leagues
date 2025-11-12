@@ -404,7 +404,7 @@ class Sports_Leagues_Standing {
 				'numberposts' => - 1,
 				'fields'      => 'ids',
 				'post_type'   => 'sl_tournament',
-				'post_status' => [ 'publish' ],
+				'post_status' => [ 'publish', 'sl-hidden' ],
 				'tax_query'   => [
 					[
 						'taxonomy' => 'sl_season',
@@ -420,7 +420,7 @@ class Sports_Leagues_Standing {
 				'numberposts'     => - 1,
 				'fields'          => 'ids',
 				'post_type'       => 'sl_tournament',
-				'post_status'     => [ 'publish' ],
+				'post_status'     => [ 'publish', 'sl-hidden' ],
 				'post_parent__in' => $season_tournament_ids,
 			];
 
@@ -448,7 +448,7 @@ class Sports_Leagues_Standing {
 				'numberposts' => - 1,
 				'fields'      => 'ids',
 				'post_type'   => 'sl_tournament',
-				'post_status' => [ 'publish' ],
+				'post_status' => [ 'publish', 'sl-hidden' ],
 				'tax_query'   => [
 					[
 						'taxonomy' => 'sl_league',
@@ -464,7 +464,7 @@ class Sports_Leagues_Standing {
 				'numberposts'     => - 1,
 				'fields'          => 'ids',
 				'post_type'       => 'sl_tournament',
-				'post_status'     => [ 'publish' ],
+				'post_status'     => [ 'publish', 'sl-hidden' ],
 				'post_parent__in' => $league_tournament_ids,
 			];
 
@@ -703,6 +703,7 @@ class Sports_Leagues_Standing {
 				[
 					'numberposts' => - 1,
 					'post_type'   => 'sl_standing',
+					'post_status' => [ 'publish', 'sl-hidden' ],
 				]
 			);
 
@@ -735,6 +736,7 @@ class Sports_Leagues_Standing {
 				[
 					'numberposts' => - 1,
 					'post_type'   => 'sl_standing',
+					'post_status' => [ 'publish', 'sl-hidden' ],
 				]
 			);
 
@@ -1315,6 +1317,7 @@ class Sports_Leagues_Standing {
 			[
 				'post_type'      => 'sl_standing',
 				'posts_per_page' => 1,
+				'post_status'    => [ 'publish', 'sl-hidden' ],
 				'meta_query'     => [
 					'relation' => 'AND',
 					[

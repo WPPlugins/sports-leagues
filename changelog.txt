@@ -1,5 +1,14 @@
 == Changelog ==
 
+= 0.14.0 - 2025-11-12 =
+* Added: Roster shortcode
+* Improved: SL Selector
+* Improved: Game Edit - custom numbers are automatically filled on adding a player to the lineups (if squad number is set)
+* Improved: Game Edit - player statistics interface and usability
+* Improved: Accessibility throughout the plugin
+* Improved: Data Import Tool functionality and reliability
+* Improved: Minor improvements in styles and scripts
+
 = 0.13.8 - 2025-04-25 =
 * added: option to enable post type archives (Sports Settings > Display)
 * fixed: error on non-numeric value in Game Player stats

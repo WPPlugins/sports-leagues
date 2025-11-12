@@ -115,5 +115,37 @@ $venue = intval( $data->venue_id ) ? sports_leagues()->venue->get_venue_title_by
 		</div>
 	<?php endif; ?>
 
-	<a class="stretched-link anwp-link-without-effects" href="<?php echo esc_url( $data->permalink ); ?>"></a>
+	<?php
+	// Build descriptive aria-label for better screen reader accessibility.
+	if ( 'PST' === $data->special_status && ! Sports_Leagues::string_to_bool( $data->finished ) ) {
+		$game_aria_label = sprintf(
+			/* translators: 1: Home team, 2: Away team */
+			__( 'View game: %1$s vs %2$s - Postponed', 'sports-leagues' ),
+			$data->home_title,
+			$data->away_title
+		);
+	} elseif ( Sports_Leagues::string_to_bool( $data->finished ) ) {
+		$game_aria_label = sprintf(
+			/* translators: 1: Home team, 2: Away team, 3: Home score, 4: Away score */
+			__( 'View game: %1$s vs %2$s - %3$s-%4$s', 'sports-leagues' ),
+			$data->home_title,
+			$data->away_title,
+			$data->home_scores,
+			$data->away_scores
+		);
+	} else {
+		$game_status_text = $data->game_date;
+		if ( 'TBD' !== $data->special_status && $data->game_time ) {
+			$game_status_text .= ' ' . $data->game_time;
+		}
+		$game_aria_label = sprintf(
+			/* translators: 1: Home team, 2: Away team, 3: Game date and time */
+			__( 'View game: %1$s vs %2$s - %3$s', 'sports-leagues' ),
+			$data->home_title,
+			$data->away_title,
+			$game_status_text
+		);
+	}
+	?>
+	<a class="anwp-link-cover anwp-link-without-effects" href="<?php echo esc_url( $data->permalink ); ?>" aria-label="<?php echo esc_attr( $game_aria_label ); ?>"></a>
 </div>

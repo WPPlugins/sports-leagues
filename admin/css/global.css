@@ -1,6 +1,228 @@
+/* AlpineJS support */
+[sl-x-cloak] { display: none !important; }
+
+/* SL - X New Modal */
+.sl-x-modal {
+	position: fixed;
+	inset: 0;
+	z-index: 100910;
+	align-items: start;
+	justify-content: center;
+	background: rgba(0,0,0,0.5);
+	backdrop-filter: blur(1px);
+	padding-top: 50px;
+}
+
+.sl-x-modal__wrapper {
+	max-width: 800px;
+	width: 100%;
+	flex-direction: column;
+	background-color: #fff;
+	position: relative;
+}
+
+.sl-x-modal__close-button {
+	position: absolute;
+	right: -15px;
+	top: -15px;
+	border: 1px solid rgba(0, 0, 0, 0.25);
+	background-color: #fff;
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+}
+
+.sl-x-modal__close-button span {
+	font-size: 14px;
+	line-height: 14px;
+}
+
+.sl-x-modal__header {
+	padding: 15px 20px;
+	border-bottom: 1px solid #ddd;
+	background-color: #f5f5f5;
+}
+
+.sl-x-modal__header > h3 > span {
+	text-transform: capitalize;
+}
+
+.sl-x-modal__section {
+	padding: 15px 20px;
+	background-color: #fff;
+	border-top: 1px solid #ddd;
+}
+
+.sl-x-modal__section--secondary {
+	background-color: #f5f5f5;
+}
+
+.sl-x-modal__footer {
+	display: flex;
+	justify-content: flex-end;
+	background-color: #f5f5f5;
+	padding: 15px 20px;
+	border-top: 1px solid #ddd;
+}
+
+.sl-x-modal__spinner {
+	float: none !important;
+	margin: 30px auto;
+	position: relative;
+	top: -15px;
+}
+
+.sl-x-modal__selected-wrapper {
+	padding: 0;
+	max-height: 150px;
+	overflow: auto;
+	display: flex;
+	flex-wrap: wrap;
+	margin-left: -3px;
+	margin-right: -3px;
+}
+
+.sl-x-modal__selected-item {
+	padding: 2px 5px 2px 10px;
+	border: 1px solid #d4d4d4;
+	margin: 3px;
+	background-color: #fff;
+	border-radius: 10px;
+	display: flex;
+	align-items: center;
+	min-height: 30px;
+	height: 30px;
+}
+
+.sl-x-modal__selected-item button {
+	margin-left: 10px !important;
+	display: flex !important;
+	align-items: center;
+	border-radius: 6px !important;
+
+	color: #890000 !important;
+	font-size: 12px !important;
+	line-height: 12px !important;
+}
+
+.sl-x-selector {
+	display: flex;
+}
+
+.sl-x-selector button {
+	display: flex !important;
+	align-items: center;
+	justify-content: center;
+}
+
+.sl-x-modal__search-bar {
+	display: flex;
+	flex-wrap: wrap;
+	padding: 5px 10px 10px;
+}
+
+.sl-x-modal__bar-group {
+	display: flex;
+	flex-direction: column;
+	margin: 10px;
+}
+
+.sl-x-modal__bar-group label {
+	margin-bottom: 2px;
+	color: #111;
+}
+
+.sl-x-modal__bar-group .ts-wrapper {
+	min-height: 30px;
+	min-width: 100px;
+}
+
+.sl-x-modal__bar-group .ts-control > input {
+	min-width: unset;
+}
+
+.sl-x-modal__bar-group .ts-wrapper.single .ts-control {
+	background-image: none;
+}
+
+.sl-x-modal__bar-group  .ts-control {
+	padding-top: 5px;
+	padding-bottom: 5px;
+}
+
+.sl-x-modal__bar-group .plugin-dropdown_input .dropdown-input {
+	padding: 2px 8px;
+}
+
+#sl-x-modal__field__season + .ts-wrapper {
+	width: 100px;
+}
+
+#sl-x-modal__field__league + .ts-wrapper {
+	width: 220px;
+}
+
+#sl-x-modal__field__country + .ts-wrapper {
+	width: 180px;
+}
+
+#sl-x-modal__field__club + .ts-wrapper, #sl-x-modal__field__club-home + .ts-wrapper, #sl-x-modal__field__club-away + .ts-wrapper {
+	width: 180px;
+}
+
+.sl-x-modal__bar-group .ts-wrapper.single .ts-control:not(.rtl)::after {
+	right: 8px;
+}
+
+.sl-x-modal__section-main {
+	max-height: 300px;
+	overflow-y: auto;
+}
+
+.sl-x-modal__section-main table thead td,
+.sl-x-modal__section-main table tfoot td {
+	white-space: nowrap;
+}
+
+.sl-x-modal__section-main {
+	border-top: 1px solid #ddd;
+}
+
+.sl-x-modal__clear-filter {
+	margin-left: auto;
+	font-size: 14px;
+	color: #85181d;
+	cursor: pointer;
+}
+
+.sl-x-modal__section-action {
+	padding: 0 !important;
+	width: 30px;
+	height: 30px;
+	border-radius: 8px !important;
+
+	display: flex !important;
+	justify-content: center;
+
+	font-size: 24px !important;
+	line-height: 24px !important;
+}
+
+.ts-control .anwp-d-flex {
+	display: flex !important;
+}
+
 /*--------------------------------------------------------------
 >>> Some Global Styles for Sports Leagues Admin part:
 ----------------------------------------------------------------*/
+
+.anwp-align-items-center {
+	align-items: center;
+}
 
 .anwp-sl-help-header-link {
 	border-radius: 50%;
@@ -52,10 +274,6 @@
 	line-height: 1;
 }
 
-#anwp-sl-selector-modaal__search-bar .anwp-sl-selector-modaal__bar-group.d-none {
-	display: none !important;
-}
-
 .anwp-d-flex {
 	display: -ms-flexbox!important;
 	display: flex;
@@ -64,61 +282,6 @@
 .anwp-flex-grow-1 {
 	-ms-flex-positive: 1!important;
 	flex-grow: 1!important;
-}
-
-/* Update - 2020-10-24 ///////////////////////////////////////////////////////////////// */
-.anwp-sl-selector .dashicons, .anwp-sl-selector-action .dashicons {
-	line-height: 1.4;
-}
-
-.anwp-sl-selector--visible {
-	display: inline-block !important;
-}
-
-.wp-customizer .anwp-sl-selector--visible {
-	margin-top: 3px;
-}
-
-.anwp-sl-selector-action-no .dashicons {
-	line-height: 1.2;
-}
-
-#anwp-sl-selector-modaal {
-	display: none;
-}
-
-.anwp-sl-selector-modal.modaal-wrapper {
-	z-index: 10000060 !important;
-}
-
-.anwp-sl-selector-modal + .modaal-overlay {
-	z-index: 10000050 !important;
-}
-
-.anwp-sl-selector-modal .modaal-inner-wrapper {
-	vertical-align: top;
-}
-
-.anwp-sl-selector-modal .modaal-inner-wrapper .select2-selection__clear {
-	font-size: 20px;
-	color: #820f0f;
-	line-height: 1.2;
-	padding: 0 2px;
-}
-
-#anwp-sl-selector-modaal__search-spinner {
-	float: none !important;
-	margin: 0 auto;
-}
-
-.anwp-sl-shortcode-modal__content + #anwp-sl-selector-modaal__search-spinner {
-	display: none !important;
-}
-
-.anwp-search-is-active.anwp-sl-shortcode-modal__content + #anwp-sl-selector-modaal__search-spinner {
-	position: relative;
-	display: block !important;
-	top: -40px;
 }
 
 .anwp-search-is-active.anwp-sl-shortcode-modal__content {
@@ -130,99 +293,6 @@
 	background-color: #fff3cd;
 	padding: 5px 10px;
 	border: 1px solid #fdcc38 !important;
-}
-
-#anwp-sl-selector-modaal__content {
-	max-height: 300px;
-	overflow-y: auto;
-}
-
-#anwp-sl-selector-modaal__content table thead td,
-#anwp-sl-selector-modaal__content table tfoot td {
-	white-space: nowrap;
-}
-
-#anwp-sl-selector-modaal__search-bar {
-	display: -webkit-box !important;
-	display: -ms-flexbox !important;
-	display: flex !important;
-
-	-ms-flex-align: end!important;
-	align-items: flex-end!important;
-
-	-ms-flex-wrap: wrap!important;
-	flex-wrap: wrap!important;
-
-	padding-top: 0;
-}
-
-#anwp-sl-selector-modaal__search-bar .anwp-sl-selector-modaal__bar-group {
-	display: -webkit-box !important;
-	display: -ms-flexbox !important;
-	display: flex !important;
-
-	-webkit-box-orient: vertical !important;
-	-webkit-box-direction: normal !important;
-	-ms-flex-direction: column !important;
-	flex-direction: column !important;
-}
-
-#anwp-sl-selector-modaal__footer {
-	display: -webkit-box !important;
-	display: -ms-flexbox !important;
-	display: flex !important;
-
-	-ms-flex-pack: end!important;
-	justify-content: flex-end!important;
-}
-
-#anwp-sl-selector-modaal__footer button:first-of-type {
-	margin: 0 10px;
-}
-
-#anwp-sl-selector-modaal__search-bar .anwp-sl-selector-modaal__bar-group label {
-	margin-bottom: 3px;
-}
-
-#anwp-sl-selector-modaal__header-context {
-	text-transform: capitalize;
-}
-
-#anwp-sl-selector-modaal__content {
-	border-top: 1px solid #ddd;
-}
-
-#anwp-sl-selector-modaal__selected-none {
-	display: none;
-}
-
-#anwp-sl-selector-modaal__selected:empty + #anwp-sl-selector-modaal__selected-none {
-	display: block;
-}
-
-#anwp-sl-selector-modaal__selected {
-	padding: 10px 0;
-}
-
-#anwp-sl-selector-modaal__selected:empty {
-	padding: 0 !important;
-}
-
-.anwp-sl-selector-modaal__selected-item {
-	padding: 5px 0;
-	border-bottom: 1px solid #ddd;
-}
-
-.anwp-sl-selector-modaal__selected-item button {
-	margin-right: 10px !important;
-}
-.anwp-sl-selector-modaal__selected-item > span {
-	padding: 2px 0 0;
-	display: inline-block;
-}
-
-.anwp-sl-selector-modaal__selected-item:first-of-type {
-	border-top: 1px solid #ddd;
 }
 
 /* Update - 2020-06-16 ///////////////////////////////////////////////////////////////// */

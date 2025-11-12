@@ -122,6 +122,7 @@ class Sports_Leagues_Shortcode {
 				<option value="games"><?php echo esc_html__( 'Games', 'sports-leagues' ); ?></option>
 				<option value="players-stats"><?php echo esc_html__( 'Players Stats', 'sports-leagues' ); ?></option>
 				<option value="standing"><?php echo esc_html__( 'Standing Table', 'sports-leagues' ); ?></option>
+				<option value="roster"><?php echo esc_html__( 'Roster', 'sports-leagues' ); ?></option>
 				<option value="teams"><?php echo esc_html__( 'Teams', 'sports-leagues' ); ?></option>
 				<option value="tournament-header"><?php echo esc_html__( 'Tournament Header', 'sports-leagues' ); ?></option>
 				<option value="tournament-list"><?php echo esc_html__( 'Tournament List', 'sports-leagues' ); ?></option>
@@ -560,10 +561,12 @@ class Sports_Leagues_Shortcode {
 					<tr>
 						<th scope="row"><label for="sl-form-shortcode-game-id"><?php echo esc_html__( 'Game ID', 'sports-leagues' ); ?></label></th>
 						<td>
-							<input name="game_id" data-sl-type="text" type="text" id="sl-form-shortcode-game-id" value="" class="sl-shortcode-attr code">
-							<button type="button" class="button anwp-sl-selector" data-context="game" data-single="yes">
-								<span class="dashicons dashicons-search"></span>
-							</button>
+							<div class="sl-x-selector" sl-x-data="selectorItem('game',true)">
+								<input name="game_id" id="sl-form-shortcode-game-id" data-sl-type="text" sl-x-model="selected" type="text" class="sl-shortcode-attr code" value="" />
+								<button sl-x-on:click="openModal()" type="button" class="button anwp-ml-2 postform">
+									<span class="dashicons dashicons-search"></span>
+								</button>
+							</div>
 						</td>
 					</tr>
 					<tr>
@@ -873,30 +876,39 @@ class Sports_Leagues_Shortcode {
 							<label for="sl-form-shortcode-outcome_id"><?php echo esc_html__( 'Show Outcome for team ID', 'sports-leagues' ); ?></label>
 						</th>
 						<td>
-							<input name="outcome_id" data-sl-type="text" type="text" id="sl-form-shortcode-outcome_id" value="" class="sl-shortcode-attr code">
-							<button type="button" class="button anwp-sl-selector" data-context="team" data-single="yes">
-								<span class="dashicons dashicons-search"></span>
-							</button>
+							<div class="sl-x-selector" sl-x-data="selectorItem('team',true)">
+								<input name="outcome_id" id="sl-form-shortcode-outcome_id" data-sl-type="text" sl-x-model="selected" type="text" class="sl-shortcode-attr code" value="" />
+								<button sl-x-on:click="openModal()" type="button" class="button anwp-ml-2 postform">
+									<span class="dashicons dashicons-search"></span>
+								</button>
+							</div>
+
 							<span class="anwp-option-desc"><?php echo esc_html__( 'works only in "slim" layout', 'sports-leagues' ); ?></span>
 						</td>
 					</tr>
 					<tr>
 						<th scope="row"><label for="sl-form-shortcode-include_ids"><?php echo esc_html__( 'Include IDs', 'sports-leagues' ); ?></label></th>
 						<td>
-							<input name="include_ids" data-sl-type="text" type="text" id="sl-form-shortcode-include_ids" value="" class="sl-shortcode-attr code">
-							<button type="button" class="button anwp-sl-selector" data-context="game" data-single="no">
-								<span class="dashicons dashicons-search"></span>
-							</button>
+							<div class="sl-x-selector" sl-x-data="selectorItem('game',false)">
+								<input name="include_ids" id="sl-form-shortcode-include_ids" data-sl-type="text" sl-x-model="selected" type="text" class="sl-shortcode-attr code" value="" />
+								<button sl-x-on:click="openModal()" type="button" class="button anwp-ml-2 postform">
+									<span class="dashicons dashicons-search"></span>
+								</button>
+							</div>
+
 							<span class="anwp-option-desc"><?php echo esc_html__( 'comma-separated list of IDs', 'sports-leagues' ); ?></span>
 						</td>
 					</tr>
 					<tr>
 						<th scope="row"><label for="sl-form-shortcode-exclude_ids"><?php echo esc_html__( 'Exclude IDs', 'sports-leagues' ); ?></label></th>
 						<td>
-							<input name="exclude_ids" data-sl-type="text" type="text" id="sl-form-shortcode-exclude_ids" value="" class="sl-shortcode-attr code">
-							<button type="button" class="button anwp-sl-selector" data-context="game" data-single="no">
-								<span class="dashicons dashicons-search"></span>
-							</button>
+							<div class="sl-x-selector" sl-x-data="selectorItem('game',false)">
+								<input name="exclude_ids" id="sl-form-shortcode-exclude_ids" data-sl-type="text" sl-x-model="selected" type="text" class="sl-shortcode-attr code" value="" />
+								<button sl-x-on:click="openModal()" type="button" class="button anwp-ml-2 postform">
+									<span class="dashicons dashicons-search"></span>
+								</button>
+							</div>
+
 							<span class="anwp-option-desc"><?php echo esc_html__( 'comma-separated list of IDs', 'sports-leagues' ); ?></span>
 						</td>
 					</tr>
@@ -912,6 +924,57 @@ class Sports_Leagues_Shortcode {
 					</tbody>
 				</table>
 				<input type="hidden" class="sl-shortcode-name" name="sl-slug" value="sl-games">
+				<?php
+				break;
+
+			case 'roster':
+				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo $this->render_docs_link( 'roster' );
+				?>
+				<table class="form-table">
+					<tbody>
+					<tr>
+						<th scope="row"><label for="sl-form-shortcode-season_id"><?php echo esc_html__( 'Season ID', 'sports-leagues' ); ?></label></th>
+						<td>
+							<div class="sl-x-selector" sl-x-data="selectorItem('season',true)">
+								<input name="season_id" id="sl-form-shortcode-season_id" data-sl-type="text" sl-x-model="selected" type="text" class="sl-shortcode-attr code" value="" />
+								<button sl-x-on:click="openModal()" type="button" class="button anwp-ml-2 postform">
+									<span class="dashicons dashicons-search"></span>
+								</button>
+							</div>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="sl-form-shortcode-filter-by-team"><?php echo esc_html__( 'Team ID', 'sports-leagues' ); ?></label></th>
+						<td>
+							<div class="sl-x-selector" sl-x-data="selectorItem('team',true)">
+								<input name="team_id" id="sl-form-shortcode-filter-by-team" data-sl-type="text" sl-x-model="selected" type="text" class="sl-shortcode-attr code" value="" />
+								<button sl-x-on:click="openModal()" type="button" class="button anwp-ml-2 postform">
+									<span class="dashicons dashicons-search"></span>
+								</button>
+							</div>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">
+							<label for="sl-form-shortcode-title"><?php echo esc_html__( 'Title', 'sports-leagues' ); ?></label>
+						</th>
+						<td>
+							<input name="title" data-sl-type="text" type="text" id="sl-form-shortcode-title" value="" class="sl-shortcode-attr regular-text">
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="sl-form-shortcode-standing-layout"><?php echo esc_html__( 'Layout', 'sports-leagues' ); ?></label></th>
+						<td>
+							<select name="layout" data-sl-type="select" id="sl-form-shortcode-standing-layout" class="postform sl-shortcode-attr">
+								<option value="" selected><?php echo esc_html__( 'default', 'sports-leagues' ); ?></option>
+								<option value="grid"><?php echo esc_html__( 'grid', 'sports-leagues' ); ?></option>
+							</select>
+						</td>
+					</tr>
+					</tbody>
+				</table>
+				<input type="hidden" class="sl-shortcode-name" name="sl-slug" value="sl-roster">
 				<?php
 				break;
 		}
@@ -945,6 +1008,10 @@ class Sports_Leagues_Shortcode {
 			case 'standing':
 				$shortcode_link  = 'https://anwppro.userecho.com/knowledge-bases/6/articles/149-standing-table-shortcode';
 				$shortcode_title = esc_html__( 'Shortcodes', 'sports-leagues' ) . ' :: ' . esc_html__( 'Standing Table', 'sports-leagues' );
+				break;
+			case 'roster':
+				$shortcode_link  = 'https://anwp.pro/docs/sports-leagues/6-shortcodes/core-version/roster/';
+				$shortcode_title = esc_html__( 'Shortcodes', 'sports-leagues' ) . ' :: ' . esc_html__( 'Roster', 'sports-leagues' );
 				break;
 
 			case 'teams':

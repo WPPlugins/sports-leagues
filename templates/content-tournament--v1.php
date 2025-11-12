@@ -41,6 +41,7 @@ if ( $stage_id ) {
 			'post_type'   => 'sl_tournament',
 			'fields'      => 'ids',
 			'orderby'     => 'menu_order',
+			'post_status' => [ 'publish', 'sl-hidden' ],
 			'order'       => 'ASC',
 		]
 	);

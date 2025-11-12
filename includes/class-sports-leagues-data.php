@@ -724,6 +724,7 @@ class Sports_Leagues_Data {
 						'numberposts' => - 1,
 						'post_type'   => 'sl_player',
 						'fields'      => 'ids',
+						'post_status' => [ 'publish', 'sl-hidden' ],
 					]
 				),
 				'gamesNumber'     => get_posts(
@@ -731,6 +732,7 @@ class Sports_Leagues_Data {
 						'numberposts' => - 1,
 						'post_type'   => 'sl_game',
 						'fields'      => 'ids',
+						'post_status' => [ 'publish', 'sl-hidden' ],
 					]
 				),
 				'standingsNumber' => get_posts(
@@ -738,6 +740,7 @@ class Sports_Leagues_Data {
 						'numberposts' => - 1,
 						'post_type'   => 'sl_standing',
 						'fields'      => 'ids',
+						'post_status' => [ 'publish', 'sl-hidden' ],
 					]
 				),
 				'officialsNumber' => get_posts(
@@ -745,6 +748,7 @@ class Sports_Leagues_Data {
 						'numberposts' => - 1,
 						'post_type'   => 'sl_official',
 						'fields'      => 'ids',
+						'post_status' => [ 'publish', 'sl-hidden' ],
 					]
 				),
 				'staffNumber'     => get_posts(
@@ -752,6 +756,7 @@ class Sports_Leagues_Data {
 						'numberposts' => - 1,
 						'post_type'   => 'sl_staff',
 						'fields'      => 'ids',
+						'post_status' => [ 'publish', 'sl-hidden' ],
 					]
 				),
 				'venuesNumber'    => get_posts(
@@ -759,6 +764,7 @@ class Sports_Leagues_Data {
 						'numberposts' => - 1,
 						'post_type'   => 'sl_venue',
 						'fields'      => 'ids',
+						'post_status' => [ 'publish', 'sl-hidden' ],
 					]
 				),
 			],

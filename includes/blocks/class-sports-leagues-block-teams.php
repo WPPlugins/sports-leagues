@@ -108,8 +108,14 @@ class Sports_Leagues_Block_Teams {
 
 		$attr['width']   = ! absint( $attr['width'] ) ? 50 : absint( $attr['width'] );
 		$style_font_size = absint( $attr['text_size'] ) ? ( 'font-size:' . absint( $attr['text_size'] ) . 'px' ) : '';
+
+		$wrapper_class = '';
+
+		if ( Sports_Leagues::is_editing_block_on_backend() ) {
+			$wrapper_class .= ' anwp-sl-disable-link ';
+		}
 		?>
-		<div class="anwp-b-wrap teams-gutenblock">
+		<div class="anwp-b-wrap teams-gutenblock <?php echo esc_attr( $wrapper_class ); ?>">
 			<?php
 			if ( 'list' === $attr['layout'] ) :
 				foreach ( $teams_array as $team_id ) :
@@ -133,7 +139,8 @@ class Sports_Leagues_Block_Teams {
 							</div>
 						<?php endif; ?>
 
-						<a class="anwp-link-without-effects anwp-link-cover" href="<?php echo esc_url( $team_obj->link ); ?>"></a>
+						<a class="anwp-link-without-effects anwp-link-cover" href="<?php echo esc_url( $team_obj->link ); ?>"
+							aria-label="<?php echo esc_attr( sprintf( /* translators: %s: Team name */ __( 'View %s team page', 'sports-leagues' ), $team_obj->title ) ); ?>"></a>
 					</div>
 				<?php endforeach; ?>
 			<?php else : ?>
@@ -161,7 +168,8 @@ class Sports_Leagues_Block_Teams {
 								</div>
 							<?php endif; ?>
 
-							<a class="anwp-link-without-effects anwp-link-cover" href="<?php echo esc_url( $team_obj->link ); ?>"></a>
+							<a class="anwp-link-without-effects anwp-link-cover" href="<?php echo esc_url( $team_obj->link ); ?>"
+							aria-label="<?php echo esc_attr( sprintf( /* translators: %s: Team name */ __( 'View %s team page', 'sports-leagues' ), $team_obj->title ) ); ?>"></a>
 						</div>
 					<?php endforeach; ?>
 				</div>

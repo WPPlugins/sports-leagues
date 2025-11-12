@@ -1078,6 +1078,7 @@ class Sports_Leagues_Team {
 					'post_type'   => 'sl_team',
 					'order'       => 'ASC',
 					'orderby'     => 'title',
+					'post_status' => [ 'publish', 'sl-hidden' ],
 				]
 			);
 
@@ -1110,6 +1111,7 @@ class Sports_Leagues_Team {
 					'post_type'   => 'sl_team',
 					'order'       => 'ASC',
 					'orderby'     => 'title',
+					'post_status' => [ 'publish', 'sl-hidden' ],
 				]
 			);
 
@@ -1121,7 +1123,7 @@ class Sports_Leagues_Team {
 				$team_obj->logo_id    = get_post_meta( $team->ID, '_thumbnail_id', true ) && ! is_wp_error( get_post_meta( $team->ID, '_thumbnail_id', true ) ) ? get_post_meta( $team->ID, '_thumbnail_id', true ) : '';
 				$team_obj->logo       = '';
 				$team_obj->logo_small = get_post_meta( $team->ID, '_sl_logo_small', true );
-				$team_obj->link       = get_permalink( $team->ID );
+				$team_obj->link       = 'publish' === get_post_status( $team ) ? get_permalink( $team->ID ) : '';
 				$team_obj->abbr       = get_post_meta( $team->ID, '_sl_abbr', true );
 				$team_obj->code       = get_post_meta( $team->ID, '_sl_code', true );
 
@@ -1239,8 +1241,9 @@ class Sports_Leagues_Team {
 
 		$players_query = get_posts(
 			[
-				'post_type' => 'sl_player',
-				'include'   => $players_ids,
+				'post_type'   => 'sl_player',
+				'post_status' => [ 'publish', 'sl-hidden' ],
+				'include'     => $players_ids,
 			]
 		);
 
@@ -1286,7 +1289,7 @@ class Sports_Leagues_Team {
 					'name'        => $current_player->post_title,
 					'age'         => $age,
 					'age2'        => $current_player->_sl_date_of_birth,
-					'link'        => get_permalink( $current_player ),
+					'link'        => 'publish' === $current_player->post_status ? get_permalink( $current_player ) : '',
 					'nationality' => maybe_unserialize( $current_player->_sl_nationality ),
 				];
 			}
@@ -1333,8 +1336,9 @@ class Sports_Leagues_Team {
 
 		$players_query = get_posts(
 			[
-				'post_type' => 'sl_staff',
-				'include'   => $players_ids,
+				'post_type'   => 'sl_staff',
+				'post_status' => [ 'publish', 'sl-hidden' ],
+				'include'     => $players_ids,
 			]
 		);
 
@@ -1398,8 +1402,9 @@ class Sports_Leagues_Team {
 
 		$players_query = get_posts(
 			[
-				'post_type' => 'sl_staff',
-				'include'   => $players_ids,
+				'post_type'   => 'sl_staff',
+				'post_status' => [ 'publish', 'sl-hidden' ],
+				'include'     => $players_ids,
 			]
 		);
 

@@ -179,7 +179,18 @@ foreach ( $roster_data as $team_squad_data ) {
 								</div>
 							<?php endif; ?>
 						</div>
-						<a href="<?php echo esc_url( $roster_item['link'] ); ?>" class="anwp-link-without-effects anwp-link-cover"></a>
+						<?php
+						// Build descriptive aria-label for better screen reader accessibility.
+						$player_aria_label = $roster_item['name'];
+						if ( $roster_item['role'] ) {
+							$position_name      = sports_leagues()->config->get_name_by_id( 'position', $roster_item['role'] );
+							$player_aria_label .= ' - ' . $position_name;
+						}
+						/* translators: %s: Player name with optional position */
+						$player_aria_label = sprintf( __( 'View %s profile', 'sports-leagues' ), $player_aria_label );
+						?>
+						<a href="<?php echo esc_url( $roster_item['link'] ); ?>" class="anwp-link-without-effects anwp-link-cover"
+							aria-label="<?php echo esc_attr( $player_aria_label ); ?>"></a>
 					</div>
 					<?php
 				endforeach;

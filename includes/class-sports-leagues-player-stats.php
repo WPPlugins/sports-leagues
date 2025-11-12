@@ -59,16 +59,12 @@ class Sports_Leagues_Player_Stats {
 	 * Save Player Stats Game data.
 	 *
 	 * @param WP_Post $post
-	 * @param array   $data
+	 * @param array   $data - Game Data
 	 * @param array   $post_data - Already unslashed
 	 *
 	 * @since 0.5.18
 	 */
-	public function save_player_stats_data( $post, $data, $post_data ) {
-
-		if ( empty( get_option( 'sl_stat_groups' ) ) ) {
-			return;
-		}
+	public function save_player_stats_data( WP_Post $post, array $data, array $post_data ) {
 
 		global $wpdb;
 
@@ -92,8 +88,8 @@ class Sports_Leagues_Player_Stats {
 		}
 
 		// Prepare data
-		$player_stats_home = json_decode( $post_data['_sl_player_stats_home'] );
-		$player_stats_away = json_decode( $post_data['_sl_player_stats_away'] );
+		$player_stats_home = json_decode( $post_data['_sl_player_stats_home'], true );
+		$player_stats_away = json_decode( $post_data['_sl_player_stats_away'], true );
 
 		// Remove old stats
 		$wpdb->delete( $stats_table, [ 'game_id' => $post->ID ] );
@@ -105,59 +101,67 @@ class Sports_Leagues_Player_Stats {
 			$team_id     = $side_index ? $data['team_away'] : $data['team_home'];
 			$update_data = [];
 
-			if ( ! empty( $player_stats ) && is_object( $player_stats ) ) {
-				foreach ( $player_stats as $group_data ) {
-					foreach ( $group_data as $player_data ) {
+			// Handle NEW flat format: array with keys like "{player_id}-{stat_id}"
+			if ( ! empty( $player_stats ) && is_array( $player_stats ) ) {
 
-						if ( empty( $player_data ) || empty( $player_data->id ) || ( ! absint( $player_data->id ) && mb_strpos( $player_data->id, 'temp__' ) === false ) ) {
+				$first_key = array_key_first( $player_stats );
+				if ( $first_key && strpos( $first_key, '-' ) !== false ) {
+					foreach ( $player_stats as $key => $stat_value ) {
+						// Parse key: "{player_id}-{stat_id}"
+						$parts = explode( '-', $key, 2 );
+						if ( count( $parts ) !== 2 ) {
 							continue;
 						}
 
-						if ( ! isset( $update_data[ $player_data->id ] ) ) {
-							$update_data[ $player_data->id ] = [];
+						list( $player_id, $stat_id ) = $parts;
+
+						// Validate player_id and stat_id
+						if ( empty( $player_id ) || ( ! absint( $player_id ) && mb_strpos( $player_id, 'temp__' ) === false ) ) {
+							continue;
 						}
 
-						foreach ( $player_data as $stat_id => $stat_value ) {
+						if ( ! is_numeric( $stat_id ) ) {
+							continue;
+						}
 
-							if ( '' === $stat_value || ! is_numeric( $stat_id ) ) {
+						// Skip empty values
+						if ( '' === $stat_value ) {
+							continue;
+						}
+
+						// Validate time format for time-type columns
+						if ( in_array( absint( $stat_id ), $time_stats_columns, true ) ) {
+							if ( mb_strlen( $stat_value ) && ':' !== mb_substr( $stat_value, - 3, 1 ) ) {
 								continue;
 							}
 
-							if ( 0 === absint( $stat_id ) ) {
-								$value = (int) Sports_Leagues::string_to_bool( $stat_value );
-
-								if ( ! $value ) {
-									continue;
-								}
+							if ( mb_strlen( $stat_value ) < 4 ) {
+								continue;
 							}
+						}
 
-							if ( in_array( absint( $stat_id ), $time_stats_columns, true ) ) {
-								if ( mb_strlen( $stat_value ) && ':' !== mb_substr( $stat_value, - 3, 1 ) ) {
-									continue;
-								}
+						// Initialize player array if needed
+						if ( ! isset( $update_data[ $player_id ] ) ) {
+							$update_data[ $player_id ] = [];
+						}
 
-								if ( mb_strlen( $stat_value ) < 4 ) {
-									continue;
-								}
-							}
-
-							if ( mb_strpos( $player_data->id, 'temp__' ) !== false ) {
-								$temporary_stats[] = [
-									'player_id' => $player_data->id,
-									'stats_id'  => $stat_id,
-									'team_id'   => $team_id,
-									'value'     => $stat_value,
-								];
-							} else {
-								$update_data[ $player_data->id ][ $stat_id ] = $stat_value;
-							}
+						// Store stat value
+						if ( mb_strpos( $player_id, 'temp__' ) !== false ) {
+							$temporary_stats[] = [
+								'player_id' => $player_id,
+								'stats_id'  => $stat_id,
+								'team_id'   => $team_id,
+								'value'     => $stat_value,
+							];
+						} else {
+							$update_data[ $player_id ][ $stat_id ] = $stat_value;
 						}
 					}
 				}
 			}
 
 			foreach ( $update_data as $player_id => $update_player_data ) {
-				if ( mb_strpos( $player_id, 'temp__' ) === false ) {
+				if ( ! str_contains( $player_id, 'temp__' ) ) {
 					$this->update_player_advanced_game_stats( $post->ID, $player_id, $team_id, $update_player_data );
 				}
 			}
@@ -169,47 +173,82 @@ class Sports_Leagues_Player_Stats {
 	}
 
 	/**
-	 * Modify Game edit JS data.
+	 * Modify Game edit JS data for player statistics.
+	 * Enhances the game edit data with player statistics information for the Vue.js frontend.
 	 *
-	 * @param $data
-	 * @param $post_id
+	 * @param array   $data    Game data to be modified
+	 * @param integer $post_id Game post ID
 	 *
+	 * @return array Modified game data with the following additions:
+	 *               - statsPlayersColumns: Player statistics column configuration
+	 *               - statGroups: Statistics grouping configuration
+	 *               - statsPlayersHomeData: Home team player stats data (JSON encoded)
+	 *               - statsPlayersAwayData: Away team player stats data (JSON encoded)
+	 *
+	 * The method:
+	 * 1. Validates team data exists
+	 * 2. Adds player statistics column configuration
+	 * 3. Adds statistics grouping configuration
+	 * 4. Gets and formats home team player statistics
+	 * 5. Gets and formats away team player statistics
+	 * 6. JSON encodes the home/away player statistics data
 	 * @since 0.5.18
-	 * @return array
 	 */
-	public function modify_edit_vue_data( $data, $post_id ) {
+	public function modify_edit_vue_data( array $data, int $post_id ): array {
 
-		if ( is_array( $data ) ) {
+		// Validate team data exists
+		$home_team_id = $data['team_home']->id ?? 0;
+		$away_team_id = $data['team_away']->id ?? 0;
 
-			$season_id = get_post_meta( $post_id, '_sl_season_id', true );
-
-			// Player Stats Options
-			$data['statsPlayersColumns'] = get_option( 'sl_columns_game' );
-
-			// Home and Away players for stats
-			$data['statsPlayersHomeIDs'] = $this->get_team_season_players_grouped(
-				[
-					'team_id'   => isset( $data['team_home']->id ) ? $data['team_home']->id : 0,
-					'season_id' => $season_id,
-				]
-			);
-
-			$data['statsPlayersAwayIDs'] = $this->get_team_season_players_grouped(
-				[
-					'team_id'   => isset( $data['team_away']->id ) ? $data['team_away']->id : 0,
-					'season_id' => $season_id,
-				]
-			);
-
-			// Saved Stats
-			$data['statsPlayersHomeData'] = $this->get_game_stats( $post_id, $data['team_home']->id );
-			$data['statsPlayersAwayData'] = $this->get_game_stats( $post_id, $data['team_away']->id );
-
-			$data['statsRosterGroups'] = sports_leagues()->config->get_options( 'roster_groups' );
-			$data['statGroups']        = get_option( 'sl_stat_groups' );
+		if ( ! $home_team_id || ! $away_team_id ) {
+			error_log( 'modify_edit_vue_data: Missing team data for game ' . $post_id );
+			return $data;
 		}
 
+		// Get stats configuration (with validation)
+		$stats_columns = get_option( 'sl_columns_game' );
+		$stat_groups   = get_option( 'sl_stat_groups' );
+
+		$data['statsPlayersColumns'] = $stats_columns ?: '';
+		$data['statGroups']          = $stat_groups ?: '';
+
+		// Process home and away team stats using helper method
+		$data['statsPlayersHomeData'] = $this->format_team_stats_for_vue(
+			$this->get_game_stats( $post_id, $home_team_id )
+		);
+
+		$data['statsPlayersAwayData'] = $this->format_team_stats_for_vue(
+			$this->get_game_stats( $post_id, $away_team_id )
+		);
+
 		return $data;
+	}
+
+	/**
+	 * Format team player stats for Vue.js consumption.
+	 *
+	 * Converts nested player/stat data into a flat key-value structure
+	 * suitable for JSON encoding and Vue.js data binding.
+	 *
+	 * @param object $game_stats Player stats from get_game_stats()
+	 *
+	 * @return string JSON-encoded stats data
+	 * @since 0.14.0
+	 */
+	private function format_team_stats_for_vue( $game_stats ): string {
+		$formatted_stats = [];
+
+		foreach ( $game_stats as $player_id => $player_data ) {
+			foreach ( $player_data as $stat_id => $stat_value ) {
+				// For stat_id 0 (games played), ensure it's an integer
+				// For all other stats, preserve the raw value
+				$value = ( 0 === absint( $stat_id ) ) ? absint( $stat_value ) : $stat_value;
+
+				$formatted_stats["{$player_id}-{$stat_id}"] = $value;
+			}
+		}
+
+		return wp_json_encode( $formatted_stats );
 	}
 
 	/**
@@ -529,6 +568,7 @@ class Sports_Leagues_Player_Stats {
 	public function get_player_stats_grouped( $player_stats, $data ) {
 
 		$output = [];
+		$data   = (object) $data;
 
 		$player_position = get_post_meta( $data->player_id, '_sl_position', true );
 		$stat_groups     = get_option( 'sl_stat_groups' ) ? json_decode( get_option( 'sl_stat_groups' ) ) : '';
@@ -1326,19 +1366,15 @@ class Sports_Leagues_Player_Stats {
 
 		// Get field ids to count
 		$simple_ids = [ 0 ];
-
-		foreach ( $stats_columns_season as $column ) {
-			if ( 'simple' === $column->type && ! empty( $column->game_field_id ) && absint( $column->game_field_id ) ) {
-				$simple_ids[] = absint( $column->game_field_id );
-			}
-		}
-
-		// Get time ids
 		$time_ids = [];
 
 		foreach ( $stats_columns_season as $column ) {
-			if ( 'time' === $column->type && ! empty( $column->game_field_id ) && absint( $column->game_field_id ) ) {
-				$time_ids[] = absint( $column->game_field_id );
+			$column = (array) $column;
+
+			if ( 'simple' === $column['type'] && absint( $column['game_field_id'] ?? 0 ) ) {
+				$simple_ids[] = absint( $column['game_field_id'] );
+			} elseif ( 'time' === $column['type'] && absint( $column['game_field_id'] ?? 0 ) ) {
+				$time_ids[] = absint( $column['game_field_id'] );
 			}
 		}
 
@@ -1634,6 +1670,40 @@ class Sports_Leagues_Player_Stats {
 	}
 
 	/**
+	 * Calculate data-order attribute for DataTables sorting.
+	 *
+	 * Extracts the sortable value from a rendered cell value by removing
+	 * prefixes, postfixes, and formatting (e.g., colons from time values).
+	 *
+	 * @param string $cell_value The rendered cell value
+	 * @param object $column     The column configuration object
+	 *
+	 * @return string The sortable value for data-order attribute, empty if not needed
+	 * @since 0.14.0
+	 */
+	public function calculate_data_order( $cell_value, $column ) {
+		$data_order = '';
+
+		// Handle time type columns (remove colons for proper sorting)
+		if ( 'time' === $column->type ) {
+			$data_order = str_replace( ':', '', $cell_value );
+		} elseif ( ( isset( $column->prefix ) && '' !== $column->prefix ) || ( isset( $column->postfix ) && '' !== $column->postfix ) ) {
+			// Handle columns with prefix/postfix (strip them for numeric sorting)
+			$data_order = $cell_value;
+
+			if ( isset( $column->prefix ) && '' !== $column->prefix ) {
+				$data_order = ltrim( $data_order, $column->prefix );
+			}
+
+			if ( isset( $column->postfix ) && '' !== $column->postfix ) {
+				$data_order = rtrim( $data_order, $column->postfix );
+			}
+		}
+
+		return $data_order;
+	}
+
+	/**
 	 * Render team player season stats value.
 	 *
 	 * @param      $player_stats
@@ -1725,11 +1795,11 @@ class Sports_Leagues_Player_Stats {
 						break;
 
 					case 'ratio':
-						$output = $field_2 ? ( $field_1 / $field_2 ) : 0;
+						$output = ( $field_2 && '0.0' !== $field_2 ) ? ( $field_1 / $field_2 ) : 0;
 						break;
 
 					case 'ratio_pr':
-						$output = $field_2 ? ( $field_1 / $field_2 * 100 ) : 0;
+						$output = ( $field_2 && '0.0' !== $field_2 ) ? ( $field_1 / $field_2 * 100 ) : 0;
 						break;
 				}
 
@@ -2066,7 +2136,9 @@ class Sports_Leagues_Player_Stats {
 			return false;
 		}
 
-		$update_data_arr = [];
+		$update_data_arr = [
+			'c_id__0' => absint( $st_data[0] ),
+		];
 
 		foreach ( $columns as $column ) {
 			if ( in_array( $column['type'], [ 'simple', 'time' ], true ) && absint( $column['id'] ) ) {
@@ -2126,5 +2198,93 @@ class Sports_Leagues_Player_Stats {
 		}
 
 		return rest_ensure_response( [ 'result' => true ] );
+	}
+
+	/**
+	 * Prepare player stats template data.
+	 *
+	 * Consolidates all data preparation logic for player stats templates,
+	 * including fetching stats columns, game permalinks, and team data.
+	 *
+	 * @param object $data Template data object with player_id and season_id
+	 *
+	 * @return object|false Prepared template data object or false on error
+	 * @since 0.14.0
+	 */
+	public function prepare_player_stats_template_data( $data ) {
+		// Parse and validate input data
+		$data = (object) wp_parse_args(
+			$data,
+			[
+				'season_id' => '',
+				'player_id' => '',
+			]
+		);
+
+		// Get and validate stats columns
+		$stats_columns = json_decode( get_option( 'sl_columns_game' ) );
+
+		if ( empty( $stats_columns ) ) {
+			return false;
+		}
+
+		// Get stat groups
+		$stat_groups = get_option( 'sl_stat_groups' ) ? json_decode( get_option( 'sl_stat_groups' ) ) : '';
+
+		// Get player stats
+		$player_stats = $this->get_player_stats( $data->player_id, $data->season_id );
+
+		// Prepare game permalinks (batch fetch for performance)
+		$game_permalinks = [];
+
+		if ( 'no' !== Sports_Leagues_Customizer::get_value( 'player', 'link_to_the_game_player_stats' ) ) {
+			$game_ids = [];
+
+			if ( ! empty( $stat_groups ) ) {
+				// For grouped stats (v0/main template)
+				$player_stats_grouped = $this->get_player_stats_grouped( $player_stats, $data );
+
+				if ( ! empty( $player_stats_grouped ) && is_array( $player_stats_grouped ) ) {
+					foreach ( $player_stats_grouped as $team_data ) {
+						foreach ( $team_data as $stat_group_data ) {
+							$game_ids = array_merge( $game_ids, array_keys( $stat_group_data ) );
+						}
+					}
+				}
+			} else {
+				// For non-grouped stats (v1/v2 templates)
+				if ( ! empty( $player_stats ) && is_array( $player_stats ) ) {
+					foreach ( $player_stats as $team_data ) {
+						$game_ids = array_merge( $game_ids, array_keys( $team_data ) );
+					}
+				}
+			}
+
+			if ( ! empty( $game_ids ) ) {
+				$game_permalinks = sports_leagues()->game->get_permalinks_by_ids( $game_ids );
+			}
+		}
+
+		// Prepare team data (batch fetch to avoid N+1 queries)
+		$team_ids = ! empty( $player_stats ) ? array_keys( $player_stats ) : [];
+		$teams_data = [];
+
+		if ( ! empty( $team_ids ) ) {
+			foreach ( $team_ids as $team_id ) {
+				$teams_data[ $team_id ] = sports_leagues()->team->get_team_by_id( $team_id );
+			}
+		}
+
+		// Return consolidated data object
+		return (object) [
+			'stats_columns'        => $stats_columns,
+			'stat_groups'          => $stat_groups,
+			'player_stats'         => $player_stats,
+			'player_stats_grouped' => ! empty( $stat_groups ) ? $this->get_player_stats_grouped( $player_stats, $data ) : [],
+			'game_permalinks'      => $game_permalinks,
+			'teams_data'           => $teams_data,
+			'custom_date_format'   => sports_leagues()->get_option_value( 'custom_game_date_format' ),
+			'stats_class'          => 'yes' === Sports_Leagues_Customizer::get_value( 'general', 'stats_text_monospace' ) ? ' anwp-text-monospace ' : 'anwp-text-sm',
+		];
 	}
 }

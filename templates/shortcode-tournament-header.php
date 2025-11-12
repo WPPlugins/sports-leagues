@@ -30,6 +30,7 @@ $data = (object) wp_parse_args(
 		'stage_id'        => '',
 		'season_selector' => 0,
 		'title'           => '',
+		'class'           => '',
 		'title_field'     => '',
 		'transparent_bg'  => 0,
 	]
@@ -84,7 +85,7 @@ if ( $season_selector && absint( $tournament_object->league_id ) && absint( $tou
 
 $tournament_title = empty( $data->title ) ? ( 'league' === $data->title_field ? $tournament_object->league_text : $tournament_post->post_title ) : $data->title;
 ?>
-<div class="anwp-b-wrap sl-tournament-header <?php echo esc_attr( $link_post_id ? 'sl-tournament-header__link' : '' ); ?>">
+<div class="anwp-b-wrap sl-tournament-header <?php echo esc_attr( $link_post_id ? 'sl-tournament-header__link' : '' ); ?> <?php echo esc_attr( $data->class ); ?>">
 	<div class="position-relative sl-tournament-header__wrapper anwp-sl-border">
 		<div class="d-flex align-items-center">
 			<?php if ( $logo ) : ?>
@@ -119,7 +120,7 @@ $tournament_title = empty( $data->title ) ? ( 'league' === $data->title_field ? 
 				<?php endif; ?>
 			</div>
 			<?php if ( $link_post_id ) : ?>
-				<a href="<?php echo esc_url( get_permalink( $link_post_id ) ); ?>" class="anwp-link-cover anwp-link-without-effects"></a>
+				<a href="<?php echo esc_url( get_permalink( $link_post_id ) ); ?>" class="anwp-link-cover anwp-link-without-effects" aria-label="<?php echo esc_attr( $tournament_title ); ?>"></a>
 			<?php endif; ?>
 		</div>
 	</div>

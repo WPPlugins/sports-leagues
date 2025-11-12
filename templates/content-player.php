@@ -18,6 +18,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $player_id = get_the_ID();
 
+if ( 'sl-hidden' === get_post_status( $player_id ) ) {
+	return;
+}
+
 /*
 |--------------------------------------------------------------------------
 | Prepare player data

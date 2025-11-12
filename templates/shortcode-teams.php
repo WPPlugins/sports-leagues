@@ -69,7 +69,8 @@ if ( '' === $data->layout ) : ?>
 				?>
 				<div class="team-logo position-relative" data-toggle="anwp-sl-tooltip" data-tippy-content="<?php echo esc_attr( $team_data->title ); ?>">
 					<div class="anwp-image-background-contain team-logo__image" style="<?php echo esc_attr( $style_code ); ?>"></div>
-					<a class="anwp-link-without-effects anwp-link-cover" href="<?php echo esc_url( $team_data->link ); ?>"></a>
+					<a class="anwp-link-without-effects anwp-link-cover" href="<?php echo esc_url( $team_data->link ); ?>"
+						aria-label="<?php echo esc_attr( sprintf( /* translators: %s: Team name */ __( 'View %s team page', 'sports-leagues' ), $team_data->title ) ); ?>"></a>
 					<?php if ( Sports_Leagues::string_to_bool( $data->show_team_name ) ) : ?>
 						<div class="team-logo__text anwp-text-center text-truncate text-nowrap" style="<?php echo esc_attr( 'width: ' . $data->logo_width ); ?>">
 							<?php echo esc_html( $team_data->abbr ? : $team_data->title ); ?>

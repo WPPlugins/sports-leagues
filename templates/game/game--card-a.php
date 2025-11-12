@@ -41,7 +41,7 @@ $data = (object) wp_parse_args(
 );
 ?>
 
-<div class="game-card anwp-w-200 anwp-w-min-200 game-card--a py-1 px-2 d-flex flex-column position-relative game-list game-list--status-<?php echo absint( $data->finished ); ?>"
+<div class="game-card game-card--a anwp-b-wrap game-list game-list--status-<?php echo absint( $data->finished ); ?>"
 	data-sl-game="<?php echo intval( $data->game_id ); ?>"
 	<?php if ( Sports_Leagues::string_to_bool( $data->datetime_tz ) ) : ?>
 		data-sl-game-datetime="<?php echo esc_attr( $data->kickoff_c ); ?>"  data-sl-date-format="v2"
@@ -101,5 +101,40 @@ $data = (object) wp_parse_args(
 			<?php endif; ?>
 		</div>
 	<?php endif; ?>
-	<a class="stretched-link anwp-link-without-effects" href="<?php echo esc_url( $data->permalink ); ?>"></a>
+	<?php
+	// Build descriptive aria-label for better screen reader accessibility.
+	$home_team_name = ! empty( $data->home_title ) ? $data->home_title : $data->home_abbr;
+	$away_team_name = ! empty( $data->away_title ) ? $data->away_title : $data->away_abbr;
+
+	if ( 'PST' === $data->special_status && ! Sports_Leagues::string_to_bool( $data->finished ) ) {
+		$game_aria_label = sprintf(
+			/* translators: 1: Home team, 2: Away team */
+			__( 'View game: %1$s vs %2$s - Postponed', 'sports-leagues' ),
+			$home_team_name,
+			$away_team_name
+		);
+	} elseif ( Sports_Leagues::string_to_bool( $data->finished ) ) {
+		$game_aria_label = sprintf(
+			/* translators: 1: Home team, 2: Away team, 3: Home score, 4: Away score */
+			__( 'View game: %1$s vs %2$s - %3$s-%4$s', 'sports-leagues' ),
+			$home_team_name,
+			$away_team_name,
+			$data->home_scores,
+			$data->away_scores
+		);
+	} else {
+		$game_status_text = $data->game_date;
+		if ( 'TBD' !== $data->special_status && ! empty( $data->game_time ) ) {
+			$game_status_text .= ' ' . $data->game_time;
+		}
+		$game_aria_label = sprintf(
+			/* translators: 1: Home team, 2: Away team, 3: Game date and time */
+			__( 'View game: %1$s vs %2$s - %3$s', 'sports-leagues' ),
+			$home_team_name,
+			$away_team_name,
+			$game_status_text
+		);
+	}
+	?>
+	<a class="anwp-link-cover anwp-link-without-effects" href="<?php echo esc_url( $data->permalink ); ?>" aria-label="<?php echo esc_attr( $game_aria_label ); ?>"></a>
 </div>

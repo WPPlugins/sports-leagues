@@ -80,16 +80,18 @@ $columns_player = [
 		'title' => __( 'Place of Birth', 'sports-leagues' ),
 	],
 	[
-		'name'  => 'date_of_birth',
-		'title' => __( 'Date of Birth', 'sports-leagues' ),
-		'mask'  => 'yyyy-mm-dd',
-		'type'  => 'numeric',
+		'name'        => 'date_of_birth',
+		'title'       => __( 'Date of Birth', 'sports-leagues' ),
+		'mask'        => '9999-99-99',
+		'type'        => 'input',
+		'placeholder' => 'YYYY-MM-DD',
 	],
 	[
-		'name'  => 'date_of_death',
-		'title' => __( 'Date of Death', 'sports-leagues' ),
-		'mask'  => 'yyyy-mm-dd',
-		'type'  => 'numeric',
+		'name'        => 'date_of_death',
+		'title'       => __( 'Date of Death', 'sports-leagues' ),
+		'mask'        => '9999-99-99',
+		'type'        => 'input',
+		'placeholder' => 'YYYY-MM-DD',
 	],
 	[
 		'name'         => 'country_of_birth',
@@ -114,6 +116,7 @@ $columns_player = [
 	],
 	[
 		'name'  => 'bio',
+		'type'  => 'textarea',
 		'title' => __( 'Bio', 'sports-leagues' ),
 	],
 	[
@@ -176,6 +179,7 @@ $columns_venue = [
 	],
 	[
 		'name'  => 'description',
+		'type'  => 'textarea',
 		'title' => __( 'Description', 'sports-leagues' ),
 	],
 	[
@@ -236,10 +240,11 @@ $columns_staff = [
 		'title' => __( 'Place of Birth', 'sports-leagues' ),
 	],
 	[
-		'name'  => 'date_of_birth',
-		'title' => __( 'Date of Birth', 'sports-leagues' ),
-		'type'  => 'numeric',
-		'mask'  => 'yyyy-mm-dd',
+		'name'        => 'date_of_birth',
+		'title'       => __( 'Date of Birth', 'sports-leagues' ),
+		'mask'        => '9999-99-99',
+		'type'        => 'input',
+		'placeholder' => 'YYYY-MM-DD',
 	],
 	[
 		'name'         => 'nationality_1',
@@ -257,6 +262,7 @@ $columns_staff = [
 	],
 	[
 		'name'  => 'bio',
+		'type'  => 'textarea',
 		'title' => __( 'Bio', 'sports-leagues' ),
 	],
 	[
@@ -375,10 +381,11 @@ $columns_official = [
 		'title' => __( 'Place of Birth', 'sports-leagues' ),
 	],
 	[
-		'name'  => 'date_of_birth',
-		'title' => __( 'Date of Birth', 'sports-leagues' ),
-		'mask'  => 'yyyy-mm-dd',
-		'type'  => 'numeric',
+		'name'        => 'date_of_birth',
+		'title'       => __( 'Date of Birth', 'sports-leagues' ),
+		'mask'        => '9999-99-99',
+		'type'        => 'input',
+		'placeholder' => 'YYYY-MM-DD',
 	],
 	[
 		'name'         => 'nationality_1',
@@ -396,6 +403,7 @@ $columns_official = [
 	],
 	[
 		'name'  => 'bio',
+		'type'  => 'textarea',
 		'title' => __( 'Bio', 'sports-leagues' ),
 	],
 	[
@@ -455,6 +463,7 @@ $available_options = [
 		'columns' => $columns_official,
 	],
 ];
+
 ?>
 <script type="text/javascript">
 	window._slImportTool            = {};
@@ -463,21 +472,6 @@ $available_options = [
 	window._slImportTool.rest_nonce = '<?php echo wp_create_nonce( 'wp_rest' ); ?>';
 </script>
 <style>
-    table.jexcel {
-        table-layout: auto;
-    }
-
-    table.jexcel thead td[data-x] {
-        padding-left: 20px;
-        padding-right: 20px;
-        white-space: nowrap;
-    }
-
-    table.jexcel td.jexcel_dropdown {
-        padding-right: 35px;
-        text-align: left;
-    }
-
     .sl-toggle-green-blue {
         --toggle-bg-on: #00733a;
         --toggle-border-on: #00733a;
@@ -494,10 +488,6 @@ $available_options = [
         width: auto !important;
         padding-left: 5px;
         padding-right: 5px;
-    }
-
-    .jexcel > tbody > tr > td.readonly {
-        color: rgb(0 0 0 / 50%) !important;
     }
 </style>
 <div class="alert alert-info my-4" role="alert">

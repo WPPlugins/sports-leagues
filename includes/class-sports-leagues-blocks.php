@@ -11,24 +11,20 @@ class Sports_Leagues_Blocks {
 
 	/**
 	 * Blocks.
-	 *
-	 * @var array
 	 */
-	public $blocks = [];
+	public array $blocks = [];
 
 	/**
 	 * Parent plugin class.
-	 *
-	 * @var Sports_Leagues
 	 */
-	protected $plugin = null;
+	protected ?Sports_Leagues $plugin = null;
 
 	/**
 	 * Constructor.
 	 *
 	 * @param Sports_Leagues $plugin Main plugin object.
 	 */
-	public function __construct( $plugin ) {
+	public function __construct( Sports_Leagues $plugin ) {
 
 		$this->plugin = $plugin;
 
@@ -42,6 +38,7 @@ class Sports_Leagues_Blocks {
 			$this->blocks['teams']             = Sports_Leagues::include_file( 'includes/blocks/class-sports-leagues-block-teams' );
 			$this->blocks['games']             = Sports_Leagues::include_file( 'includes/blocks/class-sports-leagues-block-games' );
 			$this->blocks['players_stats']     = Sports_Leagues::include_file( 'includes/blocks/class-sports-leagues-block-players-stats' );
+			$this->blocks['roster']            = Sports_Leagues::include_file( 'includes/blocks/class-sports-leagues-block-roster' );
 
 			// Run Hooks
 			$this->hooks();
@@ -59,7 +56,7 @@ class Sports_Leagues_Blocks {
 	/**
 	 * Add Block Category
 	 */
-	public function add_block_category( $categories ) {
+	public function add_block_category( $categories ): array {
 		return array_merge(
 			[
 				[
@@ -100,7 +97,7 @@ class Sports_Leagues_Blocks {
 			Sports_Leagues::VERSION
 		);
 
-		sports_leagues()->public_enqueue_scripts();
+		sports_leagues()->assets->public_enqueue_scripts();
 
 		if ( method_exists( 'Sports_Leagues_Premium', 'public_enqueue_scripts' ) ) {
 			sports_leagues_premium()->public_enqueue_scripts();
@@ -120,6 +117,7 @@ class Sports_Leagues_Blocks {
 			'AnWP_SL_Blocks_Preview',
 			[
 				'anwp-sl/game-countdown'    => Sports_Leagues::url( 'admin/img/block-preview/game-countdown.png' ),
+				'anwp-sl/roster'            => Sports_Leagues::url( 'admin/img/block-preview/roster.png' ),
 				'anwp-sl/games'             => Sports_Leagues::url( 'admin/img/block-preview/games.png' ),
 				'anwp-sl/teams'             => Sports_Leagues::url( 'admin/img/block-preview/teams.png' ),
 				'anwp-sl/tournament-header' => Sports_Leagues::url( 'admin/img/block-preview/tournament-header.png' ),

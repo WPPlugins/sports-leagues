@@ -30,10 +30,18 @@ $data = (object) wp_parse_args(
 	]
 );
 
+$wrapper_classes = [];
+
+if ( ! $data->is_home ) {
+	$wrapper_classes[] = 'flex-row-reverse';
+}
+
+if ( ! $data->colorize_header ) {
+	$wrapper_classes[] = 'anwp-bg-light';
+}
 ?>
-<div class="p-2 my-2 d-flex align-items-center team_header <?php echo $data->is_home ? '' : 'flex-row-reverse'; ?>"
+<div class="p-2 my-2 d-flex align-items-center team_header <?php echo esc_attr( implode( ' ', $wrapper_classes ) ); ?>"
 	style="<?php echo $data->colorize_header ? esc_html( 'background-color: ' . $data->bg_color ) : ''; ?>">
-	<div class="team-logo__cover team-logo__cover--large d-block" style="background-image: url('<?php echo esc_attr( $data->team_logo ); ?>')"></div>
+	<img class="team-logo anwp-object-contain anwp-w-40 anwp-h-40 my-0 mb-0 p-0" src="<?php echo esc_attr( $data->team_logo ); ?>" alt="<?php echo esc_html( $data->team_title ); ?>">
 	<div class="mx-3 d-inline-block"><?php echo esc_html( $data->team_title ); ?></div>
 </div>
-

@@ -146,12 +146,33 @@ class Sports_Leagues_Game {
 			}
 		);
 
-		// Get Game Card
-		add_action( 'wp_ajax_anwp_sl_get_game_card', [ $this, 'get_game_card' ] );
-		add_action( 'wp_ajax_nopriv_anwp_sl_get_game_card', [ $this, 'get_game_card' ] );
+		add_action( 'rest_api_init', [ $this, 'add_rest_routes' ] );
+	}
 
-		add_action( 'wp_ajax_nopriv_anwp_sl_load_more_games', [ $this, 'load_more_games' ] );
-		add_action( 'wp_ajax_anwp_sl_load_more_games', [ $this, 'load_more_games' ] );
+	public function add_rest_routes() {
+		register_rest_route(
+			'sports-leagues/public',
+			'/games/load_more_games/',
+			[
+				'methods'             => 'GET',
+				'callback'            => [ $this, 'load_more_games' ],
+				'permission_callback' => function () {
+					return true;
+				},
+			]
+		);
+
+		register_rest_route(
+			'sports-leagues/public',
+			'/game/get-game-tooltip-core/(?P<game_id>[0-9]+)',
+			[
+				'methods'             => 'GET',
+				'callback'            => [ $this, 'get_game_card' ],
+				'permission_callback' => function () {
+					return true;
+				},
+			]
+		);
 	}
 
 	/**
@@ -1860,15 +1881,16 @@ class Sports_Leagues_Game {
 			*/
 
 			// phpcs:ignore WordPress.Security.NonceVerification
-			$current_stage_filter = empty( $_GET['_sl_tournament_id'] ) ? '' : (int) $_GET['_sl_tournament_id'];
+			$current_tournament_filter = empty( $_GET['_sl_tournament_id'] ) ? '' : (int) $_GET['_sl_tournament_id'];
 			?>
-			<input class='postform anwp-g-float-left anwp-g-admin-list-input anwp-w-120' name='_sl_tournament_id' type='text' value="<?php echo esc_attr( $current_stage_filter ); ?>"
-				placeholder="<?php echo esc_attr__( 'Tournament ID', 'sports-leagues' ); ?>"/>
-
-			<button type='button' class='button anwp-sl-selector anwp-sl-selector--visible anwp-mr-2 postform anwp-g-float-left'
-				style='display: none;' data-context='tournament' data-single='yes'>
-				<span class='dashicons dashicons-search'></span>
-			</button>
+			<div class="sl-x-selector anwp-g-float-left" sl-x-data="selectorItem('tournament',true)" sl-x-cloak>
+				<input sl-x-model.fill="selected" type="text" class="postform anwp-g-admin-list-input anwp-w-120"
+					placeholder="<?php echo esc_attr__( 'Tournament ID', 'sports-leagues' ); ?>"
+					name="_sl_tournament_id" value="<?php echo esc_attr( $current_tournament_filter ); ?>" />
+				<button sl-x-on:click="openModal()" type="button" class="button anwp-mr-2 postform">
+					<span class="dashicons dashicons-search"></span>
+				</button>
+			</div>
 			<?php
 
 			/*
@@ -1880,13 +1902,14 @@ class Sports_Leagues_Game {
 			// phpcs:ignore WordPress.Security.NonceVerification
 			$current_stage_filter = empty( $_GET['_sl_stage_id'] ) ? '' : (int) $_GET['_sl_stage_id'];
 			?>
-			<input class='postform anwp-g-float-left anwp-g-admin-list-input anwp-w-120' name='_sl_stage_id' type='text' value="<?php echo esc_attr( $current_stage_filter ); ?>"
-				placeholder="<?php echo esc_attr__( 'Stage ID', 'sports-leagues' ); ?>"/>
-
-			<button type='button' class='button anwp-sl-selector anwp-sl-selector--visible anwp-mr-2 postform anwp-g-float-left'
-				style='display: none;' data-context='stage' data-single='yes'>
-				<span class='dashicons dashicons-search'></span>
-			</button>
+			<div class="sl-x-selector anwp-g-float-left" sl-x-data="selectorItem('stage',true)" sl-x-cloak>
+				<input sl-x-model.fill="selected" type="text" class="postform anwp-g-admin-list-input anwp-w-120"
+					placeholder="<?php echo esc_attr__( 'Stage ID', 'sports-leagues' ); ?>"
+					name="_sl_stage_id" value="<?php echo esc_attr( $current_stage_filter ); ?>" />
+				<button sl-x-on:click="openModal()" type="button" class="button anwp-mr-2 postform">
+					<span class="dashicons dashicons-search"></span>
+				</button>
+			</div>
 			<?php
 
 			// Teams dropdown
@@ -2524,7 +2547,11 @@ class Sports_Leagues_Game {
 		 */
 		$game_data = apply_filters( 'sports-leagues/game/data_save_db', $game_data, $data );
 
-		$result = $wpdb->replace( $table, $game_data );
+		if ( empty( $this->get_game_data( $data['game_id'] ) ) ) {
+			$result = $wpdb->insert( $table, $game_data );
+		} else {
+			$result = $wpdb->update( $table, $game_data, [ 'game_id' => $data['game_id'] ] );
+		}
 
 		return $result;
 	}
@@ -3089,7 +3116,7 @@ class Sports_Leagues_Game {
 	 */
 	public function render_period_scores( $game_data ) {
 
-		$output_type = Sports_Leagues_Customizer::get_value( 'game', 'game_period_scores' );
+		$output_type = Sports_Leagues_Customizer::get_value( 'game', 'game_period_scores', 'table' );
 
 		if ( 'hide' === $output_type ) {
 			return '';
@@ -3109,22 +3136,19 @@ class Sports_Leagues_Game {
 	 *
 	 * @since 0.9.5
 	 */
-	public function get_game_card() {
+	public function get_game_card( WP_REST_Request $request ) {
 
-		if ( apply_filters( 'sports-leagues/config/check_public_nonce', false ) ) {
-			check_ajax_referer( 'sl-public-nonce' );
-		}
-
-		$game_id = intval( $_POST['game_id'] );
+		$params  = $request->get_params();
+		$game_id = intval( $params['game_id'] ?? 0 );
 
 		if ( ! $game_id ) {
-			wp_send_json_error();
+			return new WP_Error( 'rest_invalid', 'Game is not set', [ 'status' => 400 ] );
 		}
 
 		$game = sports_leagues()->game->get_game_data( $game_id );
 
 		if ( empty( $game ) ) {
-			wp_send_json_error();
+			return new WP_Error( 'rest_invalid', 'Game Data is Empty', [ 'status' => 400 ] );
 		}
 
 		$game->permalink = get_permalink( $game_id );
@@ -3136,7 +3160,7 @@ class Sports_Leagues_Game {
 
 		$html_output = ob_get_clean();
 
-		wp_send_json_success( [ 'html' => $html_output ] );
+		return rest_ensure_response( [ 'html' => $html_output ] );
 	}
 
 	/**
@@ -3298,19 +3322,15 @@ class Sports_Leagues_Game {
 	 *
 	 * @since 0.12.0
 	 */
-	public function load_more_games() {
+	public function load_more_games( WP_REST_Request $request ) {
 
-		// Activate referer check with hook (optional)
-		if ( apply_filters( 'anwp-pg-el/config/check_public_nonce', false ) ) {
-			check_ajax_referer( 'anwp-pg-public-nonce' );
-		}
-
-		$post_loaded = absint( $_POST['loaded'] );
-		$post_qty    = absint( $_POST['qty'] );
+		$args        = $request->get_params();
+		$post_loaded = isset( $args['loaded'] ) ? absint( $args['loaded'] ) : 0;
+		$post_qty    = isset( $args['qty'] ) ? absint( $args['qty'] ) : 0;
 
 		// Parse with default values
 		$args = wp_parse_args(
-			wp_unslash( $_POST['args'] ),
+			wp_unslash( $args ),
 			[
 				'tournament_id'      => '',
 				'stage_id'           => '',
@@ -3361,7 +3381,7 @@ class Sports_Leagues_Game {
 			array_pop( $games );
 		}
 
-		$group_current = isset( $_POST['group'] ) ? sanitize_text_field( $_POST['group'] ) : '';
+		$group_current = isset( $args['group'] ) ? sanitize_text_field( $args['group'] ) : '';
 
 		// Start output
 		ob_start();

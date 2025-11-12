@@ -29,6 +29,7 @@ if ( ! current_user_can( 'manage_options' ) ) {
 				<option value="games"><?php echo esc_html__( 'Games', 'sports-leagues' ); ?></option>
 				<option value="players-stats"><?php echo esc_html__( 'Players Stats', 'sports-leagues' ); ?></option>
 				<option value="standing"><?php echo esc_html__( 'Standing Table', 'sports-leagues' ); ?></option>
+				<option value="roster"><?php echo esc_html__( 'Roster', 'sports-leagues' ); ?></option>
 				<option value="teams"><?php echo esc_html__( 'Teams', 'sports-leagues' ); ?></option>
 				<option value="tournament-header"><?php echo esc_html__( 'Tournament Header', 'sports-leagues' ); ?></option>
 				<option value="tournament-list"><?php echo esc_html__( 'Tournament List', 'sports-leagues' ); ?></option>
@@ -122,6 +123,11 @@ if ( ! current_user_can( 'manage_options' ) ) {
 				e.preventDefault();
 				plugin.builtShortcode();
 			} );
+
+			document.querySelector( '#anwp-shortcode-builder__content' ).addEventListener( 'update-x-sl-outer-wrapper', () => {
+				plugin.builtShortcode();
+				return false;
+			});
 
 			$( '#anwp-shortcode-builder__copy' ).on( 'click', function( e ) {
 

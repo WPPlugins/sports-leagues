@@ -10,7 +10,7 @@
  * @package       Sports-Leagues/Templates
  * @since         0.5.10
  *
- * @version       0.13.5
+ * @version       0.14.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -28,6 +28,7 @@ $data = (object) wp_parse_args(
 		'team_id'   => '',
 		'season_id' => '',
 		'class'     => '',
+		'title'     => '',
 		'header'    => true,
 	]
 );
@@ -41,10 +42,10 @@ $default_photo = sports_leagues()->helper->get_default_player_photo();
 <div class="anwp-b-wrap roster roster--shortcode roster-grid <?php echo esc_attr( $data->class ); ?>">
 
 	<?php
-	if ( Sports_Leagues::string_to_bool( $data->header ) ) {
+	if ( Sports_Leagues::string_to_bool( $data->header ) || $data->title ) {
 		sports_leagues()->load_partial(
 			[
-				'text' => Sports_Leagues_Text::get_value( 'shortcode__roster__roster', __( 'Roster', 'sports-leagues' ) ),
+				'text' => esc_html( $data->title ) ? : Sports_Leagues_Text::get_value( 'shortcode__roster__roster', __( 'Roster', 'sports-leagues' ) ),
 			],
 			'general/header'
 		);
@@ -81,7 +82,7 @@ $default_photo = sports_leagues()->helper->get_default_player_photo();
 						<?php echo esc_html( sports_leagues()->config->get_name_by_id( 'roster_groups', $roster_item['title'] ) ); ?>
 					</div>
 					<?php
-					$last_group_index ++;
+					++$last_group_index;
 					$roster_output[ $last_group_index ]['title'] = ob_get_clean();
 					continue;
 				endif;
@@ -140,7 +141,18 @@ $default_photo = sports_leagues()->helper->get_default_player_photo();
 							</div>
 						<?php endif; ?>
 					</div>
-					<a href="<?php echo esc_url( $roster_item['link'] ); ?>" class="anwp-link-without-effects anwp-link-cover"></a>
+					<?php
+					// Build descriptive aria-label for better screen reader accessibility.
+					$player_aria_label = $roster_item['name'];
+					if ( $roster_item['role'] ) {
+						$position_name      = sports_leagues()->config->get_name_by_id( 'position', $roster_item['role'] );
+						$player_aria_label .= ' - ' . $position_name;
+					}
+					/* translators: %s: Player name with optional position */
+					$player_aria_label = sprintf( __( 'View %s profile', 'sports-leagues' ), $player_aria_label );
+					?>
+					<a href="<?php echo esc_url( $roster_item['link'] ); ?>" class="anwp-link-without-effects anwp-link-cover"
+						aria-label="<?php echo esc_attr( $player_aria_label ); ?>"></a>
 				</div>
 				<?php
 

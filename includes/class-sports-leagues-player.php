@@ -338,7 +338,7 @@ class Sports_Leagues_Player {
 				MAX( CASE WHEN pm.meta_key = '_sl_current_team' THEN pm.meta_value ELSE '' END) as t_id
 			FROM $wpdb->posts p
 			LEFT JOIN $wpdb->postmeta pm ON ( pm.post_id = p.ID )
-			WHERE p.post_status = 'publish' AND p.post_type = 'sl_player'
+			WHERE ( p.post_status = 'publish' OR p.post_status = 'sl-hidden' ) AND p.post_type = 'sl_player'
 			GROUP BY p.ID
 			ORDER BY p.post_title
 			",
@@ -1157,8 +1157,9 @@ class Sports_Leagues_Player {
 			$players_posts = [];
 
 			$args = [
-				'include'   => $ids,
-				'post_type' => [ 'sl_player', 'sl_staff' ],
+				'include'     => $ids,
+				'post_type'   => [ 'sl_player', 'sl_staff' ],
+				'post_status' => [ 'publish', 'sl-hidden' ],
 			];
 
 			/** @var WP_Post $player_post */

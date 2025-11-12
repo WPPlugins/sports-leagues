@@ -74,6 +74,10 @@ if ( empty( (array) $stats_players_home_data ) && empty( (array) $stats_players_
 do_action( 'sports-leagues/tmpl-game/player_stats_before', $data );
 
 $stats_class = 'yes' === Sports_Leagues_Customizer::get_value( 'general', 'stats_text_monospace' ) ? ' anwp-text-monospace ' : 'anwp-text-sm';
+
+wp_enqueue_style( 'anwp-data-tables' );
+wp_enqueue_script( 'anwp-data-tables' );
+wp_enqueue_script( 'sl-data-tables' );
 ?>
 <div class="anwp-section game__player-stats game__player-stats--v1">
 

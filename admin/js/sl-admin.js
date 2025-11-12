@@ -726,6 +726,7 @@ window.SportsLeaguesAdmin = window.SportsLeaguesAdmin || {};
 		}
 
 		var btnClickNew = $( '#anwp-sl-publish-click-proxy' );
+		var btnSaveDraft = $( '#save-post' );
 
 		if ( btnClickNew.length ) {
 			btnClickNew.on( 'click', function( e ) {
@@ -738,8 +739,14 @@ window.SportsLeaguesAdmin = window.SportsLeaguesAdmin || {};
 				btnClickNew.prop( 'disabled', true );
 				btnClickNew.find( '.spinner' ).addClass( 'is-active' );
 
-				if ( btnPublish.length ) {
-					btnPublish.trigger( 'click' );
+				if ( 'Hidden' === $( '#post-status-display' ).text() ) {
+					if ( btnSaveDraft.length ) {
+						btnSaveDraft.trigger( 'click' );
+					}
+				} else {
+					if ( btnPublish.length ) {
+						btnPublish.trigger( 'click' );
+					}
 				}
 			} );
 		}

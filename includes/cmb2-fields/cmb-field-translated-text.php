@@ -20,12 +20,12 @@ if ( ! function_exists( 'cmb2_render_anwp_text' ) ) {
 	 */
 	function cmb2_render_anwp_text( $field, $value ) {
 		?>
-		<div class="row align-items-center my-n3 anwp-sl-search-data" data-search-origin="<?php echo mb_strtolower( esc_attr( $field->args['name'] ) ); ?>"
+		<div class="anwp-d-grid anwp-grid-cols-3 anwp-gap-2 my-n3 anwp-sl-search-data" data-search-origin="<?php echo mb_strtolower( esc_attr( $field->args['name'] ) ); ?>"
 			data-search-modified="<?php echo mb_strtolower( esc_attr( $value ) ); ?>">
-			<div class="col-sm-4"><?php echo esc_html( $field->args['name'] ); ?></div>
-			<div class="col-sm-4">
-				<input class="w-100" name="<?php echo esc_attr( $field->args['id'] ); ?>" type="text" value="<?php echo esc_html( $value ); ?>"></div>
-			<div class="col-sm-4"><?php echo esc_html( $field->args['desc'] ); ?></div>
+			<div><?php echo esc_html( $field->args['name'] ); ?></div>
+			<div>
+				<input class="anwp-w-full" name="<?php echo esc_attr( $field->args['id'] ); ?>" type="text" value="<?php echo esc_html( $value ); ?>"></div>
+			<div><?php echo esc_html( $field->args['desc'] ); ?></div>
 		</div>
 		<?php
 	}

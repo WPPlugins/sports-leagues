@@ -609,7 +609,7 @@ window.SportsLeaguesAdmin = window.SportsLeaguesAdmin || {};
 
 			jQuery.ajax( {
 				dataType: 'json',
-				method: 'GET',
+				method: 'POST',
 				data: { option: $this.siblings( 'select' ).val() },
 				beforeSend: function( xhr ) {
 					xhr.setRequestHeader( 'X-WP-Nonce', anwp.rest_nonce );
@@ -631,7 +631,7 @@ window.SportsLeaguesAdmin = window.SportsLeaguesAdmin || {};
 
 			jQuery.ajax( {
 				dataType: 'json',
-				method: 'GET',
+				method: 'POST',
 				beforeSend: function( xhr ) {
 					xhr.setRequestHeader( 'X-WP-Nonce', anwp.rest_nonce );
 					$this.text( 'processing request ...' );

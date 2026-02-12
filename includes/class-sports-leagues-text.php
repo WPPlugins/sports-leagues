@@ -92,10 +92,10 @@ class Sports_Leagues_Text {
 
 			<div class="cmb2-metabox cmb-field-list">
 				<div class="cmb-row bg-light">
-					<div class="row align-items-center">
-						<div class="col-sm-4"><?php echo esc_html__( 'Default', 'sports-leagues' ); ?></div>
-						<div class="col-sm-4"><?php echo esc_html__( 'New', 'sports-leagues' ); ?></div>
-						<div class="col-sm-4"><?php echo esc_html__( 'Context', 'sports-leagues' ); ?></div>
+					<div class="anwp-d-grid anwp-grid-cols-3 anwp-gap-2">
+						<div><?php echo esc_html__( 'Default', 'sports-leagues' ); ?></div>
+						<div><?php echo esc_html__( 'New', 'sports-leagues' ); ?></div>
+						<div><?php echo esc_html__( 'Context', 'sports-leagues' ); ?></div>
 					</div>
 				</div>
 			</div>
@@ -119,7 +119,7 @@ class Sports_Leagues_Text {
 				'option_key'   => self::$key,
 				'show_names'   => false,
 				'capability'   => 'manage_options',
-				'parent_slug'  => 'sports_leagues_settings',
+				'parent_slug'  => 'anwp_sl_text',
 				'menu_title'   => esc_html__( 'Text Options', 'sports-leagues' ),
 			]
 		);

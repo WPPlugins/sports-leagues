@@ -665,4 +665,37 @@ class Sports_Leagues_Event {
 
 		return $wpdb->delete( $table, [ 'game_id' => absint( $game_id ) ] );
 	}
+
+	/**
+	 * Get event display name by event name.
+	 *
+	 * @param string $event_name Event name to look up.
+	 *
+	 * @return string Event display name if found, event name otherwise.
+	 * @since 0.14.1
+	 */
+	public static function get_event_display_name( $event_name ) {
+
+		static $display_names = null;
+
+		if ( empty( $event_name ) ) {
+			return '';
+		}
+
+		// Build lookup array once per request
+		if ( null === $display_names ) {
+			$display_names = [];
+			$events        = self::get_value( 'events' );
+
+			if ( ! empty( $events ) && is_array( $events ) ) {
+				foreach ( $events as $event ) {
+					if ( ! empty( $event['name'] ) ) {
+						$display_names[ $event['name'] ] = ! empty( $event['displayName'] ) ? $event['displayName'] : $event['name'];
+					}
+				}
+			}
+		}
+
+		return isset( $display_names[ $event_name ] ) ? $display_names[ $event_name ] : $event_name;
+	}
 }

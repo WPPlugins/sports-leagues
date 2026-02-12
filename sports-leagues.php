@@ -3,7 +3,7 @@
  * Plugin Name: AnWP Sports Leagues
  * Plugin URI:  https://anwp.pro/
  * Description: Full-featured solution for any team sports website. Manage players, games, teams, rosters, tournaments, standings and leagues with ease.
- * Version:     0.14.0
+ * Version:     0.14.1
  * Author:      Andrei Strekozov <anwppro>
  * Author URI:  https://anwp.pro
  * License:     GPLv2+
@@ -18,7 +18,7 @@
  */
 
 /**
- * Copyright (c) 2018-2025 Andrei Strekozov <anwppro> (email: anwp.pro@gmail.com)
+ * Copyright (c) 2018-2026 Andrei Strekozov <anwppro> (email: anwp.pro@gmail.com)
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License, version 2 or, at
@@ -39,7 +39,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	die;
 }
 
-define( 'ANWP_SPORTS_LEAGUES_VERSION', '0.14.0' );
+define( 'ANWP_SPORTS_LEAGUES_VERSION', '0.14.1' );
 
 // Check for required PHP version
 if ( version_compare( PHP_VERSION, '7.4', '<' ) ) {

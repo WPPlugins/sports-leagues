@@ -275,7 +275,10 @@
 }
 
 .anwp-d-flex {
-	display: -ms-flexbox!important;
+	display: flex !important;
+}
+
+.anwp-d-flex--noimp {
 	display: flex;
 }
 
@@ -628,14 +631,16 @@ h1 ~ .anwp-visible-after-header {
 	display: -ms-flexbox;
 	display: flex;
 
-	border: 1px solid #17a2b8;
-	background-color: #bee5eb;
+	border: 1px solid #9ca3af;
+	background-color: #eff6ff;
 
-	padding: 0.5rem;
+	padding: 0.625rem 0.75rem;
+	margin-bottom: 1rem;
 }
 
 .anwp-shortcode-docs-link b {
 	margin: 0 0.5rem;
+	color: #1e40af;
 }
 
 .anwp-shortcode-docs-link .anwp-icon {
@@ -644,7 +649,7 @@ h1 ~ .anwp-visible-after-header {
 	height: 16px;
 	stroke-width: 0;
 	stroke: none;
-	fill: #595959;
+	fill: #2563eb;
 }
 
 .anwp-sl-shortcode-modal .select2-container .select2-selection--single .select2-selection__rendered {
@@ -1435,5 +1440,300 @@ h1 ~ .anwp-visible-after-header {
 		transform: scale(1);
 	}
 
+}
+
+/*--------------------------------------------------------------
+# Shortcode Builder (Alpine.js)
+--------------------------------------------------------------*/
+
+/* Field input base widths */
+.sl-shortcode-fields input[type="text"].sl-shortcode-attr,
+.sl-shortcode-fields input[type="number"].sl-shortcode-attr {
+	max-width: 400px;
+}
+
+.sl-shortcode-fields input[type="number"].sl-shortcode-attr {
+	max-width: 140px;
+}
+
+.sl-shortcode-fields select.sl-shortcode-attr {
+	max-width: 400px;
+}
+
+/* Field input width classes (applied to inputs) */
+.sl-shortcode-fields .sl-shortcode-attr--narrow {
+	width: 120px !important;
+}
+
+.sl-shortcode-fields .sl-shortcode-attr--medium {
+	min-width: 180px;
+	max-width: 300px;
+}
+
+.sl-shortcode-fields .sl-shortcode-attr--wide {
+	width: 400px;
+}
+
+.sl-shortcode-fields .sl-shortcode-attr--selector {
+	width: 150px !important;
+}
+
+.sl-shortcode-fields .sl-shortcode-attr--multiselect {
+	width: 400px !important;
+}
+
+/* Field wrapper override for wide inputs */
+.sl-shortcode-fields .sl-field:has(.sl-shortcode-attr--multiselect),
+.sl-shortcode-fields .sl-field:has(.sl-shortcode-attr--wide) {
+	max-width: 420px !important;
+}
+
+/* Section wrapper - border color set here (not via anwp- utilities) for TinyMCE modal compatibility */
+.sl-section-card {
+	margin-bottom: 1rem;
+	border: 1px solid #9ca3af;
+}
+
+/* Header button reset */
+.sl-section-card__header {
+	border: none;
+	border-bottom: 1px solid #9ca3af;
+	text-align: right;
+	font-size: 14px;
+	width: 100%;
+	background: #fff;
+	transition: background-color 0.15s ease;
+}
+
+.sl-section-card__header:hover {
+	background-color: #f0f6fc !important;
+}
+
+.sl-section-card__content {
+	background: #fff;
+	padding: 1rem 0.5rem;
+}
+
+.sl-section-card__header:focus {
+	outline: none;
+	box-shadow: inset 0 0 0 1px #2271b1;
+}
+
+/* Shortcode output text styling */
+.anwp-shortcode-output {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	word-break: break-word;
+	white-space: pre-wrap;
+}
+
+/* Section descriptions at footer */
+.sl-section-descriptions {
+	width: 100%;
+	font-size: 12px;
+	line-height: 1.4;
+	color: #6b7280;
+}
+
+.sl-section-description + .sl-section-description {
+	margin-top: 3px;
+}
+
+.sl-section-description strong {
+	color: #374151;
+}
+
+/* Flex wrap utilities (no !important for TinyMCE compat) */
+.anwp-flex-wrap--noimp {
+	flex-wrap: wrap;
+}
+
+.anwp-items-start--noimp {
+	align-items: flex-start;
+}
+
+.anwp-flex-col {
+	flex-direction: column;
+}
+
+/* Dashicon size utilities */
+.anwp-dashicons-14:before {
+	font-size: 14px;
+	width: 14px;
+	height: 14px;
+}
+
+.anwp-dashicons-16:before {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+}
+
+/* Shortcode builder icon size */
+.anwp-icon--s16 {
+	width: 16px;
+	height: 16px;
+}
+
+/* Shortcode builder two-column layout */
+.sl-shortcode-builder {
+	display: flex;
+	gap: 1.5rem;
+	align-items: flex-start;
+}
+
+.sl-shortcode-builder__form {
+	max-width: 800px;
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.sl-shortcode-builder__preview {
+	flex-shrink: 0;
+	width: 700px;
+	position: sticky;
+	top: 32px;
+}
+
+/* Preview panel */
+.sl-preview-panel {
+	border-radius: 4px;
+	overflow: auto;
+	max-height: calc(100vh - 78px);
+}
+
+.sl-preview-iframe-wrap {
+	background: #f0f0f1;
+	position: relative;
+	min-height: 200px;
+}
+
+.sl-preview-loading-overlay {
+	position: absolute;
+	inset: 0;
+	background: rgba(255, 255, 255, 0.8);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 10;
+}
+
+/* Fix dashicon alignment in preview panel buttons */
+.sl-preview-panel button .dashicons {
+	vertical-align: middle;
+	margin-top: -2px;
+}
+
+/* Preview width toggle button group */
+.sl-preview-width-toggle {
+	display: inline-flex;
+	gap: 0;
+}
+
+.sl-preview-width-toggle .button {
+	border-radius: 0;
+	margin-right: -1px;
+	min-width: 50px;
+}
+
+.sl-preview-width-toggle .button:first-child {
+	border-radius: 0 3px 3px 0;
+	margin-right: 0;
+}
+
+.sl-preview-width-toggle .button:last-child {
+	border-radius: 3px 0 0 3px;
+}
+
+/* Import/Parse modal overlay */
+.sl-import-modal-overlay {
+	position: fixed;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.5);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 100100;
+}
+
+.sl-import-modal {
+	background: #fff;
+	border-radius: 4px;
+	box-shadow: 0 3px 30px rgba(0, 0, 0, 0.3);
+	max-width: 500px;
+	width: 100%;
+}
+
+.sl-import-modal__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 1rem 1.25rem;
+	border-bottom: 1px solid #ddd;
+	background: #f0f0f1;
+}
+
+.sl-import-modal__close {
+	background: none;
+	border: none;
+	cursor: pointer;
+	padding: 0;
+	color: #666;
+}
+
+.sl-import-modal__close:hover {
+	color: #d63638;
+}
+
+.sl-import-modal__body {
+	padding: 1.25rem;
+}
+
+.sl-import-modal__footer {
+	padding: 1rem 1.25rem;
+	border-top: 1px solid #ddd;
+	display: flex;
+	justify-content: flex-end;
+	gap: 0.5rem;
+	background: #f9f9f9;
+}
+
+.sl-import-error {
+	color: #d63638;
+	background: #fcf0f1;
+	padding: 0.5rem;
+	border-right: 4px solid #d63638;
+}
+
+.sl-import-warning {
+	color: #996800;
+	background: #fcf9e8;
+	padding: 0.5rem;
+	border-right: 4px solid #dba617;
+}
+
+/* Spin animation for refresh icon */
+@keyframes anwp-spin {
+	from { transform: rotate(0deg); }
+	to { transform: rotate(-360deg); }
+}
+
+.anwp-spin {
+	animation: anwp-spin 1s linear infinite;
+}
+
+/* Responsive adjustments for shortcode builder */
+@media (max-width: 1200px) {
+	.sl-shortcode-builder {
+		flex-direction: column;
+	}
+
+	.sl-shortcode-builder__preview {
+		width: 100% !important; /* Override Alpine binding on mobile */
+		position: static;
+	}
+
+	.sl-preview-panel {
+		max-height: none;
+	}
 }
 

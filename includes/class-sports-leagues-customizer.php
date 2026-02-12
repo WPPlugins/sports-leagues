@@ -1114,6 +1114,74 @@ class Sports_Leagues_Customizer {
 				],
 			]
 		);
+
+		//=================================
+		//-- Advanced CSS --
+		//=================================
+		$wp_customize->add_section(
+			'sl_advanced_css',
+			[
+				'title'       => esc_html__( 'Advanced CSS', 'sports-leagues' ),
+				'description' => esc_html__( 'Legacy CSS files for backward compatibility with older templates.', 'sports-leagues' ),
+				'panel'       => 'anwp_sl_panel',
+			]
+		);
+
+		/*
+		|--------------------------------------------------------------------
+		| load_legacy_bootstrap
+		|--------------------------------------------------------------------
+		*/
+		$wp_customize->add_setting(
+			'anwp-sl-customizer[advanced_css][load_legacy_bootstrap]',
+			[
+				'default' => '',
+				'type'    => 'option',
+			]
+		);
+
+		$wp_customize->add_control(
+			'anwp-sl-customizer[advanced_css][load_legacy_bootstrap]',
+			[
+				'type'        => 'select',
+				'label'       => esc_html__( 'Load Legacy Bootstrap CSS', 'sports-leagues' ),
+				'description' => esc_html__( 'Load Bootstrap utility classes (d-flex, m-2, etc.) for themes using old class names.', 'sports-leagues' ),
+				'section'     => 'sl_advanced_css',
+				'settings'    => 'anwp-sl-customizer[advanced_css][load_legacy_bootstrap]',
+				'choices'     => [
+					''    => __( 'No', 'sports-leagues' ),
+					'yes' => __( 'Yes', 'sports-leagues' ),
+				],
+			]
+		);
+
+		/*
+		|--------------------------------------------------------------------
+		| load_legacy_grid
+		|--------------------------------------------------------------------
+		*/
+		$wp_customize->add_setting(
+			'anwp-sl-customizer[advanced_css][load_legacy_grid]',
+			[
+				'default' => '',
+				'type'    => 'option',
+			]
+		);
+
+		$wp_customize->add_control(
+			'anwp-sl-customizer[advanced_css][load_legacy_grid]',
+			[
+				'type'        => 'select',
+				'label'       => esc_html__( 'Load Legacy Grid CSS', 'sports-leagues' ),
+				'description' => esc_html__( 'Load legacy grid classes (anwp-row, anwp-col-*) for themes using old grid system.', 'sports-leagues' ),
+				'section'     => 'sl_advanced_css',
+				'settings'    => 'anwp-sl-customizer[advanced_css][load_legacy_grid]',
+				'choices'     => [
+					''    => __( 'No', 'sports-leagues' ),
+					'yes' => __( 'Yes', 'sports-leagues' ),
+				],
+			]
+		);
 	}
 
 	/**

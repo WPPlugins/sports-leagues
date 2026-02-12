@@ -70,20 +70,12 @@ class Sports_Leagues_Standing {
 			'show_in_admin_bar'  => false,
 			'show_ui'            => true,
 			'supports'           => false,
-			'menu_icon'          => 'dashicons-editor-ol',
-			'menu_position'      => 45,
+			'show_in_menu'       => 'edit.php?post_type=sl_tournament',
 		];
 
-		if ( apply_filters( 'sports-leagues/config/cpt_only_admin_access', true ) ) {
-			$args['capabilities'] = [
-				'edit_post'         => 'manage_options',
-				'read_post'         => 'manage_options',
-				'delete_post'       => 'manage_options',
-				'edit_posts'        => 'manage_options',
-				'edit_others_posts' => 'manage_options',
-				'delete_posts'      => 'manage_options',
-				'publish_posts'     => 'manage_options',
-			];
+		$capabilities = Sports_Leagues::get_admin_only_capabilities();
+		if ( ! empty( $capabilities ) ) {
+			$args['capabilities'] = $capabilities;
 		}
 
 		register_post_type( 'sl_standing', $args );
@@ -152,9 +144,9 @@ class Sports_Leagues_Standing {
 	 */
 	public function register_settings_menu() {
 		add_submenu_page(
-			'edit.php?post_type=sl_standing',
-			esc_html__( 'Settings', 'sports-leagues' ),
-			esc_html__( 'Settings', 'sports-leagues' ),
+			'edit.php?post_type=sl_tournament',
+			esc_html__( 'Standing Settings', 'sports-leagues' ),
+			esc_html__( 'Standing Settings', 'sports-leagues' ),
 			'manage_options',
 			'sl-standing-settings',
 			[ $this, 'render_settings_page' ]

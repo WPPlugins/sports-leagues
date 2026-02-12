@@ -221,17 +221,6 @@ CREATE TABLE {$wpdb->prefix}sl_player_statistics (
 		}
 
 		update_option( 'sl_version', $version_current );
-
-		/*
-		|--------------------------------------------------------------------
-		| Setup Notices
-		|--------------------------------------------------------------------
-		*/
-		add_action( 'wp_loaded', [ $this, 'hide_setup_notices' ] );
-
-		if ( current_user_can( 'manage_options' ) ) {
-			add_action( 'admin_print_styles', [ $this, 'add_setup_notices' ] );
-		}
 	}
 
 	/**
@@ -521,79 +510,6 @@ CREATE TABLE {$wpdb->prefix}sl_player_statistics (
 	 */
 	public function finish_upgrade() {
 		add_action( 'shutdown', 'flush_rewrite_rules' );
-	}
-
-	/**
-	 * Hide a Setup Helper notices.
-	 *
-	 * @since 0.6.4
-	 */
-	public function hide_setup_notices() {
-		// phpcs:ignore WordPress.Security.NonceVerification
-		if ( isset( $_GET['sports-leagues-hide-setup-notice'] ) && isset( $_GET['_sports_leagues_notice_nonce'] ) ) {
-
-			// phpcs:ignore WordPress.Security.NonceVerification
-			if ( ! wp_verify_nonce( sanitize_key( wp_unslash( $_GET['_sports_leagues_notice_nonce'] ) ), 'sports_leagues_hide_setup_notices_nonce' ) ) {
-				wp_die( esc_html__( 'Action failed. Please refresh the page and retry.', 'sports-leagues' ) );
-			}
-
-			if ( ! current_user_can( 'manage_options' ) ) {
-				wp_die( esc_html__( 'You don&#8217;t have permission to do this.', 'sports-leagues' ) );
-			}
-
-			if ( 'yes' === sanitize_text_field( $_GET['sports-leagues-hide-setup-notice'] ) ) {
-				update_option( 'sports_leagues_setup_notice', - 1, true );
-			}
-		}
-	}
-
-	/**
-	 * Add Setup Helper notices and its styles.
-	 *
-	 * @version 0.6.4
-	 */
-	public function add_setup_notices() {
-
-		// Check notice step
-		$setup_step = intval( get_option( 'sports_leagues_setup_notice' ) );
-
-		if ( $setup_step < 0 ) {
-			return;
-		}
-
-		// Add styles
-		wp_enqueue_style( 'sports-leagues-setup', Sports_Leagues::url( 'admin/css/setup.css' ), [], Sports_Leagues::VERSION );
-
-		// Render notice
-		add_action( 'admin_notices', [ $this, 'render_setup_helper_notice' ] );
-	}
-
-	/**
-	 * Render Setup Helper notice
-	 *
-	 * @version 0.6.4
-	 */
-	public static function render_setup_helper_notice() {
-
-		$setup_step   = intval( get_option( 'sports_leagues_setup_notice' ) );
-		$is_dashboard = isset( $_GET['page'] ) && 'sports-leagues' === $_GET['page']; // phpcs:ignore WordPress.Security.NonceVerification
-
-		if ( 0 === $setup_step && ! $is_dashboard ) {
-			?>
-			<div id="message" class="updated sports-leagues-setup-notice">
-				<span class="sports-leagues-setup-notice-title"><?php echo esc_html__( 'AnWP Sports Leagues Setup Helper', 'sports-leagues' ); ?></span>
-				<p>
-					<strong><?php echo esc_html__( 'Welcome to AnWP Sports Leagues!', 'sports-leagues' ); ?></strong>
-					<br>
-					<?php echo esc_html__( 'Visit the Dashboard and start building your awesome sport website', 'sports-leagues' ); ?> :)
-				</p>
-				<p class="submit">
-					<a href="<?php echo esc_url( admin_url( 'admin.php?page=sports-leagues' ) ); ?>" class="button-primary"><?php echo esc_html__( 'Visit Dashboard', 'sports-leagues' ); ?></a>
-					<a class="button-secondary skip" href="<?php echo esc_url( wp_nonce_url( add_query_arg( 'sports-leagues-hide-setup-notice', 'yes' ), 'sports_leagues_hide_setup_notices_nonce', '_sports_leagues_notice_nonce' ) ); ?>"><?php echo esc_html__( 'Close', 'sports-leagues' ); ?></a>
-				</p>
-			</div>
-			<?php
-		}
 	}
 
 	/**

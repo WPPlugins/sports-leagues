@@ -57,7 +57,7 @@ class Sports_Leagues_Staff {
 			'new_item'              => __( 'New Staff', 'sports-leagues' ),
 			'edit_item'             => __( 'Edit Staff', 'sports-leagues' ),
 			'view_item'             => __( 'View Staff', 'sports-leagues' ),
-			'all_items'             => __( 'All Staffs', 'sports-leagues' ),
+			'all_items'             => __( 'Staffs', 'sports-leagues' ),
 			'search_items'          => __( 'Search Staffs', 'sports-leagues' ),
 			'not_found'             => __( 'No Staffs found.', 'sports-leagues' ),
 			'not_found_in_trash'    => __( 'No Staffs found in Trash.', 'sports-leagues' ),
@@ -81,16 +81,9 @@ class Sports_Leagues_Staff {
 			'supports'           => [ 'title', 'thumbnail', 'comments' ],
 		];
 
-		if ( apply_filters( 'sports-leagues/config/cpt_only_admin_access', true ) ) {
-			$args['capabilities'] = [
-				'edit_post'         => 'manage_options',
-				'read_post'         => 'manage_options',
-				'delete_post'       => 'manage_options',
-				'edit_posts'        => 'manage_options',
-				'edit_others_posts' => 'manage_options',
-				'delete_posts'      => 'manage_options',
-				'publish_posts'     => 'manage_options',
-			];
+		$capabilities = Sports_Leagues::get_admin_only_capabilities();
+		if ( ! empty( $capabilities ) ) {
+			$args['capabilities'] = $capabilities;
 		}
 
 		register_post_type( 'sl_staff', $args );

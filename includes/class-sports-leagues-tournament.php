@@ -58,7 +58,7 @@ class Sports_Leagues_Tournament {
 			'new_item'              => __( 'New Tournament', 'sports-leagues' ),
 			'edit_item'             => __( 'Edit Tournament', 'sports-leagues' ),
 			'view_item'             => __( 'View Tournament', 'sports-leagues' ),
-			'all_items'             => __( 'All Tournaments', 'sports-leagues' ),
+			'all_items'             => __( 'Tournaments', 'sports-leagues' ),
 			'search_items'          => __( 'Search Tournaments', 'sports-leagues' ),
 			'not_found'             => __( 'No Tournaments found.', 'sports-leagues' ),
 			'not_found_in_trash'    => __( 'No Tournaments found in Trash.', 'sports-leagues' ),
@@ -73,9 +73,7 @@ class Sports_Leagues_Tournament {
 			'public'             => true,
 			'publicly_queryable' => true,
 			'show_ui'            => true,
-			'show_in_menu'       => true,
-			'menu_position'      => 44,
-			'menu_icon'          => $plugin::SVG_CUP,
+			'show_in_menu'       => 'edit.php?post_type=sl_tournament',
 			'query_var'          => true,
 			'capability_type'    => 'post',
 			'has_archive'        => 'yes' === Sports_Leagues_Options::get_value( 'post_type_archives__tournament' ),
@@ -87,16 +85,9 @@ class Sports_Leagues_Tournament {
 			'taxonomies'         => [ 'sl_league', 'sl_season' ],
 		];
 
-		if ( apply_filters( 'sports-leagues/config/cpt_only_admin_access', true ) ) {
-			$args['capabilities'] = [
-				'edit_post'         => 'manage_options',
-				'read_post'         => 'manage_options',
-				'delete_post'       => 'manage_options',
-				'edit_posts'        => 'manage_options',
-				'edit_others_posts' => 'manage_options',
-				'delete_posts'      => 'manage_options',
-				'publish_posts'     => 'manage_options',
-			];
+		$capabilities = Sports_Leagues::get_admin_only_capabilities();
+		if ( ! empty( $capabilities ) ) {
+			$args['capabilities'] = $capabilities;
 		}
 
 		register_post_type( 'sl_tournament', $args );

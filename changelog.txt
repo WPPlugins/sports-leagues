@@ -1,353 +1,361 @@
 == Changelog ==
 
+= 0.14.1 - 2026-02-12 =
+* Update - Admin menu reorganization with grouped CPT structure
+* Add - League and venue support in SL Selector
+* Update - Shortcode Builder with collapsible sections and modern field layout
+* Add - Live preview panel in Shortcode Builder with width toggle
+* Add - Parse existing shortcode to populate form fields
+* Fix - Import tool dropdown fields not mapped correctly when pasting from spreadsheets
+
 = 0.14.0 - 2025-11-12 =
-* Added: Roster shortcode
-* Improved: SL Selector
-* Improved: Game Edit - custom numbers are automatically filled on adding a player to the lineups (if squad number is set)
-* Improved: Game Edit - player statistics interface and usability
-* Improved: Accessibility throughout the plugin
-* Improved: Data Import Tool functionality and reliability
-* Improved: Minor improvements in styles and scripts
+* Add - Roster shortcode
+* Update - SL Selector
+* Update - Game Edit - custom numbers are automatically filled on adding a player to the lineups (if squad number is set)
+* Update - Game Edit - player statistics interface and usability
+* Update - Accessibility throughout the plugin
+* Update - Data Import Tool functionality and reliability
+* Update - Minor improvements in styles and scripts
 
 = 0.13.8 - 2025-04-25 =
-* added: option to enable post type archives (Sports Settings > Display)
-* fixed: error on non-numeric value in Game Player stats
+* Add - Option to enable post type archives (Sports Settings > Display)
+* Fix - Error on non-numeric value in Game Player stats
 
 = 0.13.7 - 2025-03-27 =
-* improved: Game Player Stats - added total row in the footer and removed zero values for the better readability
-* fixed: Import Tool errors
+* Update - Game Player Stats - added total row in the footer and removed zero values for the better readability
+* Fix - Import Tool errors
 
 = 0.13.6 - 2024-11-27 =
-* improved: minor CSS style improvements on mobile devices
-* added: circle flags (can be changed in Customizer > Sports Leagues > General)
-* added: continents' names to the countries (useful for sports federations or international cups)
-* improved: minor UI improvements and fixes
+* Update - Minor CSS style improvements on mobile devices
+* Add - Circle flags (can be changed in Customizer > Sports Leagues > General)
+* Add - Continents' names to the countries (useful for sports federations or international cups)
+* Update - Minor UI improvements and fixes
 
 = 0.13.5 - 2024-11-08 =
-* added: link to the player profile in Game > Players (Customizer - Sports Leagues - Game - Link To Player Profile)
-* fixed: minor improvements
+* Add - Link to the player profile in Game > Players (Customizer - Sports Leagues - Game - Link To Player Profile)
+* Fix - Minor improvements
 
 = 0.13.4 - 2024-09-18 =
-* improved: minor UI fixes
-* fixed: security fixes
+* Update - Minor UI fixes
+* Fix - Security fixes
 
 = 0.13.3 - 2024-05-20 =
-* fixed: error on saving temporary player in the game
+* Fix - Error on saving temporary player in the game
 
 = 0.13.2 - 2024-05-11 =
-* fixed: shortcode Players Stats: hide zero results
-* fixed: minor fixes
+* Fix - Shortcode Players Stats: hide zero results
+* Fix - Minor fixes
 
 = 0.13.1 - 2024-04-15 =
-* improved: minor improvements in migrator introduced in v0.13.0
+* Update - Minor improvements in migrator introduced in v0.13.0
 
 = 0.13.0 - 2024-04-08 =
-* added: option to display different formats of player's date of birth
-* changed: increased the minimal version to PHP 7.0
+* Add - Option to display different formats of player's date of birth
+* Update - Increased the minimal version to PHP 7.0
 
 = 0.12.7 - 2023-10-23 =
-* fixed: Team Player Statistics layout data with Roster groups
+* Fix - Team Player Statistics layout data with Roster groups
 
 = 0.12.6 - 2023-10-20 =
-* added: admin Game list: new filters (stage ID, tournament ID, game day)
-* fixes: minor fixes in layouts
+* Add - Admin Game list: new filters (stage ID, tournament ID, game day)
+* Fix - Minor fixes in layouts
 
 = 0.12.5 - 2023-09-11 =
-* added: new Gutenberg Block: Games (based on Games shortcode)
-* added: new Gutenberg Block: Players Stats (based on Players Stats shortcode)
-* added: American Football recommended settings and some specific event icons
-* fixed: show Totals row in the player "Total Stats" section
-* added: Player Statistics: possibility to assign one position to several stat groups
-* added: Player Statistics - Season Stats: min/max options
+* Add - New Gutenberg Block: Games (based on Games shortcode)
+* Add - New Gutenberg Block: Players Stats (based on Players Stats shortcode)
+* Add - American Football recommended settings and some specific event icons
+* Fix - Show Totals row in the player "Total Stats" section
+* Add - Player Statistics: possibility to assign one position to several stat groups
+* Add - Player Statistics - Season Stats: min/max options
 
 = 0.12.4 - 2023-08-03 =
-* fixed: new game is not possible to create if the Rank Math SEO plugin is active
-* fixed: season data rendering problem in some cases when the "Hide not used seasons" option is active
-* improved: Standing admin UI
-* added: custom colors in the Standing table (before only predefined)
-* added: new argument in Players Stats shortcode: "show_full" (0/1) to show full list in modal
-* added: new Gutenberg Block: Game Countdown
-* added: new Gutenberg Block: Tournament Header (based on Tournament Header shortcode)
-* added: new Gutenberg Block: Next Game (based on Next Game classic widget)
-* added: new Gutenberg Block: Last Game (based on Last Game classic widget)
-* added: new Gutenberg Block: Teams
-* added: new quick action to clone existing Tournament with all inner Stages
+* Fix - New game is not possible to create if the Rank Math SEO plugin is active
+* Fix - Season data rendering problem in some cases when the "Hide not used seasons" option is active
+* Update - Standing admin UI
+* Add - Custom colors in the Standing table (before only predefined)
+* Add - New argument in Players Stats shortcode: "show_full" (0/1) to show full list in modal
+* Add - New Gutenberg Block: Game Countdown
+* Add - New Gutenberg Block: Tournament Header (based on Tournament Header shortcode)
+* Add - New Gutenberg Block: Next Game (based on Next Game classic widget)
+* Add - New Gutenberg Block: Last Game (based on Last Game classic widget)
+* Add - New Gutenberg Block: Teams
+* Add - New quick action to clone existing Tournament with all inner Stages
 
 = 0.12.3 - 2023-07-02 =
-* improved: %kickoff% in "Game title generation rules" will use plugin date format (if set in Settings >> Display >> Custom Game Date format)
-* improved: minor style fixes
+* Update - %kickoff% in "Game title generation rules" will use plugin date format (if set in Settings >> Display >> Custom Game Date format)
+* Update - Minor style fixes
 
 = 0.12.2 - 2023-06-20 =
-* improved: Import Data Tool
-* added: new Socials on player and team pages
-* added: Standing Settings  - tool to store default Ranking Rules and Columns Visibility (will be applied to a new Standing)
-* added: option in Game Configurator to hide in the Game Edit:  Points, Bonus Points, Penalty Shootout, Overtimes
+* Update - Import Data Tool
+* Add - New Socials on player and team pages
+* Add - Standing Settings - tool to store default Ranking Rules and Columns Visibility (will be applied to a new Standing)
+* Add - Option in Game Configurator to hide in the Game Edit: Points, Bonus Points, Penalty Shootout, Overtimes
 
 = 0.12.1 - 2023-05-29 =
-* added: subteams basic functionality
-* added: season dropdown switcher in the Tournament header (can be disabled in Customizer)
-* added: "load more" argument in Games shortcode
-* added: option in Customizer to show only Stage Standings in Tournament
+* Add - Subteams basic functionality
+* Add - Season dropdown switcher in the Tournament header (can be disabled in Customizer)
+* Add - "load more" argument in Games shortcode
+* Add - Option in Customizer to show only Stage Standings in Tournament
 
 = 0.12.0 - 2023-05-07 =
-* improved: admin Tournament UI
-* added: Stat Groups in Player Statistics
-* improved: admin Player Statistics UI
-* improved: minor admin UI fixes and improvements
-* improved: loading of some plugin's JS scripts
-* added: option in Customizer to load stadium map after user approval
-* changed: Tournament Layout - (new tab style, Latest + Upcoming games with Load More button)
-* removed: Tournament Breadcrumbs (replaced with tabs)
-* changed: Flipped Countdown to a Simple Countdown
+* Update - Admin Tournament UI
+* Add - Stat Groups in Player Statistics
+* Update - Admin Player Statistics UI
+* Update - Minor admin UI fixes and improvements
+* Update - Loading of some plugin's JS scripts
+* Add - Option in Customizer to load stadium map after user approval
+* Update - Tournament Layout (new tab style, Latest + Upcoming games with Load More button)
+* Remove - Tournament Breadcrumbs (replaced with tabs)
+* Update - Flipped Countdown to a Simple Countdown
 
 = 0.11.0 - 2023-02-20 =
-* fixed: saving Standing Table columns in Sport Configurator
-* added: new Dashboard in the admin part (see screenshot)
-* added: option to hide not used seasons in the season dropdown
-* improved: most of the plugin display settings had been moved to the Customizer
-* added: special integration with SiteOrigin CSS for easy customizing (see the tutorial below)
-* added: possibility to change some general plugin colors in Customizer
-* improved: minor CSS styles improvements
-* added: limit option in Next and Last Game widget
+* Fix - Saving Standing Table columns in Sport Configurator
+* Add - New Dashboard in the admin part (see screenshot)
+* Add - Option to hide not used seasons in the season dropdown
+* Update - Most of the plugin display settings had been moved to the Customizer
+* Add - Special integration with SiteOrigin CSS for easy customizing (see the tutorial below)
+* Add - Possibility to change some general plugin colors in Customizer
+* Update - Minor CSS styles improvements
+* Add - Limit option in Next and Last Game widget
 
 = 0.10.3 - 2022-08-17 =
-* fixed: Game Edit - scores by a period
-* added: Game Edit - sort by game order
-* added: Data Import tool - import venues, staff, and officials
+* Fix - Game Edit - scores by a period
+* Add - Game Edit - sort by game order
+* Add - Data Import tool - import venues, staff, and officials
 
 = 0.10.2 - 2022-06-09 =
-* added: possibility to add Player, Official, and Coach to the Game as text strings without creating its profiles in the site database
-* added: Official's and Staff's upcoming and finished games
-* fixed: Birthday Widget - staff photo is not rendering
-* added: new Player's fields: Full Name, National Team, Date of Death
-* improved: Data Import Tool: Players (more fields, Player ID & Player External ID) and Teams
+* Add - Possibility to add Player, Official, and Coach to the Game as text strings without creating its profiles in the site database
+* Add - Official's and Staff's upcoming and finished games
+* Fix - Birthday Widget - staff photo is not rendering
+* Add - New Player's fields: Full Name, National Team, Date of Death
+* Update - Data Import Tool: Players (more fields, Player ID & Player External ID) and Teams
 
 = 0.10.1 - 2021-12-08 =
-* improved: plugin's caching system
+* Update - Plugin's caching system
 
 = 0.10.0 - 2021-11-30 =
-* improved: performance (added a caching system for some complex queries)
-* improved: admin Sport Configurator page
-* improved: admin Game edit page
-* improved: admin Team edit page
-* minor improvements and fixes
+* Update - Performance (added a caching system for some complex queries)
+* Update - Admin Sport Configurator page
+* Update - Admin Game edit page
+* Update - Admin Team edit page
+* Update - Minor improvements and fixes
 
 = 0.9.6 - 2021-06-10 =
-* improved: admin team roster UI
+* Update - Admin team roster UI
 
 = 0.9.5 - 2021-04-17 =
-* added: Player Total Stats section
-* added: option to show period scores as table (Sports Settings >> Display >> Period Scores)
-* added: option to show team series in game header (Sports Settings >> Display >> Team Series in game header)
-* added: support for "time" and "calculated" statistics in "Player Stats" shortcode and widget
-* added: "filter by player position" argument in "Player Stats" shortcode and widget
-* improved: minor style and bug fixes
+* Add - Player Total Stats section
+* Add - Option to show period scores as table (Sports Settings >> Display >> Period Scores)
+* Add - Option to show team series in game header (Sports Settings >> Display >> Team Series in game header)
+* Add - Support for "time" and "calculated" statistics in "Player Stats" shortcode and widget
+* Add - "filter by player position" argument in "Player Stats" shortcode and widget
+* Update - Minor style and bug fixes
 
 = 0.9.4 - 2021-03-21 =
-* fixed: gameday ordering in Games shortcode
-* minor style improvements and fixes
+* Fix - Gameday ordering in Games shortcode
+* Update - Minor style improvements and fixes
 
 = 0.9.3 - 2021-02-15 =
-* improved: minor style improvements and fixes
-* added: link to the Game in Player Stats block ( Sports Settings >> Display >> Player & Staff )
-* added: "Played Games" block at the player's page
+* Update - Minor style improvements and fixes
+* Add - Link to the Game in Player Stats block (Sports Settings >> Display >> Player & Staff)
+* Add - "Played Games" block at the player's page
 
 = 0.9.2 - 2021-01-17 =
-* improved: minor style improvements and fixes
-* improved: Game edit - Venue selector (search and a possibility to set default team venue)
-* added: "outcome_id" option in "Games" shortcode to show outcome label
+* Update - Minor style improvements and fixes
+* Update - Game edit - Venue selector (search and a possibility to set default team venue)
+* Add - "outcome_id" option in "Games" shortcode to show outcome label
 
 = 0.9.1 - 2021-01-10 =
-* improved: Game Event Configurator
-* improved: CSS styles - added prefixes to grid classes to prevent conflicts with some themes
-* added: YouTube default player. Now you can select which video player to use (see screenshot).
-* added: Player social pages
-* added: Game Sidelines (Missing Players)
-* added: Teams Widget - "include_ids" option
-* fixed: Teams Shortcode and Widget - show team name when abbreviation is not set
-* added: Game - new Special Status field with 2 options: "Match Postponed" and "Time To Be Defined"
+* Update - Game Event Configurator
+* Update - CSS styles - added prefixes to grid classes to prevent conflicts with some themes
+* Add - YouTube default player. Now you can select which video player to use (see screenshot)
+* Add - Player social pages
+* Add - Game Sidelines (Missing Players)
+* Add - Teams Widget - "include_ids" option
+* Fix - Teams Shortcode and Widget - show team name when abbreviation is not set
+* Add - Game - new Special Status field with 2 options: "Match Postponed" and "Time To Be Defined"
 
 = 0.9.0 - 2020-12-17 =
-* compatibility improvements with WordPress 5.6
-* added: Player - country option in Place of Birth
-* added: Standing - clone action
-* added: AnWP Selector - used in Widgets to select players and clubs
-* fixed: rendering game metabox when using both Football Leagues and Sports Leagues plugins
+* Update - Compatibility improvements with WordPress 5.6
+* Add - Player - country option in Place of Birth
+* Add - Standing - clone action
+* Add - AnWP Selector - used in Widgets to select players and clubs
+* Fix - Rendering game metabox when using both Football Leagues and Sports Leagues plugins
 
 = 0.8.1 - 2020-08-15 =
-* fixed: saving game's "Player Stats"
-* improved: minor style fixes for better compatibility with WP 5.5
+* Fix - Saving game's "Player Stats"
+* Update - Minor style fixes for better compatibility with WP 5.5
 
 = 0.8.0 - 2020-05-18 =
-* added: "partial" option in "Standing Table" shortcode and widget to show partial table data
-* improved: game edit admin UI
-* improved: number of overtimes is now dynamic
-* improved: minor improvements and style fixes
+* Add - "partial" option in "Standing Table" shortcode and widget to show partial table data
+* Update - Game edit admin UI
+* Update - Number of overtimes is now dynamic
+* Update - Minor improvements and style fixes
 
 = 0.7.2 - 2020-03-28 =
-* added: RTL support in the admin part
-* added: widget "Game Video"
-* added: "include_ids" option in Tournament List shortcode
-* added: "include_ids" option in Teams shortcode
-* improved: Teams shortcode (use abbreviation instead of a full team name, added text truncate on custom size, added tooltip with a full team name)
-* improved: empty roster groups are not rendered
+* Add - RTL support in the admin part
+* Add - Widget "Game Video"
+* Add - "include_ids" option in Tournament List shortcode
+* Add - "include_ids" option in Teams shortcode
+* Update - Teams shortcode (use abbreviation instead of a full team name, added text truncate on custom size, added tooltip with a full team name)
+* Update - Empty roster groups are not rendered
 
 = 0.7.1 - 2020-03-22 =
-* added: breadcrumbs in Tournament and option in Settings to enable/disable
-* fixed: "status" option incorrect work in Tournament List shortcode
-* fixed: rendering non-Latin characters in round and group titles
-* fixed: minor style fixes and improvements
-* premium version released
+* Add - Breadcrumbs in Tournament and option in Settings to enable/disable
+* Fix - "status" option incorrect work in Tournament List shortcode
+* Fix - Rendering non-Latin characters in round and group titles
+* Fix - Minor style fixes and improvements
+* Add - Premium version released
 
 = 0.7.0 - 2020-03-07 =
-* added: RTL support
-* added: Players Stats widget and shortcode
-* added: Birthdays widget
-* added: teams option in Venue
-* added: additional videos and photo gallery in Game (Game Extra Data >> Media Tab)
-* added: photo gallery in Team and Player
-* added: possibility to enter not only numeric player number
-* added: "exclude Game IDs" option in the Last and Next Game widget
-* added: additional options in Games shortcode - "days_offset_to", "exclude ids", "include ids"
-* fixed: incorrect game time calculation if server timezone option is not "UTC"
-* improved: admin UI, many minor fixes and style improvements
+* Add - RTL support
+* Add - Players Stats widget and shortcode
+* Add - Birthdays widget
+* Add - Teams option in Venue
+* Add - Additional videos and photo gallery in Game (Game Extra Data >> Media Tab)
+* Add - Photo gallery in Team and Player
+* Add - Possibility to enter not only numeric player number
+* Add - "exclude Game IDs" option in the Last and Next Game widget
+* Add - Additional options in Games shortcode - "days_offset_to", "exclude ids", "include ids"
+* Fix - Incorrect game time calculation if server timezone option is not "UTC"
+* Update - Admin UI, many minor fixes and style improvements
 
 = 0.6.5 - 2019-12-09 =
-* improvements: fixed admin styles in WP 5.3
-* added: improved teams selector in Tournament
+* Update - Fixed admin styles in WP 5.3
+* Add - Improved teams selector in Tournament
 
 = 0.6.4 - 2019-10-21 =
-* added: Game title generation rules
-* added: Setup Helper
-* improved: player roster status rendering
-* improved: recommended settings in Sport Configurator
-* updated: Quick Start guide
+* Add - Game title generation rules
+* Add - Setup Helper
+* Update - Player roster status rendering
+* Update - Recommended settings in Sport Configurator
+* Update - Quick Start guide
 
 = 0.6.3 - 2019-10-07 =
-* added: "group_id" and "round_id" parameter in Games shortcode
-* added: Last Game widget
-* added: Team Social links
-* improved: Next Game widget
+* Add - "group_id" and "round_id" parameter in Games shortcode
+* Add - Last Game widget
+* Add - Team Social links
+* Update - Next Game widget
 
 = 0.6.2 - 2019-09-30 =
-* fixed: duplicate content on Divi themes
-* improved: logic of the upcoming game countdown
-* improved: minor fixes
+* Fix - Duplicate content on Divi themes
+* Update - Logic of the upcoming game countdown
+* Update - Minor fixes
 
 = 0.6.1 - 2019-09-09 =
-* added: season players statistics configurator
-* added: game played option in the game player stats
-* added: team season players statistics block
-* added: standing table notes placeholders
-* fixed: remove player stats on game delete
-* fixed: minor player stats improvements
+* Add - Season players statistics configurator
+* Add - Game played option in the game player stats
+* Add - Team season players statistics block
+* Add - Standing table notes placeholders
+* Fix - Remove player stats on game delete
+* Fix - Minor player stats improvements
 
 = 0.6.0 - 2019-09-04 =
-* added: configurator for player game statistics
-* added: players statistics block in Game
-* added: player stats block in Player
-* improved: admin UI in the team roster (show player current team, scroll page on drag to the top)
+* Add - Configurator for player game statistics
+* Add - Players statistics block in Game
+* Add - Player stats block in Player
+* Update - Admin UI in the team roster (show player current team, scroll page on drag to the top)
 
 = 0.5.17 - 2019-07-27 =
-* added: search at "Text Options" page
-* added: tournament "subtitle", "date from" and "date to" fields
-* added: shortcode "Tournament List"
+* Add - Search at "Text Options" page
+* Add - Tournament "subtitle", "date from" and "date to" fields
+* Add - Shortcode "Tournament List"
 
 = 0.5.16 - 2019-06-30 =
-* introduced Premium add-on
-* fixed: saving empty Event data
+* Add - Introduced Premium add-on
+* Fix - Saving empty Event data
 
 = 0.5.15 - 2019-06-24 =
-* added: Game Events
-* fixed: Select2 dropdown in shortcode modal not visible (style conflict with Redux Framework)
-* fixed: Zero handling in game team stats
+* Add - Game Events
+* Fix - Select2 dropdown in shortcode modal not visible (style conflict with Redux Framework)
+* Fix - Zero handling in game team stats
 
 = 0.5.14 - 2019-06-05 =
-* added: Staff persons
-* added: Text Options (ability to override most of the frontend text strings from the plugin admin)
-* fixed: minor improvements
+* Add - Staff persons
+* Add - Text Options (ability to override most of the frontend text strings from the plugin admin)
+* Fix - Minor improvements
 
 = 0.5.13 - 2019-05-25 =
-* added: Official persons (referees, delegates, linesmen, etc.)
-* fixed: error on calculating Score For/Against in Standing table
-* fixed: non-unique items in Teams shortcode
-* fixed: minor bug fixes, style and performance improvements
+* Add - Official persons (referees, delegates, linesmen, etc.)
+* Fix - Error on calculating Score For/Against in Standing table
+* Fix - Non-unique items in Teams shortcode
+* Fix - Minor bug fixes, style and performance improvements
 
 = 0.5.12 - 2019-05-18 =
-* added: "Latest Games" block at Game page
-* added: "show in full screen" link for Standing table (+ option to hide this link in Settings)
-* added: team series in Standing table (+ option to hide in Settings)
-* added: option "Team Series (letter)"
-* fixed: minor bugs and styles issues
+* Add - "Latest Games" block at Game page
+* Add - "show in full screen" link for Standing table (+ option to hide this link in Settings)
+* Add - Team series in Standing table (+ option to hide in Settings)
+* Add - Option "Team Series (letter)"
+* Fix - Minor bugs and styles issues
 
 = 0.5.11 - 2019-05-08 =
-* added: Shortcode UI helper for Classic editor
-* added: Shortcode builder (Sports Leagues >> Shortcodes >> Shortcode Builder tab)
-* added: Shortcode documentation How To's
-* added: options to override permalink base slugs
+* Add - Shortcode UI helper for Classic editor
+* Add - Shortcode builder (Sports Leagues >> Shortcodes >> Shortcode Builder tab)
+* Add - Shortcode documentation How To's
+* Add - Options to override permalink base slugs
 
 = 0.5.10 - 2019-04-30 =
-* added: grid Roster layout (Settings >> Display >> Team)
-* added: option to show full team name or abbreviation in the Standing widget
-* fixed: saving non-numeric game scores
+* Add - Grid Roster layout (Settings >> Display >> Team)
+* Add - Option to show full team name or abbreviation in the Standing widget
+* Fix - Saving non-numeric game scores
 
 = 0.5.9 - 2019-04-26 =
-* added: Games widget
-* improved: tournament admin list UI
-* improved: widget fields and UI
-* minor style fixes
+* Add - Games widget
+* Update - Tournament admin list UI
+* Update - Widget fields and UI
+* Update - Minor style fixes
 
 = 0.5.8 - 2019-04-22 =
-* added: recommended settings for rugby, basketball and ice hockey
-* added: finished and upcoming games on Venue page
-* added: Show player position option  (Settings >> Display)
-* added: Colorize Team Header option (Settings >> Display)
-* added: links to online documentation and support forum
+* Add - Recommended settings for rugby, basketball and ice hockey
+* Add - Finished and upcoming games on Venue page
+* Add - Show player position option (Settings >> Display)
+* Add - Colorize Team Header option (Settings >> Display)
+* Add - Links to online documentation and support forum
 
 = 0.5.7 - 2019-04-20 =
-* added notice when outcome or final score is not set for finished game
-* fixed rendering not integer game scores
-* minor bug fixes and styles improvements
+* Add - Notice when outcome or final score is not set for finished game
+* Fix - Rendering not integer game scores
+* Update - Minor bug fixes and styles improvements
 
 = 0.5.6 - 2019-04-16 =
-* added Teams widget
-* added Next Game widget
-* added period scores in game header
-* improved game list mobile layout
-* minor bug fixes and styles improvements
+* Add - Teams widget
+* Add - Next Game widget
+* Add - Period scores in game header
+* Update - Game list mobile layout
+* Update - Minor bug fixes and styles improvements
 
 = 0.5.5 - 2019-04-15 =
-* added upcoming and latest games blocks at Team page
-* season selector improvements
-* added Games shortcode
-* added matches shortcode
-* added tournament header shortcode
-* added teams shortcode
-* added standing shortcode
-* added shortcodes documentation page at the admin menu
-* added tournament permalink in the game header
-* added date filter in game admin list
-* fixed goals calculation in Standing table
+* Add - Upcoming and latest games blocks at Team page
+* Update - Season selector improvements
+* Add - Games shortcode
+* Add - Matches shortcode
+* Add - Tournament header shortcode
+* Add - Teams shortcode
+* Add - Standing shortcode
+* Add - Shortcodes documentation page at the admin menu
+* Add - Tournament permalink in the game header
+* Add - Date filter in game admin list
+* Fix - Goals calculation in Standing table
 
 = 0.5.4 - 2019-04-13 =
-* hide game blocks (players, stats) with empty data
-* fixed tournament sorting order
-* added option to hide post title and improved existing functionality
-* added Handball recommended settings (in Sport Configurator)
-* fixed tournament slug creation (page not found error)
-* minor style and bug fixes
+* Update - Hide game blocks (players, stats) with empty data
+* Fix - Tournament sorting order
+* Add - Option to hide post title and improved existing functionality
+* Add - Handball recommended settings (in Sport Configurator)
+* Fix - Tournament slug creation (page not found error)
+* Update - Minor style and bug fixes
 
 = 0.5.3 - 2019-04-05 =
-* improvements at edit Standing Page
-* added team main color option
-* added players list game section
-* added game team stats
-* improved game slim layout
-* improved tournament header block
-* added option to switch to alternative theme layout
-* added link to recalculate index tables
-* added layout for twentysixteen theme
-* minor fixes and style improvements
+* Update - Improvements at edit Standing Page
+* Add - Team main color option
+* Add - Players list game section
+* Add - Game team stats
+* Update - Game slim layout
+* Update - Tournament header block
+* Add - Option to switch to alternative theme layout
+* Add - Link to recalculate index tables
+* Add - Layout for twentysixteen theme
+* Update - Minor fixes and style improvements
 
 = 0.5.2 - 2019-04-02 =
-* Initial public release
+* Add - Initial public release

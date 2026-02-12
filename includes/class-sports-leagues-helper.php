@@ -13,7 +13,7 @@ class Sports_Leagues_Helper {
 	 */
 	protected ?Sports_Leagues $plugin = null;
 
-	private static array $selector_context = [ 'player', 'team', 'game', 'tournament', 'season', 'stage' ];
+	private static array $selector_context = [ 'player', 'team', 'game', 'tournament', 'season', 'stage', 'league', 'venue' ];
 
 	/**
 	 * Constructor.
@@ -66,7 +66,7 @@ class Sports_Leagues_Helper {
 			'sports-leagues',
 			'/helper/recalculate-index-tables',
 			[
-				'methods'             => 'GET',
+				'methods'             => 'POST',
 				'callback'            => [ $this, 'recalculate_index_tables' ],
 				'permission_callback' => function () {
 					return current_user_can( 'manage_options' );
@@ -78,20 +78,8 @@ class Sports_Leagues_Helper {
 			'sports-leagues',
 			'/helper/flush-plugin-cache',
 			[
-				'methods'             => 'GET',
-				'callback'            => [ $this->plugin->cache, 'flush_all_cache' ],
-				'permission_callback' => function () {
-					return current_user_can( 'manage_options' );
-				},
-			]
-		);
-
-		register_rest_route(
-			'sports-leagues',
-			'/dashboard/save_sport',
-			[
 				'methods'             => 'POST',
-				'callback'            => [ $this, 'save_sport' ],
+				'callback'            => [ $this->plugin->cache, 'flush_all_cache' ],
 				'permission_callback' => function () {
 					return current_user_can( 'manage_options' );
 				},
@@ -132,43 +120,6 @@ class Sports_Leagues_Helper {
 					return current_user_can( 'manage_options' );
 				},
 			]
-		);
-	}
-
-	/**
-	 * Save Sport
-	 *
-	 * @param WP_REST_Request $request
-	 *
-	 * @return WP_Error|WP_HTTP_Response|WP_REST_Response
-	 * @since 0.11.0
-	 */
-	public function save_sport( WP_REST_Request $request ) {
-
-		if ( ! current_user_can( 'manage_options' ) ) {
-			return new WP_Error( 'rest_invalid', 'Access Denied !!!', [ 'status' => 400 ] );
-		}
-
-		$params = $request->get_params();
-		$sport  = isset( $params['sport'] ) ? sanitize_text_field( $params['sport'] ) : '';
-
-		$saved_settings = get_option( Sports_Leagues_Config::$key, [] );
-
-		if ( ! is_array( $saved_settings ) ) {
-			$saved_settings = [];
-		}
-
-		$saved_settings['sport'] = $sport;
-
-		if ( ! update_option( Sports_Leagues_Config::$key, $saved_settings, true ) ) {
-			return new WP_Error( 'rest_invalid', 'Update Problem', [ 'status' => 400 ] );
-		}
-
-		return new WP_REST_Response(
-			[
-				'success' => true,
-			],
-			200
 		);
 	}
 
@@ -312,7 +263,8 @@ class Sports_Leagues_Helper {
 					break;
 
 				case 'country':
-					$team_data['meta_input']['_sl_nationality'] = sanitize_text_field( $value );
+					// Resolve country name to code if not already a valid code
+					$team_data['meta_input']['_sl_nationality'] = sports_leagues()->data->get_country_code_by_name( sanitize_text_field( $value ) );
 					break;
 
 				case 'team_external_id':
@@ -598,15 +550,21 @@ class Sports_Leagues_Helper {
 					break;
 
 				case 'position':
-					$player_data['meta_input']['_sl_position'] = sanitize_text_field( $value );
+					// Resolve position name to key if not already a valid key
+					$player_data['meta_input']['_sl_position'] = sports_leagues()->data->get_position_key_by_name( sanitize_text_field( $value ) );
 					break;
 
 				case 'current_team':
-					$player_data['meta_input']['_sl_current_team'] = sanitize_text_field( $value );
-					break;
-
 				case 'national_team':
-					$player_data['meta_input']['_sl_national_team'] = sanitize_text_field( $value );
+					// Resolve team name to ID if value is not numeric
+					$sanitized_value = sanitize_text_field( $value );
+
+					if ( is_numeric( $sanitized_value ) ) {
+						$player_data['meta_input'][ '_sl_' . $slug ] = $sanitized_value;
+					} else {
+						$team_id = sports_leagues()->team->get_team_id_by_title( $sanitized_value );
+						$player_data['meta_input'][ '_sl_' . $slug ] = $team_id ?: $sanitized_value;
+					}
 					break;
 
 				case 'place_of_birth':
@@ -623,11 +581,13 @@ class Sports_Leagues_Helper {
 
 				case 'nationality_1':
 				case 'nationality_2':
-					$player_data['meta_input']['_sl_nationality'][] = sanitize_text_field( $value );
+					// Resolve country name to code if not already a valid code
+					$player_data['meta_input']['_sl_nationality'][] = sports_leagues()->data->get_country_code_by_name( sanitize_text_field( $value ) );
 					break;
 
 				case 'country_of_birth':
-					$player_data['meta_input']['_sl_country_of_birth'] = sanitize_text_field( $value );
+					// Resolve country name to code if not already a valid code
+					$player_data['meta_input']['_sl_country_of_birth'] = sports_leagues()->data->get_country_code_by_name( sanitize_text_field( $value ) );
 					break;
 
 				case 'bio':
@@ -757,7 +717,15 @@ class Sports_Leagues_Helper {
 					break;
 
 				case 'current_team':
-					$staff_data['meta_input']['_sl_current_team'] = sanitize_text_field( $value );
+					// Resolve team name to ID if value is not numeric
+					$sanitized_value = sanitize_text_field( $value );
+
+					if ( is_numeric( $sanitized_value ) ) {
+						$staff_data['meta_input']['_sl_current_team'] = $sanitized_value;
+					} else {
+						$team_id = sports_leagues()->team->get_team_id_by_title( $sanitized_value );
+						$staff_data['meta_input']['_sl_current_team'] = $team_id ?: $sanitized_value;
+					}
 					break;
 
 				case 'job_title':
@@ -777,12 +745,14 @@ class Sports_Leagues_Helper {
 					break;
 
 				case 'position':
-					$staff_data['meta_input']['_sl_position'] = sanitize_text_field( $value );
+					// Resolve position name to key if not already a valid key
+					$staff_data['meta_input']['_sl_position'] = sports_leagues()->data->get_position_key_by_name( sanitize_text_field( $value ) );
 					break;
 
 				case 'nationality_1':
 				case 'nationality_2':
-					$staff_data['meta_input']['_sl_nationality'][] = sanitize_text_field( $value );
+					// Resolve country name to code if not already a valid code
+					$staff_data['meta_input']['_sl_nationality'][] = sports_leagues()->data->get_country_code_by_name( sanitize_text_field( $value ) );
 					break;
 
 				case 'staff_external_id':
@@ -921,7 +891,8 @@ class Sports_Leagues_Helper {
 
 				case 'nationality_1':
 				case 'nationality_2':
-					$official_data['meta_input']['_sl_nationality'][] = sanitize_text_field( $value );
+					// Resolve country name to code if not already a valid code
+					$official_data['meta_input']['_sl_nationality'][] = sports_leagues()->data->get_country_code_by_name( sanitize_text_field( $value ) );
 					break;
 
 				case 'official_external_id':
@@ -1882,6 +1853,14 @@ class Sports_Leagues_Helper {
 			case 'season':
 				$items = $this->get_selector_season_data( $args );
 				break;
+
+			case 'league':
+				$items = $this->get_selector_league_data( $args );
+				break;
+
+			case 'venue':
+				$items = $this->get_selector_venue_data( $args );
+				break;
 		}
 
 		return rest_ensure_response( $items );
@@ -1941,6 +1920,14 @@ class Sports_Leagues_Helper {
 
 			case 'season':
 				$output = $this->get_selector_season_initial( $data_initial );
+				break;
+
+			case 'league':
+				$output = $this->get_selector_league_initial( $data_initial );
+				break;
+
+			case 'venue':
+				$output = $this->get_selector_venue_initial( $data_initial );
 				break;
 		}
 
@@ -2622,6 +2609,171 @@ class Sports_Leagues_Helper {
 	}
 
 	/**
+	 * Get selector venue data.
+	 *
+	 * @param array $search_data
+	 *
+	 * @return array
+	 * @since 0.14.1
+	 */
+	private function get_selector_venue_data( array $search_data ): array {
+		$query_args = [
+			'post_type'      => [ 'sl_venue' ],
+			'posts_per_page' => 30,
+			's'              => $search_data['s'],
+			'orderby'        => 'title',
+			'order'          => 'ASC',
+			'post_status'    => [ 'publish' ],
+		];
+
+		$results = get_posts( $query_args );
+
+		$output = [
+			'columns' => [
+				[
+					'slug'  => 'title',
+					'title' => esc_html__( 'Venue', 'sports-leagues' ),
+				],
+				[
+					'slug'  => 'city',
+					'title' => esc_html__( 'City', 'sports-leagues' ),
+				],
+				[
+					'slug'  => 'id',
+					'title' => esc_html__( 'ID', 'sports-leagues' ),
+				],
+			],
+			'rows'    => [],
+		];
+
+		/** @var WP_Post $venue */
+		foreach ( $results as $venue ) {
+			$output['rows'][] = [
+				'id'    => $venue->ID,
+				'title' => $venue->post_title,
+				'city'  => esc_html( get_post_meta( $venue->ID, '_sl_city', true ) ),
+			];
+		}
+
+		return $output;
+	}
+
+	/**
+	 * Get selector venue initial data.
+	 *
+	 * @param array $data_initial
+	 *
+	 * @return array
+	 * @since 0.14.1
+	 */
+	private function get_selector_venue_initial( array $data_initial ): array {
+		$query_args = [
+			'post_type'               => [ 'sl_venue' ],
+			'posts_per_page'          => 50,
+			'include'                 => $data_initial,
+			'cache_results'           => false,
+			'update_post_meta_cache'  => false,
+			'update_post_term_cache ' => false,
+			'post_status'             => [ 'publish' ],
+		];
+
+		$results = get_posts( $query_args );
+
+		if ( empty( $results ) || ! is_array( $results ) ) {
+			return [];
+		}
+
+		$output = [];
+
+		foreach ( $results as $venue ) {
+			$output[] = [
+				'id'    => $venue->ID,
+				'title' => $venue->post_title,
+			];
+		}
+
+		return $output;
+	}
+
+	/**
+	 * Get selector league data.
+	 *
+	 * @param array $search_data
+	 *
+	 * @return array
+	 * @since 0.14.1
+	 */
+	private function get_selector_league_data( array $search_data ): array {
+		$all_leagues = get_terms(
+			[
+				'number'     => 50,
+				'search'     => $search_data['s'],
+				'orderby'    => 'name',
+				'taxonomy'   => 'sl_league',
+				'hide_empty' => false,
+			]
+		);
+
+		$output = [
+			'columns' => [
+				[
+					'slug'  => 'title',
+					'title' => esc_html__( 'League', 'sports-leagues' ),
+				],
+				[
+					'slug'  => 'id',
+					'title' => esc_html__( 'ID', 'sports-leagues' ),
+				],
+			],
+			'rows'    => [],
+		];
+
+		foreach ( $all_leagues as $league_obj ) {
+			$output['rows'][] = [
+				'id'    => $league_obj->term_id,
+				'title' => $league_obj->name,
+			];
+		}
+
+		return $output;
+	}
+
+	/**
+	 * Get selector league initial data.
+	 *
+	 * @param array $data_initial
+	 *
+	 * @return array
+	 * @since 0.14.1
+	 */
+	private function get_selector_league_initial( array $data_initial ): array {
+		$query_args = [
+			'number'     => 50,
+			'include'    => $data_initial,
+			'orderby'    => 'name',
+			'taxonomy'   => 'sl_league',
+			'hide_empty' => false,
+		];
+
+		$results = get_terms( $query_args );
+
+		if ( empty( $results ) || ! is_array( $results ) ) {
+			return [];
+		}
+
+		$output = [];
+
+		foreach ( $results as $league_obj ) {
+			$output[] = [
+				'id'    => $league_obj->term_id,
+				'title' => $league_obj->name,
+			];
+		}
+
+		return $output;
+	}
+
+	/**
 	 * Recursive sanitization.
 	 *
 	 * @param string|array
@@ -2686,11 +2838,14 @@ class Sports_Leagues_Helper {
 
 		ob_start();
 
-		foreach ( $nav_items as $nav_item_index => $nav_item ) :
+		$item_count = 0;
+
+		foreach ( $nav_items as $nav_item ) :
 
 			$nav_item = wp_parse_args(
 				$nav_item,
 				[
+					'type'         => 'link',
 					'icon'         => '',
 					'icon_classes' => 'anwp-icon--octi',
 					'classes'      => '',
@@ -2699,8 +2854,20 @@ class Sports_Leagues_Helper {
 				]
 			);
 
+			// Handle separator type (group header)
+			if ( 'separator' === $nav_item['type'] ) :
+				?>
+				<li class="anwp-sl-metabox-page-nav__separator d-block m-0 anwp-bg-gray-100 anwp-border anwp-border-gray-500 <?php echo $item_count ? 'anwp-border-top-0 mt-2' : ''; ?>">
+					<span class="d-block anwp-text-xs anwp-text-gray-600 anwp-font-semibold py-1 px-3 anwp-uppercase">
+						<?php echo esc_html( $nav_item['label'] ); ?>
+					</span>
+				</li>
+				<?php
+				$item_count++;
+				continue;
+			endif;
 			?>
-			<li class="anwp-sl-metabox-page-nav__item d-block m-0 anwp-border anwp-border-gray-500 <?php echo $nav_item_index ? 'anwp-border-top-0' : ''; ?>">
+			<li class="anwp-sl-metabox-page-nav__item d-block m-0 anwp-border anwp-border-gray-500 <?php echo $item_count ? 'anwp-border-top-0' : ''; ?>">
 				<a class="anwp-sl-smooth-scroll d-flex align-items-center text-decoration-none anwp-link-without-effects anwp-text-gray-800 py-2 px-1 <?php echo esc_attr( $nav_item['classes'] ); ?>" href="#<?php echo esc_attr( $nav_item['slug'] ); ?>">
 					<svg class="anwp-icon anwp-icon--s16 d-inline-block mx-2 anwp-flex-none anwp-fill-current <?php echo esc_attr( $nav_item['icon_classes'] ); ?>">
 						<use xlink:href="#icon-<?php echo esc_attr( $nav_item['icon'] ); ?>"></use>
@@ -2708,7 +2875,11 @@ class Sports_Leagues_Helper {
 					<span class="ml-1"><?php echo esc_html( $nav_item['label'] ); ?></span>
 				</a>
 			</li>
-		<?php endforeach; ?>
+			<?php
+
+			$item_count++;
+
+		endforeach; ?>
 		<li class="anwp-sl-metabox-page-nav__item d-block m-0 anwp-border anwp-border-gray-500 anwp-border-top-0">
 			<a class="d-flex align-items-center text-decoration-none anwp-link-without-effects anwp-text-gray-800 py-2 px-1 anwp-sl-collapse-menu" href="#">
 				<svg class="anwp-icon anwp-icon--s16 anwp-icon--feather d-inline-block mx-2 anwp-flex-none">

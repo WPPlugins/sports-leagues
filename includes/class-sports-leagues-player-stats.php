@@ -818,6 +818,7 @@ class Sports_Leagues_Player_Stats {
 					break;
 
 				case 'simple':
+				default:
 					$stat_query = 'SUM( st1.c_id__' . absint( $stats_id ) . ' ) as qty';
 					break;
 			}

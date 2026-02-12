@@ -9,7 +9,7 @@ var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "sy
   __vite_style__.textContent = `.tabulator{background-color:#888;border:1px solid #999;font-size:14px;overflow:hidden;position:relative;text-align:left;-webkit-transform:translateZ(0);-moz-transform:translateZ(0);-ms-transform:translateZ(0);-o-transform:translateZ(0);transform:translateZ(0)}.tabulator[tabulator-layout=fitDataFill] .tabulator-tableholder .tabulator-table{min-width:100%}.tabulator[tabulator-layout=fitDataTable]{display:inline-block}.tabulator.tabulator-block-select,.tabulator.tabulator-ranges .tabulator-cell:not(.tabulator-editing){user-select:none}.tabulator .tabulator-header{background-color:#e6e6e6;border-bottom:1px solid #999;box-sizing:border-box;color:#555;font-weight:700;outline:none;overflow:hidden;position:relative;-moz-user-select:none;-khtml-user-select:none;-webkit-user-select:none;-o-user-select:none;white-space:nowrap;width:100%}.tabulator .tabulator-header.tabulator-header-hidden{display:none}.tabulator .tabulator-header .tabulator-header-contents{overflow:hidden;position:relative}.tabulator .tabulator-header .tabulator-header-contents .tabulator-headers{display:inline-block}.tabulator .tabulator-header .tabulator-col{background:#e6e6e6;border-right:1px solid #aaa;box-sizing:border-box;display:inline-flex;flex-direction:column;justify-content:flex-start;overflow:hidden;position:relative;text-align:left;vertical-align:bottom}.tabulator .tabulator-header .tabulator-col.tabulator-moving{background:#cdcdcd;border:1px solid #999;pointer-events:none;position:absolute}.tabulator .tabulator-header .tabulator-col.tabulator-range-highlight{background-color:#d6d6d6;color:#000}.tabulator .tabulator-header .tabulator-col.tabulator-range-selected{background-color:#3876ca;color:#fff}.tabulator .tabulator-header .tabulator-col .tabulator-col-content{box-sizing:border-box;padding:4px;position:relative}.tabulator .tabulator-header .tabulator-col .tabulator-col-content .tabulator-header-popup-button{padding:0 8px}.tabulator .tabulator-header .tabulator-col .tabulator-col-content .tabulator-header-popup-button:hover{cursor:pointer;opacity:.6}.tabulator .tabulator-header .tabulator-col .tabulator-col-content .tabulator-col-title-holder{position:relative}.tabulator .tabulator-header .tabulator-col .tabulator-col-content .tabulator-col-title{box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom;white-space:nowrap;width:100%}.tabulator .tabulator-header .tabulator-col .tabulator-col-content .tabulator-col-title.tabulator-col-title-wrap{text-overflow:clip;white-space:normal}.tabulator .tabulator-header .tabulator-col .tabulator-col-content .tabulator-col-title .tabulator-title-editor{background:#fff;border:1px solid #999;box-sizing:border-box;padding:1px;width:100%}.tabulator .tabulator-header .tabulator-col .tabulator-col-content .tabulator-col-title .tabulator-header-popup-button+.tabulator-title-editor{width:calc(100% - 22px)}.tabulator .tabulator-header .tabulator-col .tabulator-col-content .tabulator-col-sorter{align-items:center;bottom:0;display:flex;position:absolute;right:4px;top:0}.tabulator .tabulator-header .tabulator-col .tabulator-col-content .tabulator-col-sorter .tabulator-arrow{border-bottom:6px solid #bbb;border-left:6px solid transparent;border-right:6px solid transparent;height:0;width:0}.tabulator .tabulator-header .tabulator-col.tabulator-col-group .tabulator-col-group-cols{border-top:1px solid #aaa;display:flex;margin-right:-1px;overflow:hidden;position:relative}.tabulator .tabulator-header .tabulator-col .tabulator-header-filter{box-sizing:border-box;margin-top:2px;position:relative;text-align:center;width:100%}.tabulator .tabulator-header .tabulator-col .tabulator-header-filter textarea{height:auto!important}.tabulator .tabulator-header .tabulator-col .tabulator-header-filter svg{margin-top:3px}.tabulator .tabulator-header .tabulator-col .tabulator-header-filter input::-ms-clear{height:0;width:0}.tabulator .tabulator-header .tabulator-col.tabulator-sortable .tabulator-col-title{padding-right:25px}@media (hover:hover) and (pointer:fine){.tabulator .tabulator-header .tabulator-col.tabulator-sortable.tabulator-col-sorter-element:hover{background-color:#cdcdcd;cursor:pointer}}.tabulator .tabulator-header .tabulator-col.tabulator-sortable[aria-sort=none] .tabulator-col-content .tabulator-col-sorter{color:#bbb}@media (hover:hover) and (pointer:fine){.tabulator .tabulator-header .tabulator-col.tabulator-sortable[aria-sort=none] .tabulator-col-content .tabulator-col-sorter.tabulator-col-sorter-element .tabulator-arrow:hover{border-bottom:6px solid #555;cursor:pointer}}.tabulator .tabulator-header .tabulator-col.tabulator-sortable[aria-sort=none] .tabulator-col-content .tabulator-col-sorter .tabulator-arrow{border-bottom:6px solid #bbb;border-top:none}.tabulator .tabulator-header .tabulator-col.tabulator-sortable[aria-sort=ascending] .tabulator-col-content .tabulator-col-sorter{color:#666}@media (hover:hover) and (pointer:fine){.tabulator .tabulator-header .tabulator-col.tabulator-sortable[aria-sort=ascending] .tabulator-col-content .tabulator-col-sorter.tabulator-col-sorter-element .tabulator-arrow:hover{border-bottom:6px solid #555;cursor:pointer}}.tabulator .tabulator-header .tabulator-col.tabulator-sortable[aria-sort=ascending] .tabulator-col-content .tabulator-col-sorter .tabulator-arrow{border-bottom:6px solid #666;border-top:none}.tabulator .tabulator-header .tabulator-col.tabulator-sortable[aria-sort=descending] .tabulator-col-content .tabulator-col-sorter{color:#666}@media (hover:hover) and (pointer:fine){.tabulator .tabulator-header .tabulator-col.tabulator-sortable[aria-sort=descending] .tabulator-col-content .tabulator-col-sorter.tabulator-col-sorter-element .tabulator-arrow:hover{border-top:6px solid #555;cursor:pointer}}.tabulator .tabulator-header .tabulator-col.tabulator-sortable[aria-sort=descending] .tabulator-col-content .tabulator-col-sorter .tabulator-arrow{border-bottom:none;border-top:6px solid #666;color:#666}.tabulator .tabulator-header .tabulator-col.tabulator-col-vertical .tabulator-col-content .tabulator-col-title{align-items:center;display:flex;justify-content:center;text-orientation:mixed;writing-mode:vertical-rl}.tabulator .tabulator-header .tabulator-col.tabulator-col-vertical.tabulator-col-vertical-flip .tabulator-col-title{transform:rotate(180deg)}.tabulator .tabulator-header .tabulator-col.tabulator-col-vertical.tabulator-sortable .tabulator-col-title{padding-right:0;padding-top:20px}.tabulator .tabulator-header .tabulator-col.tabulator-col-vertical.tabulator-sortable.tabulator-col-vertical-flip .tabulator-col-title{padding-bottom:20px;padding-right:0}.tabulator .tabulator-header .tabulator-col.tabulator-col-vertical.tabulator-sortable .tabulator-col-sorter{bottom:auto;justify-content:center;left:0;right:0;top:4px}.tabulator .tabulator-header .tabulator-frozen{left:0;position:sticky;z-index:11}.tabulator .tabulator-header .tabulator-frozen.tabulator-frozen-left{border-right:2px solid #aaa}.tabulator .tabulator-header .tabulator-frozen.tabulator-frozen-right{border-left:2px solid #aaa}.tabulator .tabulator-header .tabulator-calcs-holder{background:#f3f3f3!important;border-bottom:1px solid #aaa;border-top:1px solid #aaa;box-sizing:border-box;display:inline-block}.tabulator .tabulator-header .tabulator-calcs-holder .tabulator-row{background:#f3f3f3!important}.tabulator .tabulator-header .tabulator-calcs-holder .tabulator-row .tabulator-col-resize-handle{display:none}.tabulator .tabulator-header .tabulator-frozen-rows-holder{display:inline-block}.tabulator .tabulator-header .tabulator-frozen-rows-holder:empty{display:none}.tabulator .tabulator-tableholder{-webkit-overflow-scrolling:touch;overflow:auto;position:relative;white-space:nowrap;width:100%}.tabulator .tabulator-tableholder:focus{outline:none}.tabulator .tabulator-tableholder .tabulator-placeholder{align-items:center;box-sizing:border-box;display:flex;justify-content:center;min-width:100%;width:100%}.tabulator .tabulator-tableholder .tabulator-placeholder[tabulator-render-mode=virtual]{min-height:100%}.tabulator .tabulator-tableholder .tabulator-placeholder .tabulator-placeholder-contents{color:#ccc;display:inline-block;font-size:20px;font-weight:700;padding:10px;text-align:center;white-space:normal}.tabulator .tabulator-tableholder .tabulator-table{background-color:#fff;color:#333;display:inline-block;overflow:visible;position:relative;white-space:nowrap}.tabulator .tabulator-tableholder .tabulator-table .tabulator-row.tabulator-calcs{background:#e2e2e2!important;font-weight:700}.tabulator .tabulator-tableholder .tabulator-table .tabulator-row.tabulator-calcs.tabulator-calcs-top{border-bottom:2px solid #aaa}.tabulator .tabulator-tableholder .tabulator-table .tabulator-row.tabulator-calcs.tabulator-calcs-bottom{border-top:2px solid #aaa}.tabulator .tabulator-tableholder .tabulator-range-overlay{inset:0;pointer-events:none;position:absolute;z-index:10}.tabulator .tabulator-tableholder .tabulator-range-overlay .tabulator-range{border:1px solid #2975dd;box-sizing:border-box;position:absolute}.tabulator .tabulator-tableholder .tabulator-range-overlay .tabulator-range.tabulator-range-active:after{background-color:#2975dd;border-radius:999px;bottom:-3px;content:"";height:6px;position:absolute;right:-3px;width:6px}.tabulator .tabulator-tableholder .tabulator-range-overlay .tabulator-range-cell-active{border:2px solid #2975dd;box-sizing:border-box;position:absolute}.tabulator .tabulator-footer{background-color:#e6e6e6;border-top:1px solid #999;color:#555;font-weight:700;user-select:none;-moz-user-select:none;-khtml-user-select:none;-webkit-user-select:none;-o-user-select:none;white-space:nowrap}.tabulator .tabulator-footer .tabulator-footer-contents{align-items:center;display:flex;flex-direction:row;justify-content:space-between;padding:5px 10px}.tabulator .tabulator-footer .tabulator-footer-contents:empty{display:none}.tabulator .tabulator-footer .tabulator-spreadsheet-tabs{margin-top:-5px;overflow-x:auto}.tabulator .tabulator-footer .tabulator-spreadsheet-tabs .tabulator-spreadsheet-tab{border:1px solid #999;border-bottom-left-radius:5px;border-bottom-right-radius:5px;border-top:none;display:inline-block;font-size:.9em;padding:5px}.tabulator .tabulator-footer .tabulator-spreadsheet-tabs .tabulator-spreadsheet-tab:hover{cursor:pointer;opacity:.7}.tabulator .tabulator-footer .tabulator-spreadsheet-tabs .tabulator-spreadsheet-tab.tabulator-spreadsheet-tab-active{background:#fff}.tabulator .tabulator-footer .tabulator-calcs-holder{background:#f3f3f3!important;border-bottom:1px solid #aaa;border-top:1px solid #aaa;box-sizing:border-box;overflow:hidden;text-align:left;width:100%}.tabulator .tabulator-footer .tabulator-calcs-holder .tabulator-row{background:#f3f3f3!important;display:inline-block}.tabulator .tabulator-footer .tabulator-calcs-holder .tabulator-row .tabulator-col-resize-handle{display:none}.tabulator .tabulator-footer .tabulator-calcs-holder:only-child{border-bottom:none;margin-bottom:-5px}.tabulator .tabulator-footer>*+.tabulator-page-counter{margin-left:10px}.tabulator .tabulator-footer .tabulator-page-counter{font-weight:400}.tabulator .tabulator-footer .tabulator-paginator{color:#555;flex:1;font-family:inherit;font-size:inherit;font-weight:inherit;text-align:right}.tabulator .tabulator-footer .tabulator-page-size{border:1px solid #aaa;border-radius:3px;display:inline-block;margin:0 5px;padding:2px 5px}.tabulator .tabulator-footer .tabulator-pages{margin:0 7px}.tabulator .tabulator-footer .tabulator-page{background:hsla(0,0%,100%,.2);border:1px solid #aaa;border-radius:3px;display:inline-block;margin:0 2px;padding:2px 5px}.tabulator .tabulator-footer .tabulator-page.active{color:#d00}.tabulator .tabulator-footer .tabulator-page:disabled{opacity:.5}@media (hover:hover) and (pointer:fine){.tabulator .tabulator-footer .tabulator-page:not(disabled):hover{background:rgba(0,0,0,.2);color:#fff;cursor:pointer}}.tabulator .tabulator-col-resize-handle{display:inline-block;margin-left:-3px;margin-right:-3px;position:relative;vertical-align:middle;width:6px;z-index:11}@media (hover:hover) and (pointer:fine){.tabulator .tabulator-col-resize-handle:hover{cursor:ew-resize}}.tabulator .tabulator-col-resize-handle:last-of-type{margin-right:0;width:3px}.tabulator .tabulator-col-resize-guide{background-color:#999;height:100%;margin-left:-.5px;opacity:.5;position:absolute;top:0;width:4px}.tabulator .tabulator-row-resize-guide{background-color:#999;height:4px;left:0;margin-top:-.5px;opacity:.5;position:absolute;width:100%}.tabulator .tabulator-alert{align-items:center;background:rgba(0,0,0,.4);display:flex;height:100%;left:0;position:absolute;text-align:center;top:0;width:100%;z-index:100}.tabulator .tabulator-alert .tabulator-alert-msg{background:#fff;border-radius:10px;display:inline-block;font-size:16px;font-weight:700;margin:0 auto;padding:10px 20px}.tabulator .tabulator-alert .tabulator-alert-msg.tabulator-alert-state-msg{border:4px solid #333;color:#000}.tabulator .tabulator-alert .tabulator-alert-msg.tabulator-alert-state-error{border:4px solid #d00;color:#590000}.tabulator-row{background-color:#fff;box-sizing:border-box;min-height:22px;position:relative}.tabulator-row.tabulator-row-even{background-color:#efefef}@media (hover:hover) and (pointer:fine){.tabulator-row.tabulator-selectable:hover{background-color:#bbb;cursor:pointer}}.tabulator-row.tabulator-selected{background-color:#9abcea}@media (hover:hover) and (pointer:fine){.tabulator-row.tabulator-selected:hover{background-color:#769bcc;cursor:pointer}}.tabulator-row.tabulator-row-moving{background:#fff;border:1px solid #000}.tabulator-row.tabulator-moving{border-bottom:1px solid #aaa;border-top:1px solid #aaa;pointer-events:none;position:absolute;z-index:15}.tabulator-row.tabulator-range-highlight .tabulator-cell.tabulator-range-row-header{background-color:#d6d6d6;color:#000}.tabulator-row.tabulator-range-highlight.tabulator-range-selected .tabulator-cell.tabulator-range-row-header,.tabulator-row.tabulator-range-selected .tabulator-cell.tabulator-range-row-header{background-color:#3876ca;color:#fff}.tabulator-row .tabulator-row-resize-handle{bottom:0;height:5px;left:0;position:absolute;right:0}.tabulator-row .tabulator-row-resize-handle.prev{bottom:auto;top:0}@media (hover:hover) and (pointer:fine){.tabulator-row .tabulator-row-resize-handle:hover{cursor:ns-resize}}.tabulator-row .tabulator-responsive-collapse{border-bottom:1px solid #aaa;border-top:1px solid #aaa;box-sizing:border-box;padding:5px}.tabulator-row .tabulator-responsive-collapse:empty{display:none}.tabulator-row .tabulator-responsive-collapse table{font-size:14px}.tabulator-row .tabulator-responsive-collapse table tr td{position:relative}.tabulator-row .tabulator-responsive-collapse table tr td:first-of-type{padding-right:10px}.tabulator-row .tabulator-cell{border-right:1px solid #aaa;box-sizing:border-box;display:inline-block;outline:none;overflow:hidden;padding:4px;position:relative;text-overflow:ellipsis;vertical-align:middle;white-space:nowrap}.tabulator-row .tabulator-cell.tabulator-row-header{background:#e6e6e6;border-bottom:1px solid #aaa;border-right:1px solid #999}.tabulator-row .tabulator-cell.tabulator-frozen{background-color:inherit;display:inline-block;left:0;position:sticky;z-index:11}.tabulator-row .tabulator-cell.tabulator-frozen.tabulator-frozen-left{border-right:2px solid #aaa}.tabulator-row .tabulator-cell.tabulator-frozen.tabulator-frozen-right{border-left:2px solid #aaa}.tabulator-row .tabulator-cell.tabulator-editing{border:1px solid #1d68cd;outline:none;padding:0}.tabulator-row .tabulator-cell.tabulator-editing input,.tabulator-row .tabulator-cell.tabulator-editing select{background:transparent;border:1px;outline:none}.tabulator-row .tabulator-cell.tabulator-validation-fail{border:1px solid #d00}.tabulator-row .tabulator-cell.tabulator-validation-fail input,.tabulator-row .tabulator-cell.tabulator-validation-fail select{background:transparent;border:1px;color:#d00}.tabulator-row .tabulator-cell.tabulator-row-handle{align-items:center;display:inline-flex;justify-content:center;-moz-user-select:none;-khtml-user-select:none;-webkit-user-select:none;-o-user-select:none}.tabulator-row .tabulator-cell.tabulator-row-handle .tabulator-row-handle-box{width:80%}.tabulator-row .tabulator-cell.tabulator-row-handle .tabulator-row-handle-box .tabulator-row-handle-bar{background:#666;height:3px;margin-top:2px;width:100%}.tabulator-row .tabulator-cell.tabulator-range-selected:not(.tabulator-range-only-cell-selected):not(.tabulator-range-row-header){background-color:#9abcea}.tabulator-row .tabulator-cell .tabulator-data-tree-branch-empty{display:inline-block;width:7px}.tabulator-row .tabulator-cell .tabulator-data-tree-branch{border-bottom:2px solid #aaa;border-bottom-left-radius:1px;border-left:2px solid #aaa;display:inline-block;height:9px;margin-right:5px;margin-top:-9px;vertical-align:middle;width:7px}.tabulator-row .tabulator-cell .tabulator-data-tree-control{align-items:center;background:rgba(0,0,0,.1);border:1px solid #333;border-radius:2px;display:inline-flex;height:11px;justify-content:center;margin-right:5px;overflow:hidden;vertical-align:middle;width:11px}@media (hover:hover) and (pointer:fine){.tabulator-row .tabulator-cell .tabulator-data-tree-control:hover{background:rgba(0,0,0,.2);cursor:pointer}}.tabulator-row .tabulator-cell .tabulator-data-tree-control .tabulator-data-tree-control-collapse{background:transparent;display:inline-block;height:7px;position:relative;width:1px}.tabulator-row .tabulator-cell .tabulator-data-tree-control .tabulator-data-tree-control-collapse:after{background:#333;content:"";height:1px;left:-3px;position:absolute;top:3px;width:7px}.tabulator-row .tabulator-cell .tabulator-data-tree-control .tabulator-data-tree-control-expand{background:#333;display:inline-block;height:7px;position:relative;width:1px}.tabulator-row .tabulator-cell .tabulator-data-tree-control .tabulator-data-tree-control-expand:after{background:#333;content:"";height:1px;left:-3px;position:absolute;top:3px;width:7px}.tabulator-row .tabulator-cell .tabulator-responsive-collapse-toggle{align-items:center;background:#666;border-radius:20px;color:#fff;display:inline-flex;font-size:1.1em;font-weight:700;height:15px;justify-content:center;-moz-user-select:none;-khtml-user-select:none;-webkit-user-select:none;-o-user-select:none;width:15px}@media (hover:hover) and (pointer:fine){.tabulator-row .tabulator-cell .tabulator-responsive-collapse-toggle:hover{cursor:pointer;opacity:.7}}.tabulator-row .tabulator-cell .tabulator-responsive-collapse-toggle.open .tabulator-responsive-collapse-toggle-close{display:initial}.tabulator-row .tabulator-cell .tabulator-responsive-collapse-toggle.open .tabulator-responsive-collapse-toggle-open{display:none}.tabulator-row .tabulator-cell .tabulator-responsive-collapse-toggle svg{stroke:#fff}.tabulator-row .tabulator-cell .tabulator-responsive-collapse-toggle .tabulator-responsive-collapse-toggle-close{display:none}.tabulator-row .tabulator-cell .tabulator-traffic-light{border-radius:14px;display:inline-block;height:14px;width:14px}.tabulator-row.tabulator-group{background:#ccc;border-bottom:1px solid #999;border-right:1px solid #aaa;border-top:1px solid #999;box-sizing:border-box;font-weight:700;min-width:100%;padding:5px 5px 5px 10px}@media (hover:hover) and (pointer:fine){.tabulator-row.tabulator-group:hover{background-color:rgba(0,0,0,.1);cursor:pointer}}.tabulator-row.tabulator-group.tabulator-group-visible .tabulator-arrow{border-bottom:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:6px solid #666;margin-right:10px}.tabulator-row.tabulator-group.tabulator-group-level-1{padding-left:30px}.tabulator-row.tabulator-group.tabulator-group-level-2{padding-left:50px}.tabulator-row.tabulator-group.tabulator-group-level-3{padding-left:70px}.tabulator-row.tabulator-group.tabulator-group-level-4{padding-left:90px}.tabulator-row.tabulator-group.tabulator-group-level-5{padding-left:110px}.tabulator-row.tabulator-group .tabulator-group-toggle{display:inline-block}.tabulator-row.tabulator-group .tabulator-arrow{border-bottom:6px solid transparent;border-left:6px solid #666;border-right:0;border-top:6px solid transparent;display:inline-block;height:0;margin-right:16px;vertical-align:middle;width:0}.tabulator-row.tabulator-group span{color:#d00;margin-left:10px}.tabulator-toggle{background:#dcdcdc;border:1px solid #ccc;box-sizing:border-box;display:flex;flex-direction:row}.tabulator-toggle.tabulator-toggle-on{background:#1c6cc2}.tabulator-toggle .tabulator-toggle-switch{background:#fff;border:1px solid #ccc;box-sizing:border-box}.tabulator-popup-container{-webkit-overflow-scrolling:touch;background:#fff;border:1px solid #aaa;box-shadow:0 0 5px 0 rgba(0,0,0,.2);box-sizing:border-box;display:inline-block;font-size:14px;overflow-y:auto;position:absolute;z-index:10000}.tabulator-popup{border-radius:3px;padding:5px}.tabulator-tooltip{border-radius:2px;box-shadow:none;font-size:12px;max-width:Min(500px,100%);padding:3px 5px;pointer-events:none}.tabulator-menu .tabulator-menu-item{box-sizing:border-box;padding:5px 10px;position:relative;user-select:none}.tabulator-menu .tabulator-menu-item.tabulator-menu-item-disabled{opacity:.5}@media (hover:hover) and (pointer:fine){.tabulator-menu .tabulator-menu-item:not(.tabulator-menu-item-disabled):hover{background:#efefef;cursor:pointer}}.tabulator-menu .tabulator-menu-item.tabulator-menu-item-submenu{padding-right:25px}.tabulator-menu .tabulator-menu-item.tabulator-menu-item-submenu:after{border-color:#aaa;border-style:solid;border-width:1px 1px 0 0;content:"";display:inline-block;height:7px;position:absolute;right:10px;top:calc(5px + .4em);transform:rotate(45deg);vertical-align:top;width:7px}.tabulator-menu .tabulator-menu-separator{border-top:1px solid #aaa}.tabulator-edit-list{-webkit-overflow-scrolling:touch;font-size:14px;max-height:200px;overflow-y:auto}.tabulator-edit-list .tabulator-edit-list-item{color:#333;outline:none;padding:4px}.tabulator-edit-list .tabulator-edit-list-item.active{background:#1d68cd;color:#fff}.tabulator-edit-list .tabulator-edit-list-item.active.focused{outline:1px solid hsla(0,0%,100%,.5)}.tabulator-edit-list .tabulator-edit-list-item.focused{outline:1px solid #1d68cd}@media (hover:hover) and (pointer:fine){.tabulator-edit-list .tabulator-edit-list-item:hover{background:#1d68cd;color:#fff;cursor:pointer}}.tabulator-edit-list .tabulator-edit-list-placeholder{color:#333;padding:4px;text-align:center}.tabulator-edit-list .tabulator-edit-list-group{border-bottom:1px solid #aaa;color:#333;font-weight:700;padding:6px 4px 4px}.tabulator-edit-list .tabulator-edit-list-group.tabulator-edit-list-group-level-2,.tabulator-edit-list .tabulator-edit-list-item.tabulator-edit-list-group-level-2{padding-left:12px}.tabulator-edit-list .tabulator-edit-list-group.tabulator-edit-list-group-level-3,.tabulator-edit-list .tabulator-edit-list-item.tabulator-edit-list-group-level-3{padding-left:20px}.tabulator-edit-list .tabulator-edit-list-group.tabulator-edit-list-group-level-4,.tabulator-edit-list .tabulator-edit-list-item.tabulator-edit-list-group-level-4{padding-left:28px}.tabulator-edit-list .tabulator-edit-list-group.tabulator-edit-list-group-level-5,.tabulator-edit-list .tabulator-edit-list-item.tabulator-edit-list-group-level-5{padding-left:36px}.tabulator.tabulator-ltr{direction:ltr}.tabulator.tabulator-rtl{direction:rtl;text-align:initial}.tabulator.tabulator-rtl .tabulator-header .tabulator-col{border-left:1px solid #aaa;border-right:initial;text-align:initial}.tabulator.tabulator-rtl .tabulator-header .tabulator-col.tabulator-col-group .tabulator-col-group-cols{margin-left:-1px;margin-right:0}.tabulator.tabulator-rtl .tabulator-header .tabulator-col.tabulator-sortable .tabulator-col-title{padding-left:25px;padding-right:0}.tabulator.tabulator-rtl .tabulator-header .tabulator-col .tabulator-col-content .tabulator-col-sorter{left:8px;right:auto}.tabulator.tabulator-rtl .tabulator-tableholder .tabulator-range-overlay .tabulator-range.tabulator-range-active:after{background-color:#2975dd;border-radius:999px;bottom:-3px;content:"";height:6px;left:-3px;position:absolute;right:auto;width:6px}.tabulator.tabulator-rtl .tabulator-row .tabulator-cell{border-left:1px solid #aaa;border-right:initial}.tabulator.tabulator-rtl .tabulator-row .tabulator-cell .tabulator-data-tree-branch{border-bottom-left-radius:0;border-bottom-right-radius:1px;border-left:initial;border-right:2px solid #aaa;margin-left:5px;margin-right:0}.tabulator.tabulator-rtl .tabulator-row .tabulator-cell .tabulator-data-tree-control{margin-left:5px;margin-right:0}.tabulator.tabulator-rtl .tabulator-row .tabulator-cell.tabulator-frozen.tabulator-frozen-left{border-left:2px solid #aaa}.tabulator.tabulator-rtl .tabulator-row .tabulator-cell.tabulator-frozen.tabulator-frozen-right{border-right:2px solid #aaa}.tabulator.tabulator-rtl .tabulator-row .tabulator-col-resize-handle:last-of-type{margin-left:0;margin-right:-3px;width:3px}.tabulator.tabulator-rtl .tabulator-footer .tabulator-calcs-holder{text-align:initial}.tabulator-print-fullscreen{bottom:0;left:0;position:absolute;right:0;top:0;z-index:10000}body.tabulator-print-fullscreen-hide>:not(.tabulator-print-fullscreen){display:none!important}.tabulator-print-table{border-collapse:collapse}.tabulator-print-table .tabulator-data-tree-branch{border-bottom:2px solid #aaa;border-bottom-left-radius:1px;border-left:2px solid #aaa;display:inline-block;height:9px;margin-right:5px;margin-top:-9px;vertical-align:middle;width:7px}.tabulator-print-table .tabulator-print-table-group{background:#ccc;border-bottom:1px solid #999;border-right:1px solid #aaa;border-top:1px solid #999;box-sizing:border-box;font-weight:700;min-width:100%;padding:5px 5px 5px 10px}@media (hover:hover) and (pointer:fine){.tabulator-print-table .tabulator-print-table-group:hover{background-color:rgba(0,0,0,.1);cursor:pointer}}.tabulator-print-table .tabulator-print-table-group.tabulator-group-visible .tabulator-arrow{border-bottom:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:6px solid #666;margin-right:10px}.tabulator-print-table .tabulator-print-table-group.tabulator-group-level-1 td{padding-left:30px!important}.tabulator-print-table .tabulator-print-table-group.tabulator-group-level-2 td{padding-left:50px!important}.tabulator-print-table .tabulator-print-table-group.tabulator-group-level-3 td{padding-left:70px!important}.tabulator-print-table .tabulator-print-table-group.tabulator-group-level-4 td{padding-left:90px!important}.tabulator-print-table .tabulator-print-table-group.tabulator-group-level-5 td{padding-left:110px!important}.tabulator-print-table .tabulator-print-table-group .tabulator-group-toggle{display:inline-block}.tabulator-print-table .tabulator-print-table-group .tabulator-arrow{border-bottom:6px solid transparent;border-left:6px solid #666;border-right:0;border-top:6px solid transparent;display:inline-block;height:0;margin-right:16px;vertical-align:middle;width:0}.tabulator-print-table .tabulator-print-table-group span{color:#d00;margin-left:10px}.tabulator-print-table .tabulator-data-tree-control{align-items:center;background:rgba(0,0,0,.1);border:1px solid #333;border-radius:2px;display:inline-flex;height:11px;justify-content:center;margin-right:5px;overflow:hidden;vertical-align:middle;width:11px}@media (hover:hover) and (pointer:fine){.tabulator-print-table .tabulator-data-tree-control:hover{background:rgba(0,0,0,.2);cursor:pointer}}.tabulator-print-table .tabulator-data-tree-control .tabulator-data-tree-control-collapse{background:transparent;display:inline-block;height:7px;position:relative;width:1px}.tabulator-print-table .tabulator-data-tree-control .tabulator-data-tree-control-collapse:after{background:#333;content:"";height:1px;left:-3px;position:absolute;top:3px;width:7px}.tabulator-print-table .tabulator-data-tree-control .tabulator-data-tree-control-expand{background:#333;display:inline-block;height:7px;position:relative;width:1px}.tabulator-print-table .tabulator-data-tree-control .tabulator-data-tree-control-expand:after{background:#333;content:"";height:1px;left:-3px;position:absolute;top:3px;width:7px}
 /*# sourceMappingURL=tabulator.min.css.map */
 /* Keyboard shortcut styling */
-kbd[data-v-521ca327] {
+kbd[data-v-4bbe322f] {
   display: inline-block;
   padding: 2px 6px;
   font-family: monospace;
@@ -24,37 +24,37 @@ kbd[data-v-521ca327] {
 }
 
 /* Table container focus indicator */
-#anwp-sl-batch-import-tool[data-v-521ca327]:focus {
+#anwp-sl-batch-import-tool[data-v-4bbe322f]:focus {
   outline: 2px solid #007bff;
   outline-offset: 2px;
 }
-#anwp-sl-batch-import-tool[data-v-521ca327]:focus:not(:focus-visible) {
+#anwp-sl-batch-import-tool[data-v-4bbe322f]:focus:not(:focus-visible) {
   outline: none;
 }
-.tabulator[data-v-521ca327] {
+.tabulator[data-v-4bbe322f] {
   font-size: 14px;
 }
 
 /* Sticky header */
-.tabulator .tabulator-header[data-v-521ca327] {
+.tabulator .tabulator-header[data-v-4bbe322f] {
   position: sticky;
   top: 0;
   z-index: 10;
   background-color: #fff;
 }
-.tabulator .tabulator-header .tabulator-col[data-v-521ca327] {
+.tabulator .tabulator-header .tabulator-col[data-v-4bbe322f] {
   padding-left: 20px;
   padding-right: 20px;
   white-space: nowrap;
 }
-.tabulator .tabulator-cell[data-v-521ca327] {
+.tabulator .tabulator-cell[data-v-4bbe322f] {
   padding: 8px;
   text-align: left;
 }
-.tabulator .tabulator-cell[tabulator-field="import_status"][data-v-521ca327],
-.tabulator .tabulator-cell[tabulator-field="import_info"][data-v-521ca327],
-.tabulator .tabulator-col[tabulator-field="import_status"][data-v-521ca327],
-.tabulator .tabulator-col[tabulator-field="import_info"][data-v-521ca327] {
+.tabulator .tabulator-cell[tabulator-field="import_status"][data-v-4bbe322f],
+.tabulator .tabulator-cell[tabulator-field="import_info"][data-v-4bbe322f],
+.tabulator .tabulator-col[tabulator-field="import_status"][data-v-4bbe322f],
+.tabulator .tabulator-col[tabulator-field="import_info"][data-v-4bbe322f] {
   color: rgba(0, 0, 0, 0.5);
   pointer-events: none !important;
   user-select: none !important;
@@ -63,7 +63,7 @@ kbd[data-v-521ca327] {
 }
 
 /* Row header (row numbers) styling */
-.tabulator .tabulator-row-handle[data-v-521ca327] {
+.tabulator .tabulator-row-handle[data-v-4bbe322f] {
   background-color: transparent;
   text-align: center;
   font-weight: normal;
@@ -72,35 +72,47 @@ kbd[data-v-521ca327] {
   padding: 8px 4px;
   width: 50px;
 }
-.tabulator .tabulator-row-handle-box[data-v-521ca327] {
+.tabulator .tabulator-row-handle-box[data-v-4bbe322f] {
   background-color: transparent;
 }
-.tabulator .tabulator-row-handle.row-number-column[data-v-521ca327] {
+.tabulator .tabulator-row-handle.row-number-column[data-v-4bbe322f] {
   /* Apply custom class styles if needed */
 }
 
 /* Range selection styling */
-.tabulator .tabulator-range-selected[data-v-521ca327] {
+.tabulator .tabulator-range-selected[data-v-4bbe322f] {
   background-color: rgba(0, 123, 255, 0.15) !important;
   border: 2px solid #007bff;
 }
-.tabulator .tabulator-range-active[data-v-521ca327] {
+.tabulator .tabulator-range-active[data-v-4bbe322f] {
   background-color: rgba(0, 123, 255, 0.25) !important;
   outline: 2px solid #007bff;
   outline-offset: -2px;
 }
 
 /* Make focused cell more visible for keyboard navigation */
-.tabulator .tabulator-cell.tabulator-focused[data-v-521ca327] {
+.tabulator .tabulator-cell.tabulator-focused[data-v-4bbe322f] {
   outline: 2px solid #007bff;
   outline-offset: -2px;
 }
 
 /* Cell being edited - different highlight */
-.tabulator .tabulator-cell.tabulator-editing[data-v-521ca327] {
+.tabulator .tabulator-cell.tabulator-editing[data-v-4bbe322f] {
   outline: 2px solid #28a745 !important;
   outline-offset: -2px;
   background-color: #f0fff4 !important;
+}
+
+/* Table row hover effect */
+.anwp-events-table tbody tr[data-v-6805f88a]:hover {
+  background-color: #f9f9f9;
+}
+
+/* Readonly input styling */
+input[readonly].anwp-bg-gray-100[data-v-6805f88a] {
+  background-color: #f0f0f0;
+  cursor: not-allowed;
+  color: #666;
 }
 .mx-icon-left:before,.mx-icon-right:before,.mx-icon-double-left:before,.mx-icon-double-right:before,.mx-icon-double-left:after,.mx-icon-double-right:after{content:"";position:relative;top:-1px;display:inline-block;width:10px;height:10px;vertical-align:middle;border-style:solid;border-color:currentColor;border-width:2px 0 0 2px;border-radius:1px;box-sizing:border-box;transform-origin:center;transform:rotate(-45deg) scale(0.7)}.mx-icon-double-left:after{left:-4px}.mx-icon-double-right:before{left:4px}.mx-icon-right:before,.mx-icon-double-right:before,.mx-icon-double-right:after{transform:rotate(135deg) scale(0.7)}.mx-btn{box-sizing:border-box;line-height:1;font-size:14px;font-weight:500;padding:7px 15px;margin:0;cursor:pointer;background-color:transparent;outline:none;border:1px solid rgba(0,0,0,.1);border-radius:4px;color:#73879c;white-space:nowrap}.mx-btn:hover{border-color:#1284e7;color:#1284e7}.mx-btn-text{border:0;padding:0 4px;text-align:left;line-height:inherit}.mx-scrollbar{height:100%}.mx-scrollbar:hover .mx-scrollbar-track{opacity:1}.mx-scrollbar-wrap{height:100%;overflow-x:hidden;overflow-y:auto}.mx-scrollbar-track{position:absolute;top:2px;right:2px;bottom:2px;width:6px;z-index:1;border-radius:4px;opacity:0;transition:opacity .24s ease-out}.mx-scrollbar-track .mx-scrollbar-thumb{position:absolute;width:100%;height:0;cursor:pointer;border-radius:inherit;background-color:rgba(144,147,153,.3);transition:background-color .3s}.mx-zoom-in-down-enter-active,.mx-zoom-in-down-leave-active{opacity:1;transform:scaleY(1);transition:transform .3s cubic-bezier(0.23, 1, 0.32, 1),opacity .3s cubic-bezier(0.23, 1, 0.32, 1);transform-origin:center top}.mx-zoom-in-down-enter,.mx-zoom-in-down-enter-from,.mx-zoom-in-down-leave-to{opacity:0;transform:scaleY(0)}.mx-datepicker{position:relative;display:inline-block;width:210px}.mx-datepicker svg{width:1em;height:1em;vertical-align:-0.15em;fill:currentColor;overflow:hidden}.mx-datepicker-range{width:320px}.mx-datepicker-inline{width:auto}.mx-input-wrapper{position:relative}.mx-input-wrapper .mx-icon-clear{display:none}.mx-input-wrapper:hover .mx-icon-clear{display:block}.mx-input-wrapper:hover .mx-icon-clear+.mx-icon-calendar{display:none}.mx-input{display:inline-block;box-sizing:border-box;width:100%;height:34px;padding:6px 30px;padding-left:10px;font-size:14px;line-height:1.4;color:#555;background-color:#fff;border:1px solid #ccc;border-radius:4px;box-shadow:inset 0 1px 1px rgba(0,0,0,.075)}.mx-input:hover,.mx-input:focus{border-color:#409aff}.mx-input:disabled,.mx-input.disabled{color:#ccc;background-color:#f3f3f3;border-color:#ccc;cursor:not-allowed}.mx-input:focus{outline:none}.mx-input::-ms-clear{display:none}.mx-icon-calendar,.mx-icon-clear{position:absolute;top:50%;right:8px;transform:translateY(-50%);font-size:16px;line-height:1;color:rgba(0,0,0,.5);vertical-align:middle}.mx-icon-clear{cursor:pointer}.mx-icon-clear:hover{color:rgba(0,0,0,.8)}.mx-datepicker-main{font:14px/1.5 "Helvetica Neue",Helvetica,Arial,"Microsoft Yahei",sans-serif;color:#73879c;background-color:#fff;border:1px solid #e8e8e8}.mx-datepicker-popup{position:absolute;margin-top:1px;margin-bottom:1px;box-shadow:0 6px 12px rgba(0,0,0,.175);z-index:2001}.mx-datepicker-sidebar{float:left;box-sizing:border-box;width:100px;padding:6px;overflow:auto}.mx-datepicker-sidebar+.mx-datepicker-content{margin-left:100px;border-left:1px solid #e8e8e8}.mx-datepicker-body{position:relative;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}.mx-btn-shortcut{display:block;padding:0 6px;line-height:24px}.mx-datepicker-header{padding:6px 8px;border-bottom:1px solid #e8e8e8}.mx-datepicker-footer{padding:6px 8px;text-align:right;border-top:1px solid #e8e8e8}.mx-calendar-range,.mx-time-range{display:flex}@media(max-width: 750px){.mx-calendar-range,.mx-time-range{flex-direction:column}}.mx-calendar{box-sizing:border-box;width:248px;padding:6px 12px}.mx-calendar+.mx-calendar{border-left:1px solid #e8e8e8}.mx-calendar-header,.mx-time-header{box-sizing:border-box;height:34px;line-height:34px;text-align:center;overflow:hidden}.mx-btn-icon-left,.mx-btn-icon-double-left{float:left}.mx-btn-icon-right,.mx-btn-icon-double-right{float:right}.mx-calendar-header-label{font-size:14px}.mx-calendar-decade-separator{margin:0 2px}.mx-calendar-decade-separator:after{content:"~"}.mx-calendar-content{position:relative;height:224px;box-sizing:border-box}.mx-calendar-content .cell{cursor:pointer}.mx-calendar-content .cell:hover{color:#73879c;background-color:#f3f9fe}.mx-calendar-content .cell.active{color:#fff;background-color:#1284e7}.mx-calendar-content .cell.in-range,.mx-calendar-content .cell.hover-in-range{color:#73879c;background-color:#dbedfb}.mx-calendar-content .cell.disabled{cursor:not-allowed;color:#ccc;background-color:#f3f3f3}.mx-calendar-week-mode .mx-date-row{cursor:pointer}.mx-calendar-week-mode .mx-date-row:hover{background-color:#f3f9fe}.mx-calendar-week-mode .mx-date-row.mx-active-week{background-color:#dbedfb}.mx-calendar-week-mode .mx-date-row .cell:hover{color:inherit;background-color:transparent}.mx-calendar-week-mode .mx-date-row .cell.active{color:inherit;background-color:transparent}.mx-week-number{opacity:.5}.mx-table{table-layout:fixed;border-collapse:separate;border-spacing:0;width:100%;height:100%;box-sizing:border-box;text-align:center}.mx-table th{padding:0;font-weight:500;vertical-align:middle}.mx-table td{padding:0;vertical-align:middle}.mx-table-date td,.mx-table-date th{height:32px;font-size:12px}.mx-table-date .today{color:#2a90e9}.mx-table-date .cell.not-current-month{color:#ccc;background:none}.mx-time{flex:1;width:224px;background:#fff}.mx-time+.mx-time{border-left:1px solid #e8e8e8}.mx-date-time{position:relative;width:248px;height:270px}.mx-date-time .mx-time{position:absolute;top:0;left:0;width:100%;height:100%}.mx-date-time-range{position:relative;width:496px;height:270px}.mx-date-time-range .mx-time-range{position:absolute;top:0;left:0;width:100%;height:100%}.mx-time-header{border-bottom:1px solid #e8e8e8}.mx-time-content{height:224px;box-sizing:border-box;overflow:hidden}.mx-time-columns{display:flex;width:100%;height:100%;overflow:hidden}.mx-time-column{flex:1;position:relative;border-left:1px solid #e8e8e8;text-align:center}.mx-time-column:first-child{border-left:0}.mx-time-column .mx-time-list{margin:0;padding:0;list-style:none}.mx-time-column .mx-time-list::after{content:"";display:block;height:192px}.mx-time-column .mx-time-item{cursor:pointer;font-size:12px;height:32px;line-height:32px}.mx-time-column .mx-time-item:hover{color:#73879c;background-color:#f3f9fe}.mx-time-column .mx-time-item.active{color:#1284e7;background-color:transparent;font-weight:700}.mx-time-column .mx-time-item.disabled{cursor:not-allowed;color:#ccc;background-color:#f3f3f3}.mx-time-option{cursor:pointer;padding:8px 10px;font-size:14px;line-height:20px}.mx-time-option:hover{color:#73879c;background-color:#f3f9fe}.mx-time-option.active{color:#1284e7;background-color:transparent;font-weight:700}.mx-time-option.disabled{cursor:not-allowed;color:#ccc;background-color:#f3f3f3}
 /**
@@ -343,11 +355,6 @@ kbd[data-v-521ca327] {
 .vfm--fixed{position:fixed}.vfm--absolute{position:absolute}.vfm--inset{top:0;right:0;bottom:0;left:0}.vfm--overlay{z-index:-1;background-color:#00000080}.vfm--prevent-none{pointer-events:none}.vfm--prevent-auto{pointer-events:auto}.vfm--outline-none:focus{outline:none}@keyframes fade-in{0%{opacity:0}to{opacity:1}}@keyframes fade-out{0%{opacity:1}to{opacity:0}}.vfm-fade-enter-active{animation:fade-in .3s ease}.vfm-fade-leave-active{animation:fade-out .3s ease}.vfm-bounce-back{transition-property:transform;transition-duration:.3s}.vfm-slide-up-enter-active,.vfm-slide-up-leave-active,.vfm-slide-down-enter-active,.vfm-slide-down-leave-active{transition:transform .3s ease}.vfm-slide-down-enter-from,.vfm-slide-down-leave-to{transform:translateY(100vh)!important}.vfm-slide-up-enter-from,.vfm-slide-up-leave-to{transform:translateY(-100vh)!important}.vfm-slide-right-enter-active,.vfm-slide-right-leave-active,.vfm-slide-left-enter-active,.vfm-slide-left-leave-active{transition:transform .3s ease}.vfm-slide-right-enter-from,.vfm-slide-right-leave-to{transform:translate(100vw)!important}.vfm-slide-left-enter-from,.vfm-slide-left-leave-to{transform:translate(-100vw)!important}.vfm-swipe-banner-back,.vfm-swipe-banner-forward{position:fixed;top:0;bottom:0;width:27px;z-index:10}.vfm-swipe-banner-back{left:0}.vfm-swipe-banner-forward{right:0}
 /*$vite$:1*/`;
   document.head.appendChild(__vite_style__);
-  /**
-  * @vue/shared v3.5.22
-  * (c) 2018-present Yuxi (Evan) You and Vue contributors
-  * @license MIT
-  **/
   // @__NO_SIDE_EFFECTS__
   function makeMap(str) {
     const map = /* @__PURE__ */ Object.create(null);
@@ -598,11 +605,6 @@ kbd[data-v-521ca327] {
       isSymbol(v2) ? `Symbol(${(_a = v2.description) != null ? _a : i2})` : v2
     );
   };
-  /**
-  * @vue/reactivity v3.5.22
-  * (c) 2018-present Yuxi (Evan) You and Vue contributors
-  * @license MIT
-  **/
   let activeEffectScope;
   class EffectScope {
     constructor(detached = false) {
@@ -1092,13 +1094,13 @@ kbd[data-v-521ca327] {
     }
   }
   const targetMap = /* @__PURE__ */ new WeakMap();
-  const ITERATE_KEY = Symbol(
+  const ITERATE_KEY = /* @__PURE__ */ Symbol(
     ""
   );
-  const MAP_KEY_ITERATE_KEY = Symbol(
+  const MAP_KEY_ITERATE_KEY = /* @__PURE__ */ Symbol(
     ""
   );
-  const ARRAY_ITERATE_KEY = Symbol(
+  const ARRAY_ITERATE_KEY = /* @__PURE__ */ Symbol(
     ""
   );
   function track(target, type, key) {
@@ -1194,10 +1196,16 @@ kbd[data-v-521ca327] {
     track(arr = toRaw(arr), "iterate", ARRAY_ITERATE_KEY);
     return arr;
   }
+  function toWrapped(target, item) {
+    if (isReadonly(target)) {
+      return isReactive(target) ? toReadonly(toReactive(item)) : toReadonly(item);
+    }
+    return toReactive(item);
+  }
   const arrayInstrumentations = {
     __proto__: null,
     [Symbol.iterator]() {
-      return iterator$1(this, Symbol.iterator, toReactive);
+      return iterator$1(this, Symbol.iterator, (item) => toWrapped(this, item));
     },
     concat(...args) {
       return reactiveReadArray(this).concat(
@@ -1206,7 +1214,7 @@ kbd[data-v-521ca327] {
     },
     entries() {
       return iterator$1(this, "entries", (value) => {
-        value[1] = toReactive(value[1]);
+        value[1] = toWrapped(this, value[1]);
         return value;
       });
     },
@@ -1214,16 +1222,37 @@ kbd[data-v-521ca327] {
       return apply(this, "every", fn, thisArg, void 0, arguments);
     },
     filter(fn, thisArg) {
-      return apply(this, "filter", fn, thisArg, (v2) => v2.map(toReactive), arguments);
+      return apply(
+        this,
+        "filter",
+        fn,
+        thisArg,
+        (v2) => v2.map((item) => toWrapped(this, item)),
+        arguments
+      );
     },
     find(fn, thisArg) {
-      return apply(this, "find", fn, thisArg, toReactive, arguments);
+      return apply(
+        this,
+        "find",
+        fn,
+        thisArg,
+        (item) => toWrapped(this, item),
+        arguments
+      );
     },
     findIndex(fn, thisArg) {
       return apply(this, "findIndex", fn, thisArg, void 0, arguments);
     },
     findLast(fn, thisArg) {
-      return apply(this, "findLast", fn, thisArg, toReactive, arguments);
+      return apply(
+        this,
+        "findLast",
+        fn,
+        thisArg,
+        (item) => toWrapped(this, item),
+        arguments
+      );
     },
     findLastIndex(fn, thisArg) {
       return apply(this, "findLastIndex", fn, thisArg, void 0, arguments);
@@ -1283,7 +1312,7 @@ kbd[data-v-521ca327] {
       return noTracking(this, "unshift", args);
     },
     values() {
-      return iterator$1(this, "values", toReactive);
+      return iterator$1(this, "values", (item) => toWrapped(this, item));
     }
   };
   function iterator$1(self2, method, wrapValue) {
@@ -1314,7 +1343,7 @@ kbd[data-v-521ca327] {
     if (arr !== self2) {
       if (needsWrap) {
         wrappedFn = function(item, index2) {
-          return fn.call(this, toReactive(item), index2, self2);
+          return fn.call(this, toWrapped(self2, item), index2, self2);
         };
       } else if (fn.length > 2) {
         wrappedFn = function(item, index2) {
@@ -1331,7 +1360,7 @@ kbd[data-v-521ca327] {
     if (arr !== self2) {
       if (!isShallow(self2)) {
         wrappedFn = function(acc, item, index2) {
-          return fn.call(this, acc, toReactive(item), index2, self2);
+          return fn.call(this, acc, toWrapped(self2, item), index2, self2);
         };
       } else if (fn.length > 3) {
         wrappedFn = function(acc, item, index2) {
@@ -1434,13 +1463,14 @@ kbd[data-v-521ca327] {
     }
     set(target, key, value, receiver) {
       let oldValue = target[key];
+      const isArrayWithIntegerKey = isArray$2(target) && isIntegerKey(key);
       if (!this._isShallow) {
         const isOldValueReadonly = isReadonly(oldValue);
         if (!isShallow(value) && !isReadonly(value)) {
           oldValue = toRaw(oldValue);
           value = toRaw(value);
         }
-        if (!isArray$2(target) && isRef(oldValue) && !isRef(value)) {
+        if (!isArrayWithIntegerKey && isRef(oldValue) && !isRef(value)) {
           if (isOldValueReadonly) {
             return true;
           } else {
@@ -1449,7 +1479,7 @@ kbd[data-v-521ca327] {
           }
         }
       }
-      const hadKey = isArray$2(target) && isIntegerKey(key) ? Number(key) < target.length : hasOwn(target, key);
+      const hadKey = isArrayWithIntegerKey ? Number(key) < target.length : hasOwn(target, key);
       const result = Reflect.set(
         target,
         key,
@@ -1888,16 +1918,35 @@ kbd[data-v-521ca327] {
       this._defaultValue = _defaultValue;
       this["__v_isRef"] = true;
       this._value = void 0;
+      this._raw = toRaw(_object);
+      let shallow = true;
+      let obj = _object;
+      if (!isArray$2(_object) || !isIntegerKey(String(_key))) {
+        do {
+          shallow = !isProxy(obj) || isShallow(obj);
+        } while (shallow && (obj = obj["__v_raw"]));
+      }
+      this._shallow = shallow;
     }
     get value() {
-      const val = this._object[this._key];
+      let val = this._object[this._key];
+      if (this._shallow) {
+        val = unref(val);
+      }
       return this._value = val === void 0 ? this._defaultValue : val;
     }
     set value(newVal) {
+      if (this._shallow && isRef(this._raw[this._key])) {
+        const nestedRef = this._object[this._key];
+        if (isRef(nestedRef)) {
+          nestedRef.value = newVal;
+          return;
+        }
+      }
       this._object[this._key] = newVal;
     }
     get dep() {
-      return getDepFromReactive(toRaw(this._object), this._key);
+      return getDepFromReactive(this._raw, this._key);
     }
   }
   class GetterRefImpl {
@@ -1923,8 +1972,7 @@ kbd[data-v-521ca327] {
     }
   }
   function propertyToRef(source, key, defaultValue) {
-    const val = source[key];
-    return isRef(val) ? val : new ObjectRefImpl(source, key, defaultValue);
+    return new ObjectRefImpl(source, key, defaultValue);
   }
   class ComputedRefImpl {
     constructor(fn, setter, isSSR) {
@@ -2163,11 +2211,6 @@ kbd[data-v-521ca327] {
     }
     return value;
   }
-  /**
-  * @vue/runtime-core v3.5.22
-  * (c) 2018-present Yuxi (Evan) You and Vue contributors
-  * @license MIT
-  **/
   const stack = [];
   let isWarning = false;
   function warn$1(msg, ...args) {
@@ -2558,7 +2601,126 @@ kbd[data-v-521ca327] {
       }
     }
   }
-  const TeleportEndKey = Symbol("_vte");
+  function provide(key, value) {
+    if (currentInstance) {
+      let provides = currentInstance.provides;
+      const parentProvides = currentInstance.parent && currentInstance.parent.provides;
+      if (parentProvides === provides) {
+        provides = currentInstance.provides = Object.create(parentProvides);
+      }
+      provides[key] = value;
+    }
+  }
+  function inject(key, defaultValue, treatDefaultAsFactory = false) {
+    const instance = getCurrentInstance();
+    if (instance || currentApp) {
+      let provides = currentApp ? currentApp._context.provides : instance ? instance.parent == null || instance.ce ? instance.vnode.appContext && instance.vnode.appContext.provides : instance.parent.provides : void 0;
+      if (provides && key in provides) {
+        return provides[key];
+      } else if (arguments.length > 1) {
+        return treatDefaultAsFactory && isFunction$3(defaultValue) ? defaultValue.call(instance && instance.proxy) : defaultValue;
+      } else ;
+    }
+  }
+  function hasInjectionContext() {
+    return !!(getCurrentInstance() || currentApp);
+  }
+  const ssrContextKey = /* @__PURE__ */ Symbol.for("v-scx");
+  const useSSRContext = () => {
+    {
+      const ctx = inject(ssrContextKey);
+      return ctx;
+    }
+  };
+  function watchEffect(effect2, options) {
+    return doWatch(effect2, null, options);
+  }
+  function watch(source, cb, options) {
+    return doWatch(source, cb, options);
+  }
+  function doWatch(source, cb, options = EMPTY_OBJ) {
+    const { immediate, deep, flush, once } = options;
+    const baseWatchOptions = extend$1({}, options);
+    const runsImmediately = cb && immediate || !cb && flush !== "post";
+    let ssrCleanup;
+    if (isInSSRComponentSetup) {
+      if (flush === "sync") {
+        const ctx = useSSRContext();
+        ssrCleanup = ctx.__watcherHandles || (ctx.__watcherHandles = []);
+      } else if (!runsImmediately) {
+        const watchStopHandle = () => {
+        };
+        watchStopHandle.stop = NOOP;
+        watchStopHandle.resume = NOOP;
+        watchStopHandle.pause = NOOP;
+        return watchStopHandle;
+      }
+    }
+    const instance = currentInstance;
+    baseWatchOptions.call = (fn, type, args) => callWithAsyncErrorHandling(fn, instance, type, args);
+    let isPre = false;
+    if (flush === "post") {
+      baseWatchOptions.scheduler = (job) => {
+        queuePostRenderEffect(job, instance && instance.suspense);
+      };
+    } else if (flush !== "sync") {
+      isPre = true;
+      baseWatchOptions.scheduler = (job, isFirstRun) => {
+        if (isFirstRun) {
+          job();
+        } else {
+          queueJob(job);
+        }
+      };
+    }
+    baseWatchOptions.augmentJob = (job) => {
+      if (cb) {
+        job.flags |= 4;
+      }
+      if (isPre) {
+        job.flags |= 2;
+        if (instance) {
+          job.id = instance.uid;
+          job.i = instance;
+        }
+      }
+    };
+    const watchHandle = watch$1(source, cb, baseWatchOptions);
+    if (isInSSRComponentSetup) {
+      if (ssrCleanup) {
+        ssrCleanup.push(watchHandle);
+      } else if (runsImmediately) {
+        watchHandle();
+      }
+    }
+    return watchHandle;
+  }
+  function instanceWatch(source, value, options) {
+    const publicThis = this.proxy;
+    const getter = isString$1(source) ? source.includes(".") ? createPathGetter(publicThis, source) : () => publicThis[source] : source.bind(publicThis, publicThis);
+    let cb;
+    if (isFunction$3(value)) {
+      cb = value;
+    } else {
+      cb = value.handler;
+      options = value;
+    }
+    const reset = setCurrentInstance(this);
+    const res = doWatch(getter, cb.bind(publicThis), options);
+    reset();
+    return res;
+  }
+  function createPathGetter(ctx, path) {
+    const segments = path.split(".");
+    return () => {
+      let cur = ctx;
+      for (let i2 = 0; i2 < segments.length && cur; i2++) {
+        cur = cur[segments[i2]];
+      }
+      return cur;
+    };
+  }
+  const TeleportEndKey = /* @__PURE__ */ Symbol("_vte");
   const isTeleport = (type) => type.__isTeleport;
   const isTeleportDisabled = (props) => props && (props.disabled || props.disabled === "");
   const isTeleportDeferred = (props) => props && (props.defer || props.defer === "");
@@ -2890,8 +3052,8 @@ kbd[data-v-521ca327] {
     }
     return targetAnchor;
   }
-  const leaveCbKey = Symbol("_leaveCb");
-  const enterCbKey = Symbol("_enterCb");
+  const leaveCbKey = /* @__PURE__ */ Symbol("_leaveCb");
+  const enterCbKey = /* @__PURE__ */ Symbol("_enterCb");
   function useTransitionState() {
     const state = {
       isMounted: false,
@@ -3454,7 +3616,7 @@ kbd[data-v-521ca327] {
   function resolveComponent(name, maybeSelfReference) {
     return resolveAsset(COMPONENTS, name, true, maybeSelfReference) || name;
   }
-  const NULL_DYNAMIC_COMPONENT = Symbol.for("v-ndc");
+  const NULL_DYNAMIC_COMPONENT = /* @__PURE__ */ Symbol.for("v-ndc");
   function resolveDynamicComponent(component) {
     if (isString$1(component)) {
       return resolveAsset(COMPONENTS, component, false) || component;
@@ -3644,7 +3806,6 @@ kbd[data-v-521ca327] {
         return true;
       }
       const { ctx, setupState, data, props, accessCache, type, appContext } = instance;
-      let normalizedProps;
       if (key[0] !== "$") {
         const n2 = accessCache[key];
         if (n2 !== void 0) {
@@ -3664,11 +3825,7 @@ kbd[data-v-521ca327] {
         } else if (data !== EMPTY_OBJ && hasOwn(data, key)) {
           accessCache[key] = 2;
           return data[key];
-        } else if (
-          // only cache other properties when instance has declared (thus stable)
-          // props
-          (normalizedProps = instance.propsOptions[0]) && hasOwn(normalizedProps, key)
-        ) {
+        } else if (hasOwn(props, key)) {
           accessCache[key] = 3;
           return props[key];
         } else if (ctx !== EMPTY_OBJ && hasOwn(ctx, key)) {
@@ -3723,10 +3880,10 @@ kbd[data-v-521ca327] {
       return true;
     },
     has({
-      _: { data, setupState, accessCache, ctx, appContext, propsOptions, type }
+      _: { data, setupState, accessCache, ctx, appContext, props, type }
     }, key) {
-      let normalizedProps, cssModules;
-      return !!(accessCache[key] || data !== EMPTY_OBJ && key[0] !== "$" && hasOwn(data, key) || hasSetupBinding(setupState, key) || (normalizedProps = propsOptions[0]) && hasOwn(normalizedProps, key) || hasOwn(ctx, key) || hasOwn(publicPropertiesMap, key) || hasOwn(appContext.config.globalProperties, key) || (cssModules = type.__cssModules) && cssModules[key]);
+      let cssModules;
+      return !!(accessCache[key] || data !== EMPTY_OBJ && key[0] !== "$" && hasOwn(data, key) || hasSetupBinding(setupState, key) || hasOwn(props, key) || hasOwn(ctx, key) || hasOwn(publicPropertiesMap, key) || hasOwn(appContext.config.globalProperties, key) || (cssModules = type.__cssModules) && cssModules[key]);
     },
     defineProperty(target, key, descriptor) {
       if (descriptor.get != null) {
@@ -4219,30 +4376,295 @@ kbd[data-v-521ca327] {
     };
   }
   let currentApp = null;
-  function provide(key, value) {
-    if (!currentInstance) ;
-    else {
-      let provides = currentInstance.provides;
-      const parentProvides = currentInstance.parent && currentInstance.parent.provides;
-      if (parentProvides === provides) {
-        provides = currentInstance.provides = Object.create(parentProvides);
+  const getModelModifiers = (props, modelName) => {
+    return modelName === "modelValue" || modelName === "model-value" ? props.modelModifiers : props[`${modelName}Modifiers`] || props[`${camelize(modelName)}Modifiers`] || props[`${hyphenate(modelName)}Modifiers`];
+  };
+  function emit(instance, event, ...rawArgs) {
+    if (instance.isUnmounted) return;
+    const props = instance.vnode.props || EMPTY_OBJ;
+    let args = rawArgs;
+    const isModelListener2 = event.startsWith("update:");
+    const modifiers = isModelListener2 && getModelModifiers(props, event.slice(7));
+    if (modifiers) {
+      if (modifiers.trim) {
+        args = rawArgs.map((a2) => isString$1(a2) ? a2.trim() : a2);
       }
-      provides[key] = value;
+      if (modifiers.number) {
+        args = rawArgs.map(looseToNumber);
+      }
+    }
+    let handlerName;
+    let handler = props[handlerName = toHandlerKey(event)] || // also try camelCase event handler (#2249)
+    props[handlerName = toHandlerKey(camelize(event))];
+    if (!handler && isModelListener2) {
+      handler = props[handlerName = toHandlerKey(hyphenate(event))];
+    }
+    if (handler) {
+      callWithAsyncErrorHandling(
+        handler,
+        instance,
+        6,
+        args
+      );
+    }
+    const onceHandler = props[handlerName + `Once`];
+    if (onceHandler) {
+      if (!instance.emitted) {
+        instance.emitted = {};
+      } else if (instance.emitted[handlerName]) {
+        return;
+      }
+      instance.emitted[handlerName] = true;
+      callWithAsyncErrorHandling(
+        onceHandler,
+        instance,
+        6,
+        args
+      );
     }
   }
-  function inject(key, defaultValue, treatDefaultAsFactory = false) {
-    const instance = getCurrentInstance();
-    if (instance || currentApp) {
-      let provides = currentApp ? currentApp._context.provides : instance ? instance.parent == null || instance.ce ? instance.vnode.appContext && instance.vnode.appContext.provides : instance.parent.provides : void 0;
-      if (provides && key in provides) {
-        return provides[key];
-      } else if (arguments.length > 1) {
-        return treatDefaultAsFactory && isFunction$3(defaultValue) ? defaultValue.call(instance && instance.proxy) : defaultValue;
-      } else ;
+  const mixinEmitsCache = /* @__PURE__ */ new WeakMap();
+  function normalizeEmitsOptions(comp, appContext, asMixin = false) {
+    const cache = asMixin ? mixinEmitsCache : appContext.emitsCache;
+    const cached = cache.get(comp);
+    if (cached !== void 0) {
+      return cached;
     }
+    const raw = comp.emits;
+    let normalized = {};
+    let hasExtends = false;
+    if (!isFunction$3(comp)) {
+      const extendEmits = (raw2) => {
+        const normalizedFromExtend = normalizeEmitsOptions(raw2, appContext, true);
+        if (normalizedFromExtend) {
+          hasExtends = true;
+          extend$1(normalized, normalizedFromExtend);
+        }
+      };
+      if (!asMixin && appContext.mixins.length) {
+        appContext.mixins.forEach(extendEmits);
+      }
+      if (comp.extends) {
+        extendEmits(comp.extends);
+      }
+      if (comp.mixins) {
+        comp.mixins.forEach(extendEmits);
+      }
+    }
+    if (!raw && !hasExtends) {
+      if (isObject$3(comp)) {
+        cache.set(comp, null);
+      }
+      return null;
+    }
+    if (isArray$2(raw)) {
+      raw.forEach((key) => normalized[key] = null);
+    } else {
+      extend$1(normalized, raw);
+    }
+    if (isObject$3(comp)) {
+      cache.set(comp, normalized);
+    }
+    return normalized;
   }
-  function hasInjectionContext() {
-    return !!(getCurrentInstance() || currentApp);
+  function isEmitListener(options, key) {
+    if (!options || !isOn(key)) {
+      return false;
+    }
+    key = key.slice(2).replace(/Once$/, "");
+    return hasOwn(options, key[0].toLowerCase() + key.slice(1)) || hasOwn(options, hyphenate(key)) || hasOwn(options, key);
+  }
+  function markAttrsAccessed() {
+  }
+  function renderComponentRoot(instance) {
+    const {
+      type: Component,
+      vnode,
+      proxy,
+      withProxy,
+      propsOptions: [propsOptions],
+      slots,
+      attrs,
+      emit: emit2,
+      render: render2,
+      renderCache,
+      props,
+      data,
+      setupState,
+      ctx,
+      inheritAttrs
+    } = instance;
+    const prev = setCurrentRenderingInstance(instance);
+    let result;
+    let fallthroughAttrs;
+    try {
+      if (vnode.shapeFlag & 4) {
+        const proxyToUse = withProxy || proxy;
+        const thisProxy = false ? new Proxy(proxyToUse, {
+          get(target, key, receiver) {
+            warn$1(
+              `Property '${String(
+                key
+              )}' was accessed via 'this'. Avoid using 'this' in templates.`
+            );
+            return Reflect.get(target, key, receiver);
+          }
+        }) : proxyToUse;
+        result = normalizeVNode(
+          render2.call(
+            thisProxy,
+            proxyToUse,
+            renderCache,
+            false ? shallowReadonly(props) : props,
+            setupState,
+            data,
+            ctx
+          )
+        );
+        fallthroughAttrs = attrs;
+      } else {
+        const render22 = Component;
+        if (false) ;
+        result = normalizeVNode(
+          render22.length > 1 ? render22(
+            false ? shallowReadonly(props) : props,
+            false ? {
+              get attrs() {
+                markAttrsAccessed();
+                return shallowReadonly(attrs);
+              },
+              slots,
+              emit: emit2
+            } : { attrs, slots, emit: emit2 }
+          ) : render22(
+            false ? shallowReadonly(props) : props,
+            null
+          )
+        );
+        fallthroughAttrs = Component.props ? attrs : getFunctionalFallthrough(attrs);
+      }
+    } catch (err) {
+      blockStack.length = 0;
+      handleError(err, instance, 1);
+      result = createVNode(Comment);
+    }
+    let root2 = result;
+    if (fallthroughAttrs && inheritAttrs !== false) {
+      const keys2 = Object.keys(fallthroughAttrs);
+      const { shapeFlag } = root2;
+      if (keys2.length) {
+        if (shapeFlag & (1 | 6)) {
+          if (propsOptions && keys2.some(isModelListener)) {
+            fallthroughAttrs = filterModelListeners(
+              fallthroughAttrs,
+              propsOptions
+            );
+          }
+          root2 = cloneVNode(root2, fallthroughAttrs, false, true);
+        }
+      }
+    }
+    if (vnode.dirs) {
+      root2 = cloneVNode(root2, null, false, true);
+      root2.dirs = root2.dirs ? root2.dirs.concat(vnode.dirs) : vnode.dirs;
+    }
+    if (vnode.transition) {
+      setTransitionHooks(root2, vnode.transition);
+    }
+    {
+      result = root2;
+    }
+    setCurrentRenderingInstance(prev);
+    return result;
+  }
+  const getFunctionalFallthrough = (attrs) => {
+    let res;
+    for (const key in attrs) {
+      if (key === "class" || key === "style" || isOn(key)) {
+        (res || (res = {}))[key] = attrs[key];
+      }
+    }
+    return res;
+  };
+  const filterModelListeners = (attrs, props) => {
+    const res = {};
+    for (const key in attrs) {
+      if (!isModelListener(key) || !(key.slice(9) in props)) {
+        res[key] = attrs[key];
+      }
+    }
+    return res;
+  };
+  function shouldUpdateComponent(prevVNode, nextVNode, optimized) {
+    const { props: prevProps, children: prevChildren, component } = prevVNode;
+    const { props: nextProps, children: nextChildren, patchFlag } = nextVNode;
+    const emits = component.emitsOptions;
+    if (nextVNode.dirs || nextVNode.transition) {
+      return true;
+    }
+    if (optimized && patchFlag >= 0) {
+      if (patchFlag & 1024) {
+        return true;
+      }
+      if (patchFlag & 16) {
+        if (!prevProps) {
+          return !!nextProps;
+        }
+        return hasPropsChanged(prevProps, nextProps, emits);
+      } else if (patchFlag & 8) {
+        const dynamicProps = nextVNode.dynamicProps;
+        for (let i2 = 0; i2 < dynamicProps.length; i2++) {
+          const key = dynamicProps[i2];
+          if (nextProps[key] !== prevProps[key] && !isEmitListener(emits, key)) {
+            return true;
+          }
+        }
+      }
+    } else {
+      if (prevChildren || nextChildren) {
+        if (!nextChildren || !nextChildren.$stable) {
+          return true;
+        }
+      }
+      if (prevProps === nextProps) {
+        return false;
+      }
+      if (!prevProps) {
+        return !!nextProps;
+      }
+      if (!nextProps) {
+        return true;
+      }
+      return hasPropsChanged(prevProps, nextProps, emits);
+    }
+    return false;
+  }
+  function hasPropsChanged(prevProps, nextProps, emitsOptions) {
+    const nextKeys = Object.keys(nextProps);
+    if (nextKeys.length !== Object.keys(prevProps).length) {
+      return true;
+    }
+    for (let i2 = 0; i2 < nextKeys.length; i2++) {
+      const key = nextKeys[i2];
+      if (nextProps[key] !== prevProps[key] && !isEmitListener(emitsOptions, key)) {
+        return true;
+      }
+    }
+    return false;
+  }
+  function updateHOCHostEl({ vnode, parent }, el) {
+    while (parent) {
+      const root2 = parent.subTree;
+      if (root2.suspense && root2.suspense.activeBranch === vnode) {
+        root2.el = vnode.el;
+      }
+      if (root2 === vnode) {
+        (vnode = parent.vnode).el = el;
+        parent = parent.parent;
+      } else {
+        break;
+      }
+    }
   }
   const internalObjectProto = {};
   const createInternalObject = () => Object.create(internalObjectProto);
@@ -4741,7 +5163,9 @@ kbd[data-v-521ca327] {
       } else {
         const el = n2.el = n1.el;
         if (n2.children !== n1.children) {
-          hostSetText(el, n2.children);
+          {
+            hostSetText(el, n2.children);
+          }
         }
       }
     };
@@ -4802,15 +5226,25 @@ kbd[data-v-521ca327] {
           optimized
         );
       } else {
-        patchElement(
-          n1,
-          n2,
-          parentComponent,
-          parentSuspense,
-          namespace,
-          slotScopeIds,
-          optimized
-        );
+        const customElement = !!(n1.el && n1.el._isVueCE) ? n1.el : null;
+        try {
+          if (customElement) {
+            customElement._beginPatch();
+          }
+          patchElement(
+            n1,
+            n2,
+            parentComponent,
+            parentSuspense,
+            namespace,
+            slotScopeIds,
+            optimized
+          );
+        } finally {
+          if (customElement) {
+            customElement._endPatch();
+          }
+        }
       }
     };
     const mountElement = (vnode, container, anchor, parentComponent, parentSuspense, namespace, slotScopeIds, optimized) => {
@@ -5076,7 +5510,7 @@ kbd[data-v-521ca327] {
       } else {
         if (patchFlag > 0 && patchFlag & 64 && dynamicChildren && // #2715 the previous fragment could've been a BAILed one as a result
         // of renderSlot() with no valid children
-        n1.dynamicChildren) {
+        n1.dynamicChildren && n1.dynamicChildren.length === dynamicChildren.length) {
           patchBlockChildren(
             n1.dynamicChildren,
             dynamicChildren,
@@ -5573,8 +6007,8 @@ kbd[data-v-521ca327] {
           const nextChild = c2[nextIndex];
           const anchorVNode = c2[nextIndex + 1];
           const anchor = nextIndex + 1 < l2 ? (
-            // #13559, fallback to el placeholder for unresolved async component
-            anchorVNode.el || anchorVNode.placeholder
+            // #13559, #14173 fallback to el placeholder for unresolved async component
+            anchorVNode.el || resolveAsyncComponentPlaceholder(anchorVNode)
           ) : parentAnchor;
           if (newIndexToOldIndexMap[i2] === 0) {
             patch(
@@ -5816,9 +6250,11 @@ kbd[data-v-521ca327] {
     };
     let isFlushing = false;
     const render2 = (vnode, container, namespace) => {
+      let instance;
       if (vnode == null) {
         if (container._vnode) {
           unmount(container._vnode, null, null, true);
+          instance = container._vnode.component;
         }
       } else {
         patch(
@@ -5834,7 +6270,7 @@ kbd[data-v-521ca327] {
       container._vnode = vnode;
       if (!isFlushing) {
         isFlushing = true;
-        flushPreFlushCbs();
+        flushPreFlushCbs(instance);
         flushPostFlushCbs();
         isFlushing = false;
       }
@@ -5888,9 +6324,13 @@ kbd[data-v-521ca327] {
           if (!shallow && c2.patchFlag !== -2)
             traverseStaticChildren(c1, c2);
         }
-        if (c2.type === Text && // avoid cached text nodes retaining detached dom nodes
-        c2.patchFlag !== -1) {
-          c2.el = c1.el;
+        if (c2.type === Text) {
+          if (c2.patchFlag !== -1) {
+            c2.el = c1.el;
+          } else {
+            c2.__elIndex = i2 + // take fragment start anchor into account
+            (n1.type === Fragment ? 1 : 0);
+          }
         }
         if (c2.type === Comment && !c2.el) {
           c2.el = c1.el;
@@ -5954,390 +6394,15 @@ kbd[data-v-521ca327] {
         hooks[i2].flags |= 8;
     }
   }
-  const ssrContextKey = Symbol.for("v-scx");
-  const useSSRContext = () => {
-    {
-      const ctx = inject(ssrContextKey);
-      return ctx;
+  function resolveAsyncComponentPlaceholder(anchorVnode) {
+    if (anchorVnode.placeholder) {
+      return anchorVnode.placeholder;
     }
-  };
-  function watchEffect(effect2, options) {
-    return doWatch(effect2, null, options);
-  }
-  function watch(source, cb, options) {
-    return doWatch(source, cb, options);
-  }
-  function doWatch(source, cb, options = EMPTY_OBJ) {
-    const { immediate, deep, flush, once } = options;
-    const baseWatchOptions = extend$1({}, options);
-    const runsImmediately = cb && immediate || !cb && flush !== "post";
-    let ssrCleanup;
-    if (isInSSRComponentSetup) {
-      if (flush === "sync") {
-        const ctx = useSSRContext();
-        ssrCleanup = ctx.__watcherHandles || (ctx.__watcherHandles = []);
-      } else if (!runsImmediately) {
-        const watchStopHandle = () => {
-        };
-        watchStopHandle.stop = NOOP;
-        watchStopHandle.resume = NOOP;
-        watchStopHandle.pause = NOOP;
-        return watchStopHandle;
-      }
+    const instance = anchorVnode.component;
+    if (instance) {
+      return resolveAsyncComponentPlaceholder(instance.subTree);
     }
-    const instance = currentInstance;
-    baseWatchOptions.call = (fn, type, args) => callWithAsyncErrorHandling(fn, instance, type, args);
-    let isPre = false;
-    if (flush === "post") {
-      baseWatchOptions.scheduler = (job) => {
-        queuePostRenderEffect(job, instance && instance.suspense);
-      };
-    } else if (flush !== "sync") {
-      isPre = true;
-      baseWatchOptions.scheduler = (job, isFirstRun) => {
-        if (isFirstRun) {
-          job();
-        } else {
-          queueJob(job);
-        }
-      };
-    }
-    baseWatchOptions.augmentJob = (job) => {
-      if (cb) {
-        job.flags |= 4;
-      }
-      if (isPre) {
-        job.flags |= 2;
-        if (instance) {
-          job.id = instance.uid;
-          job.i = instance;
-        }
-      }
-    };
-    const watchHandle = watch$1(source, cb, baseWatchOptions);
-    if (isInSSRComponentSetup) {
-      if (ssrCleanup) {
-        ssrCleanup.push(watchHandle);
-      } else if (runsImmediately) {
-        watchHandle();
-      }
-    }
-    return watchHandle;
-  }
-  function instanceWatch(source, value, options) {
-    const publicThis = this.proxy;
-    const getter = isString$1(source) ? source.includes(".") ? createPathGetter(publicThis, source) : () => publicThis[source] : source.bind(publicThis, publicThis);
-    let cb;
-    if (isFunction$3(value)) {
-      cb = value;
-    } else {
-      cb = value.handler;
-      options = value;
-    }
-    const reset = setCurrentInstance(this);
-    const res = doWatch(getter, cb.bind(publicThis), options);
-    reset();
-    return res;
-  }
-  function createPathGetter(ctx, path) {
-    const segments = path.split(".");
-    return () => {
-      let cur = ctx;
-      for (let i2 = 0; i2 < segments.length && cur; i2++) {
-        cur = cur[segments[i2]];
-      }
-      return cur;
-    };
-  }
-  const getModelModifiers = (props, modelName) => {
-    return modelName === "modelValue" || modelName === "model-value" ? props.modelModifiers : props[`${modelName}Modifiers`] || props[`${camelize(modelName)}Modifiers`] || props[`${hyphenate(modelName)}Modifiers`];
-  };
-  function emit(instance, event, ...rawArgs) {
-    if (instance.isUnmounted) return;
-    const props = instance.vnode.props || EMPTY_OBJ;
-    let args = rawArgs;
-    const isModelListener2 = event.startsWith("update:");
-    const modifiers = isModelListener2 && getModelModifiers(props, event.slice(7));
-    if (modifiers) {
-      if (modifiers.trim) {
-        args = rawArgs.map((a2) => isString$1(a2) ? a2.trim() : a2);
-      }
-      if (modifiers.number) {
-        args = rawArgs.map(looseToNumber);
-      }
-    }
-    let handlerName;
-    let handler = props[handlerName = toHandlerKey(event)] || // also try camelCase event handler (#2249)
-    props[handlerName = toHandlerKey(camelize(event))];
-    if (!handler && isModelListener2) {
-      handler = props[handlerName = toHandlerKey(hyphenate(event))];
-    }
-    if (handler) {
-      callWithAsyncErrorHandling(
-        handler,
-        instance,
-        6,
-        args
-      );
-    }
-    const onceHandler = props[handlerName + `Once`];
-    if (onceHandler) {
-      if (!instance.emitted) {
-        instance.emitted = {};
-      } else if (instance.emitted[handlerName]) {
-        return;
-      }
-      instance.emitted[handlerName] = true;
-      callWithAsyncErrorHandling(
-        onceHandler,
-        instance,
-        6,
-        args
-      );
-    }
-  }
-  const mixinEmitsCache = /* @__PURE__ */ new WeakMap();
-  function normalizeEmitsOptions(comp, appContext, asMixin = false) {
-    const cache = asMixin ? mixinEmitsCache : appContext.emitsCache;
-    const cached = cache.get(comp);
-    if (cached !== void 0) {
-      return cached;
-    }
-    const raw = comp.emits;
-    let normalized = {};
-    let hasExtends = false;
-    if (!isFunction$3(comp)) {
-      const extendEmits = (raw2) => {
-        const normalizedFromExtend = normalizeEmitsOptions(raw2, appContext, true);
-        if (normalizedFromExtend) {
-          hasExtends = true;
-          extend$1(normalized, normalizedFromExtend);
-        }
-      };
-      if (!asMixin && appContext.mixins.length) {
-        appContext.mixins.forEach(extendEmits);
-      }
-      if (comp.extends) {
-        extendEmits(comp.extends);
-      }
-      if (comp.mixins) {
-        comp.mixins.forEach(extendEmits);
-      }
-    }
-    if (!raw && !hasExtends) {
-      if (isObject$3(comp)) {
-        cache.set(comp, null);
-      }
-      return null;
-    }
-    if (isArray$2(raw)) {
-      raw.forEach((key) => normalized[key] = null);
-    } else {
-      extend$1(normalized, raw);
-    }
-    if (isObject$3(comp)) {
-      cache.set(comp, normalized);
-    }
-    return normalized;
-  }
-  function isEmitListener(options, key) {
-    if (!options || !isOn(key)) {
-      return false;
-    }
-    key = key.slice(2).replace(/Once$/, "");
-    return hasOwn(options, key[0].toLowerCase() + key.slice(1)) || hasOwn(options, hyphenate(key)) || hasOwn(options, key);
-  }
-  function markAttrsAccessed() {
-  }
-  function renderComponentRoot(instance) {
-    const {
-      type: Component,
-      vnode,
-      proxy,
-      withProxy,
-      propsOptions: [propsOptions],
-      slots,
-      attrs,
-      emit: emit2,
-      render: render2,
-      renderCache,
-      props,
-      data,
-      setupState,
-      ctx,
-      inheritAttrs
-    } = instance;
-    const prev = setCurrentRenderingInstance(instance);
-    let result;
-    let fallthroughAttrs;
-    try {
-      if (vnode.shapeFlag & 4) {
-        const proxyToUse = withProxy || proxy;
-        const thisProxy = false ? new Proxy(proxyToUse, {
-          get(target, key, receiver) {
-            warn$1(
-              `Property '${String(
-                key
-              )}' was accessed via 'this'. Avoid using 'this' in templates.`
-            );
-            return Reflect.get(target, key, receiver);
-          }
-        }) : proxyToUse;
-        result = normalizeVNode(
-          render2.call(
-            thisProxy,
-            proxyToUse,
-            renderCache,
-            false ? shallowReadonly(props) : props,
-            setupState,
-            data,
-            ctx
-          )
-        );
-        fallthroughAttrs = attrs;
-      } else {
-        const render22 = Component;
-        if (false) ;
-        result = normalizeVNode(
-          render22.length > 1 ? render22(
-            false ? shallowReadonly(props) : props,
-            false ? {
-              get attrs() {
-                markAttrsAccessed();
-                return shallowReadonly(attrs);
-              },
-              slots,
-              emit: emit2
-            } : { attrs, slots, emit: emit2 }
-          ) : render22(
-            false ? shallowReadonly(props) : props,
-            null
-          )
-        );
-        fallthroughAttrs = Component.props ? attrs : getFunctionalFallthrough(attrs);
-      }
-    } catch (err) {
-      blockStack.length = 0;
-      handleError(err, instance, 1);
-      result = createVNode(Comment);
-    }
-    let root2 = result;
-    if (fallthroughAttrs && inheritAttrs !== false) {
-      const keys2 = Object.keys(fallthroughAttrs);
-      const { shapeFlag } = root2;
-      if (keys2.length) {
-        if (shapeFlag & (1 | 6)) {
-          if (propsOptions && keys2.some(isModelListener)) {
-            fallthroughAttrs = filterModelListeners(
-              fallthroughAttrs,
-              propsOptions
-            );
-          }
-          root2 = cloneVNode(root2, fallthroughAttrs, false, true);
-        }
-      }
-    }
-    if (vnode.dirs) {
-      root2 = cloneVNode(root2, null, false, true);
-      root2.dirs = root2.dirs ? root2.dirs.concat(vnode.dirs) : vnode.dirs;
-    }
-    if (vnode.transition) {
-      setTransitionHooks(root2, vnode.transition);
-    }
-    {
-      result = root2;
-    }
-    setCurrentRenderingInstance(prev);
-    return result;
-  }
-  const getFunctionalFallthrough = (attrs) => {
-    let res;
-    for (const key in attrs) {
-      if (key === "class" || key === "style" || isOn(key)) {
-        (res || (res = {}))[key] = attrs[key];
-      }
-    }
-    return res;
-  };
-  const filterModelListeners = (attrs, props) => {
-    const res = {};
-    for (const key in attrs) {
-      if (!isModelListener(key) || !(key.slice(9) in props)) {
-        res[key] = attrs[key];
-      }
-    }
-    return res;
-  };
-  function shouldUpdateComponent(prevVNode, nextVNode, optimized) {
-    const { props: prevProps, children: prevChildren, component } = prevVNode;
-    const { props: nextProps, children: nextChildren, patchFlag } = nextVNode;
-    const emits = component.emitsOptions;
-    if (nextVNode.dirs || nextVNode.transition) {
-      return true;
-    }
-    if (optimized && patchFlag >= 0) {
-      if (patchFlag & 1024) {
-        return true;
-      }
-      if (patchFlag & 16) {
-        if (!prevProps) {
-          return !!nextProps;
-        }
-        return hasPropsChanged(prevProps, nextProps, emits);
-      } else if (patchFlag & 8) {
-        const dynamicProps = nextVNode.dynamicProps;
-        for (let i2 = 0; i2 < dynamicProps.length; i2++) {
-          const key = dynamicProps[i2];
-          if (nextProps[key] !== prevProps[key] && !isEmitListener(emits, key)) {
-            return true;
-          }
-        }
-      }
-    } else {
-      if (prevChildren || nextChildren) {
-        if (!nextChildren || !nextChildren.$stable) {
-          return true;
-        }
-      }
-      if (prevProps === nextProps) {
-        return false;
-      }
-      if (!prevProps) {
-        return !!nextProps;
-      }
-      if (!nextProps) {
-        return true;
-      }
-      return hasPropsChanged(prevProps, nextProps, emits);
-    }
-    return false;
-  }
-  function hasPropsChanged(prevProps, nextProps, emitsOptions) {
-    const nextKeys = Object.keys(nextProps);
-    if (nextKeys.length !== Object.keys(prevProps).length) {
-      return true;
-    }
-    for (let i2 = 0; i2 < nextKeys.length; i2++) {
-      const key = nextKeys[i2];
-      if (nextProps[key] !== prevProps[key] && !isEmitListener(emitsOptions, key)) {
-        return true;
-      }
-    }
-    return false;
-  }
-  function updateHOCHostEl({ vnode, parent }, el) {
-    while (parent) {
-      const root2 = parent.subTree;
-      if (root2.suspense && root2.suspense.activeBranch === vnode) {
-        root2.el = vnode.el;
-      }
-      if (root2 === vnode) {
-        (vnode = parent.vnode).el = el;
-        parent = parent.parent;
-      } else {
-        break;
-      }
-    }
+    return null;
   }
   const isSuspense = (type) => type.__isSuspense;
   function queueEffectWithSuspense(fn, suspense) {
@@ -6351,10 +6416,10 @@ kbd[data-v-521ca327] {
       queuePostFlushCb(fn);
     }
   }
-  const Fragment = Symbol.for("v-fgt");
-  const Text = Symbol.for("v-txt");
-  const Comment = Symbol.for("v-cmt");
-  const Static = Symbol.for("v-stc");
+  const Fragment = /* @__PURE__ */ Symbol.for("v-fgt");
+  const Text = /* @__PURE__ */ Symbol.for("v-txt");
+  const Comment = /* @__PURE__ */ Symbol.for("v-cmt");
+  const Static = /* @__PURE__ */ Symbol.for("v-stc");
   const blockStack = [];
   let currentBlock = null;
   function openBlock(disableTracking = false) {
@@ -6951,7 +7016,7 @@ kbd[data-v-521ca327] {
         name = match[1];
       }
     }
-    if (!name && instance && instance.parent) {
+    if (!name && instance) {
       const inferFromRegistry = (registry) => {
         for (const key in registry) {
           if (registry[key] === Component) {
@@ -6959,8 +7024,8 @@ kbd[data-v-521ca327] {
           }
         }
       };
-      name = inferFromRegistry(
-        instance.components || instance.parent.type.components
+      name = inferFromRegistry(instance.components) || instance.parent && inferFromRegistry(
+        instance.parent.type.components
       ) || inferFromRegistry(instance.appContext.components);
     }
     return name ? classify(name) : isRoot ? `App` : `Anonymous`;
@@ -6997,12 +7062,7 @@ kbd[data-v-521ca327] {
       setBlockTracking(1);
     }
   }
-  const version = "3.5.22";
-  /**
-  * @vue/runtime-dom v3.5.22
-  * (c) 2018-present Yuxi (Evan) You and Vue contributors
-  * @license MIT
-  **/
+  const version = "3.5.26";
   let policy = void 0;
   const tt$2 = typeof window !== "undefined" && window.trustedTypes;
   if (tt$2) {
@@ -7084,7 +7144,7 @@ kbd[data-v-521ca327] {
   };
   const TRANSITION = "transition";
   const ANIMATION = "animation";
-  const vtcKey = Symbol("_vtc");
+  const vtcKey = /* @__PURE__ */ Symbol("_vtc");
   const DOMTransitionPropsValidators = {
     name: String,
     type: String,
@@ -7372,8 +7432,8 @@ kbd[data-v-521ca327] {
       el.className = value;
     }
   }
-  const vShowOriginalDisplay = Symbol("_vod");
-  const vShowHidden = Symbol("_vsh");
+  const vShowOriginalDisplay = /* @__PURE__ */ Symbol("_vod");
+  const vShowHidden = /* @__PURE__ */ Symbol("_vsh");
   const vShow = {
     // used for prop mismatch check during hydration
     name: "show",
@@ -7414,7 +7474,7 @@ kbd[data-v-521ca327] {
     el.style.display = value ? el[vShowOriginalDisplay] : "none";
     el[vShowHidden] = !value;
   }
-  const CSS_VAR_TEXT = Symbol("");
+  const CSS_VAR_TEXT = /* @__PURE__ */ Symbol("");
   const displayRE = /(?:^|;)\s*display\s*:/;
   function patchStyle(el, prev, next) {
     const style2 = el.style;
@@ -7575,7 +7635,7 @@ kbd[data-v-521ca327] {
   function removeEventListener(el, event, handler, options) {
     el.removeEventListener(event, handler, options);
   }
-  const veiKey = Symbol("_vei");
+  const veiKey = /* @__PURE__ */ Symbol("_vei");
   function patchEvent(el, rawName, prevValue, nextValue, instance = null) {
     const invokers = el[veiKey] || (el[veiKey] = {});
     const existingInvoker = invokers[rawName];
@@ -7610,8 +7670,8 @@ kbd[data-v-521ca327] {
     return [event, options];
   }
   let cachedNow = 0;
-  const p$7 = /* @__PURE__ */ Promise.resolve();
-  const getNow = () => cachedNow || (p$7.then(() => cachedNow = 0), cachedNow = Date.now());
+  const p$6 = /* @__PURE__ */ Promise.resolve();
+  const getNow = () => cachedNow || (p$6.then(() => cachedNow = 0), cachedNow = Date.now());
   function createInvoker(initialValue, instance) {
     const invoker = (e2) => {
       if (!e2._vts) {
@@ -7688,6 +7748,9 @@ kbd[data-v-521ca327] {
     if (key === "spellcheck" || key === "draggable" || key === "translate" || key === "autocorrect") {
       return false;
     }
+    if (key === "sandbox" && el.tagName === "IFRAME") {
+      return false;
+    }
     if (key === "form") {
       return false;
     }
@@ -7722,25 +7785,23 @@ kbd[data-v-521ca327] {
       target.dispatchEvent(new Event("input"));
     }
   }
-  const assignKey = Symbol("_assign");
+  const assignKey = /* @__PURE__ */ Symbol("_assign");
+  function castValue(value, trim2, number) {
+    if (trim2) value = value.trim();
+    if (number) value = looseToNumber(value);
+    return value;
+  }
   const vModelText = {
     created(el, { modifiers: { lazy, trim: trim2, number } }, vnode) {
       el[assignKey] = getModelAssigner(vnode);
       const castToNumber = number || vnode.props && vnode.props.type === "number";
       addEventListener(el, lazy ? "change" : "input", (e2) => {
         if (e2.target.composing) return;
-        let domValue = el.value;
-        if (trim2) {
-          domValue = domValue.trim();
-        }
-        if (castToNumber) {
-          domValue = looseToNumber(domValue);
-        }
-        el[assignKey](domValue);
+        el[assignKey](castValue(el.value, trim2, castToNumber));
       });
-      if (trim2) {
+      if (trim2 || castToNumber) {
         addEventListener(el, "change", () => {
-          el.value = el.value.trim();
+          el.value = castValue(el.value, trim2, castToNumber);
         });
       }
       if (!lazy) {
@@ -7775,7 +7836,7 @@ kbd[data-v-521ca327] {
   const vModelCheckbox = {
     // #4096 array checkboxes need to be deep traversed
     deep: true,
-    created(el, _2, vnode) {
+    created(el, _, vnode) {
       el[assignKey] = getModelAssigner(vnode);
       addEventListener(el, "change", () => {
         const modelValue = el._modelValue;
@@ -7987,16 +8048,11 @@ kbd[data-v-521ca327] {
     }
     return container;
   }
-  /*!
-   * pinia v3.0.3
-   * (c) 2025 Eduardo San Martin Morote
-   * @license MIT
-   */
   let activePinia;
   const setActivePinia = (pinia) => activePinia = pinia;
   const piniaSymbol = (
     /* istanbul ignore next */
-    Symbol()
+    /* @__PURE__ */ Symbol()
   );
   function isPlainObject$2(o2) {
     return o2 && typeof o2 === "object" && Object.prototype.toString.call(o2) === "[object Object]" && typeof o2.toJSON !== "function";
@@ -8042,13 +8098,10 @@ kbd[data-v-521ca327] {
   const noop$2 = () => {
   };
   function addSubscription(subscriptions, callback, detached, onCleanup = noop$2) {
-    subscriptions.push(callback);
+    subscriptions.add(callback);
     const removeSubscription = () => {
-      const idx = subscriptions.indexOf(callback);
-      if (idx > -1) {
-        subscriptions.splice(idx, 1);
-        onCleanup();
-      }
+      const isDel = subscriptions.delete(callback);
+      isDel && onCleanup();
     };
     if (!detached && getCurrentScope()) {
       onScopeDispose(removeSubscription);
@@ -8056,13 +8109,13 @@ kbd[data-v-521ca327] {
     return removeSubscription;
   }
   function triggerSubscriptions(subscriptions, ...args) {
-    subscriptions.slice().forEach((callback) => {
+    subscriptions.forEach((callback) => {
       callback(...args);
     });
   }
   const fallbackRunWithContext = (fn) => fn();
-  const ACTION_MARKER = Symbol();
-  const ACTION_NAME = Symbol();
+  const ACTION_MARKER = /* @__PURE__ */ Symbol();
+  const ACTION_NAME = /* @__PURE__ */ Symbol();
   function mergeReactiveObjects(target, patchToApply) {
     if (target instanceof Map && patchToApply instanceof Map) {
       patchToApply.forEach((value, key) => target.set(key, value));
@@ -8084,7 +8137,7 @@ kbd[data-v-521ca327] {
   }
   const skipHydrateSymbol = (
     /* istanbul ignore next */
-    Symbol()
+    /* @__PURE__ */ Symbol()
   );
   function shouldHydrate(obj) {
     return !isPlainObject$2(obj) || !Object.prototype.hasOwnProperty.call(obj, skipHydrateSymbol);
@@ -8120,8 +8173,8 @@ kbd[data-v-521ca327] {
     const $subscribeOptions = { deep: true };
     let isListening;
     let isSyncListening;
-    let subscriptions = [];
-    let actionSubscriptions = [];
+    let subscriptions = /* @__PURE__ */ new Set();
+    let actionSubscriptions = /* @__PURE__ */ new Set();
     let debuggerEvents;
     const initialState = pinia.state.value[$id];
     if (!isOptionsStore && !initialState && true) {
@@ -8148,7 +8201,7 @@ kbd[data-v-521ca327] {
           events: debuggerEvents
         };
       }
-      const myListenerId = activeListener = Symbol();
+      const myListenerId = activeListener = /* @__PURE__ */ Symbol();
       nextTick().then(() => {
         if (activeListener === myListenerId) {
           isListening = true;
@@ -8169,8 +8222,8 @@ kbd[data-v-521ca327] {
     );
     function $dispose() {
       scope.stop();
-      subscriptions = [];
-      actionSubscriptions = [];
+      subscriptions.clear();
+      actionSubscriptions.clear();
       pinia._s.delete($id);
     }
     const action = (fn, name = "") => {
@@ -8181,13 +8234,13 @@ kbd[data-v-521ca327] {
       const wrappedAction = function() {
         setActivePinia(pinia);
         const args = Array.from(arguments);
-        const afterCallbackList = [];
-        const onErrorCallbackList = [];
+        const afterCallbackSet = /* @__PURE__ */ new Set();
+        const onErrorCallbackSet = /* @__PURE__ */ new Set();
         function after(callback) {
-          afterCallbackList.push(callback);
+          afterCallbackSet.add(callback);
         }
         function onError(callback) {
-          onErrorCallbackList.push(callback);
+          onErrorCallbackSet.add(callback);
         }
         triggerSubscriptions(actionSubscriptions, {
           args,
@@ -8200,19 +8253,19 @@ kbd[data-v-521ca327] {
         try {
           ret = fn.apply(this && this.$id === $id ? this : store, args);
         } catch (error) {
-          triggerSubscriptions(onErrorCallbackList, error);
+          triggerSubscriptions(onErrorCallbackSet, error);
           throw error;
         }
         if (ret instanceof Promise) {
           return ret.then((value) => {
-            triggerSubscriptions(afterCallbackList, value);
+            triggerSubscriptions(afterCallbackSet, value);
             return value;
           }).catch((error) => {
-            triggerSubscriptions(onErrorCallbackList, error);
+            triggerSubscriptions(onErrorCallbackSet, error);
             return Promise.reject(error);
           });
         }
-        triggerSubscriptions(afterCallbackList, ret);
+        triggerSubscriptions(afterCallbackSet, ret);
         return ret;
       };
       wrappedAction[ACTION_MARKER] = true;
@@ -8291,7 +8344,6 @@ kbd[data-v-521ca327] {
     isSyncListening = true;
     return store;
   }
-  /*! #__NO_SIDE_EFFECTS__ */
   // @__NO_SIDE_EFFECTS__
   function defineStore(id, setup2, setupOptions) {
     let options;
@@ -9000,7 +9052,7 @@ kbd[data-v-521ca327] {
      *
      * @param {Number} id The ID that was returned by `use`
      *
-     * @returns {Boolean} `true` if the interceptor was removed, `false` otherwise
+     * @returns {void}
      */
     eject(id) {
       if (this.handlers[id]) {
@@ -9283,7 +9335,7 @@ kbd[data-v-521ca327] {
     });
     return parsed;
   };
-  const $internals = Symbol("internals");
+  const $internals = /* @__PURE__ */ Symbol("internals");
   function normalizeHeader(header) {
     return header && String(header).trim().toLowerCase();
   }
@@ -9656,20 +9708,33 @@ kbd[data-v-521ca327] {
   const cookies = platform.hasStandardBrowserEnv ? (
     // Standard browser envs support document.cookie
     {
-      write(name, value, expires, path, domain, secure) {
-        const cookie = [name + "=" + encodeURIComponent(value)];
-        utils$1.isNumber(expires) && cookie.push("expires=" + new Date(expires).toGMTString());
-        utils$1.isString(path) && cookie.push("path=" + path);
-        utils$1.isString(domain) && cookie.push("domain=" + domain);
-        secure === true && cookie.push("secure");
+      write(name, value, expires, path, domain, secure, sameSite) {
+        if (typeof document === "undefined") return;
+        const cookie = [`${name}=${encodeURIComponent(value)}`];
+        if (utils$1.isNumber(expires)) {
+          cookie.push(`expires=${new Date(expires).toUTCString()}`);
+        }
+        if (utils$1.isString(path)) {
+          cookie.push(`path=${path}`);
+        }
+        if (utils$1.isString(domain)) {
+          cookie.push(`domain=${domain}`);
+        }
+        if (secure === true) {
+          cookie.push("secure");
+        }
+        if (utils$1.isString(sameSite)) {
+          cookie.push(`SameSite=${sameSite}`);
+        }
         document.cookie = cookie.join("; ");
       },
       read(name) {
-        const match = document.cookie.match(new RegExp("(^|;\\s*)(" + name + ")=([^;]*)"));
-        return match ? decodeURIComponent(match[3]) : null;
+        if (typeof document === "undefined") return null;
+        const match = document.cookie.match(new RegExp("(?:^|; )" + name + "=([^;]*)"));
+        return match ? decodeURIComponent(match[1]) : null;
       },
       remove(name) {
-        this.write(name, "", Date.now() - 864e5);
+        this.write(name, "", Date.now() - 864e5, "/");
       }
     }
   ) : (
@@ -10236,7 +10301,7 @@ kbd[data-v-521ca327] {
   };
   const seedCache = /* @__PURE__ */ new Map();
   const getFetch = (config) => {
-    let env = config ? config.env : {};
+    let env = config && config.env || {};
     const { fetch: fetch2, Request, Response } = env;
     const seeds = [
       Request,
@@ -10271,40 +10336,49 @@ kbd[data-v-521ca327] {
   });
   const renderReason = (reason) => `- ${reason}`;
   const isResolvedHandle = (adapter) => utils$1.isFunction(adapter) || adapter === null || adapter === false;
+  function getAdapter$1(adapters2, config) {
+    adapters2 = utils$1.isArray(adapters2) ? adapters2 : [adapters2];
+    const { length } = adapters2;
+    let nameOrAdapter;
+    let adapter;
+    const rejectedReasons = {};
+    for (let i2 = 0; i2 < length; i2++) {
+      nameOrAdapter = adapters2[i2];
+      let id;
+      adapter = nameOrAdapter;
+      if (!isResolvedHandle(nameOrAdapter)) {
+        adapter = knownAdapters[(id = String(nameOrAdapter)).toLowerCase()];
+        if (adapter === void 0) {
+          throw new AxiosError$1(`Unknown adapter '${id}'`);
+        }
+      }
+      if (adapter && (utils$1.isFunction(adapter) || (adapter = adapter.get(config)))) {
+        break;
+      }
+      rejectedReasons[id || "#" + i2] = adapter;
+    }
+    if (!adapter) {
+      const reasons = Object.entries(rejectedReasons).map(
+        ([id, state]) => `adapter ${id} ` + (state === false ? "is not supported by the environment" : "is not available in the build")
+      );
+      let s2 = length ? reasons.length > 1 ? "since :\n" + reasons.map(renderReason).join("\n") : " " + renderReason(reasons[0]) : "as no adapter specified";
+      throw new AxiosError$1(
+        `There is no suitable adapter to dispatch the request ` + s2,
+        "ERR_NOT_SUPPORT"
+      );
+    }
+    return adapter;
+  }
   const adapters = {
-    getAdapter: (adapters2, config) => {
-      adapters2 = utils$1.isArray(adapters2) ? adapters2 : [adapters2];
-      const { length } = adapters2;
-      let nameOrAdapter;
-      let adapter;
-      const rejectedReasons = {};
-      for (let i2 = 0; i2 < length; i2++) {
-        nameOrAdapter = adapters2[i2];
-        let id;
-        adapter = nameOrAdapter;
-        if (!isResolvedHandle(nameOrAdapter)) {
-          adapter = knownAdapters[(id = String(nameOrAdapter)).toLowerCase()];
-          if (adapter === void 0) {
-            throw new AxiosError$1(`Unknown adapter '${id}'`);
-          }
-        }
-        if (adapter && (utils$1.isFunction(adapter) || (adapter = adapter.get(config)))) {
-          break;
-        }
-        rejectedReasons[id || "#" + i2] = adapter;
-      }
-      if (!adapter) {
-        const reasons = Object.entries(rejectedReasons).map(
-          ([id, state]) => `adapter ${id} ` + (state === false ? "is not supported by the environment" : "is not available in the build")
-        );
-        let s2 = length ? reasons.length > 1 ? "since :\n" + reasons.map(renderReason).join("\n") : " " + renderReason(reasons[0]) : "as no adapter specified";
-        throw new AxiosError$1(
-          `There is no suitable adapter to dispatch the request ` + s2,
-          "ERR_NOT_SUPPORT"
-        );
-      }
-      return adapter;
-    },
+    /**
+     * Resolve an adapter from a list of adapter names or functions.
+     * @type {Function}
+     */
+    getAdapter: getAdapter$1,
+    /**
+     * Exposes all known adapters
+     * @type {Object<string, Function|Object>}
+     */
     adapters: knownAdapters
   };
   function throwIfCancellationRequested(config) {
@@ -10350,7 +10424,7 @@ kbd[data-v-521ca327] {
       return Promise.reject(reason);
     });
   }
-  const VERSION$1 = "1.12.2";
+  const VERSION$1 = "1.13.2";
   const validators$1 = {};
   ["object", "boolean", "number", "function", "string", "symbol"].forEach((type, i2) => {
     validators$1[type] = function validator2(thing) {
@@ -10748,7 +10822,13 @@ kbd[data-v-521ca327] {
     InsufficientStorage: 507,
     LoopDetected: 508,
     NotExtended: 510,
-    NetworkAuthenticationRequired: 511
+    NetworkAuthenticationRequired: 511,
+    WebServerIsDown: 521,
+    ConnectionTimedOut: 522,
+    OriginIsUnreachable: 523,
+    TimeoutOccurred: 524,
+    SslHandshakeFailed: 525,
+    InvalidSslCertificate: 526
   };
   Object.entries(HttpStatusCode$1).forEach(([key, value]) => {
     HttpStatusCode$1[value] = key;
@@ -17175,6 +17255,128 @@ kbd[data-v-521ca327] {
   __publicField(_Keybindings, "bindings", defaultBindings);
   __publicField(_Keybindings, "actions", defaultActions);
   let Keybindings = _Keybindings;
+  var defaultMutators = {};
+  const _Mutator = class _Mutator extends Module {
+    constructor(table) {
+      super(table);
+      this.allowedTypes = ["", "data", "edit", "clipboard", "import"];
+      this.enabled = true;
+      this.registerColumnOption("mutator");
+      this.registerColumnOption("mutatorParams");
+      this.registerColumnOption("mutatorData");
+      this.registerColumnOption("mutatorDataParams");
+      this.registerColumnOption("mutatorEdit");
+      this.registerColumnOption("mutatorEditParams");
+      this.registerColumnOption("mutatorClipboard");
+      this.registerColumnOption("mutatorClipboardParams");
+      this.registerColumnOption("mutatorImport");
+      this.registerColumnOption("mutatorImportParams");
+      this.registerColumnOption("mutateLink");
+    }
+    initialize() {
+      this.subscribe("cell-value-changing", this.transformCell.bind(this));
+      this.subscribe("cell-value-changed", this.mutateLink.bind(this));
+      this.subscribe("column-layout", this.initializeColumn.bind(this));
+      this.subscribe("row-data-init-before", this.rowDataChanged.bind(this));
+      this.subscribe("row-data-changing", this.rowDataChanged.bind(this));
+    }
+    rowDataChanged(row, tempData, updatedData) {
+      return this.transformRow(tempData, "data", updatedData);
+    }
+    //initialize column mutator
+    initializeColumn(column) {
+      var match = false, config = {};
+      this.allowedTypes.forEach((type) => {
+        var key = "mutator" + (type.charAt(0).toUpperCase() + type.slice(1)), mutator;
+        if (column.definition[key]) {
+          mutator = this.lookupMutator(column.definition[key]);
+          if (mutator) {
+            match = true;
+            config[key] = {
+              mutator,
+              params: column.definition[key + "Params"] || {}
+            };
+          }
+        }
+      });
+      if (match) {
+        column.modules.mutate = config;
+      }
+    }
+    lookupMutator(value) {
+      var mutator = false;
+      switch (typeof value) {
+        case "string":
+          if (_Mutator.mutators[value]) {
+            mutator = _Mutator.mutators[value];
+          } else {
+            console.warn("Mutator Error - No such mutator found, ignoring: ", value);
+          }
+          break;
+        case "function":
+          mutator = value;
+          break;
+      }
+      return mutator;
+    }
+    //apply mutator to row
+    transformRow(data, type, updatedData) {
+      var key = "mutator" + (type.charAt(0).toUpperCase() + type.slice(1)), value;
+      if (this.enabled) {
+        this.table.columnManager.traverse((column) => {
+          var mutator, params, component;
+          if (column.modules.mutate) {
+            mutator = column.modules.mutate[key] || column.modules.mutate.mutator || false;
+            if (mutator) {
+              value = column.getFieldValue(typeof updatedData !== "undefined" ? updatedData : data);
+              if (type == "data" && !updatedData || typeof value !== "undefined") {
+                component = column.getComponent();
+                params = typeof mutator.params === "function" ? mutator.params(value, data, type, component) : mutator.params;
+                column.setFieldValue(data, mutator.mutator(value, data, type, params, component));
+              }
+            }
+          }
+        });
+      }
+      return data;
+    }
+    //apply mutator to new cell value
+    transformCell(cell, value) {
+      if (cell.column.modules.mutate) {
+        var mutator = cell.column.modules.mutate.mutatorEdit || cell.column.modules.mutate.mutator || false, tempData = {};
+        if (mutator) {
+          tempData = Object.assign(tempData, cell.row.getData());
+          cell.column.setFieldValue(tempData, value);
+          return mutator.mutator(value, tempData, "edit", mutator.params, cell.getComponent());
+        }
+      }
+      return value;
+    }
+    mutateLink(cell) {
+      var links = cell.column.definition.mutateLink;
+      if (links) {
+        if (!Array.isArray(links)) {
+          links = [links];
+        }
+        links.forEach((link2) => {
+          var linkCell = cell.row.getCell(link2);
+          if (linkCell) {
+            linkCell.setValue(linkCell.getValue(), true, true);
+          }
+        });
+      }
+    }
+    enable() {
+      this.enabled = true;
+    }
+    disable() {
+      this.enabled = false;
+    }
+  };
+  __publicField(_Mutator, "moduleName", "mutator");
+  //load defaults
+  __publicField(_Mutator, "mutators", defaultMutators);
+  let Mutator = _Mutator;
   class ResizeColumns extends Module {
     constructor(table) {
       super(table);
@@ -23331,48 +23533,50 @@ kbd[data-v-521ca327] {
     }
     return target;
   };
-  const _hoisted_1$D = { class: "anwp-vue-api-import-wrapper" };
-  const _hoisted_2$v = { class: "mb-3" };
-  const _hoisted_3$u = {
+  const _hoisted_1$x = { class: "anwp-vue-api-import-wrapper" };
+  const _hoisted_2$u = { class: "mb-3" };
+  const _hoisted_3$t = {
     key: 0,
     class: "text-muted mx-2 d-inline-block"
   };
-  const _hoisted_4$t = ["onClick", "href"];
-  const _hoisted_5$s = { class: "my-3 px-3 py-3 border anwp-sl-batch-import-filter-wrapper" };
-  const _hoisted_6$q = { class: "d-flex flex-wrap" };
-  const _hoisted_7$p = ["disabled"];
-  const _hoisted_8$l = { class: "anwp-overflow-x-auto" };
-  const _hoisted_9$k = ["onClick"];
-  const _hoisted_10$j = {
+  const _hoisted_4$s = ["onClick", "href"];
+  const _hoisted_5$r = { class: "my-3 px-3 py-3 border anwp-sl-batch-import-filter-wrapper" };
+  const _hoisted_6$p = { class: "d-flex flex-wrap" };
+  const _hoisted_7$o = ["disabled"];
+  const _hoisted_8$k = { class: "anwp-overflow-x-auto" };
+  const _hoisted_9$j = ["onClick"];
+  const _hoisted_10$i = {
     key: 0,
     class: "anwp-icon anwp-icon--s24 anwp-icon--octi anwp-fill-current anwp-text-green-700"
   };
-  const _hoisted_11$h = {
+  const _hoisted_11$g = {
     key: 1,
     class: "anwp-icon anwp-icon--s24 anwp-icon--feather anwp-opacity-70"
   };
-  const _hoisted_12$g = { class: "d-flex align-items-center mb-2" };
-  const _hoisted_13$g = {
+  const _hoisted_12$f = { class: "d-flex align-items-center mb-2" };
+  const _hoisted_13$f = {
     key: 0,
     class: "mt-3 mb-3 p-3 border border-primary anwp-bg-blue-50 anwp-w-max-700"
   };
-  const _hoisted_14$g = { class: "mb-2" };
-  const _hoisted_15$g = {
+  const _hoisted_14$f = { class: "mb-2" };
+  const _hoisted_15$f = {
     class: "anwp-progress",
     style: { "height": "20px", "background-color": "#e9ecef", "border-radius": "4px", "overflow": "hidden" }
   };
-  const _hoisted_16$g = ["aria-valuenow"];
-  const _hoisted_17$f = {
+  const _hoisted_16$f = ["aria-valuenow"];
+  const _hoisted_17$e = {
     key: 1,
     class: "d-flex flex-wrap mt-4"
   };
-  const _hoisted_18$e = ["disabled"];
-  const _sfc_main$B = {
+  const _hoisted_18$d = ["disabled"];
+  const _sfc_main$v = {
     __name: "AppImportTool",
     setup(__props) {
       Tabulator$1.registerModule([
         Edit,
         Clipboard,
+        Mutator,
+        // Enables mutatorClipboard for paste value resolution in list columns
         Export,
         // Required by ClipboardModule for copy functionality
         SelectRange,
@@ -23416,6 +23620,43 @@ kbd[data-v-521ca327] {
       let tableInstance = null;
       let pasteHandler = null;
       let keydownHandler = null;
+      const listColumnMaps = computed(() => {
+        const maps = {};
+        for (const col of columns.value) {
+          if (col.type === COLUMN_TYPES.DROPDOWN && col.source?.length) {
+            const isSimple = typeof col.source[0] === "string";
+            const values = {};
+            const reverse = {};
+            if (isSimple) {
+              for (const v2 of col.source) {
+                values[v2] = v2;
+                reverse[v2.toLowerCase()] = v2;
+              }
+            } else {
+              for (const item of col.source) {
+                const key = String(item.id);
+                values[key] = item.name;
+                reverse[item.name.toLowerCase()] = key;
+              }
+            }
+            maps[col.name] = { values, reverse };
+          }
+        }
+        return maps;
+      });
+      const resolveListValue = (value, colMap) => {
+        if (!value || !colMap) return value;
+        if (colMap.values[value] !== void 0) return value;
+        return colMap.reverse[value.trim().toLowerCase()] ?? value;
+      };
+      const resolveRowListValues = (rowData) => {
+        const maps = listColumnMaps.value;
+        const resolved = {};
+        for (const [field, value] of Object.entries(rowData)) {
+          resolved[field] = maps[field] ? resolveListValue(value, maps[field]) : value;
+        }
+        return resolved;
+      };
       const convertColumnToTabulator = (phpCol) => {
         const baseCol = {
           field: phpCol.name,
@@ -23443,6 +23684,8 @@ kbd[data-v-521ca327] {
             listOnEmpty: true,
             allowEmpty: true
           };
+          const fieldName = phpCol.name;
+          baseCol.mutatorClipboard = (value) => resolveListValue(value, listColumnMaps.value[fieldName]);
           baseCol.formatter = function(cell) {
             const value = cell.getValue();
             const values = cell.getColumn().getDefinition().editorParams?.values;
@@ -23742,8 +23985,9 @@ kbd[data-v-521ca327] {
                     const targetRowIndex = startRowIndex2 + rowOffset;
                     if (targetRowIndex < tableRows.length) {
                       const targetRow = tableRows[targetRowIndex];
-                      Object.keys(rowData).forEach((field) => {
-                        targetRow.update({ [field]: rowData[field] });
+                      const resolvedData = resolveRowListValues(rowData);
+                      Object.keys(resolvedData).forEach((field) => {
+                        targetRow.update({ [field]: resolvedData[field] });
                       });
                     }
                   });
@@ -23820,7 +24064,7 @@ kbd[data-v-521ca327] {
               rowDataArray.forEach((rowData, index2) => {
                 const targetRowIndex = savedStartRow + index2;
                 if (targetRowIndex < tableRows.length) {
-                  tableRows[targetRowIndex].update(rowData);
+                  tableRows[targetRowIndex].update(resolveRowListValues(rowData));
                 }
               });
               console.log(`Pasted ${rowDataArray.length} rows starting at row ${savedStartRow}`);
@@ -23984,7 +24228,7 @@ kbd[data-v-521ca327] {
         return importInfo;
       };
       const processRow = async (row) => {
-        const rowData = row.getData();
+        const rowData = resolveRowListValues(row.getData());
         const validationError = validateRowData(rowData);
         if (validationError) {
           updateRowStatus(row, "error", validationError);
@@ -24143,18 +24387,18 @@ kbd[data-v-521ca327] {
         const _component_toggle = resolveComponent("toggle");
         const _component_Draggable = resolveComponent("Draggable");
         const _directive_tooltip = resolveDirective("tooltip");
-        return openBlock(), createElementBlock("div", _hoisted_1$D, [
-          createBaseVNode("div", _hoisted_2$v, [
+        return openBlock(), createElementBlock("div", _hoisted_1$x, [
+          createBaseVNode("div", _hoisted_2$u, [
             (openBlock(true), createElementBlock(Fragment, null, renderList(appPages.value, (page) => {
               return openBlock(), createElementBlock(Fragment, {
                 key: page.slug
               }, [
-                "players" !== page.slug ? (openBlock(), createElementBlock("small", _hoisted_3$u, "|")) : createCommentVNode("", true),
+                "players" !== page.slug ? (openBlock(), createElementBlock("small", _hoisted_3$t, "|")) : createCommentVNode("", true),
                 createBaseVNode("a", {
                   class: normalizeClass(["text-decoration-none anwp-text-capitalize anwp-text-sm", page.slug === activePage.value ? "text-muted" : ""]),
                   onClick: withModifiers(($event) => changeUrl(page), ["prevent"]),
                   href: `admin.php?page=sl-import-tool&tool=${page.slug}`
-                }, toDisplayString(page.title), 11, _hoisted_4$t)
+                }, toDisplayString(page.title), 11, _hoisted_4$s)
               ], 64);
             }), 128))
           ]),
@@ -24167,15 +24411,15 @@ kbd[data-v-521ca327] {
           }, null, 8, ["modelValue"]), [
             [_directive_tooltip, `insert or update`]
           ]),
-          createBaseVNode("div", _hoisted_5$s, [
-            createBaseVNode("div", _hoisted_6$q, [
+          createBaseVNode("div", _hoisted_5$r, [
+            createBaseVNode("div", _hoisted_6$p, [
               createBaseVNode("button", {
                 class: "button button-secondary mr-3",
                 type: "button",
                 disabled: isActiveChangeStructure.value,
                 onClick: _cache[1] || (_cache[1] = withModifiers(($event) => isActiveChangeStructure.value = true, ["prevent"])),
                 key: "sl-change-btn"
-              }, " Change Import Columns ", 8, _hoisted_7$p),
+              }, " Change Import Columns ", 8, _hoisted_7$o),
               isActiveChangeStructure.value ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
                 createBaseVNode("button", {
                   class: "button button-secondary mr-3",
@@ -24193,7 +24437,7 @@ kbd[data-v-521ca327] {
             ]),
             isActiveChangeStructure.value ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
               _cache[10] || (_cache[10] = createBaseVNode("h4", { class: "mb-1 mt-3" }, "Columns order and visibility", -1)),
-              createBaseVNode("div", _hoisted_8$l, [
+              createBaseVNode("div", _hoisted_8$k, [
                 columns.value && columns.value.length ? (openBlock(), createBlock(_component_Draggable, {
                   key: 0,
                   modelValue: columns.value,
@@ -24219,12 +24463,12 @@ kbd[data-v-521ca327] {
                           class: "mt-auto anwp-cursor-pointer",
                           onClick: withModifiers(($event) => column.visible = !column.visible, ["prevent"])
                         }, [
-                          column.visible ? (openBlock(), createElementBlock("svg", _hoisted_10$j, [..._cache[7] || (_cache[7] = [
+                          column.visible ? (openBlock(), createElementBlock("svg", _hoisted_10$i, [..._cache[7] || (_cache[7] = [
                             createBaseVNode("use", { "xlink:href": "#icon-eye" }, null, -1)
-                          ])])) : (openBlock(), createElementBlock("svg", _hoisted_11$h, [..._cache[8] || (_cache[8] = [
+                          ])])) : (openBlock(), createElementBlock("svg", _hoisted_11$g, [..._cache[8] || (_cache[8] = [
                             createBaseVNode("use", { "xlink:href": "#icon-eye-off" }, null, -1)
                           ])]))
-                        ], 8, _hoisted_9$k)
+                        ], 8, _hoisted_9$j)
                       ]);
                     }), 128))
                   ]),
@@ -24240,7 +24484,7 @@ kbd[data-v-521ca327] {
             id: "sl-tool--message"
           }, toDisplayString(statusMessage.value.msg), 3)) : createCommentVNode("", true),
           withDirectives(createBaseVNode("div", null, [
-            createBaseVNode("div", _hoisted_12$g, [
+            createBaseVNode("div", _hoisted_12$f, [
               _cache[11] || (_cache[11] = createBaseVNode("span", {
                 class: "text-muted mr-2",
                 style: { "font-size": "13px" }
@@ -24269,13 +24513,13 @@ kbd[data-v-521ca327] {
                 tabindex: "0"
               }, null, 512)
             ]),
-            _cache[13] || (_cache[13] = createStaticVNode('<div class="mt-2 mb-3 text-muted anwp-w-max-700 d-flex flex-wrap" style="font-size:13px;" data-v-521ca327><strong data-v-521ca327>Keyboard shortcuts:</strong><div class="w-100" data-v-521ca327> </div><div data-v-521ca327><kbd data-v-521ca327>Tab</kbd> / <kbd data-v-521ca327>Shift+Tab</kbd> navigate between cells •</div><div data-v-521ca327><kbd data-v-521ca327>↑</kbd> <kbd data-v-521ca327>↓</kbd> <kbd data-v-521ca327>←</kbd> <kbd data-v-521ca327>→</kbd> arrow keys to navigate •</div><div data-v-521ca327><kbd data-v-521ca327>Enter</kbd> or click to edit •</div><div data-v-521ca327>Type any character to start editing with that character •</div><div data-v-521ca327><kbd data-v-521ca327>Esc</kbd> to cancel editing •</div><div class="w-100" data-v-521ca327> </div><div class="w-100" data-v-521ca327><strong data-v-521ca327>Copy/Paste:</strong> <strong data-v-521ca327>Click and drag</strong> cells to select range → <kbd data-v-521ca327>Ctrl+C</kbd> to copy → <kbd data-v-521ca327>Ctrl+V</kbd> to paste</div></div>', 1)),
-            activeRequest.value && importProgress.value.total > 0 ? (openBlock(), createElementBlock("div", _hoisted_13$g, [
-              createBaseVNode("div", _hoisted_14$g, [
+            _cache[13] || (_cache[13] = createStaticVNode('<div class="mt-2 mb-3 text-muted anwp-w-max-700 d-flex flex-wrap" style="font-size:13px;" data-v-4bbe322f><strong data-v-4bbe322f>Keyboard shortcuts:</strong><div class="w-100" data-v-4bbe322f> </div><div data-v-4bbe322f><kbd data-v-4bbe322f>Tab</kbd> / <kbd data-v-4bbe322f>Shift+Tab</kbd> navigate between cells •</div><div data-v-4bbe322f><kbd data-v-4bbe322f>↑</kbd> <kbd data-v-4bbe322f>↓</kbd> <kbd data-v-4bbe322f>←</kbd> <kbd data-v-4bbe322f>→</kbd> arrow keys to navigate •</div><div data-v-4bbe322f><kbd data-v-4bbe322f>Enter</kbd> or click to edit •</div><div data-v-4bbe322f>Type any character to start editing with that character •</div><div data-v-4bbe322f><kbd data-v-4bbe322f>Esc</kbd> to cancel editing •</div><div class="w-100" data-v-4bbe322f> </div><div class="w-100" data-v-4bbe322f><strong data-v-4bbe322f>Copy/Paste:</strong> <strong data-v-4bbe322f>Click and drag</strong> cells to select range → <kbd data-v-4bbe322f>Ctrl+C</kbd> to copy → <kbd data-v-4bbe322f>Ctrl+V</kbd> to paste</div></div>', 1)),
+            activeRequest.value && importProgress.value.total > 0 ? (openBlock(), createElementBlock("div", _hoisted_13$f, [
+              createBaseVNode("div", _hoisted_14$f, [
                 _cache[12] || (_cache[12] = createBaseVNode("strong", null, "Importing data...", -1)),
                 createTextVNode(" Processing row " + toDisplayString(importProgress.value.current) + " of " + toDisplayString(importProgress.value.total) + " (" + toDisplayString(importProgress.value.percentage) + "%) ", 1)
               ]),
-              createBaseVNode("div", _hoisted_15$g, [
+              createBaseVNode("div", _hoisted_15$f, [
                 createBaseVNode("div", {
                   class: "anwp-progress-bar",
                   style: normalizeStyle([{ "height": "100%", "background-color": "#007bff", "transition": "width 0.3s ease", "display": "flex", "align-items": "center", "justify-content": "center", "color": "white", "font-weight": "600", "font-size": "12px" }, { width: importProgress.value.percentage + "%" }]),
@@ -24283,16 +24527,16 @@ kbd[data-v-521ca327] {
                   "aria-valuenow": importProgress.value.percentage,
                   "aria-valuemin": "0",
                   "aria-valuemax": "100"
-                }, toDisplayString(importProgress.value.percentage) + "% ", 13, _hoisted_16$g)
+                }, toDisplayString(importProgress.value.percentage) + "% ", 13, _hoisted_16$f)
               ])
             ])) : createCommentVNode("", true),
-            !(statusMessage.value && statusMessage.value.isError) ? (openBlock(), createElementBlock("div", _hoisted_17$f, [
+            !(statusMessage.value && statusMessage.value.isError) ? (openBlock(), createElementBlock("div", _hoisted_17$e, [
               createBaseVNode("button", {
                 type: "button",
                 class: "button button-primary px-5 mr-3",
                 onClick: withModifiers(saveData, ["prevent"]),
                 disabled: activeRequest.value || isPostImportMode.value
-              }, "Save Data", 8, _hoisted_18$e),
+              }, "Save Data", 8, _hoisted_18$d),
               isPostImportMode.value ? (openBlock(), createElementBlock("button", {
                 key: 0,
                 type: "button",
@@ -24313,7 +24557,7 @@ kbd[data-v-521ca327] {
       };
     }
   };
-  const AppImportTool = /* @__PURE__ */ _export_sfc$1(_sfc_main$B, [["__scopeId", "data-v-521ca327"]]);
+  const AppImportTool = /* @__PURE__ */ _export_sfc$1(_sfc_main$v, [["__scopeId", "data-v-4bbe322f"]]);
   const notyf$2 = new Notyf({ duration: 5e3 });
   const useAppStore = /* @__PURE__ */ defineStore("app", () => {
     const activeRequest = ref("");
@@ -24370,88 +24614,88 @@ kbd[data-v-521ca327] {
       updaterTasks
     };
   });
-  const _hoisted_1$C = {
+  const _hoisted_1$w = {
     key: 0,
     class: "anwp-bg-gray-100 p-2 mt-4"
   };
-  const _hoisted_2$u = { class: "text-nowrap d-flex" };
-  const _hoisted_3$t = { class: "d-inline-block anwp-w-100" };
-  const _hoisted_4$s = { class: "anwp-w-120 anwp-text-center mr-3" };
-  const _hoisted_5$r = {
+  const _hoisted_2$t = { class: "text-nowrap d-flex" };
+  const _hoisted_3$s = { class: "d-inline-block anwp-w-100" };
+  const _hoisted_4$r = { class: "anwp-w-120 anwp-text-center mr-3" };
+  const _hoisted_5$q = {
     key: 0,
     class: "anwp-text-xs anwp-text-gray-600 mr-2"
   };
-  const _hoisted_6$p = { class: "anwp-text-sm anwp-leading-1-25" };
-  const _sfc_main$A = {
+  const _hoisted_6$o = { class: "anwp-text-sm anwp-leading-1-25" };
+  const _sfc_main$u = {
     __name: "AppTasksLog",
     setup(__props) {
       const appStore = useAppStore();
       return (_ctx, _cache) => {
-        return unref(appStore).appLogs.length ? (openBlock(), createElementBlock("div", _hoisted_1$C, [
+        return unref(appStore).appLogs.length ? (openBlock(), createElementBlock("div", _hoisted_1$w, [
           _cache[1] || (_cache[1] = createBaseVNode("div", { class: "anwp-text-sm anwp-text-gray-600 mb-3" }, "Tasks Log", -1)),
           (openBlock(true), createElementBlock(Fragment, null, renderList(unref(appStore).appLogs, (log) => {
             return openBlock(), createElementBlock("div", {
               key: log.index,
               class: "d-flex flex-wrap align-items-center anwp-border-bottom anwp-border-gray-300 pb-1 mb-1"
             }, [
-              createBaseVNode("div", _hoisted_2$u, [
+              createBaseVNode("div", _hoisted_2$t, [
                 _cache[0] || (_cache[0] = createBaseVNode("svg", { class: "anwp-icon anwp-icon--octi d-inline-block anwp-icon--s16 anwp-fill-current anwp-text-gray-600 mr-2" }, [
                   createBaseVNode("use", { "xlink:href": "#icon-fl-pro-calendar" })
                 ], -1)),
-                createBaseVNode("span", _hoisted_3$t, toDisplayString(log.time), 1)
+                createBaseVNode("span", _hoisted_3$s, toDisplayString(log.time), 1)
               ]),
-              createBaseVNode("div", _hoisted_4$s, [
+              createBaseVNode("div", _hoisted_4$r, [
                 createBaseVNode("div", {
                   class: normalizeClass(["px-2 pb-1 anwp-leading-1 rounded text-white", [{ "anwp-bg-green-600": "success" === log.type }, { "anwp-bg-red-600": "error" === log.type }, { "anwp-bg-orange-600": "warning" === log.type }]])
                 }, toDisplayString(log.type), 3)
               ]),
-              log.title ? (openBlock(), createElementBlock("div", _hoisted_5$r, toDisplayString(log.title), 1)) : createCommentVNode("", true),
-              createBaseVNode("div", _hoisted_6$p, toDisplayString(log.text), 1)
+              log.title ? (openBlock(), createElementBlock("div", _hoisted_5$q, toDisplayString(log.title), 1)) : createCommentVNode("", true),
+              createBaseVNode("div", _hoisted_6$o, toDisplayString(log.text), 1)
             ]);
           }), 128))
         ])) : createCommentVNode("", true);
       };
     }
   };
-  const _hoisted_1$B = { class: "anwp-vue-optimizer-wrapper d-sm-flex" };
-  const _hoisted_2$t = { class: "w-100 anwp-flex-grow-1 pr-5" };
-  const _hoisted_3$s = {
+  const _hoisted_1$v = { class: "anwp-vue-optimizer-wrapper d-sm-flex" };
+  const _hoisted_2$s = { class: "w-100 anwp-flex-grow-1 pr-5" };
+  const _hoisted_3$r = {
     key: 0,
     class: "d-flex align-items-center"
   };
-  const _hoisted_4$r = ["src"];
-  const _hoisted_5$q = { key: 1 };
-  const _hoisted_6$o = { class: "anwp-b-wrap anwp-w-max-500" };
-  const _hoisted_7$o = { class: "my-2 anwp-border anwp-border-gray-400 py-2 px-3 bg-white d-flex" };
-  const _hoisted_8$k = { class: "anwp-flex-grow-1" };
-  const _hoisted_9$j = { class: "mt-2 mb-1" };
-  const _hoisted_10$i = {
+  const _hoisted_4$q = ["src"];
+  const _hoisted_5$p = { key: 1 };
+  const _hoisted_6$n = { class: "anwp-b-wrap anwp-w-max-500" };
+  const _hoisted_7$n = { class: "my-2 anwp-border anwp-border-gray-400 py-2 px-3 bg-white d-flex" };
+  const _hoisted_8$j = { class: "anwp-flex-grow-1" };
+  const _hoisted_9$i = { class: "mt-2 mb-1" };
+  const _hoisted_10$h = {
     key: 0,
     class: "anwp-text-sx ml-3 anwp-opacity-70"
   };
-  const _hoisted_11$g = {
+  const _hoisted_11$f = {
     key: 0,
     class: "my-2 anwp-opacity-90 font-italic"
   };
-  const _hoisted_12$f = { class: "my-0 anwp-opacity-90 font-italic" };
-  const _hoisted_13$f = ["disabled", "onClick"];
-  const _hoisted_14$f = ["src"];
-  const _hoisted_15$f = {
+  const _hoisted_12$e = { class: "my-0 anwp-opacity-90 font-italic" };
+  const _hoisted_13$e = ["disabled", "onClick"];
+  const _hoisted_14$e = ["src"];
+  const _hoisted_15$e = {
     key: 1,
     class: "anwp-icon anwp-icon--octi anwp-icon--s16"
   };
-  const _hoisted_16$f = {
+  const _hoisted_16$e = {
     key: 1,
     disabled: true,
     class: "button d-flex mx-auto align-items-center justify-content-center anwp-w-40 anwp-h-30 anwp-opacity-70",
     type: "button"
   };
-  const _hoisted_17$e = {
+  const _hoisted_17$d = {
     key: 2,
     class: "d-flex mx-auto align-items-center justify-content-center anwp-w-40 anwp-h-30 anwp-text-green-700"
   };
-  const _hoisted_18$d = { class: "flex-shrink-1 d-flex flex-column anwp-text-nowrap text-nowrap" };
-  const _sfc_main$z = {
+  const _hoisted_18$c = { class: "flex-shrink-1 d-flex flex-column anwp-text-nowrap text-nowrap" };
+  const _sfc_main$t = {
     __name: "AppToolbox",
     setup(__props) {
       const AppAxios = axios.create({
@@ -24553,28 +24797,28 @@ kbd[data-v-521ca327] {
         });
       };
       return (_ctx, _cache) => {
-        return openBlock(), createElementBlock("div", _hoisted_1$B, [
-          createBaseVNode("div", _hoisted_2$t, [
-            "update_tasks_list" === unref(appStore).activeRequest ? (openBlock(), createElementBlock("div", _hoisted_3$s, [
+        return openBlock(), createElementBlock("div", _hoisted_1$v, [
+          createBaseVNode("div", _hoisted_2$s, [
+            "update_tasks_list" === unref(appStore).activeRequest ? (openBlock(), createElementBlock("div", _hoisted_3$r, [
               createBaseVNode("img", {
                 src: unref(appStore).spinnerUrl,
                 alt: "spinner",
                 class: "mr-2"
-              }, null, 8, _hoisted_4$r),
+              }, null, 8, _hoisted_4$q),
               _cache[4] || (_cache[4] = createBaseVNode("span", null, "Check database tasks to update", -1))
             ])) : createCommentVNode("", true),
-            !unref(appStore).activeRequest && !unref(appStore).updaterTasks.length && unref(appStore).initialTasksLoaded ? (openBlock(), createElementBlock("div", _hoisted_5$q, " No update needed ")) : createCommentVNode("", true),
-            createBaseVNode("div", _hoisted_6$o, [
+            !unref(appStore).activeRequest && !unref(appStore).updaterTasks.length && unref(appStore).initialTasksLoaded ? (openBlock(), createElementBlock("div", _hoisted_5$p, " No update needed ")) : createCommentVNode("", true),
+            createBaseVNode("div", _hoisted_6$n, [
               (openBlock(true), createElementBlock(Fragment, null, renderList(unref(appStore).updaterTasks, (task) => {
-                return openBlock(), createElementBlock("div", _hoisted_7$o, [
-                  createBaseVNode("div", _hoisted_8$k, [
-                    createBaseVNode("h4", _hoisted_9$j, [
+                return openBlock(), createElementBlock("div", _hoisted_7$n, [
+                  createBaseVNode("div", _hoisted_8$j, [
+                    createBaseVNode("h4", _hoisted_9$i, [
                       createTextVNode(toDisplayString(task.title) + " ", 1),
-                      unref(appStore).activeRequest === task.slug ? (openBlock(), createElementBlock("span", _hoisted_10$i, toDisplayString(unref(appStore).activeProgress), 1)) : createCommentVNode("", true),
+                      unref(appStore).activeRequest === task.slug ? (openBlock(), createElementBlock("span", _hoisted_10$h, toDisplayString(unref(appStore).activeProgress), 1)) : createCommentVNode("", true),
                       createTextVNode(" - " + toDisplayString(task.total), 1)
                     ]),
-                    showIDs.value ? (openBlock(), createElementBlock("p", _hoisted_11$g, toDisplayString(task.subtasks), 1)) : createCommentVNode("", true),
-                    createBaseVNode("p", _hoisted_12$f, toDisplayString(task.description), 1)
+                    showIDs.value ? (openBlock(), createElementBlock("p", _hoisted_11$f, toDisplayString(task.subtasks), 1)) : createCommentVNode("", true),
+                    createBaseVNode("p", _hoisted_12$e, toDisplayString(task.description), 1)
                   ]),
                   createBaseVNode("div", null, [
                     "pending" === task.status && (task.slug === availableTaskToRun.value || changeOrder.value) ? (openBlock(), createElementBlock("button", {
@@ -24589,16 +24833,16 @@ kbd[data-v-521ca327] {
                         class: "align-text-bottom",
                         src: unref(appStore).spinnerUrl,
                         alt: "spinner"
-                      }, null, 8, _hoisted_14$f)) : (openBlock(), createElementBlock("svg", _hoisted_15$f, [..._cache[5] || (_cache[5] = [
+                      }, null, 8, _hoisted_14$e)) : (openBlock(), createElementBlock("svg", _hoisted_15$e, [..._cache[5] || (_cache[5] = [
                         createBaseVNode("use", { "xlink:href": "#icon-chevron-right" }, null, -1)
                       ])]))
-                    ], 8, _hoisted_13$f)) : createCommentVNode("", true),
-                    "pending" === task.status && task.slug !== availableTaskToRun.value && !changeOrder.value ? (openBlock(), createElementBlock("button", _hoisted_16$f, [..._cache[6] || (_cache[6] = [
+                    ], 8, _hoisted_13$e)) : createCommentVNode("", true),
+                    "pending" === task.status && task.slug !== availableTaskToRun.value && !changeOrder.value ? (openBlock(), createElementBlock("button", _hoisted_16$e, [..._cache[6] || (_cache[6] = [
                       createBaseVNode("svg", { class: "anwp-icon anwp-icon--octi anwp-icon--s16" }, [
                         createBaseVNode("use", { "xlink:href": "#icon-chevron-right" })
                       ], -1)
                     ])])) : createCommentVNode("", true),
-                    "done" === task.status ? (openBlock(), createElementBlock("div", _hoisted_17$e, [..._cache[7] || (_cache[7] = [
+                    "done" === task.status ? (openBlock(), createElementBlock("div", _hoisted_17$d, [..._cache[7] || (_cache[7] = [
                       createBaseVNode("svg", { class: "anwp-icon anwp-icon--octi anwp-icon--s24 anwp-fill-current" }, [
                         createBaseVNode("use", { "xlink:href": "#icon-checklist" })
                       ], -1)
@@ -24607,9 +24851,9 @@ kbd[data-v-521ca327] {
                 ]);
               }), 256))
             ]),
-            createVNode(_sfc_main$A)
+            createVNode(_sfc_main$u)
           ]),
-          createBaseVNode("div", _hoisted_18$d, [
+          createBaseVNode("div", _hoisted_18$c, [
             createBaseVNode("a", {
               class: "mt-1",
               href: "#",
@@ -24705,11 +24949,7 @@ kbd[data-v-521ca327] {
     tryOnScopeDispose(stop);
     return stop;
   }
-  /*!
-  * tabbable 6.3.0
-  * @license MIT, https://github.com/focus-trap/tabbable/blob/master/LICENSE
-  */
-  var candidateSelectors = ["input:not([inert])", "select:not([inert])", "textarea:not([inert])", "a[href]:not([inert])", "button:not([inert])", "[tabindex]:not(slot):not([inert])", "audio[controls]:not([inert])", "video[controls]:not([inert])", '[contenteditable]:not([contenteditable="false"]):not([inert])', "details>summary:first-of-type:not([inert])", "details:not([inert])"];
+  var candidateSelectors = ["input:not([inert]):not([inert] *)", "select:not([inert]):not([inert] *)", "textarea:not([inert]):not([inert] *)", "a[href]:not([inert]):not([inert] *)", "button:not([inert]):not([inert] *)", "[tabindex]:not(slot):not([inert]):not([inert] *)", "audio[controls]:not([inert]):not([inert] *)", "video[controls]:not([inert]):not([inert] *)", '[contenteditable]:not([contenteditable="false"]):not([inert]):not([inert] *)', "details>summary:first-of-type:not([inert]):not([inert] *)", "details:not([inert]):not([inert] *)"];
   var candidateSelector = /* @__PURE__ */ candidateSelectors.join(",");
   var NoElement = typeof Element === "undefined";
   var matches = NoElement ? function() {
@@ -24727,7 +24967,9 @@ kbd[data-v-521ca327] {
     }
     var inertAtt = node === null || node === void 0 ? void 0 : (_node$getAttribute = node.getAttribute) === null || _node$getAttribute === void 0 ? void 0 : _node$getAttribute.call(node, "inert");
     var inert = inertAtt === "" || inertAtt === "true";
-    var result = inert || lookUp && node && _isInert(node.parentNode);
+    var result = inert || lookUp && node && // closest does not exist on shadow roots, so we fall back to a manual
+    // lookup upward, in case it is not defined.
+    (typeof node.closest === "function" ? node.closest("[inert]") : _isInert(node.parentNode));
     return result;
   };
   var isContentEditable = function isContentEditable2(node) {
@@ -24961,10 +25203,7 @@ kbd[data-v-521ca327] {
     return false;
   };
   var isNodeMatchingSelectorFocusable = function isNodeMatchingSelectorFocusable2(options, node) {
-    if (node.disabled || // we must do an inert look up to filter out any elements inside an inert ancestor
-    //  because we're limited in the type of selectors we can use in JSDom (see related
-    //  note related to `candidateSelectors`)
-    _isInert(node) || isHiddenInput(node) || isHidden(node, options) || // For a details element with a summary, the summary element gets the focus
+    if (node.disabled || isHiddenInput(node) || isHidden(node, options) || // For a details element with a summary, the summary element gets the focus
     isDetailsWithSummary(node) || isDisabledFromFieldset(node)) {
       return false;
     }
@@ -25047,7 +25286,7 @@ kbd[data-v-521ca327] {
     }
     return isNodeMatchingSelectorTabbable(options, node);
   };
-  var focusableCandidateSelector = /* @__PURE__ */ candidateSelectors.concat("iframe").join(",");
+  var focusableCandidateSelector = /* @__PURE__ */ candidateSelectors.concat("iframe:not([inert]):not([inert] *)").join(",");
   var isFocusable = function isFocusable2(node, options) {
     options = options || {};
     if (!node) {
@@ -25058,10 +25297,6 @@ kbd[data-v-521ca327] {
     }
     return isNodeMatchingSelectorFocusable(options, node);
   };
-  /*!
-  * focus-trap 7.6.5
-  * @license MIT, https://github.com/focus-trap/focus-trap/blob/master/LICENSE
-  */
   function _arrayLikeToArray$7(r2, a2) {
     (null == a2 || a2 > r2.length) && (a2 = r2.length);
     for (var e2 = 0, n2 = Array(a2); e2 < a2; e2++) n2[e2] = r2[e2];
@@ -25069,6 +25304,52 @@ kbd[data-v-521ca327] {
   }
   function _arrayWithoutHoles$4(r2) {
     if (Array.isArray(r2)) return _arrayLikeToArray$7(r2);
+  }
+  function _createForOfIteratorHelper(r2, e2) {
+    var t2 = "undefined" != typeof Symbol && r2[Symbol.iterator] || r2["@@iterator"];
+    if (!t2) {
+      if (Array.isArray(r2) || (t2 = _unsupportedIterableToArray$7(r2)) || e2) {
+        t2 && (r2 = t2);
+        var n2 = 0, F2 = function() {
+        };
+        return {
+          s: F2,
+          n: function() {
+            return n2 >= r2.length ? {
+              done: true
+            } : {
+              done: false,
+              value: r2[n2++]
+            };
+          },
+          e: function(r3) {
+            throw r3;
+          },
+          f: F2
+        };
+      }
+      throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+    }
+    var o2, a2 = true, u2 = false;
+    return {
+      s: function() {
+        t2 = t2.call(r2);
+      },
+      n: function() {
+        var r3 = t2.next();
+        return a2 = r3.done, r3;
+      },
+      e: function(r3) {
+        u2 = true, o2 = r3;
+      },
+      f: function() {
+        try {
+          a2 || null == t2.return || t2.return();
+        } finally {
+          if (u2) throw o2;
+        }
+      }
+    };
   }
   function _defineProperty$9(e2, r2, t2) {
     return (r2 = _toPropertyKey$8(r2)) in e2 ? Object.defineProperty(e2, r2, {
@@ -25130,12 +25411,18 @@ kbd[data-v-521ca327] {
     }
   }
   var activeFocusTraps = {
+    // Returns the trap from the top of the stack.
+    getActiveTrap: function getActiveTrap(trapStack) {
+      if ((trapStack === null || trapStack === void 0 ? void 0 : trapStack.length) > 0) {
+        return trapStack[trapStack.length - 1];
+      }
+      return null;
+    },
+    // Pauses the currently active trap, then adds a new trap to the stack.
     activateTrap: function activateTrap(trapStack, trap) {
-      if (trapStack.length > 0) {
-        var activeTrap = trapStack[trapStack.length - 1];
-        if (activeTrap !== trap) {
-          activeTrap._setPausedState(true);
-        }
+      var activeTrap = activeFocusTraps.getActiveTrap(trapStack);
+      if (trap !== activeTrap) {
+        activeFocusTraps.pauseTrap(trapStack);
       }
       var trapIndex = trapStack.indexOf(trap);
       if (trapIndex === -1) {
@@ -25145,13 +25432,24 @@ kbd[data-v-521ca327] {
         trapStack.push(trap);
       }
     },
+    // Removes the trap from the top of the stack, then unpauses the next trap down.
     deactivateTrap: function deactivateTrap(trapStack, trap) {
       var trapIndex = trapStack.indexOf(trap);
       if (trapIndex !== -1) {
         trapStack.splice(trapIndex, 1);
       }
-      if (trapStack.length > 0 && !trapStack[trapStack.length - 1]._isManuallyPaused()) {
-        trapStack[trapStack.length - 1]._setPausedState(false);
+      activeFocusTraps.unpauseTrap(trapStack);
+    },
+    // Pauses the trap at the top of the stack.
+    pauseTrap: function pauseTrap(trapStack) {
+      var activeTrap = activeFocusTraps.getActiveTrap(trapStack);
+      activeTrap === null || activeTrap === void 0 || activeTrap._setPausedState(true);
+    },
+    // Unpauses the trap at the top of the stack.
+    unpauseTrap: function unpauseTrap(trapStack) {
+      var activeTrap = activeFocusTraps.getActiveTrap(trapStack);
+      if (activeTrap && !activeTrap._isManuallyPaused()) {
+        activeTrap._setPausedState(false);
       }
     }
   };
@@ -25190,29 +25488,31 @@ kbd[data-v-521ca327] {
       returnFocusOnDeactivate: true,
       escapeDeactivates: true,
       delayInitialFocus: true,
+      isolateSubtrees: false,
       isKeyForward,
       isKeyBackward
     }, userOptions);
     var state = {
       // containers given to createFocusTrap()
-      // @type {Array<HTMLElement>}
+      /** @type {Array<HTMLElement>} */
       containers: [],
       // list of objects identifying tabbable nodes in `containers` in the trap
       // NOTE: it's possible that a group has no tabbable nodes if nodes get removed while the trap
       //  is active, but the trap should never get to a state where there isn't at least one group
       //  with at least one tabbable node in it (that would lead to an error condition that would
       //  result in an error being thrown)
-      // @type {Array<{
-      //   container: HTMLElement,
-      //   tabbableNodes: Array<HTMLElement>, // empty if none
-      //   focusableNodes: Array<HTMLElement>, // empty if none
-      //   posTabIndexesFound: boolean,
-      //   firstTabbableNode: HTMLElement|undefined,
-      //   lastTabbableNode: HTMLElement|undefined,
-      //   firstDomTabbableNode: HTMLElement|undefined,
-      //   lastDomTabbableNode: HTMLElement|undefined,
-      //   nextTabbableNode: (node: HTMLElement, forward: boolean) => HTMLElement|undefined
-      // }>}
+      /** @type {Array<{
+       *    container: HTMLElement,
+       *    tabbableNodes: Array<HTMLElement>, // empty if none
+       *    focusableNodes: Array<HTMLElement>, // empty if none
+       *    posTabIndexesFound: boolean,
+       *    firstTabbableNode: HTMLElement|undefined,
+       *    lastTabbableNode: HTMLElement|undefined,
+       *    firstDomTabbableNode: HTMLElement|undefined,
+       *    lastDomTabbableNode: HTMLElement|undefined,
+       *    nextTabbableNode: (node: HTMLElement, forward: boolean) => HTMLElement|undefined
+       *  }>}
+       */
       containerGroups: [],
       // same order/length as `containers` list
       // references to objects in `containerGroups`, but only those that actually have
@@ -25220,6 +25520,12 @@ kbd[data-v-521ca327] {
       // NOTE: same order as `containers` and `containerGroups`, but __not necessarily__
       //  the same length
       tabbableGroups: [],
+      // references to nodes that are siblings to the ancestors of this trap's containers.
+      /** @type {Set<HTMLElement>} */
+      adjacentElements: /* @__PURE__ */ new Set(),
+      // references to nodes that were inert or aria-hidden before the trap was activated.
+      /** @type {Set<HTMLElement>} */
+      alreadySilent: /* @__PURE__ */ new Set(),
       nodeFocusedBeforeActivation: null,
       mostRecentlyFocusedNode: null,
       active: false,
@@ -25609,6 +25915,56 @@ kbd[data-v-521ca327] {
       doc2.addEventListener("keydown", checkEscapeKey);
       return trap;
     };
+    var collectAdjacentElements = function collectAdjacentElements2(containers) {
+      if (state.active && !state.paused) {
+        trap._setSubtreeIsolation(false);
+      }
+      state.adjacentElements.clear();
+      state.alreadySilent.clear();
+      var containerAncestors = /* @__PURE__ */ new Set();
+      var adjacentElements = /* @__PURE__ */ new Set();
+      var _iterator = _createForOfIteratorHelper(containers), _step;
+      try {
+        for (_iterator.s(); !(_step = _iterator.n()).done; ) {
+          var container = _step.value;
+          containerAncestors.add(container);
+          var insideShadowRoot = typeof ShadowRoot !== "undefined" && container.getRootNode() instanceof ShadowRoot;
+          var current = container;
+          while (current) {
+            containerAncestors.add(current);
+            var parent = current.parentElement;
+            var siblings = [];
+            if (parent) {
+              siblings = parent.children;
+            } else if (!parent && insideShadowRoot) {
+              siblings = current.getRootNode().children;
+              parent = current.getRootNode().host;
+              insideShadowRoot = typeof ShadowRoot !== "undefined" && parent.getRootNode() instanceof ShadowRoot;
+            }
+            var _iterator2 = _createForOfIteratorHelper(siblings), _step2;
+            try {
+              for (_iterator2.s(); !(_step2 = _iterator2.n()).done; ) {
+                var child = _step2.value;
+                adjacentElements.add(child);
+              }
+            } catch (err) {
+              _iterator2.e(err);
+            } finally {
+              _iterator2.f();
+            }
+            current = parent;
+          }
+        }
+      } catch (err) {
+        _iterator.e(err);
+      } finally {
+        _iterator.f();
+      }
+      containerAncestors.forEach(function(el) {
+        adjacentElements["delete"](el);
+      });
+      state.adjacentElements = adjacentElements;
+    };
     var removeListeners = function removeListeners2() {
       if (!state.active) {
         return;
@@ -25661,26 +26017,44 @@ kbd[data-v-521ca327] {
         var onActivate = getOption(activateOptions, "onActivate");
         var onPostActivate = getOption(activateOptions, "onPostActivate");
         var checkCanFocusTrap = getOption(activateOptions, "checkCanFocusTrap");
-        if (!checkCanFocusTrap) {
-          updateTabbableNodes();
+        var preexistingTrap = activeFocusTraps.getActiveTrap(trapStack);
+        var revertState = false;
+        if (preexistingTrap && !preexistingTrap.paused) {
+          var _preexistingTrap$_set;
+          (_preexistingTrap$_set = preexistingTrap._setSubtreeIsolation) === null || _preexistingTrap$_set === void 0 || _preexistingTrap$_set.call(preexistingTrap, false);
+          revertState = true;
         }
-        state.active = true;
-        state.paused = false;
-        state.nodeFocusedBeforeActivation = _getActiveElement(doc2);
-        onActivate === null || onActivate === void 0 || onActivate();
-        var finishActivation = function finishActivation2() {
-          if (checkCanFocusTrap) {
+        try {
+          if (!checkCanFocusTrap) {
             updateTabbableNodes();
           }
-          addListeners();
-          updateObservedNodes();
-          onPostActivate === null || onPostActivate === void 0 || onPostActivate();
-        };
-        if (checkCanFocusTrap) {
-          checkCanFocusTrap(state.containers.concat()).then(finishActivation, finishActivation);
-          return this;
+          state.active = true;
+          state.paused = false;
+          state.nodeFocusedBeforeActivation = _getActiveElement(doc2);
+          onActivate === null || onActivate === void 0 || onActivate();
+          var finishActivation = function finishActivation2() {
+            if (checkCanFocusTrap) {
+              updateTabbableNodes();
+            }
+            addListeners();
+            updateObservedNodes();
+            if (config.isolateSubtrees) {
+              trap._setSubtreeIsolation(true);
+            }
+            onPostActivate === null || onPostActivate === void 0 || onPostActivate();
+          };
+          if (checkCanFocusTrap) {
+            checkCanFocusTrap(state.containers.concat()).then(finishActivation, finishActivation);
+            return this;
+          }
+          finishActivation();
+        } catch (error) {
+          if (preexistingTrap === activeFocusTraps.getActiveTrap(trapStack) && revertState) {
+            var _preexistingTrap$_set2;
+            (_preexistingTrap$_set2 = preexistingTrap._setSubtreeIsolation) === null || _preexistingTrap$_set2 === void 0 || _preexistingTrap$_set2.call(preexistingTrap, true);
+          }
+          throw error;
         }
-        finishActivation();
         return this;
       },
       deactivate: function deactivate(deactivateOptions) {
@@ -25694,6 +26068,10 @@ kbd[data-v-521ca327] {
         }, deactivateOptions);
         clearTimeout(state.delayInitialFocusTimer);
         state.delayInitialFocusTimer = void 0;
+        if (!state.paused) {
+          trap._setSubtreeIsolation(false);
+        }
+        state.alreadySilent.clear();
         removeListeners();
         state.active = false;
         state.paused = false;
@@ -25741,8 +26119,14 @@ kbd[data-v-521ca327] {
         state.containers = elementsAsArray.map(function(element) {
           return typeof element === "string" ? doc2.querySelector(element) : element;
         });
+        if (config.isolateSubtrees) {
+          collectAdjacentElements(state.containers);
+        }
         if (state.active) {
           updateTabbableNodes();
+          if (config.isolateSubtrees && !state.paused) {
+            trap._setSubtreeIsolation(true);
+          }
         }
         updateObservedNodes();
         return this;
@@ -25766,17 +26150,56 @@ kbd[data-v-521ca327] {
             onPause === null || onPause === void 0 || onPause();
             removeListeners();
             updateObservedNodes();
+            trap._setSubtreeIsolation(false);
             onPostPause === null || onPostPause === void 0 || onPostPause();
           } else {
             var onUnpause = getOption(options, "onUnpause");
             var onPostUnpause = getOption(options, "onPostUnpause");
             onUnpause === null || onUnpause === void 0 || onUnpause();
+            trap._setSubtreeIsolation(true);
             updateTabbableNodes();
             addListeners();
             updateObservedNodes();
             onPostUnpause === null || onPostUnpause === void 0 || onPostUnpause();
           }
           return this;
+        }
+      },
+      _setSubtreeIsolation: {
+        value: function value(isEnabled) {
+          if (config.isolateSubtrees) {
+            state.adjacentElements.forEach(function(el) {
+              var _el$getAttribute;
+              if (isEnabled) {
+                switch (config.isolateSubtrees) {
+                  case "aria-hidden":
+                    if (el.ariaHidden === "true" || ((_el$getAttribute = el.getAttribute("aria-hidden")) === null || _el$getAttribute === void 0 ? void 0 : _el$getAttribute.toLowerCase()) === "true") {
+                      state.alreadySilent.add(el);
+                    }
+                    el.setAttribute("aria-hidden", "true");
+                    break;
+                  default:
+                    if (el.inert || el.hasAttribute("inert")) {
+                      state.alreadySilent.add(el);
+                    }
+                    el.setAttribute("inert", true);
+                    break;
+                }
+              } else {
+                if (state.alreadySilent.has(el)) ;
+                else {
+                  switch (config.isolateSubtrees) {
+                    case "aria-hidden":
+                      el.removeAttribute("aria-hidden");
+                      break;
+                    default:
+                      el.removeAttribute("inert");
+                      break;
+                  }
+                }
+              }
+            });
+          }
         }
       }
     });
@@ -25837,13 +26260,13 @@ kbd[data-v-521ca327] {
   }
   const uo = (e2) => (...o2) => {
     e2 && (e2 == null || e2(...o2), e2 = null);
-  }, q$2 = () => {
+  }, q$3 = () => {
   };
-  function oe$4(e2, o2, l2) {
+  function oe$2(e2, o2, l2) {
     return e2 > l2 ? l2 : e2 < o2 ? o2 : e2;
   }
   const we$2 = (e2) => typeof e2 == "string";
-  function fe$3(e2, o2) {
+  function fe$2(e2, o2) {
     var s2;
     const l2 = ((s2 = $$4(e2, o2)) == null ? void 0 : s2[0]) || o2;
     e2.push(l2);
@@ -26139,7 +26562,7 @@ kbd[data-v-521ca327] {
     async function w2() {
       n2.value = true, await nextTick(), t2.value = true, f2.value = true;
     }
-    function D2() {
+    function D() {
       t2.value = false, f2.value = false;
     }
     return {
@@ -26151,7 +26574,7 @@ kbd[data-v-521ca327] {
       overlayListeners: S2,
       overlayTransition: O2,
       enterTransition: w2,
-      leaveTransition: D2
+      leaveTransition: D
     };
   }
   function vo(e2, o2, l2) {
@@ -26222,7 +26645,7 @@ kbd[data-v-521ca327] {
     window.addEventListener("testPassive", null, e2), window.removeEventListener("testPassive", null, e2);
   }
   const He$1 = typeof window < "u" && window.navigator && window.navigator.platform && (/iP(ad|hone|od)/.test(window.navigator.platform) || window.navigator.platform === "MacIntel" && window.navigator.maxTouchPoints > 1);
-  let j = [], le$3 = false, ne$2 = 0, je$1 = -1, W$3, X$2;
+  let j = [], le$2 = false, ne$4 = 0, je$1 = -1, W$3, X$1;
   const ho = (e2) => {
     if (!e2 || e2.nodeType !== Node.ELEMENT_NODE)
       return false;
@@ -26241,21 +26664,21 @@ kbd[data-v-521ca327] {
     return wo(e2).forEach((u2) => {
       ho(u2) && mo(u2, o2) && (l2 = true);
     }), l2;
-  }, Ne$1 = (e2) => j.some(() => bo(e2, -ne$2)), se$2 = (e2) => {
+  }, Ne$1 = (e2) => j.some(() => bo(e2, -ne$4)), se$3 = (e2) => {
     const o2 = e2 || window.event;
     return Ne$1(o2.target) || o2.touches.length > 1 ? true : (o2.preventDefault && o2.preventDefault(), false);
   }, To = (e2) => {
-    if (X$2 === void 0) {
+    if (X$1 === void 0) {
       const o2 = !!e2 && e2.reserveScrollBarGap === true, l2 = window.innerWidth - document.documentElement.clientWidth;
       if (o2 && l2 > 0) {
         const s2 = parseInt(getComputedStyle(document.body).getPropertyValue("padding-right"), 10);
-        X$2 = document.body.style.paddingRight, document.body.style.paddingRight = `${s2 + l2}px`;
+        X$1 = document.body.style.paddingRight, document.body.style.paddingRight = `${s2 + l2}px`;
       }
     }
     W$3 === void 0 && (W$3 = document.body.style.overflow, document.body.style.overflow = "hidden");
   }, So = () => {
-    X$2 !== void 0 && (document.body.style.paddingRight = X$2, X$2 = void 0), W$3 !== void 0 && (document.body.style.overflow = W$3, W$3 = void 0);
-  }, Mo = (e2) => e2 ? e2.scrollHeight - e2.scrollTop <= e2.clientHeight : false, go = (e2, o2) => (ne$2 = e2.targetTouches[0].clientY - je$1, Ne$1(e2.target) ? false : o2 && o2.scrollTop === 0 && ne$2 > 0 || Mo(o2) && ne$2 < 0 ? se$2(e2) : (e2.stopPropagation(), true)), Co = (e2, o2) => {
+    X$1 !== void 0 && (document.body.style.paddingRight = X$1, X$1 = void 0), W$3 !== void 0 && (document.body.style.overflow = W$3, W$3 = void 0);
+  }, Mo = (e2) => e2 ? e2.scrollHeight - e2.scrollTop <= e2.clientHeight : false, go = (e2, o2) => (ne$4 = e2.targetTouches[0].clientY - je$1, Ne$1(e2.target) ? false : o2 && o2.scrollTop === 0 && ne$4 > 0 || Mo(o2) && ne$4 < 0 ? se$3(e2) : (e2.stopPropagation(), true)), Co = (e2, o2) => {
     if (!e2) {
       console.error(
         "disableBodyScroll unsuccessful - targetElement must be provided when calling disableBodyScroll on IOS devices."
@@ -26272,7 +26695,7 @@ kbd[data-v-521ca327] {
       s2.targetTouches.length === 1 && (je$1 = s2.targetTouches[0].clientY);
     }, e2.ontouchmove = (s2) => {
       s2.targetTouches.length === 1 && go(s2, e2);
-    }, le$3 || (document.addEventListener("touchmove", se$2, be$3 ? { passive: false } : void 0), le$3 = true)) : To(o2);
+    }, le$2 || (document.addEventListener("touchmove", se$3, be$3 ? { passive: false } : void 0), le$2 = true)) : To(o2);
   }, ko = (e2) => {
     if (!e2) {
       console.error(
@@ -26280,7 +26703,7 @@ kbd[data-v-521ca327] {
       );
       return;
     }
-    j = j.filter((o2) => o2.targetElement !== e2), He$1 ? (e2.ontouchstart = null, e2.ontouchmove = null, le$3 && j.length === 0 && (document.removeEventListener("touchmove", se$2, be$3 ? { passive: false } : void 0), le$3 = false)) : j.length || So();
+    j = j.filter((o2) => o2.targetElement !== e2), He$1 ? (e2.ontouchstart = null, e2.ontouchmove = null, le$2 && j.length === 0 && (document.removeEventListener("touchmove", se$3, be$3 ? { passive: false } : void 0), le$2 = false)) : j.length || So();
   };
   function Vo(e2, o2) {
     const { lockScrollEl: l2, modelValueLocal: s2 } = o2;
@@ -26330,21 +26753,21 @@ kbd[data-v-521ca327] {
   }
   const ve$3 = {
     beforeMount(e2, { value: o2 }, { transition: l2 }) {
-      e2._vov = e2.style.visibility === "hidden" ? "" : e2.style.visibility, l2 && o2 ? l2.beforeEnter(e2) : G$3(e2, o2);
+      e2._vov = e2.style.visibility === "hidden" ? "" : e2.style.visibility, l2 && o2 ? l2.beforeEnter(e2) : G$2(e2, o2);
     },
     mounted(e2, { value: o2 }, { transition: l2 }) {
       l2 && o2 && l2.enter(e2);
     },
     updated(e2, { value: o2, oldValue: l2 }, { transition: s2 }) {
-      !o2 != !l2 && (s2 ? o2 ? (s2.beforeEnter(e2), G$3(e2, true), s2.enter(e2)) : s2.leave(e2, () => {
-        G$3(e2, false);
-      }) : G$3(e2, o2));
+      !o2 != !l2 && (s2 ? o2 ? (s2.beforeEnter(e2), G$2(e2, true), s2.enter(e2)) : s2.leave(e2, () => {
+        G$2(e2, false);
+      }) : G$2(e2, o2));
     },
     beforeUnmount(e2, { value: o2 }) {
-      G$3(e2, o2);
+      G$2(e2, o2);
     }
   };
-  function G$3(e2, o2) {
+  function G$2(e2, o2) {
     e2.style.visibility = o2 ? e2._vov : "hidden";
   }
   const De$1 = (e2) => {
@@ -26365,7 +26788,7 @@ kbd[data-v-521ca327] {
         return o2 = true, false;
       }
     };
-    return e2.addEventListener("x", q$2, l2), e2.removeEventListener("x", q$2), o2;
+    return e2.addEventListener("x", q$3, l2), e2.removeEventListener("x", q$3), o2;
   }
   function Oo(e2, {
     threshold: o2 = 0,
@@ -26381,11 +26804,11 @@ kbd[data-v-521ca327] {
     }, E2 = (p2, h2) => {
       n2.x = p2, n2.y = h2;
     };
-    let w2, D2;
+    let w2, D;
     function k2(p2) {
       w2.capture && !w2.passive && p2.preventDefault();
       const { x: h2, y: R2 } = De$1(p2);
-      O2(h2, R2), E2(h2, R2), l2 == null || l2(p2), D2 = [
+      O2(h2, R2), E2(h2, R2), l2 == null || l2(p2), D = [
         useEventListener(e2, "mousemove", P2, w2),
         useEventListener(e2, "touchmove", P2, w2),
         useEventListener(e2, "mouseup", i2, w2),
@@ -26398,7 +26821,7 @@ kbd[data-v-521ca327] {
       E2(h2, R2), !S2.value && M2.value && (S2.value = true), S2.value && (s2 == null || s2(p2));
     }
     function i2(p2) {
-      S2.value && (u2 == null || u2(p2, V2.value)), S2.value = false, D2.forEach((h2) => h2());
+      S2.value && (u2 == null || u2(p2, V2.value)), S2.value = false, D.forEach((h2) => h2());
     }
     let b2 = [];
     return onMounted(() => {
@@ -26415,7 +26838,7 @@ kbd[data-v-521ca327] {
       lengthX: t2,
       lengthY: r2,
       stop: () => {
-        b2.forEach((p2) => p2()), D2.forEach((p2) => p2());
+        b2.forEach((p2) => p2()), D.forEach((p2) => p2());
       }
     };
   }
@@ -26424,7 +26847,7 @@ kbd[data-v-521ca327] {
       if (!(e2.swipeToClose === void 0 || e2.swipeToClose === "none"))
         return e2.showSwipeBanner ? a2.value : l2.value;
     }), t2 = ref(0), r2 = ref(true);
-    let m2 = q$2, f2 = true, M2, S2 = false;
+    let m2 = q$3, f2 = true, M2, S2 = false;
     const { lengthX: V2, lengthY: O2, direction: E2, isSwiping: w2 } = Oo(n2, {
       threshold: e2.threshold,
       onSwipeStart(i2) {
@@ -26437,16 +26860,16 @@ kbd[data-v-521ca327] {
         var i2, b2, L, p2;
         if (S2 && r2.value && E2.value === e2.swipeToClose) {
           if (E2.value === "up") {
-            const h2 = oe$4(Math.abs(O2.value || 0), 0, ((i2 = n2.value) == null ? void 0 : i2.offsetHeight) || 0) - (e2.threshold || 0);
+            const h2 = oe$2(Math.abs(O2.value || 0), 0, ((i2 = n2.value) == null ? void 0 : i2.offsetHeight) || 0) - (e2.threshold || 0);
             t2.value = h2;
           } else if (E2.value === "down") {
-            const h2 = oe$4(Math.abs(O2.value || 0), 0, ((b2 = n2.value) == null ? void 0 : b2.offsetHeight) || 0) - (e2.threshold || 0);
+            const h2 = oe$2(Math.abs(O2.value || 0), 0, ((b2 = n2.value) == null ? void 0 : b2.offsetHeight) || 0) - (e2.threshold || 0);
             t2.value = -h2;
           } else if (E2.value === "right") {
-            const h2 = oe$4(Math.abs(V2.value || 0), 0, ((L = n2.value) == null ? void 0 : L.offsetWidth) || 0) - (e2.threshold || 0);
+            const h2 = oe$2(Math.abs(V2.value || 0), 0, ((L = n2.value) == null ? void 0 : L.offsetWidth) || 0) - (e2.threshold || 0);
             t2.value = -h2;
           } else if (E2.value === "left") {
-            const h2 = oe$4(Math.abs(V2.value || 0), 0, ((p2 = n2.value) == null ? void 0 : p2.offsetWidth) || 0) - (e2.threshold || 0);
+            const h2 = oe$2(Math.abs(V2.value || 0), 0, ((p2 = n2.value) == null ? void 0 : p2.offsetWidth) || 0) - (e2.threshold || 0);
             t2.value = h2;
           }
         }
@@ -26469,7 +26892,7 @@ kbd[data-v-521ca327] {
         }
         t2.value = 0;
       }
-    }), D2 = computed(() => {
+    }), D = computed(() => {
       if (e2.swipeToClose === "none")
         return;
       const i2 = (() => {
@@ -26538,14 +26961,14 @@ kbd[data-v-521ca327] {
     return {
       vfmContentEl: l2,
       swipeBannerEl: a2,
-      bindSwipe: D2,
+      bindSwipe: D,
       onTouchStartSwipeBanner: k2
     };
   }
-  const Ye$1 = Symbol("vfm");
-  let H$1;
-  const Lo = (e2) => H$1 = e2, Po = {
-    install: q$2,
+  const Ye$1 = /* @__PURE__ */ Symbol("vfm");
+  let H$3;
+  const Lo = (e2) => H$3 = e2, Po = {
+    install: q$3,
     modals: [],
     openedModals: [],
     openedModalOverlays: [],
@@ -26560,7 +26983,7 @@ kbd[data-v-521ca327] {
     close: () => {
     },
     closeAll: () => Promise.allSettled([])
-  }, Ao = () => getCurrentInstance() && inject(Ye$1, Po) || H$1;
+  }, Ao = () => getCurrentInstance() && inject(Ye$1, Po) || H$3;
   function zo() {
     const e2 = shallowReactive([]), o2 = shallowReactive([]), l2 = shallowReactive([]), s2 = shallowReactive([]), u2 = ref([]), c2 = markRaw({
       install(a2) {
@@ -26609,11 +27032,11 @@ kbd[data-v-521ca327] {
     props: co,
     emits: ["update:modelValue", "beforeOpen", "opened", "beforeClose", "closed", "clickOutside"],
     setup(e2, { expose: o2, emit: l2 }) {
-      const s2 = e2, u2 = l2, c2 = useAttrs(), a2 = getCurrentInstance(), { modals: n2, openedModals: t2, openedModalOverlays: r2 } = K$2(), m2 = ref(), f2 = ref(), { focus: M2, blur: S2 } = yo(s2, { focusEl: m2 }), { zIndex: V2, refreshZIndex: O2, resetZIndex: E2 } = Eo(s2), { modelValueLocal: w2 } = po(s2, u2, { open: We2, close: Xe2 }), { enableBodyScroll: D2, disableBodyScroll: k2 } = Vo(s2, {
+      const s2 = e2, u2 = l2, c2 = useAttrs(), a2 = getCurrentInstance(), { modals: n2, openedModals: t2, openedModalOverlays: r2 } = K$1(), m2 = ref(), f2 = ref(), { focus: M2, blur: S2 } = yo(s2, { focusEl: m2 }), { zIndex: V2, refreshZIndex: O2, resetZIndex: E2 } = Eo(s2), { modelValueLocal: w2 } = po(s2, u2, { open: We2, close: Xe2 }), { enableBodyScroll: D, disableBodyScroll: k2 } = Vo(s2, {
         lockScrollEl: m2,
         modelValueLocal: w2
       });
-      let P2 = q$2;
+      let P2 = q$3;
       const {
         visible: i2,
         contentVisible: b2,
@@ -26635,21 +27058,21 @@ kbd[data-v-521ca327] {
           u2("opened"), P2("opened");
         },
         onLeave() {
-          $$4(t2, a2), E2(), D2(), u2("closed"), P2("closed");
+          $$4(t2, a2), E2(), D(), u2("closed"), P2("closed");
         }
       }), { onEsc: ze2, onMouseupRoot: Ge2, onMousedown: Te2 } = vo(s2, u2, { vfmRootEl: m2, vfmContentEl: f2, visible: i2, modelValueLocal: w2 }), {
-        swipeBannerEl: $e,
+        swipeBannerEl: $e2,
         bindSwipe: Ue2,
         onTouchStartSwipeBanner: Se2
       } = Do(s2, { vfmContentEl: f2, modelValueLocal: w2 }), Me2 = computed(() => a2 ? t2.indexOf(a2) : -1);
       watch([() => s2.zIndexFn, Me2], () => {
         i2.value && O2(Me2.value);
       }), onMounted(() => {
-        fe$3(n2, a2);
+        fe$2(n2, a2);
       }), s2.modelValue && (w2.value = true);
       function We2() {
         let d2 = false;
-        return u2("beforeOpen", { stop: () => d2 = true }), d2 ? false : (fe$3(t2, a2), fe$3(r2, a2), ie2(), Q2(), true);
+        return u2("beforeOpen", { stop: () => d2 = true }), d2 ? false : (fe$2(t2, a2), fe$2(r2, a2), ie2(), Q2(), true);
       }
       function Xe2() {
         let d2 = false;
@@ -26659,7 +27082,7 @@ kbd[data-v-521ca327] {
         w2.value = false;
       }
       onBeforeUnmount(() => {
-        D2(), $$4(n2, a2), $$4(t2, a2), S2(), ie2();
+        D(), $$4(n2, a2), $$4(t2, a2), S2(), ie2();
       });
       async function ie2() {
         await nextTick();
@@ -26673,10 +27096,10 @@ kbd[data-v-521ca327] {
           A2 != null && A2.value && (A2.value.overlayVisible.value = T2 === d2.length - 1);
         });
       }
-      const Ke2 = toRef(() => s2.modalId), ge2 = toRef(() => s2.hideOverlay), qe2 = toRef(() => s2.overlayBehavior), Je2 = computed(() => ({
+      const Ke2 = toRef(() => s2.modalId), ge2 = toRef(() => s2.hideOverlay), qe = toRef(() => s2.overlayBehavior), Je2 = computed(() => ({
         modalId: Ke2,
         hideOverlay: ge2,
-        overlayBehavior: qe2,
+        overlayBehavior: qe,
         overlayVisible: h2,
         toggle(d2) {
           return new Promise((y2) => {
@@ -26733,7 +27156,7 @@ kbd[data-v-521ca327] {
                 d2.showSwipeBanner ? (openBlock(), createElementBlock("div", {
                   key: 0,
                   ref_key: "swipeBannerEl",
-                  ref: $e,
+                  ref: $e2,
                   class: "vfm-swipe-banner-container",
                   onTouchstart: y2[2] || (y2[2] = (T2) => unref(Se2)(T2))
                 }, [
@@ -26775,7 +27198,7 @@ kbd[data-v-521ca327] {
       ], 8, ["to", "disabled"]));
     }
   });
-  function K$2() {
+  function K$1() {
     const e2 = Ao();
     if (!e2)
       throw new Error(
@@ -26786,13 +27209,13 @@ This will fail in production.`
       );
     return e2;
   }
-  function re$2(e2) {
+  function re$3(e2) {
     return typeof e2 == "object" && e2 !== null ? "component" in e2 : false;
   }
   const jo = ["innerHTML"], Wo = /* @__PURE__ */ defineComponent({
     __name: "ModalsContainer",
     setup(e2) {
-      const { modalsContainers: o2, dynamicModals: l2 } = K$2(), s2 = Symbol("ModalsContainer"), u2 = computed(() => {
+      const { modalsContainers: o2, dynamicModals: l2 } = K$1(), s2 = /* @__PURE__ */ Symbol("ModalsContainer"), u2 = computed(() => {
         var n2;
         return s2 === ((n2 = o2.value) == null ? void 0 : n2[0]);
       });
@@ -26824,1360 +27247,12 @@ This will fail in production.`
             unref(we$2)(f2) ? (openBlock(), createElementBlock("div", {
               key: 0,
               innerHTML: f2
-            }, null, 8, jo)) : unref(re$2)(f2) ? (openBlock(), createBlock(resolveDynamicComponent(f2.component), normalizeProps(mergeProps({ key: 1 }, f2.attrs)), null, 16)) : (openBlock(), createBlock(resolveDynamicComponent(f2), { key: 2 }))
+            }, null, 8, jo)) : unref(re$3)(f2) ? (openBlock(), createBlock(resolveDynamicComponent(f2.component), normalizeProps(mergeProps({ key: 1 }, f2.attrs)), null, 16)) : (openBlock(), createBlock(resolveDynamicComponent(f2), { key: 2 }))
           ])
         }))
       ]), 1040, ["modelValue", "onUpdate:modelValue", "onClosed", "onOpened"]))), 128)) : createCommentVNode("", true);
     }
   });
-  const _hoisted_1$A = { class: "anwp-vue-dashboard-wrapper sl-dashboard" };
-  const _hoisted_2$s = { class: "entry-title mb-5 d-flex align-items-center" };
-  const _hoisted_3$r = {
-    key: 0,
-    class: "pl-4 py-2 pr-5 anwp-border anwp-border-orange-700 anwp-bg-orange-100 position-relative d-flex align-items-center",
-    style: { "max-width": "550px" }
-  };
-  const _hoisted_4$q = { class: "sl-dashboard__section" };
-  const _hoisted_5$p = { class: "sl-dashboard__section-boxes" };
-  const _hoisted_6$n = { class: "sl-dashboard__section-box" };
-  const _hoisted_7$n = { class: "sl-dashboard__section-box-inside d-flex flex-column sl-dashboard__section-box-inside--mini" };
-  const _hoisted_8$j = {
-    key: 0,
-    class: "anwp-text-lg"
-  };
-  const _hoisted_9$i = { key: 1 };
-  const _hoisted_10$h = { class: "d-flex mt-auto" };
-  const _hoisted_11$f = { class: "sl-dashboard__section mt-5" };
-  const _hoisted_12$e = { class: "sl-dashboard__section-boxes" };
-  const _hoisted_13$e = { class: "sl-dashboard__section-box d-flex flex-column" };
-  const _hoisted_14$e = { class: "sl-dashboard__section-box-inside d-flex flex-column h-100" };
-  const _hoisted_15$e = {
-    key: 0,
-    class: "sl-dashboard__section-box-item"
-  };
-  const _hoisted_16$e = { class: "sl-dashboard__section-box-item-empty anwp-text-xs mb-4 mt-1" };
-  const _hoisted_17$d = { class: "d-flex mt-auto" };
-  const _hoisted_18$c = ["href"];
-  const _hoisted_19$b = ["href"];
-  const _hoisted_20$b = { class: "d-flex mt-auto" };
-  const _hoisted_21$a = ["href"];
-  const _hoisted_22$9 = { class: "sl-dashboard__section-box d-flex flex-column" };
-  const _hoisted_23$9 = { class: "sl-dashboard__section-box-inside d-flex flex-column h-100" };
-  const _hoisted_24$9 = {
-    key: 0,
-    class: "sl-dashboard__section-box-item"
-  };
-  const _hoisted_25$9 = { class: "sl-dashboard__section-box-item-empty anwp-text-xs mb-4 mt-1" };
-  const _hoisted_26$9 = { class: "d-flex mt-auto" };
-  const _hoisted_27$9 = ["href"];
-  const _hoisted_28$9 = ["href"];
-  const _hoisted_29$9 = { class: "d-flex mt-auto" };
-  const _hoisted_30$9 = ["href"];
-  const _hoisted_31$9 = { class: "sl-dashboard__section-box d-flex flex-column" };
-  const _hoisted_32$9 = { class: "sl-dashboard__section-box-inside d-flex flex-column h-100" };
-  const _hoisted_33$9 = {
-    key: 0,
-    class: "mb-3"
-  };
-  const _hoisted_34$8 = {
-    key: 1,
-    class: "sl-dashboard__section-box-item anwp-text-orange-600 d-flex align-items-center"
-  };
-  const _hoisted_35$8 = {
-    key: 2,
-    class: "sl-dashboard__section-box-item anwp-text-orange-600 d-flex align-items-center"
-  };
-  const _hoisted_36$8 = {
-    key: 0,
-    class: "sl-dashboard__section-box-item"
-  };
-  const _hoisted_37$8 = { class: "sl-dashboard__section-box-item-empty anwp-text-xs mb-4 mt-1" };
-  const _hoisted_38$7 = { class: "d-flex mt-auto" };
-  const _hoisted_39$6 = ["href"];
-  const _hoisted_40$5 = ["href"];
-  const _hoisted_41$5 = { class: "d-flex mt-auto" };
-  const _hoisted_42$5 = ["href"];
-  const _hoisted_43$5 = { class: "sl-dashboard__section mt-5" };
-  const _hoisted_44$5 = { class: "sl-dashboard__section-boxes" };
-  const _hoisted_45$4 = { class: "sl-dashboard__section-box d-flex flex-column" };
-  const _hoisted_46$3 = { class: "sl-dashboard__section-box-inside d-flex flex-column h-100" };
-  const _hoisted_47$3 = { class: "mr-1" };
-  const _hoisted_48$3 = { class: "d-flex mt-auto" };
-  const _hoisted_49$2 = ["href"];
-  const _hoisted_50$2 = { class: "sl-dashboard__section-box d-flex flex-column" };
-  const _hoisted_51$1 = { class: "sl-dashboard__section-box-inside d-flex flex-column h-100" };
-  const _hoisted_52$1 = {
-    class: "sl-dashboard__section-box-item",
-    key: "o"
-  };
-  const _hoisted_53$1 = {
-    key: 0,
-    class: "sl-dashboard__section-box-item-empty anwp-text-base"
-  };
-  const _hoisted_54$1 = {
-    key: 1,
-    class: "anwp-font-medium"
-  };
-  const _hoisted_55$1 = { class: "d-flex mt-auto" };
-  const _hoisted_56$1 = ["href"];
-  const _hoisted_57$1 = { class: "sl-dashboard__section-box d-flex flex-column" };
-  const _hoisted_58 = { class: "sl-dashboard__section-box-inside d-flex flex-column h-100" };
-  const _hoisted_59 = {
-    key: 1,
-    class: "anwp-font-medium"
-  };
-  const _hoisted_60 = { class: "d-flex mt-auto" };
-  const _hoisted_61 = ["href"];
-  const _hoisted_62 = { class: "sl-dashboard__section mt-5" };
-  const _hoisted_63 = { class: "sl-dashboard__section-boxes" };
-  const _hoisted_64 = { class: "sl-dashboard__section-box d-flex flex-column" };
-  const _hoisted_65 = { class: "sl-dashboard__section-box-inside d-flex flex-column h-100" };
-  const _hoisted_66 = {
-    key: 0,
-    class: "sl-dashboard__section-box-item"
-  };
-  const _hoisted_67 = { class: "sl-dashboard__section-box-item-empty anwp-text-xs mb-4 mt-1" };
-  const _hoisted_68 = { class: "d-flex mt-auto" };
-  const _hoisted_69 = { class: "d-flex mt-auto" };
-  const _hoisted_70 = ["href"];
-  const _hoisted_71 = { class: "sl-dashboard__section-box d-flex flex-column" };
-  const _hoisted_72 = { class: "sl-dashboard__section-box-inside d-flex flex-column h-100" };
-  const _hoisted_73 = { class: "anwp-text-base mb-4 mt-1" };
-  const _hoisted_74 = { class: "d-flex mt-auto" };
-  const _hoisted_75 = ["href"];
-  const _hoisted_76 = { class: "d-flex mt-auto" };
-  const _hoisted_77 = { class: "sl-dashboard__section-box d-flex flex-column" };
-  const _hoisted_78 = { class: "sl-dashboard__section-box-inside d-flex flex-column h-100" };
-  const _hoisted_79 = {
-    key: 0,
-    class: "mb-3"
-  };
-  const _hoisted_80 = {
-    key: 1,
-    class: "sl-dashboard__section-box-item anwp-text-orange-600 d-flex align-items-center"
-  };
-  const _hoisted_81 = {
-    key: 2,
-    class: "sl-dashboard__section-box-item anwp-text-orange-600 d-flex align-items-center"
-  };
-  const _hoisted_82 = { class: "anwp-text-base mb-4 mt-1" };
-  const _hoisted_83 = { class: "d-flex mt-auto" };
-  const _hoisted_84 = ["href"];
-  const _hoisted_85 = ["href"];
-  const _hoisted_86 = { class: "d-flex mt-auto" };
-  const _hoisted_87 = ["href"];
-  const _hoisted_88 = { class: "sl-dashboard__section mt-5" };
-  const _hoisted_89 = { class: "sl-dashboard__section-boxes" };
-  const _hoisted_90 = { class: "sl-dashboard__section-box d-flex flex-column" };
-  const _hoisted_91 = { class: "sl-dashboard__section-box-inside d-flex flex-column h-100" };
-  const _hoisted_92 = { class: "anwp-text-base mb-4 mt-1" };
-  const _hoisted_93 = { class: "d-flex mt-auto" };
-  const _hoisted_94 = ["href"];
-  const _hoisted_95 = ["href"];
-  const _hoisted_96 = { class: "d-flex mt-auto" };
-  const _hoisted_97 = ["href"];
-  const _hoisted_98 = { class: "sl-dashboard__section-box d-flex flex-column" };
-  const _hoisted_99 = { class: "sl-dashboard__section-box-inside d-flex flex-column h-100" };
-  const _hoisted_100 = { class: "anwp-text-base mb-4 mt-1" };
-  const _hoisted_101 = { class: "d-flex mt-auto" };
-  const _hoisted_102 = ["href"];
-  const _hoisted_103 = { class: "d-flex mt-auto" };
-  const _hoisted_104 = { class: "sl-dashboard__section-box d-flex flex-column" };
-  const _hoisted_105 = { class: "sl-dashboard__section-box-inside d-flex flex-column h-100" };
-  const _hoisted_106 = { class: "anwp-text-base mb-4 mt-1" };
-  const _hoisted_107 = { class: "d-flex mt-auto" };
-  const _hoisted_108 = ["href"];
-  const _hoisted_109 = { class: "d-flex mt-auto" };
-  const _hoisted_110 = { class: "sl-dashboard__section-box d-flex flex-column" };
-  const _hoisted_111 = { class: "sl-dashboard__section-box-inside d-flex flex-column h-100" };
-  const _hoisted_112 = { class: "anwp-text-base mb-4 mt-1" };
-  const _hoisted_113 = { class: "d-flex mt-auto" };
-  const _hoisted_114 = ["href"];
-  const _hoisted_115 = { class: "d-flex mt-auto" };
-  const _hoisted_116 = { class: "anwp-vfm-admin-modal__content" };
-  const _hoisted_117 = { class: "text-center" };
-  const _hoisted_118 = ["value"];
-  const _hoisted_119 = { class: "anwp-vfm-admin-modal__actions" };
-  const _hoisted_120 = { class: "d-flex" };
-  const _hoisted_121 = { class: "anwp-vfm-admin-modal__title d-flex flex-wrap align-items-center" };
-  const _hoisted_122 = { class: "my-0" };
-  const _hoisted_123 = { class: "anwp-vfm-admin-modal__content" };
-  const _hoisted_124 = {
-    key: 0,
-    class: "anwp-b-wrap"
-  };
-  const _hoisted_125 = { class: "mt-3 mb-5" };
-  const _hoisted_126 = ["href"];
-  const _hoisted_127 = { class: "mt-3 mb-4" };
-  const _hoisted_128 = ["href"];
-  const _hoisted_129 = { class: "mt-3 mb-5" };
-  const _hoisted_130 = ["href"];
-  const _hoisted_131 = { class: "mt-3 mb-4" };
-  const _hoisted_132 = ["href"];
-  const _hoisted_133 = {
-    key: 2,
-    class: "anwp-b-wrap"
-  };
-  const _hoisted_134 = { class: "mt-3 mb-5" };
-  const _hoisted_135 = ["href"];
-  const _hoisted_136 = { class: "mt-3 mb-4" };
-  const _hoisted_137 = ["href"];
-  const _hoisted_138 = {
-    key: 3,
-    class: "anwp-b-wrap"
-  };
-  const _hoisted_139 = { class: "mt-3 mb-5" };
-  const _hoisted_140 = ["href"];
-  const _hoisted_141 = { class: "mt-3 mb-4" };
-  const _hoisted_142 = ["href"];
-  const _hoisted_143 = {
-    key: 4,
-    class: "anwp-b-wrap"
-  };
-  const _hoisted_144 = { class: "mt-3 mb-5" };
-  const _hoisted_145 = ["href"];
-  const _hoisted_146 = { class: "mt-3 mb-4" };
-  const _hoisted_147 = ["href"];
-  const _sfc_main$y = {
-    __name: "AppDashboard",
-    setup(__props) {
-      const AppAxios = axios.create({
-        baseURL: window._slDashboardData.rest_root,
-        headers: {
-          "X-WP-Nonce": window._slDashboardData.rest_nonce
-        }
-      });
-      const reloadOnFocus = ref(false);
-      const activeRequest = ref("");
-      const dataModalContext = ref("");
-      const isAddDataModalOpen = ref(false);
-      const isSportModalOpen = ref(false);
-      const sport = ref(window.slDashboardData.dashboardData.sport || "");
-      const sportModalValue = ref("");
-      const slDashboardData = window.slDashboardData || {};
-      const notyf2 = new Notyf();
-      const sportName = computed(() => {
-        return sport ? slDashboardData.options.availableSports?.find((o2) => o2.value === sport.value)?.label : "";
-      });
-      const saveSport = () => {
-        activeRequest.value = "saveSport";
-        AppAxios.post(
-          `sports-leagues/dashboard/save_sport`,
-          {
-            sport: sportModalValue.value
-          }
-        ).then((response) => {
-          if (!response.data.success) {
-            notyf2.error("Error on Save");
-          } else {
-            location.reload();
-            isSportModalOpen.value = false;
-          }
-        }).catch((error) => {
-          notyf2.error(error?.message || "Error on Save");
-        }).finally(() => activeRequest.value = "");
-      };
-      return (_ctx, _cache) => {
-        return openBlock(), createElementBlock("div", _hoisted_1$A, [
-          createBaseVNode("h1", _hoisted_2$s, [
-            _cache[55] || (_cache[55] = createTextVNode(" Dashboard ", -1)),
-            createBaseVNode("button", {
-              type: "button",
-              class: "button ml-3 d-flex align-items-center",
-              onClick: _cache[0] || (_cache[0] = withModifiers(($event) => _ctx.location.reload(), ["prevent"]))
-            }, [..._cache[54] || (_cache[54] = [
-              createBaseVNode("span", { class: "dashicons dashicons-image-rotate mr-2" }, null, -1),
-              createTextVNode(" Refresh ", -1)
-            ])])
-          ]),
-          reloadOnFocus.value ? (openBlock(), createElementBlock("div", _hoisted_3$r, [
-            _cache[58] || (_cache[58] = createTextVNode(" If you made any changes, reload this page. ", -1)),
-            createBaseVNode("button", {
-              type: "button",
-              class: "button ml-auto px-3 d-flex align-items-center",
-              onClick: _cache[1] || (_cache[1] = withModifiers(($event) => _ctx.location.reload(), ["prevent"]))
-            }, [..._cache[56] || (_cache[56] = [
-              createBaseVNode("span", { class: "dashicons dashicons-image-rotate mr-2" }, null, -1),
-              createTextVNode(" Reload ", -1)
-            ])]),
-            createBaseVNode("div", {
-              class: "position-absolute anwp-cursor-pointer",
-              style: { "top": "5px", "right": "2px" },
-              onClick: _cache[2] || (_cache[2] = withModifiers(($event) => reloadOnFocus.value = false, ["prevent"]))
-            }, [..._cache[57] || (_cache[57] = [
-              createBaseVNode("span", { class: "dashicons dashicons-no-alt" }, null, -1)
-            ])])
-          ])) : createCommentVNode("", true),
-          createBaseVNode("section", _hoisted_4$q, [
-            _cache[61] || (_cache[61] = createBaseVNode("h3", null, "General", -1)),
-            createBaseVNode("div", _hoisted_5$p, [
-              createBaseVNode("div", _hoisted_6$n, [
-                _cache[59] || (_cache[59] = createBaseVNode("div", { class: "sl-dashboard__section-box-header d-flex align-items-center" }, [
-                  createBaseVNode("div", { class: "sl-dashboard__section-box-header-icon d-flex align-items-center" }, [
-                    createBaseVNode("span", { class: "dashicons dashicons-universal-access" })
-                  ]),
-                  createBaseVNode("div", { class: "sl-dashboard__section-box-header-title" }, " Sport ")
-                ], -1)),
-                createBaseVNode("div", _hoisted_7$n, [
-                  sport.value ? (openBlock(), createElementBlock("div", _hoisted_8$j, toDisplayString(sportName.value), 1)) : (openBlock(), createElementBlock("div", _hoisted_9$i, "- not selected -")),
-                  createBaseVNode("div", _hoisted_10$h, [
-                    createBaseVNode("button", {
-                      type: "button",
-                      class: "button ml-auto",
-                      onClick: _cache[3] || (_cache[3] = withModifiers(($event) => isSportModalOpen.value = true, ["prevent"]))
-                    }, toDisplayString(sport.value ? "Change Sport" : "Select Sport"), 1)
-                  ])
-                ])
-              ]),
-              _cache[60] || (_cache[60] = createStaticVNode('<div class="sl-dashboard__section-box"><div class="sl-dashboard__section-box-header d-flex align-items-center"><div class="sl-dashboard__section-box-header-icon d-flex align-items-center"><span class="dashicons dashicons-admin-customizer"></span></div><div class="sl-dashboard__section-box-header-title"> Global Style </div></div><div class="sl-dashboard__section-box-inside d-flex flex-column sl-dashboard__section-box-inside--mini"><div>- default -</div><div class="d-flex mt-auto align-items-center"><button type="button" class="button ml-auto" disabled="true">Select Style</button></div></div></div>', 1))
-            ])
-          ]),
-          createBaseVNode("section", _hoisted_11$f, [
-            _cache[76] || (_cache[76] = createBaseVNode("h3", null, "Structure", -1)),
-            createBaseVNode("div", _hoisted_12$e, [
-              createBaseVNode("div", _hoisted_13$e, [
-                _cache[65] || (_cache[65] = createBaseVNode("div", { class: "sl-dashboard__section-box-header d-flex align-items-center" }, [
-                  createBaseVNode("div", { class: "sl-dashboard__section-box-header-icon d-flex align-items-center" }, [
-                    createBaseVNode("span", { class: "dashicons dashicons-awards" })
-                  ]),
-                  createBaseVNode("div", { class: "sl-dashboard__section-box-header-title" }, " Leagues ")
-                ], -1)),
-                createBaseVNode("div", _hoisted_14$e, [
-                  unref(slDashboardData).options.leagues.length ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
-                    (openBlock(true), createElementBlock(Fragment, null, renderList(unref(slDashboardData).options.leagues, (o2, index2) => {
-                      return openBlock(), createElementBlock(Fragment, { key: o2 }, [
-                        index2 < 3 ? (openBlock(), createElementBlock("div", _hoisted_15$e, toDisplayString(o2), 1)) : createCommentVNode("", true)
-                      ], 64);
-                    }), 128)),
-                    unref(slDashboardData).options.leagues.length > 3 ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
-                      _cache[62] || (_cache[62] = createBaseVNode("div", { class: "sl-dashboard__section-box-item-empty anwp-text-base" }, ".....", -1)),
-                      createBaseVNode("div", _hoisted_16$e, "and " + toDisplayString(unref(slDashboardData).options.leagues.length - 3) + " other league(s) ", 1)
-                    ], 64)) : createCommentVNode("", true),
-                    createBaseVNode("div", _hoisted_17$d, [
-                      createBaseVNode("a", {
-                        href: unref(slDashboardData).addNewLeague,
-                        class: "button button-secondary",
-                        target: "_blank",
-                        rel: "noreferrer",
-                        onClick: _cache[4] || (_cache[4] = ($event) => {
-                          reloadOnFocus.value = true;
-                        })
-                      }, "All Leagues", 8, _hoisted_18$c),
-                      createBaseVNode("a", {
-                        href: unref(slDashboardData).addNewLeague,
-                        class: "button button-secondary ml-auto",
-                        target: "_blank",
-                        rel: "noreferrer",
-                        onClick: _cache[5] || (_cache[5] = ($event) => {
-                          reloadOnFocus.value = true;
-                        })
-                      }, "Add New", 8, _hoisted_19$b)
-                    ])
-                  ], 64)) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
-                    _cache[63] || (_cache[63] = createBaseVNode("div", { class: "anwp-font-medium anwp-text-orange-600 d-flex align-items-center" }, [
-                      createBaseVNode("span", { class: "dashicons dashicons-warning" }),
-                      createTextVNode(" You don't have any League. ")
-                    ], -1)),
-                    _cache[64] || (_cache[64] = createBaseVNode("div", { class: "mt-2 font-italic" }, "Click on 'Create a New' button and add your first league (e.g.: 'Super League' or 'Premier League').", -1)),
-                    createBaseVNode("div", _hoisted_20$b, [
-                      createBaseVNode("a", {
-                        href: unref(slDashboardData).addNewLeague,
-                        class: "button button-secondary ml-auto",
-                        target: "_blank",
-                        rel: "noreferrer",
-                        onClick: _cache[6] || (_cache[6] = ($event) => {
-                          reloadOnFocus.value = true;
-                        })
-                      }, "Create a New League", 8, _hoisted_21$a)
-                    ])
-                  ], 64))
-                ])
-              ]),
-              createBaseVNode("div", _hoisted_22$9, [
-                _cache[69] || (_cache[69] = createBaseVNode("div", { class: "sl-dashboard__section-box-header d-flex align-items-center" }, [
-                  createBaseVNode("div", { class: "sl-dashboard__section-box-header-icon d-flex align-items-center" }, [
-                    createBaseVNode("span", { class: "dashicons dashicons-calendar-alt" })
-                  ]),
-                  createBaseVNode("div", { class: "sl-dashboard__section-box-header-title" }, " Seasons ")
-                ], -1)),
-                createBaseVNode("div", _hoisted_23$9, [
-                  unref(slDashboardData).options.seasons.length ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
-                    (openBlock(true), createElementBlock(Fragment, null, renderList(unref(slDashboardData).options.seasons, (o2, index2) => {
-                      return openBlock(), createElementBlock(Fragment, { key: o2 }, [
-                        index2 < 3 ? (openBlock(), createElementBlock("div", _hoisted_24$9, toDisplayString(o2), 1)) : createCommentVNode("", true)
-                      ], 64);
-                    }), 128)),
-                    unref(slDashboardData).options.seasons.length > 3 ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
-                      _cache[66] || (_cache[66] = createBaseVNode("div", { class: "sl-dashboard__section-box-item-empty anwp-text-base" }, ".....", -1)),
-                      createBaseVNode("div", _hoisted_25$9, "and " + toDisplayString(unref(slDashboardData).options.seasons.length - 3) + " other season(s) ", 1)
-                    ], 64)) : createCommentVNode("", true),
-                    createBaseVNode("div", _hoisted_26$9, [
-                      createBaseVNode("a", {
-                        href: unref(slDashboardData).addNewSeason,
-                        class: "button button-secondary",
-                        target: "_blank",
-                        rel: "noreferrer",
-                        onClick: _cache[7] || (_cache[7] = ($event) => {
-                          reloadOnFocus.value = true;
-                        })
-                      }, "All Seasons", 8, _hoisted_27$9),
-                      createBaseVNode("a", {
-                        href: unref(slDashboardData).addNewSeason,
-                        class: "button button-secondary ml-auto",
-                        target: "_blank",
-                        rel: "noreferrer",
-                        onClick: _cache[8] || (_cache[8] = ($event) => {
-                          reloadOnFocus.value = true;
-                        })
-                      }, "Add New", 8, _hoisted_28$9)
-                    ])
-                  ], 64)) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
-                    _cache[67] || (_cache[67] = createBaseVNode("div", { class: "anwp-font-medium anwp-text-orange-600 d-flex align-items-center" }, [
-                      createBaseVNode("span", { class: "dashicons dashicons-warning" }),
-                      createTextVNode(" You don't have any Season. ")
-                    ], -1)),
-                    _cache[68] || (_cache[68] = createBaseVNode("div", { class: "mt-2 font-italic" }, "Click on 'Create a New' button and add your first season (e.g.: '2023' or '2022-2023').", -1)),
-                    createBaseVNode("div", _hoisted_29$9, [
-                      createBaseVNode("a", {
-                        href: unref(slDashboardData).addNewSeason,
-                        class: "button button-secondary ml-auto",
-                        target: "_blank",
-                        rel: "noreferrer",
-                        onClick: _cache[9] || (_cache[9] = ($event) => {
-                          reloadOnFocus.value = true;
-                        })
-                      }, "Create a New Season", 8, _hoisted_30$9)
-                    ])
-                  ], 64))
-                ])
-              ]),
-              createBaseVNode("div", _hoisted_31$9, [
-                _cache[75] || (_cache[75] = createBaseVNode("div", { class: "sl-dashboard__section-box-header d-flex align-items-center" }, [
-                  createBaseVNode("div", { class: "sl-dashboard__section-box-header-icon d-flex align-items-center" }, [
-                    createBaseVNode("span", { class: "dashicons dashicons-buddicons-forums" })
-                  ]),
-                  createBaseVNode("div", { class: "sl-dashboard__section-box-header-title" }, " Tournaments ")
-                ], -1)),
-                createBaseVNode("div", _hoisted_32$9, [
-                  unref(slDashboardData).options.seasons.length < 1 || unref(slDashboardData).options.leagues.length < 1 ? (openBlock(), createElementBlock("div", _hoisted_33$9, "You haven't fulfil all requirements to create a tournament. ")) : createCommentVNode("", true),
-                  unref(slDashboardData).options.leagues.length < 1 ? (openBlock(), createElementBlock("div", _hoisted_34$8, [..._cache[70] || (_cache[70] = [
-                    createBaseVNode("span", { class: "dashicons dashicons-warning" }, null, -1),
-                    createTextVNode(" League required ", -1)
-                  ])])) : createCommentVNode("", true),
-                  unref(slDashboardData).options.seasons.length < 1 ? (openBlock(), createElementBlock("div", _hoisted_35$8, [..._cache[71] || (_cache[71] = [
-                    createBaseVNode("span", { class: "dashicons dashicons-warning" }, null, -1),
-                    createTextVNode(" Season required ", -1)
-                  ])])) : createCommentVNode("", true),
-                  unref(slDashboardData).options.tournaments.length ? (openBlock(), createElementBlock(Fragment, { key: 3 }, [
-                    (openBlock(true), createElementBlock(Fragment, null, renderList(unref(slDashboardData).options.tournaments, (o2, index2) => {
-                      return openBlock(), createElementBlock(Fragment, { key: o2 }, [
-                        index2 < 3 ? (openBlock(), createElementBlock("div", _hoisted_36$8, toDisplayString(o2), 1)) : createCommentVNode("", true)
-                      ], 64);
-                    }), 128)),
-                    unref(slDashboardData).options.tournaments.length > 3 ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
-                      _cache[72] || (_cache[72] = createBaseVNode("div", { class: "sl-dashboard__section-box-item-empty anwp-text-base" }, ".....", -1)),
-                      createBaseVNode("div", _hoisted_37$8, "and " + toDisplayString(unref(slDashboardData).options.tournaments.length - 3) + " other tournament(s) ", 1)
-                    ], 64)) : createCommentVNode("", true)
-                  ], 64)) : createCommentVNode("", true),
-                  createBaseVNode("div", _hoisted_38$7, [
-                    createBaseVNode("a", {
-                      href: unref(slDashboardData).allTournaments,
-                      class: "button button-secondary",
-                      target: "_blank",
-                      rel: "noreferrer",
-                      onClick: _cache[10] || (_cache[10] = ($event) => {
-                        reloadOnFocus.value = true;
-                      })
-                    }, "All Tournaments", 8, _hoisted_39$6),
-                    createBaseVNode("a", {
-                      href: unref(slDashboardData).addNewTournament,
-                      class: "button button-secondary ml-auto",
-                      target: "_blank",
-                      rel: "noreferrer",
-                      onClick: _cache[11] || (_cache[11] = ($event) => {
-                        reloadOnFocus.value = true;
-                      })
-                    }, "Add New", 8, _hoisted_40$5)
-                  ]),
-                  unref(slDashboardData).options.tournaments.length < 1 && unref(slDashboardData).options.seasons.length > 0 && unref(slDashboardData).options.leagues.length > 0 ? (openBlock(), createElementBlock(Fragment, { key: 4 }, [
-                    _cache[73] || (_cache[73] = createBaseVNode("div", { class: "anwp-font-medium anwp-text-orange-600 d-flex align-items-center" }, [
-                      createBaseVNode("span", { class: "dashicons dashicons-warning" }),
-                      createTextVNode(" You don't have any Tournament. ")
-                    ], -1)),
-                    _cache[74] || (_cache[74] = createBaseVNode("div", { class: "mt-2 font-italic" }, "Click on 'Create a New' button and add your first tournament (e.g.: 'Super League 2022-2023').", -1)),
-                    createBaseVNode("div", _hoisted_41$5, [
-                      createBaseVNode("a", {
-                        href: unref(slDashboardData).addNewTournament,
-                        class: "button button-secondary ml-auto",
-                        target: "_blank",
-                        rel: "noreferrer",
-                        onClick: _cache[12] || (_cache[12] = ($event) => {
-                          reloadOnFocus.value = true;
-                        })
-                      }, "Create a New Tournament", 8, _hoisted_42$5)
-                    ])
-                  ], 64)) : createCommentVNode("", true)
-                ])
-              ])
-            ])
-          ]),
-          createBaseVNode("section", _hoisted_43$5, [
-            _cache[83] || (_cache[83] = createBaseVNode("h3", null, "Configuration & Statistics", -1)),
-            createBaseVNode("div", _hoisted_44$5, [
-              createBaseVNode("div", _hoisted_45$4, [
-                _cache[80] || (_cache[80] = createBaseVNode("div", { class: "sl-dashboard__section-box-header d-flex align-items-center" }, [
-                  createBaseVNode("div", { class: "sl-dashboard__section-box-header-icon d-flex align-items-center" }, [
-                    createBaseVNode("span", { class: "dashicons dashicons-admin-generic" })
-                  ]),
-                  createBaseVNode("div", { class: "sl-dashboard__section-box-header-title" }, " Sport Configurator ")
-                ], -1)),
-                createBaseVNode("div", _hoisted_46$3, [
-                  unref(slDashboardData).options.configurator.length > 0 ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
-                    (openBlock(true), createElementBlock(Fragment, null, renderList(unref(slDashboardData).options.configurator, (i2) => {
-                      return openBlock(), createElementBlock("div", {
-                        class: "sl-dashboard__section-box-item anwp-text-xs",
-                        key: i2.label
-                      }, [
-                        createBaseVNode("b", _hoisted_47$3, toDisplayString(i2.label) + ":", 1),
-                        createBaseVNode("span", null, toDisplayString(i2.data), 1)
-                      ]);
-                    }), 128)),
-                    _cache[77] || (_cache[77] = createBaseVNode("div", { class: "sl-dashboard__section-box-item-empty anwp-text-base mb-4" }, ".....", -1))
-                  ], 64)) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
-                    _cache[78] || (_cache[78] = createBaseVNode("div", { class: "anwp-font-medium anwp-text-orange-600 d-flex align-items-center" }, [
-                      createBaseVNode("span", { class: "dashicons dashicons-warning" }),
-                      createTextVNode(" - no data saved - ")
-                    ], -1)),
-                    _cache[79] || (_cache[79] = createBaseVNode("div", { class: "mt-2 font-italic" }, 'Configurator is the basis of your sports data. Click on "Open" button to set up your sport.', -1))
-                  ], 64)),
-                  createBaseVNode("div", _hoisted_48$3, [
-                    createBaseVNode("a", {
-                      href: unref(slDashboardData).openSportConfig,
-                      class: "button button-secondary ml-auto",
-                      target: "_blank",
-                      rel: "noreferrer",
-                      onClick: _cache[13] || (_cache[13] = ($event) => {
-                        reloadOnFocus.value = true;
-                      })
-                    }, "Open Sport Configurator", 8, _hoisted_49$2)
-                  ])
-                ])
-              ]),
-              createBaseVNode("div", _hoisted_50$2, [
-                _cache[81] || (_cache[81] = createBaseVNode("div", { class: "sl-dashboard__section-box-header d-flex align-items-center" }, [
-                  createBaseVNode("div", { class: "sl-dashboard__section-box-header-icon d-flex align-items-center" }, [
-                    createBaseVNode("span", { class: "dashicons dashicons-admin-users" })
-                  ]),
-                  createBaseVNode("div", { class: "sl-dashboard__section-box-header-title" }, " Player Statistics Setup ")
-                ], -1)),
-                createBaseVNode("div", _hoisted_51$1, [
-                  unref(slDashboardData).options.playerStats.length > 0 ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
-                    (openBlock(true), createElementBlock(Fragment, null, renderList(unref(slDashboardData).options.playerStats, (o2, index2) => {
-                      return openBlock(), createElementBlock(Fragment, null, [
-                        index2 < 3 ? (openBlock(), createElementBlock("div", _hoisted_52$1, toDisplayString(o2), 1)) : createCommentVNode("", true)
-                      ], 64);
-                    }), 256)),
-                    unref(slDashboardData).options.playerStats.length > 3 ? (openBlock(), createElementBlock("div", _hoisted_53$1, ".....")) : createCommentVNode("", true)
-                  ], 64)) : (openBlock(), createElementBlock("div", _hoisted_54$1, " - no data saved - ")),
-                  createBaseVNode("div", _hoisted_55$1, [
-                    createBaseVNode("a", {
-                      href: unref(slDashboardData).openPlayerStats,
-                      class: "button button-secondary ml-auto",
-                      target: "_blank",
-                      rel: "noreferrer",
-                      onClick: _cache[14] || (_cache[14] = ($event) => {
-                        reloadOnFocus.value = true;
-                      })
-                    }, "Open Player Statistics Setup", 8, _hoisted_56$1)
-                  ])
-                ])
-              ]),
-              createBaseVNode("div", _hoisted_57$1, [
-                _cache[82] || (_cache[82] = createBaseVNode("div", { class: "sl-dashboard__section-box-header d-flex align-items-center" }, [
-                  createBaseVNode("div", { class: "sl-dashboard__section-box-header-icon d-flex align-items-center" }, [
-                    createBaseVNode("span", { class: "dashicons dashicons-randomize" })
-                  ]),
-                  createBaseVNode("div", { class: "sl-dashboard__section-box-header-title" }, " Game Events ")
-                ], -1)),
-                createBaseVNode("div", _hoisted_58, [
-                  unref(slDashboardData).options.events.length > 0 ? (openBlock(true), createElementBlock(Fragment, { key: 0 }, renderList(unref(slDashboardData).options.events, (i2) => {
-                    return openBlock(), createElementBlock("div", {
-                      class: "sl-dashboard__section-box-item",
-                      key: i2
-                    }, toDisplayString(i2), 1);
-                  }), 128)) : (openBlock(), createElementBlock("div", _hoisted_59, " - no data saved - ")),
-                  createBaseVNode("div", _hoisted_60, [
-                    createBaseVNode("a", {
-                      href: unref(slDashboardData).openGameEvents,
-                      class: "button button-secondary ml-auto",
-                      target: "_blank",
-                      rel: "noreferrer",
-                      onClick: _cache[15] || (_cache[15] = ($event) => {
-                        reloadOnFocus.value = true;
-                      })
-                    }, "Open Game Events Setup", 8, _hoisted_61)
-                  ])
-                ])
-              ])
-            ])
-          ]),
-          createBaseVNode("section", _hoisted_62, [
-            _cache[96] || (_cache[96] = createBaseVNode("h3", null, "Sport Data", -1)),
-            createBaseVNode("div", _hoisted_63, [
-              createBaseVNode("div", _hoisted_64, [
-                _cache[87] || (_cache[87] = createBaseVNode("div", { class: "sl-dashboard__section-box-header d-flex align-items-center" }, [
-                  createBaseVNode("div", { class: "sl-dashboard__section-box-header-icon d-flex align-items-center" }, [
-                    createBaseVNode("span", { class: "dashicons dashicons-shield" })
-                  ]),
-                  createBaseVNode("div", { class: "sl-dashboard__section-box-header-title" }, " Teams ")
-                ], -1)),
-                createBaseVNode("div", _hoisted_65, [
-                  unref(slDashboardData).options.teams.length ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
-                    (openBlock(true), createElementBlock(Fragment, null, renderList(unref(slDashboardData).options.teams, (o2, index2) => {
-                      return openBlock(), createElementBlock(Fragment, null, [
-                        index2 < 3 ? (openBlock(), createElementBlock("div", _hoisted_66, toDisplayString(o2), 1)) : createCommentVNode("", true)
-                      ], 64);
-                    }), 256)),
-                    unref(slDashboardData).options.teams.length > 3 ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
-                      _cache[84] || (_cache[84] = createBaseVNode("div", { class: "sl-dashboard__section-box-item-empty anwp-text-base" }, ".....", -1)),
-                      createBaseVNode("div", _hoisted_67, "and " + toDisplayString(unref(slDashboardData).options.teams.length - 3) + " other team(s)", 1)
-                    ], 64)) : createCommentVNode("", true)
-                  ], 64)) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
-                    _cache[85] || (_cache[85] = createBaseVNode("div", { class: "anwp-font-medium d-flex align-items-center" }, " You don't have any Team. ", -1)),
-                    _cache[86] || (_cache[86] = createBaseVNode("div", { class: "mt-2 font-italic" }, "Click on 'Add New' button and add your first team.", -1)),
-                    createBaseVNode("div", _hoisted_68, [
-                      createBaseVNode("button", {
-                        type: "button",
-                        class: "button button-secondary ml-auto",
-                        onClick: _cache[16] || (_cache[16] = ($event) => {
-                          dataModalContext.value = "Teams";
-                          isAddDataModalOpen.value = true;
-                        })
-                      }, "Add New")
-                    ])
-                  ], 64)),
-                  createBaseVNode("div", _hoisted_69, [
-                    createBaseVNode("a", {
-                      href: unref(slDashboardData).allTeams,
-                      class: "button button-secondary",
-                      target: "_blank",
-                      rel: "noreferrer",
-                      onClick: _cache[17] || (_cache[17] = ($event) => {
-                        reloadOnFocus.value = true;
-                      })
-                    }, "All Teams", 8, _hoisted_70),
-                    createBaseVNode("button", {
-                      type: "button",
-                      class: "button button-secondary ml-auto",
-                      onClick: _cache[18] || (_cache[18] = ($event) => {
-                        dataModalContext.value = "Teams";
-                        isAddDataModalOpen.value = true;
-                      })
-                    }, "Add New ")
-                  ])
-                ])
-              ]),
-              createBaseVNode("div", _hoisted_71, [
-                _cache[90] || (_cache[90] = createBaseVNode("div", { class: "sl-dashboard__section-box-header d-flex align-items-center" }, [
-                  createBaseVNode("div", { class: "sl-dashboard__section-box-header-icon d-flex align-items-center" }, [
-                    createBaseVNode("span", { class: "dashicons dashicons-admin-users" })
-                  ]),
-                  createBaseVNode("div", { class: "sl-dashboard__section-box-header-title" }, " Players ")
-                ], -1)),
-                createBaseVNode("div", _hoisted_72, [
-                  unref(slDashboardData).options.playersNumber.length > 0 ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
-                    createBaseVNode("div", _hoisted_73, "You have " + toDisplayString(unref(slDashboardData).options.playersNumber.length) + " player(s)", 1),
-                    createBaseVNode("div", _hoisted_74, [
-                      createBaseVNode("a", {
-                        href: unref(slDashboardData).allPlayers,
-                        class: "button button-secondary",
-                        target: "_blank",
-                        rel: "noreferrer",
-                        onClick: _cache[19] || (_cache[19] = ($event) => {
-                          reloadOnFocus.value = true;
-                        })
-                      }, "All Players", 8, _hoisted_75),
-                      createBaseVNode("button", {
-                        type: "button",
-                        class: "button button-secondary ml-auto",
-                        onClick: _cache[20] || (_cache[20] = ($event) => {
-                          dataModalContext.value = "Players";
-                          isAddDataModalOpen.value = true;
-                        })
-                      }, "Add New ")
-                    ])
-                  ], 64)) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
-                    _cache[88] || (_cache[88] = createBaseVNode("div", { class: "anwp-font-medium d-flex align-items-center" }, " You don't have any Player. ", -1)),
-                    _cache[89] || (_cache[89] = createBaseVNode("div", { class: "mt-2 font-italic" }, "Click on 'Add New' button and add your first player.", -1)),
-                    createBaseVNode("div", _hoisted_76, [
-                      createBaseVNode("button", {
-                        type: "button",
-                        class: "button button-secondary ml-auto",
-                        onClick: _cache[21] || (_cache[21] = ($event) => {
-                          dataModalContext.value = "Players";
-                          isAddDataModalOpen.value = true;
-                        })
-                      }, "Add New")
-                    ])
-                  ], 64))
-                ])
-              ]),
-              createBaseVNode("div", _hoisted_77, [
-                _cache[95] || (_cache[95] = createBaseVNode("div", { class: "sl-dashboard__section-box-header d-flex align-items-center" }, [
-                  createBaseVNode("div", { class: "sl-dashboard__section-box-header-icon d-flex align-items-center" }, [
-                    createBaseVNode("span", { class: "dashicons dashicons-image-flip-horizontal" })
-                  ]),
-                  createBaseVNode("div", { class: "sl-dashboard__section-box-header-title" }, " Games ")
-                ], -1)),
-                createBaseVNode("div", _hoisted_78, [
-                  unref(slDashboardData).options.tournaments.length < 1 || unref(slDashboardData).options.teams.length < 2 ? (openBlock(), createElementBlock("div", _hoisted_79, " You haven't fulfil all requirements to create a game. ")) : createCommentVNode("", true),
-                  unref(slDashboardData).options.tournaments.length < 1 ? (openBlock(), createElementBlock("div", _hoisted_80, [..._cache[91] || (_cache[91] = [
-                    createBaseVNode("span", { class: "dashicons dashicons-warning" }, null, -1),
-                    createTextVNode(" Tournament required ", -1)
-                  ])])) : createCommentVNode("", true),
-                  unref(slDashboardData).options.teams.length < 2 ? (openBlock(), createElementBlock("div", _hoisted_81, [..._cache[92] || (_cache[92] = [
-                    createBaseVNode("span", { class: "dashicons dashicons-warning" }, null, -1),
-                    createTextVNode(" Minimum 2 teams required ", -1)
-                  ])])) : createCommentVNode("", true),
-                  unref(slDashboardData).options.gamesNumber.length > 0 ? (openBlock(), createElementBlock(Fragment, { key: 3 }, [
-                    createBaseVNode("div", _hoisted_82, "You have " + toDisplayString(unref(slDashboardData).options.gamesNumber.length) + " game(s)", 1),
-                    createBaseVNode("div", _hoisted_83, [
-                      createBaseVNode("a", {
-                        href: unref(slDashboardData).allGames,
-                        class: "button button-secondary",
-                        target: "_blank",
-                        rel: "noreferrer",
-                        onClick: _cache[22] || (_cache[22] = ($event) => {
-                          reloadOnFocus.value = true;
-                        })
-                      }, "All Games", 8, _hoisted_84),
-                      createBaseVNode("a", {
-                        href: unref(slDashboardData).addNewGame,
-                        class: "button button-secondary ml-auto",
-                        target: "_blank",
-                        rel: "noreferrer",
-                        onClick: _cache[23] || (_cache[23] = ($event) => {
-                          reloadOnFocus.value = true;
-                        })
-                      }, "Add New", 8, _hoisted_85)
-                    ])
-                  ], 64)) : createCommentVNode("", true),
-                  unref(slDashboardData).options.gamesNumber.length < 1 && unref(slDashboardData).options.tournaments.length > 0 && unref(slDashboardData).options.teams.length > 1 ? (openBlock(), createElementBlock(Fragment, { key: 4 }, [
-                    _cache[93] || (_cache[93] = createBaseVNode("div", { class: "anwp-font-medium anwp-text-orange-600 d-flex align-items-center" }, [
-                      createBaseVNode("span", { class: "dashicons dashicons-warning" }),
-                      createTextVNode(" You don't have any Game. ")
-                    ], -1)),
-                    _cache[94] || (_cache[94] = createBaseVNode("div", { class: "mt-2 font-italic" }, "Click on 'Create a New' button and add your first game.", -1)),
-                    createBaseVNode("div", _hoisted_86, [
-                      createBaseVNode("a", {
-                        href: unref(slDashboardData).addNewGame,
-                        class: "button button-secondary ml-auto",
-                        target: "_blank",
-                        rel: "noreferrer",
-                        onClick: _cache[24] || (_cache[24] = ($event) => {
-                          reloadOnFocus.value = true;
-                        })
-                      }, "Create a New Game", 8, _hoisted_87)
-                    ])
-                  ], 64)) : createCommentVNode("", true)
-                ])
-              ])
-            ])
-          ]),
-          createBaseVNode("section", _hoisted_88, [
-            _cache[109] || (_cache[109] = createBaseVNode("h3", null, "Optional Sport Data", -1)),
-            createBaseVNode("div", _hoisted_89, [
-              createBaseVNode("div", _hoisted_90, [
-                _cache[99] || (_cache[99] = createBaseVNode("div", { class: "sl-dashboard__section-box-header d-flex align-items-center" }, [
-                  createBaseVNode("div", { class: "sl-dashboard__section-box-header-icon d-flex align-items-center" }, [
-                    createBaseVNode("span", { class: "dashicons dashicons-editor-ol" })
-                  ]),
-                  createBaseVNode("div", { class: "sl-dashboard__section-box-header-title" }, " Standing Tables ")
-                ], -1)),
-                createBaseVNode("div", _hoisted_91, [
-                  unref(slDashboardData).options.standingsNumber.length > 0 ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
-                    createBaseVNode("div", _hoisted_92, "You have " + toDisplayString(unref(slDashboardData).options.standingsNumber.length) + " standing table(s)", 1),
-                    createBaseVNode("div", _hoisted_93, [
-                      createBaseVNode("a", {
-                        href: unref(slDashboardData).allStandings,
-                        class: "button button-secondary",
-                        target: "_blank",
-                        rel: "noreferrer",
-                        onClick: _cache[25] || (_cache[25] = ($event) => {
-                          reloadOnFocus.value = true;
-                        })
-                      }, "All Standings", 8, _hoisted_94),
-                      createBaseVNode("a", {
-                        href: unref(slDashboardData).addNewStanding,
-                        class: "button button-secondary ml-auto",
-                        target: "_blank",
-                        rel: "noreferrer",
-                        onClick: _cache[26] || (_cache[26] = ($event) => {
-                          reloadOnFocus.value = true;
-                        })
-                      }, "Add New", 8, _hoisted_95)
-                    ])
-                  ], 64)) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
-                    _cache[97] || (_cache[97] = createBaseVNode("div", { class: "anwp-font-medium d-flex align-items-center" }, " You don't have any Standing Table. ", -1)),
-                    _cache[98] || (_cache[98] = createBaseVNode("div", { class: "mt-2 font-italic" }, "Click on 'Create a New' button and add your first Standing Table.", -1)),
-                    createBaseVNode("div", _hoisted_96, [
-                      createBaseVNode("a", {
-                        href: unref(slDashboardData).addNewStanding,
-                        class: "button button-secondary ml-auto",
-                        target: "_blank",
-                        rel: "noreferrer",
-                        onClick: _cache[27] || (_cache[27] = ($event) => {
-                          reloadOnFocus.value = true;
-                        })
-                      }, "Create a New Standing Table", 8, _hoisted_97)
-                    ])
-                  ], 64))
-                ])
-              ]),
-              createBaseVNode("div", _hoisted_98, [
-                _cache[102] || (_cache[102] = createBaseVNode("div", { class: "sl-dashboard__section-box-header d-flex align-items-center" }, [
-                  createBaseVNode("div", { class: "sl-dashboard__section-box-header-icon d-flex align-items-center" }, [
-                    createBaseVNode("span", { class: "dashicons dashicons-groups" })
-                  ]),
-                  createBaseVNode("div", { class: "sl-dashboard__section-box-header-title" }, " Officials ")
-                ], -1)),
-                createBaseVNode("div", _hoisted_99, [
-                  unref(slDashboardData).options.officialsNumber.length > 0 ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
-                    createBaseVNode("div", _hoisted_100, "You have " + toDisplayString(unref(slDashboardData).options.officialsNumber.length) + " official(s)", 1),
-                    createBaseVNode("div", _hoisted_101, [
-                      createBaseVNode("a", {
-                        href: unref(slDashboardData).allOfficials,
-                        class: "button button-secondary",
-                        target: "_blank",
-                        rel: "noreferrer",
-                        onClick: _cache[28] || (_cache[28] = ($event) => {
-                          reloadOnFocus.value = true;
-                        })
-                      }, "All Officials", 8, _hoisted_102),
-                      createBaseVNode("button", {
-                        type: "button",
-                        class: "button button-secondary ml-auto",
-                        onClick: _cache[29] || (_cache[29] = ($event) => {
-                          dataModalContext.value = "Officials";
-                          isAddDataModalOpen.value = true;
-                        })
-                      }, " Add New ")
-                    ])
-                  ], 64)) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
-                    _cache[100] || (_cache[100] = createBaseVNode("div", { class: "anwp-font-medium d-flex align-items-center" }, " You don't have any Official. ", -1)),
-                    _cache[101] || (_cache[101] = createBaseVNode("div", { class: "mt-2 font-italic" }, "Click on 'Add New' button and add your first official.", -1)),
-                    createBaseVNode("div", _hoisted_103, [
-                      createBaseVNode("button", {
-                        type: "button",
-                        class: "button button-secondary ml-auto",
-                        onClick: _cache[30] || (_cache[30] = ($event) => {
-                          dataModalContext.value = "Officials";
-                          isAddDataModalOpen.value = true;
-                        })
-                      }, " Add New ")
-                    ])
-                  ], 64))
-                ])
-              ]),
-              createBaseVNode("div", _hoisted_104, [
-                _cache[105] || (_cache[105] = createBaseVNode("div", { class: "sl-dashboard__section-box-header d-flex align-items-center" }, [
-                  createBaseVNode("div", { class: "sl-dashboard__section-box-header-icon d-flex align-items-center" }, [
-                    createBaseVNode("span", { class: "dashicons dashicons-groups" })
-                  ]),
-                  createBaseVNode("div", { class: "sl-dashboard__section-box-header-title" }, " Staff ")
-                ], -1)),
-                createBaseVNode("div", _hoisted_105, [
-                  unref(slDashboardData).options.staffNumber.length > 0 ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
-                    createBaseVNode("div", _hoisted_106, "You have " + toDisplayString(unref(slDashboardData).options.staffNumber.length) + " staff", 1),
-                    createBaseVNode("div", _hoisted_107, [
-                      createBaseVNode("a", {
-                        href: unref(slDashboardData).allStaff,
-                        class: "button button-secondary",
-                        target: "_blank",
-                        rel: "noreferrer",
-                        onClick: _cache[31] || (_cache[31] = ($event) => {
-                          reloadOnFocus.value = true;
-                        })
-                      }, " All Staff", 8, _hoisted_108),
-                      createBaseVNode("button", {
-                        type: "button",
-                        class: "button button-secondary ml-auto",
-                        onClick: _cache[32] || (_cache[32] = ($event) => {
-                          dataModalContext.value = "Staff";
-                          isAddDataModalOpen.value = true;
-                        })
-                      }, " Add New ")
-                    ])
-                  ], 64)) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
-                    _cache[103] || (_cache[103] = createBaseVNode("div", { class: "anwp-font-medium d-flex align-items-center" }, " You don't have any Staff. ", -1)),
-                    _cache[104] || (_cache[104] = createBaseVNode("div", { class: "mt-2 font-italic" }, "Click on 'Add New' button and add your first staff.", -1)),
-                    createBaseVNode("div", _hoisted_109, [
-                      createBaseVNode("button", {
-                        type: "button",
-                        class: "button button-secondary ml-auto",
-                        onClick: _cache[33] || (_cache[33] = ($event) => {
-                          dataModalContext.value = "Staff";
-                          isAddDataModalOpen.value = true;
-                        })
-                      }, " Add New ")
-                    ])
-                  ], 64))
-                ])
-              ]),
-              createBaseVNode("div", _hoisted_110, [
-                _cache[108] || (_cache[108] = createBaseVNode("div", { class: "sl-dashboard__section-box-header d-flex align-items-center" }, [
-                  createBaseVNode("div", { class: "sl-dashboard__section-box-header-icon d-flex align-items-center" }, [
-                    createBaseVNode("span", { class: "dashicons dashicons-building" })
-                  ]),
-                  createBaseVNode("div", { class: "sl-dashboard__section-box-header-title" }, " Venues ")
-                ], -1)),
-                createBaseVNode("div", _hoisted_111, [
-                  unref(slDashboardData).options.venuesNumber.length > 0 ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
-                    createBaseVNode("div", _hoisted_112, "You have " + toDisplayString(unref(slDashboardData).options.venuesNumber.length) + " venue(s)", 1),
-                    createBaseVNode("div", _hoisted_113, [
-                      createBaseVNode("a", {
-                        href: unref(slDashboardData).allVenues,
-                        class: "button button-secondary",
-                        target: "_blank",
-                        rel: "noreferrer",
-                        onClick: _cache[34] || (_cache[34] = ($event) => {
-                          reloadOnFocus.value = true;
-                        })
-                      }, "All Venues", 8, _hoisted_114),
-                      createBaseVNode("button", {
-                        type: "button",
-                        class: "button button-secondary ml-auto",
-                        onClick: _cache[35] || (_cache[35] = ($event) => {
-                          dataModalContext.value = "Venues";
-                          isAddDataModalOpen.value = true;
-                        })
-                      }, "Add New ")
-                    ])
-                  ], 64)) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
-                    _cache[106] || (_cache[106] = createBaseVNode("div", { class: "anwp-font-medium d-flex align-items-center" }, " You don't have any Venue. ", -1)),
-                    _cache[107] || (_cache[107] = createBaseVNode("div", { class: "mt-2 font-italic" }, "Click on 'Add New' button and add your first venue.", -1)),
-                    createBaseVNode("div", _hoisted_115, [
-                      createBaseVNode("button", {
-                        type: "button",
-                        class: "button button-secondary ml-auto",
-                        onClick: _cache[36] || (_cache[36] = ($event) => {
-                          dataModalContext.value = "Venues";
-                          isAddDataModalOpen.value = true;
-                        })
-                      }, "Add New ")
-                    ])
-                  ], 64))
-                ])
-              ])
-            ])
-          ]),
-          createVNode(unref(Ro), {
-            modelValue: isSportModalOpen.value,
-            "onUpdate:modelValue": _cache[41] || (_cache[41] = ($event) => isSportModalOpen.value = $event),
-            "z-index-fn": () => 100060,
-            "focus-trap": false,
-            "teleport-to": false,
-            "lock-scroll": false,
-            class: "anwp-vfm-admin-modal",
-            "content-class": "anwp-vfm-admin-modal__wrapper anwp-vfm-admin-modal__wrapper--mini"
-          }, {
-            default: withCtx(() => [
-              createBaseVNode("button", {
-                class: "anwp-vfm-admin-modal__close button d-flex align-items-center justify-content-center anwp-cursor-pointer border-0",
-                type: "button",
-                onClick: _cache[37] || (_cache[37] = ($event) => isSportModalOpen.value = false)
-              }, [..._cache[110] || (_cache[110] = [
-                createBaseVNode("svg", { class: "anwp-icon d-inline-block anwp-icon--s18 anwp-fill-current anwp-text-gray-600" }, [
-                  createBaseVNode("use", { "xlink:href": "#icon-x" })
-                ], -1)
-              ])]),
-              _cache[111] || (_cache[111] = createBaseVNode("div", { class: "anwp-vfm-admin-modal__title d-flex flex-wrap align-items-center" }, [
-                createBaseVNode("h4", { class: "my-0" }, " Select Sport ")
-              ], -1)),
-              createBaseVNode("div", _hoisted_116, [
-                createBaseVNode("div", _hoisted_117, [
-                  withDirectives(createBaseVNode("select", {
-                    "onUpdate:modelValue": _cache[38] || (_cache[38] = ($event) => sportModalValue.value = $event)
-                  }, [
-                    (openBlock(true), createElementBlock(Fragment, null, renderList(unref(slDashboardData).options.availableSports, (sport2) => {
-                      return openBlock(), createElementBlock("option", {
-                        value: sport2.value,
-                        key: sport2.value
-                      }, toDisplayString(sport2.label), 9, _hoisted_118);
-                    }), 128))
-                  ], 512), [
-                    [vModelSelect, sportModalValue.value]
-                  ])
-                ])
-              ]),
-              createBaseVNode("div", _hoisted_119, [
-                createBaseVNode("div", _hoisted_120, [
-                  createBaseVNode("button", {
-                    type: "button",
-                    class: "button button-secondary text-capitalize ml-auto",
-                    onClick: _cache[39] || (_cache[39] = withModifiers(($event) => isSportModalOpen.value = false, ["prevent"]))
-                  }, " Close "),
-                  createBaseVNode("button", {
-                    type: "button",
-                    class: "button button-primary ml-3",
-                    onClick: _cache[40] || (_cache[40] = withModifiers(($event) => saveSport(), ["prevent"]))
-                  }, " Save ")
-                ])
-              ])
-            ]),
-            _: 1
-          }, 8, ["modelValue"]),
-          createVNode(unref(Ro), {
-            modelValue: isAddDataModalOpen.value,
-            "onUpdate:modelValue": _cache[53] || (_cache[53] = ($event) => isAddDataModalOpen.value = $event),
-            "z-index-fn": () => 100060,
-            "focus-trap": false,
-            "teleport-to": false,
-            "lock-scroll": false,
-            class: "anwp-vfm-admin-modal",
-            "content-class": "anwp-vfm-admin-modal__wrapper anwp-vfm-admin-modal__wrapper--mini"
-          }, {
-            default: withCtx(() => [
-              createBaseVNode("button", {
-                class: "anwp-vfm-admin-modal__close button d-flex align-items-center justify-content-center anwp-cursor-pointer border-0",
-                type: "button",
-                onClick: _cache[42] || (_cache[42] = ($event) => isAddDataModalOpen.value = false)
-              }, [..._cache[112] || (_cache[112] = [
-                createBaseVNode("svg", { class: "anwp-icon d-inline-block anwp-icon--s18 anwp-fill-current anwp-text-gray-600" }, [
-                  createBaseVNode("use", { "xlink:href": "#icon-x" })
-                ], -1)
-              ])]),
-              createBaseVNode("div", _hoisted_121, [
-                createBaseVNode("h4", _hoisted_122, " Add " + toDisplayString(dataModalContext.value), 1)
-              ]),
-              createBaseVNode("div", _hoisted_123, [
-                "Teams" === dataModalContext.value ? (openBlock(), createElementBlock("div", _hoisted_124, [
-                  _cache[113] || (_cache[113] = createBaseVNode("div", { class: "anwp-text-base" }, " Add a team one by one in WordPress way (recommended). ", -1)),
-                  createBaseVNode("div", _hoisted_125, [
-                    createBaseVNode("a", {
-                      href: unref(slDashboardData).addNewTeam,
-                      class: "button button-secondary ml-auto",
-                      target: "_blank",
-                      rel: "noreferrer",
-                      onClick: _cache[43] || (_cache[43] = ($event) => {
-                        reloadOnFocus.value = true;
-                      })
-                    }, "Create a New Team", 8, _hoisted_126)
-                  ]),
-                  _cache[114] || (_cache[114] = createBaseVNode("hr", null, null, -1)),
-                  _cache[115] || (_cache[115] = createBaseVNode("div", {
-                    class: "anwp-text-base",
-                    style: { "max-width": "440px" }
-                  }, " Use Data Import Tools (similar to Excel spreadsheets) to add a team with minimum data (multiple teams import). ", -1)),
-                  createBaseVNode("div", _hoisted_127, [
-                    createBaseVNode("a", {
-                      href: unref(slDashboardData).importTeams,
-                      class: "button button-secondary ml-auto",
-                      target: "_blank",
-                      rel: "noreferrer",
-                      onClick: _cache[44] || (_cache[44] = ($event) => {
-                        reloadOnFocus.value = true;
-                      })
-                    }, "Open Data Import Tool", 8, _hoisted_128)
-                  ])
-                ])) : createCommentVNode("", true),
-                "Players" === dataModalContext.value ? (openBlock(), createElementBlock(Fragment, { key: 1 }, [
-                  _cache[116] || (_cache[116] = createBaseVNode("div", { class: "anwp-text-base" }, " Add a player one by one in WordPress way (recommended). ", -1)),
-                  createBaseVNode("div", _hoisted_129, [
-                    createBaseVNode("a", {
-                      href: unref(slDashboardData).addNewPlayer,
-                      class: "button button-secondary ml-auto",
-                      target: "_blank",
-                      rel: "noreferrer",
-                      onClick: _cache[45] || (_cache[45] = ($event) => {
-                        reloadOnFocus.value = true;
-                      })
-                    }, "Create a New Player", 8, _hoisted_130)
-                  ]),
-                  _cache[117] || (_cache[117] = createBaseVNode("hr", null, null, -1)),
-                  _cache[118] || (_cache[118] = createBaseVNode("div", {
-                    class: "anwp-text-base",
-                    style: { "max-width": "440px" }
-                  }, " Use Data Import Tools (similar to Excel spreadsheets) to add a player with minimum data (multiple players import). ", -1)),
-                  createBaseVNode("div", _hoisted_131, [
-                    createBaseVNode("a", {
-                      href: unref(slDashboardData).importPlayers,
-                      class: "button button-secondary ml-auto",
-                      target: "_blank",
-                      rel: "noreferrer",
-                      onClick: _cache[46] || (_cache[46] = ($event) => {
-                        reloadOnFocus.value = true;
-                      })
-                    }, "Open Data Import Tool", 8, _hoisted_132)
-                  ])
-                ], 64)) : createCommentVNode("", true),
-                "Officials" === dataModalContext.value ? (openBlock(), createElementBlock("div", _hoisted_133, [
-                  _cache[119] || (_cache[119] = createBaseVNode("div", { class: "anwp-text-base" }, " Add an official one by one in WordPress way (recommended). ", -1)),
-                  createBaseVNode("div", _hoisted_134, [
-                    createBaseVNode("a", {
-                      href: unref(slDashboardData).addNewOfficial,
-                      class: "button button-secondary ml-auto",
-                      target: "_blank",
-                      rel: "noreferrer",
-                      onClick: _cache[47] || (_cache[47] = ($event) => {
-                        reloadOnFocus.value = true;
-                      })
-                    }, "Create a New Official", 8, _hoisted_135)
-                  ]),
-                  _cache[120] || (_cache[120] = createBaseVNode("hr", null, null, -1)),
-                  _cache[121] || (_cache[121] = createBaseVNode("div", {
-                    class: "anwp-text-base",
-                    style: { "max-width": "440px" }
-                  }, " Use Data Import Tools (similar to Excel spreadsheets) to add an official with minimum data (multiple officials import). ", -1)),
-                  createBaseVNode("div", _hoisted_136, [
-                    createBaseVNode("a", {
-                      href: unref(slDashboardData).importOfficials,
-                      class: "button button-secondary ml-auto",
-                      target: "_blank",
-                      rel: "noreferrer",
-                      onClick: _cache[48] || (_cache[48] = ($event) => {
-                        reloadOnFocus.value = true;
-                      })
-                    }, "Open Data Import Tool", 8, _hoisted_137)
-                  ])
-                ])) : createCommentVNode("", true),
-                "Staff" === dataModalContext.value ? (openBlock(), createElementBlock("div", _hoisted_138, [
-                  _cache[122] || (_cache[122] = createBaseVNode("div", { class: "anwp-text-base" }, " Add a staff one by one in WordPress way (recommended). ", -1)),
-                  createBaseVNode("div", _hoisted_139, [
-                    createBaseVNode("a", {
-                      href: unref(slDashboardData).addNewStaff,
-                      class: "button button-secondary ml-auto",
-                      target: "_blank",
-                      rel: "noreferrer",
-                      onClick: _cache[49] || (_cache[49] = ($event) => {
-                        reloadOnFocus.value = true;
-                      })
-                    }, "Create a New Staff", 8, _hoisted_140)
-                  ]),
-                  _cache[123] || (_cache[123] = createBaseVNode("hr", null, null, -1)),
-                  _cache[124] || (_cache[124] = createBaseVNode("div", {
-                    class: "anwp-text-base",
-                    style: { "max-width": "440px" }
-                  }, " Use Data Import Tools (similar to Excel spreadsheets) to add a staff with minimum data (multiple staff import). ", -1)),
-                  createBaseVNode("div", _hoisted_141, [
-                    createBaseVNode("a", {
-                      href: unref(slDashboardData).importStaff,
-                      class: "button button-secondary ml-auto",
-                      target: "_blank",
-                      rel: "noreferrer",
-                      onClick: _cache[50] || (_cache[50] = ($event) => {
-                        reloadOnFocus.value = true;
-                      })
-                    }, "Open Data Import Tool", 8, _hoisted_142)
-                  ])
-                ])) : createCommentVNode("", true),
-                "Venues" === dataModalContext.value ? (openBlock(), createElementBlock("div", _hoisted_143, [
-                  _cache[125] || (_cache[125] = createBaseVNode("div", { class: "anwp-text-base" }, " Add a venue one by one in WordPress way (recommended). ", -1)),
-                  createBaseVNode("div", _hoisted_144, [
-                    createBaseVNode("a", {
-                      href: unref(slDashboardData).addNewVenue,
-                      class: "button button-secondary ml-auto",
-                      target: "_blank",
-                      rel: "noreferrer",
-                      onClick: _cache[51] || (_cache[51] = ($event) => {
-                        reloadOnFocus.value = true;
-                      })
-                    }, "Create a New Venue", 8, _hoisted_145)
-                  ]),
-                  _cache[126] || (_cache[126] = createBaseVNode("hr", null, null, -1)),
-                  _cache[127] || (_cache[127] = createBaseVNode("div", {
-                    class: "anwp-text-base",
-                    style: { "max-width": "440px" }
-                  }, " Use Data Import Tools (similar to Excel spreadsheets) to add a venue with minimum data (multiple venues import). ", -1)),
-                  createBaseVNode("div", _hoisted_146, [
-                    createBaseVNode("a", {
-                      href: unref(slDashboardData).importVenues,
-                      class: "button button-secondary ml-auto",
-                      target: "_blank",
-                      rel: "noreferrer",
-                      onClick: _cache[52] || (_cache[52] = ($event) => {
-                        reloadOnFocus.value = true;
-                      })
-                    }, "Open Data Import Tool", 8, _hoisted_147)
-                  ])
-                ])) : createCommentVNode("", true)
-              ])
-            ]),
-            _: 1
-          }, 8, ["modelValue"])
-        ]);
-      };
-    }
-  };
-  const _hoisted_1$z = ["width", "height"];
-  const _sfc_main$x = {
-    __name: "IconInfo",
-    props: {
-      width: {
-        type: Number,
-        default: 24
-      },
-      height: {
-        type: Number,
-        default: 24
-      },
-      iconClass: {
-        type: String,
-        default: ""
-      }
-    },
-    setup(__props) {
-      return (_ctx, _cache) => {
-        return openBlock(), createElementBlock("svg", {
-          class: normalizeClass(__props.iconClass),
-          width: __props.width,
-          height: __props.height,
-          xmlns: "http://www.w3.org/2000/svg",
-          fill: "currentColor",
-          stroke: "none",
-          viewBox: "0 0 24 24"
-        }, [..._cache[0] || (_cache[0] = [
-          createBaseVNode("path", { d: "M12 3.2c-4.8 0-8.8 3.9-8.8 8.8 0 4.8 3.9 8.8 8.8 8.8 4.8 0 8.8-3.9 8.8-8.8 0-4.8-4-8.8-8.8-8.8zm0 16c-4 0-7.2-3.3-7.2-7.2C4.8 8 8 4.8 12 4.8s7.2 3.3 7.2 7.2c0 4-3.2 7.2-7.2 7.2zM11 17h2v-6h-2v6zm0-8h2V7h-2v2z" }, null, -1)
-        ])], 10, _hoisted_1$z);
-      };
-    }
-  };
-  const _hoisted_1$y = ["width", "height"];
-  const _sfc_main$w = {
-    __name: "IconCog",
-    props: {
-      width: {
-        type: Number,
-        default: 24
-      },
-      height: {
-        type: Number,
-        default: 24
-      },
-      iconClass: {
-        type: String,
-        default: ""
-      }
-    },
-    setup(__props) {
-      return (_ctx, _cache) => {
-        return openBlock(), createElementBlock("svg", {
-          class: normalizeClass(__props.iconClass),
-          width: __props.width,
-          height: __props.height,
-          xmlns: "http://www.w3.org/2000/svg",
-          fill: "currentColor",
-          stroke: "none",
-          viewBox: "0 0 24 24"
-        }, [..._cache[0] || (_cache[0] = [
-          createBaseVNode("path", {
-            "fill-rule": "evenodd",
-            d: "M10.289 4.836A1 1 0 0111.275 4h1.306a1 1 0 01.987.836l.244 1.466c.787.26 1.503.679 2.108 1.218l1.393-.522a1 1 0 011.216.437l.653 1.13a1 1 0 01-.23 1.273l-1.148.944a6.025 6.025 0 010 2.435l1.149.946a1 1 0 01.23 1.272l-.653 1.13a1 1 0 01-1.216.437l-1.394-.522c-.605.54-1.32.958-2.108 1.218l-.244 1.466a1 1 0 01-.987.836h-1.306a1 1 0 01-.986-.836l-.244-1.466a5.995 5.995 0 01-2.108-1.218l-1.394.522a1 1 0 01-1.217-.436l-.653-1.131a1 1 0 01.23-1.272l1.149-.946a6.026 6.026 0 010-2.435l-1.148-.944a1 1 0 01-.23-1.272l.653-1.131a1 1 0 011.217-.437l1.393.522a5.994 5.994 0 012.108-1.218l.244-1.466zM14.929 12a3 3 0 11-6 0 3 3 0 016 0z",
-            "clip-rule": "evenodd"
-          }, null, -1)
-        ])], 10, _hoisted_1$y);
-      };
-    }
-  };
-  const _hoisted_1$x = ["width", "height"];
-  const _sfc_main$v = {
-    __name: "IconTrash",
-    props: {
-      width: {
-        type: Number,
-        default: 24
-      },
-      height: {
-        type: Number,
-        default: 24
-      },
-      iconClass: {
-        type: String,
-        default: ""
-      }
-    },
-    setup(__props) {
-      return (_ctx, _cache) => {
-        return openBlock(), createElementBlock("svg", {
-          class: normalizeClass(__props.iconClass),
-          width: __props.width,
-          height: __props.height,
-          xmlns: "http://www.w3.org/2000/svg",
-          fill: "currentColor",
-          stroke: "none",
-          viewBox: "0 0 24 24"
-        }, [..._cache[0] || (_cache[0] = [
-          createBaseVNode("path", { d: "M20 5h-5.7c0-1.3-1-2.3-2.3-2.3S9.7 3.7 9.7 5H4v2h1.5v.3l1.7 11.1c.1 1 1 1.7 2 1.7h5.7c1 0 1.8-.7 2-1.7l1.7-11.1V7H20V5zm-3.2 2l-1.7 11.1c0 .1-.1.2-.3.2H9.1c-.1 0-.3-.1-.3-.2L7.2 7h9.6z" }, null, -1)
-        ])], 10, _hoisted_1$x);
-      };
-    }
-  };
-  const _hoisted_1$w = ["width", "height"];
-  const _sfc_main$u = {
-    __name: "IconPlusCircleFilled",
-    props: {
-      width: {
-        type: Number,
-        default: 22
-      },
-      height: {
-        type: Number,
-        default: 22
-      },
-      iconClass: {
-        type: String,
-        default: ""
-      }
-    },
-    setup(__props) {
-      return (_ctx, _cache) => {
-        return openBlock(), createElementBlock("svg", {
-          class: normalizeClass(__props.iconClass),
-          width: __props.width,
-          height: __props.height,
-          xmlns: "http://www.w3.org/2000/svg",
-          fill: "currentColor",
-          stroke: "none",
-          viewBox: "0 0 22 22"
-        }, [..._cache[0] || (_cache[0] = [
-          createBaseVNode("path", { d: "M2 12C2 6.44444 6.44444 2 12 2C17.5556 2 22 6.44444 22 12C22 17.5556 17.5556 22 12 22C6.44444 22 2 17.5556 2 12ZM13 11V7H11V11H7V13H11V17H13V13H17V11H13Z" }, null, -1)
-        ])], 10, _hoisted_1$w);
-      };
-    }
-  };
-  const _hoisted_1$v = ["width", "height"];
-  const _sfc_main$t = {
-    __name: "IconCancelCircleFilled",
-    props: {
-      width: {
-        type: Number,
-        default: 24
-      },
-      height: {
-        type: Number,
-        default: 24
-      },
-      iconClass: {
-        type: String,
-        default: ""
-      }
-    },
-    setup(__props) {
-      return (_ctx, _cache) => {
-        return openBlock(), createElementBlock("svg", {
-          class: normalizeClass(__props.iconClass),
-          width: __props.width,
-          height: __props.height,
-          xmlns: "http://www.w3.org/2000/svg",
-          fill: "currentColor",
-          stroke: "none",
-          viewBox: "0 0 24 24"
-        }, [..._cache[0] || (_cache[0] = [
-          createBaseVNode("path", { d: "M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21ZM15.5303 8.46967C15.8232 8.76256 15.8232 9.23744 15.5303 9.53033L13.0607 12L15.5303 14.4697C15.8232 14.7626 15.8232 15.2374 15.5303 15.5303C15.2374 15.8232 14.7626 15.8232 14.4697 15.5303L12 13.0607L9.53033 15.5303C9.23744 15.8232 8.76256 15.8232 8.46967 15.5303C8.17678 15.2374 8.17678 14.7626 8.46967 14.4697L10.9393 12L8.46967 9.53033C8.17678 9.23744 8.17678 8.76256 8.46967 8.46967C8.76256 8.17678 9.23744 8.17678 9.53033 8.46967L12 10.9393L14.4697 8.46967C14.7626 8.17678 15.2374 8.17678 15.5303 8.46967Z" }, null, -1)
-        ])], 10, _hoisted_1$v);
-      };
-    }
-  };
   const _hoisted_1$u = ["width", "height"];
   const _sfc_main$s = {
     __name: "IconTip",
@@ -28212,62 +27287,121 @@ This will fail in production.`
     }
   };
   const _hoisted_1$t = { class: "anwp-vue-dashboard-wrapper sl-events" };
-  const _hoisted_2$r = { class: "my-4" };
-  const _hoisted_3$q = { class: "wp-list-table fixed striped table-view-list w-auto table table-bordered" };
-  const _hoisted_4$p = { class: "bg-white anwp-text-center" };
-  const _hoisted_5$o = {
-    colSpan: "3",
-    id: "sl-events-game-header-desc"
-  };
-  const _hoisted_6$m = { class: "d-flex" };
-  const _hoisted_7$m = {
-    colSpan: "2",
-    id: "sl-events-player-list-desc"
-  };
-  const _hoisted_8$i = { class: "d-flex" };
-  const _hoisted_9$h = { key: 0 };
-  const _hoisted_10$g = { class: "anwp-text-center" };
-  const _hoisted_11$e = ["src"];
-  const _hoisted_12$d = ["src"];
-  const _hoisted_13$d = { class: "anwp-text-base" };
-  const _hoisted_14$d = { class: "anwp-text-center" };
-  const _hoisted_15$d = { class: "anwp-text-center" };
-  const _hoisted_16$d = { class: "anwp-text-center" };
-  const _hoisted_17$c = { class: "anwp-text-center" };
-  const _hoisted_18$b = { class: "anwp-text-center" };
-  const _hoisted_19$a = { class: "anwp-text-center" };
-  const _hoisted_20$a = ["onClick"];
-  const _hoisted_21$9 = { class: "anwp-text-center" };
-  const _hoisted_22$8 = ["onClick"];
-  const _hoisted_23$8 = { class: "mt-4 mb-3 d-flex align-items-center" };
-  const _hoisted_24$8 = ["disabled"];
-  const _hoisted_25$8 = { class: "anwp-vfm-admin-modal__actions" };
-  const _hoisted_26$8 = { class: "d-flex" };
-  const _hoisted_27$8 = { class: "anwp-vfm-admin-modal__title d-flex flex-wrap align-items-center" };
-  const _hoisted_28$8 = { class: "my-0" };
-  const _hoisted_29$8 = { class: "anwp-vfm-admin-modal__content" };
-  const _hoisted_30$8 = { class: "d-flex flex-wrap" };
-  const _hoisted_31$8 = ["src", "onClick"];
-  const _hoisted_32$8 = { class: "anwp-border anwp-border-blue-600 anwp-bg-blue-100 mt-2 mb-0 p-2 d-flex align-items-center" };
-  const _hoisted_33$8 = { class: "d-flex mt-3" };
-  const _hoisted_34$7 = { class: "flex-column mb-4" };
-  const _hoisted_35$7 = { class: "flex-column my-4" };
-  const _hoisted_36$7 = { class: "d-flex" };
-  const _hoisted_37$7 = { class: "d-flex my-2 align-items-end" };
-  const _hoisted_38$6 = { class: "mr-2" };
-  const _hoisted_39$5 = {
+  const _hoisted_2$r = {
     key: 0,
-    class: "d-flex align-items-end ml-auto"
+    class: "anwp-p-6 anwp-bg-gray-50 anwp-border anwp-border-gray-400 anwp-rounded anwp-text-center anwp-w-max-500"
   };
-  const _hoisted_40$4 = ["src"];
-  const _hoisted_41$4 = {
+  const _hoisted_3$q = {
     key: 1,
-    class: "d-flex align-items-end ml-auto"
+    class: "anwp-border anwp-border-gray-500 anwp-mb-4 anwp-w-max-1000"
   };
-  const _hoisted_42$4 = ["src"];
-  const _hoisted_43$4 = { class: "flex-column my-4" };
-  const _hoisted_44$4 = { class: "flex-column my-4" };
-  const _hoisted_45$3 = { class: "d-flex" };
+  const _hoisted_4$p = { class: "anwp-border-bottom anwp-border-gray-500 anwp-bg-gray-50 anwp-d-flex anwp-items-center anwp-px-3 anwp-py-2" };
+  const _hoisted_5$o = { class: "anwp-ml-2 anwp-text-sm anwp-text-gray-600" };
+  const _hoisted_6$m = { class: "anwp-bg-white anwp-p-3" };
+  const _hoisted_7$m = { class: "wp-list-table fixed table-view-list w-auto table table-bordered anwp-events-table" };
+  const _hoisted_8$i = { class: "anwp-text-center" };
+  const _hoisted_9$h = ["src"];
+  const _hoisted_10$g = ["src"];
+  const _hoisted_11$e = { class: "anwp-text-base" };
+  const _hoisted_12$d = { class: "anwp-d-flex anwp-flex-col" };
+  const _hoisted_13$d = {
+    key: 0,
+    class: "anwp-text-gray-600"
+  };
+  const _hoisted_14$d = { class: "anwp-text-center" };
+  const _hoisted_15$d = {
+    key: 0,
+    class: "anwp-px-3 anwp-py-1 anwp-bg-green-100 anwp-text-green-700 anwp-text-xs anwp-font-medium",
+    style: { "border-radius": "50px" }
+  };
+  const _hoisted_16$d = {
+    key: 1,
+    class: "anwp-px-3 anwp-py-1 anwp-bg-gray-100 anwp-text-gray-500 anwp-text-xs",
+    style: { "border-radius": "50px" }
+  };
+  const _hoisted_17$c = { class: "anwp-text-center" };
+  const _hoisted_18$b = {
+    key: 0,
+    class: "anwp-px-3 anwp-py-1 anwp-bg-green-100 anwp-text-green-700 anwp-text-xs anwp-font-medium",
+    style: { "border-radius": "50px" }
+  };
+  const _hoisted_19$a = {
+    key: 1,
+    class: "anwp-px-3 anwp-py-1 anwp-bg-gray-100 anwp-text-gray-500 anwp-text-xs",
+    style: { "border-radius": "50px" }
+  };
+  const _hoisted_20$a = { class: "anwp-text-center" };
+  const _hoisted_21$9 = { class: "anwp-d-flex anwp-justify-center anwp-gap-2" };
+  const _hoisted_22$8 = ["onClick"];
+  const _hoisted_23$8 = ["onClick"];
+  const _hoisted_24$8 = { class: "anwp-border-top anwp-border-gray-400 anwp-px-3 anwp-py-3 anwp-d-flex anwp-items-center anwp-justify-between anwp-bg-gray-50" };
+  const _hoisted_25$8 = ["disabled"];
+  const _hoisted_26$8 = {
+    key: 0,
+    class: "anwp-d-flex anwp-items-center"
+  };
+  const _hoisted_27$8 = {
+    key: 1,
+    class: "anwp-d-flex anwp-items-center"
+  };
+  const _hoisted_28$8 = { class: "anwp-mt-5 anwp-mb-4 anwp-w-max-1000" };
+  const _hoisted_29$8 = { class: "anwp-d-grid anwp-grid-cols-2 anwp-gap-4" };
+  const _hoisted_30$8 = { class: "anwp-bg-white anwp-border anwp-border-gray-400 anwp-rounded anwp-overflow-hidden" };
+  const _hoisted_31$8 = {
+    key: 0,
+    class: "anwp-px-3 anwp-pb-3"
+  };
+  const _hoisted_32$8 = { class: "anwp-bg-gray-100 anwp-p-2 anwp-rounded" };
+  const _hoisted_33$8 = ["src"];
+  const _hoisted_34$7 = { class: "anwp-bg-white anwp-border anwp-border-gray-400 anwp-rounded anwp-overflow-hidden" };
+  const _hoisted_35$7 = {
+    key: 0,
+    class: "anwp-px-3 anwp-pb-3"
+  };
+  const _hoisted_36$7 = { class: "anwp-bg-gray-100 anwp-p-2 anwp-rounded" };
+  const _hoisted_37$7 = ["src"];
+  const _hoisted_38$6 = { class: "anwp-vfm-admin-modal__content" };
+  const _hoisted_39$5 = { class: "anwp-text-center anwp-mt-0" };
+  const _hoisted_40$4 = { class: "anwp-text-red-600" };
+  const _hoisted_41$4 = { class: "anwp-vfm-admin-modal__actions" };
+  const _hoisted_42$4 = { class: "anwp-d-flex anwp-justify-between" };
+  const _hoisted_43$4 = { class: "anwp-vfm-admin-modal__title anwp-d-flex anwp-flex-wrap anwp-items-center" };
+  const _hoisted_44$4 = { class: "anwp-my-0" };
+  const _hoisted_45$3 = { class: "anwp-vfm-admin-modal__content" };
+  const _hoisted_46$3 = { class: "anwp-d-grid anwp-grid-cols-2 anwp-gap-4 anwp-mb-4" };
+  const _hoisted_47$3 = { class: "anwp-flex-col" };
+  const _hoisted_48$3 = { class: "anwp-flex-col" };
+  const _hoisted_49$2 = ["readonly"];
+  const _hoisted_50$2 = {
+    key: 0,
+    class: "anwp-text-gray-600 anwp-d-block anwp-mt-1"
+  };
+  const _hoisted_51$1 = {
+    key: 1,
+    class: "anwp-text-gray-600 anwp-d-block anwp-mt-1"
+  };
+  const _hoisted_52$1 = { class: "anwp-flex-col anwp-my-4" };
+  const _hoisted_53$1 = { class: "anwp-d-flex anwp-mb-2" };
+  const _hoisted_54$1 = { class: "anwp-d-flex anwp-items-center anwp-gap-2 anwp-mb-3" };
+  const _hoisted_55$1 = {
+    key: 0,
+    class: "anwp-d-flex anwp-items-center anwp-ml-auto"
+  };
+  const _hoisted_56$1 = ["src"];
+  const _hoisted_57$1 = {
+    key: 1,
+    class: "anwp-d-flex anwp-items-center anwp-ml-auto"
+  };
+  const _hoisted_58 = ["src"];
+  const _hoisted_59 = { class: "anwp-p-3 anwp-bg-gray-50 anwp-border anwp-border-gray-400 anwp-rounded anwp-mb-3" };
+  const _hoisted_60 = { class: "anwp-d-flex anwp-flex-wrap" };
+  const _hoisted_61 = ["src", "onClick"];
+  const _hoisted_62 = { class: "anwp-border anwp-border-blue-600 anwp-bg-blue-100 anwp-mt-2 anwp-mb-0 anwp-p-2 anwp-d-flex anwp-items-center" };
+  const _hoisted_63 = { class: "anwp-d-grid anwp-grid-cols-2 anwp-gap-4" };
+  const _hoisted_64 = { class: "anwp-flex-col" };
+  const _hoisted_65 = { class: "anwp-flex-col" };
+  const _hoisted_66 = { class: "anwp-vfm-admin-modal__actions" };
+  const _hoisted_67 = { class: "anwp-d-flex anwp-justify-between" };
   const _sfc_main$r = {
     __name: "AppEvents",
     setup(__props) {
@@ -28287,7 +27421,7 @@ This will fail in production.`
       const isRemoveConfirmModalOpen = ref(false);
       const eventInModal = reactive({});
       const isEditModalOpen = ref(false);
-      const isIconSelectMode = ref(false);
+      const showIconPicker = ref(false);
       eventIcons.forEach((icon) => {
         mapSlugIconUrl[icon.slug] = icon.url;
       });
@@ -28300,10 +27434,25 @@ This will fail in production.`
         }
         return e2;
       });
+      const formatGameHeaderDisplay = (value) => {
+        const map = {
+          "player_icon_time": "Player + Icon + Time",
+          "player_icon": "Player + Icon"
+        };
+        return map[value] || value;
+      };
+      const formatPlayerListDisplay = (value) => {
+        const map = {
+          "icon_time": "Icon + Time",
+          "icon": "Icon only"
+        };
+        return map[value] || value;
+      };
       const editEvent = (eventId = null) => {
-        if (isIconSelectMode.value) {
-          isIconSelectMode.value = false;
-        }
+        showIconPicker.value = false;
+        Object.keys(eventInModal).forEach((key) => {
+          delete eventInModal[key];
+        });
         if (null !== eventId) {
           Object.assign(eventInModal, { ...eventOptions.value.find((o2) => o2.id === eventId) });
         } else {
@@ -28311,12 +27460,15 @@ This will fail in production.`
             eventInModal,
             {
               name: "",
+              displayName: "",
               icon: "",
               custom_icon: "",
               custom_icon_id: "",
               isNewEvent: true,
               show_in_game_header: "no",
               show_in_players_block: "no",
+              show_in_commentary_block: "",
+              commentary_block_mid_bg: "",
               id: (/* @__PURE__ */ new Date()).getTime()
             }
           );
@@ -28333,10 +27485,23 @@ This will fail in production.`
       };
       const addEvent = () => {
         const { isNewEvent = false, ...eventToSave } = eventInModal;
+        if (!eventToSave.name || !eventToSave.name.trim()) {
+          notyf2.error("Event slug is required");
+          return;
+        }
+        if (isNewEvent && eventOptions.value.some((e2) => e2.name === eventToSave.name)) {
+          notyf2.error(`Event with slug "${eventToSave.name}" already exists`);
+          return;
+        }
+        if (!eventToSave.displayName) {
+          eventToSave.displayName = eventToSave.name;
+        }
         if (isNewEvent) {
           eventOptions.value = [...eventOptions.value, eventToSave];
+          notyf2.success('Event added. Click "Save Events" to persist changes.');
         } else {
           eventOptions.value = eventOptions.value.map((o2) => o2.id === eventToSave.id ? eventToSave : o2);
+          notyf2.success('Event updated. Click "Save Events" to persist changes.');
         }
         isEditModalOpen.value = false;
       };
@@ -28372,7 +27537,7 @@ This will fail in production.`
       };
       const setEventIcon = (slug) => {
         Object.assign(eventInModal, { ...eventInModal, icon: slug, custom_icon: "", custom_icon_id: "" });
-        isIconSelectMode.value = false;
+        showIconPicker.value = false;
       };
       const mediaImageUploader = wp.media({
         title: "Select Icon Image",
@@ -28397,159 +27562,165 @@ This will fail in production.`
           eventInModal.icon = "";
         }
       };
+      const slugifyEventName = (displayName) => {
+        if (!displayName) {
+          return "";
+        }
+        return displayName.toLowerCase().trim().replace(/[^\w\s-]/g, "").replace(/[\s-]+/g, "_").replace(/^_+|_+$/g, "");
+      };
+      const handleDisplayNameInput = () => {
+        if (eventInModal.isNewEvent) {
+          eventInModal.name = slugifyEventName(eventInModal.displayName);
+        }
+      };
+      const getEventById = (id) => {
+        return eventOptions.value.find((e2) => e2.id === id);
+      };
       return (_ctx, _cache) => {
-        const _directive_tooltip = resolveDirective("tooltip");
         return openBlock(), createElementBlock("div", _hoisted_1$t, [
-          createBaseVNode("div", _hoisted_2$r, [
+          !eventOptions.value.length ? (openBlock(), createElementBlock("div", _hoisted_2$r, [
+            _cache[17] || (_cache[17] = createBaseVNode("span", { class: "dashicons dashicons-flag anwp-dashicons-48 anwp-text-gray-400 anwp-mb-3" }, null, -1)),
+            _cache[18] || (_cache[18] = createBaseVNode("h3", { class: "anwp-mt-0 anwp-mb-2 anwp-text-lg anwp-font-semibold anwp-text-gray-700" }, "No Events Configured", -1)),
+            _cache[19] || (_cache[19] = createBaseVNode("p", { class: "anwp-mt-0 anwp-mb-4 anwp-text-sm anwp-text-gray-600" }, " Events define game actions like goals, cards, and fouls. ", -1)),
             createBaseVNode("button", {
-              class: "button button-secondary",
-              type: "button",
+              class: "button button-primary anwp-d-inline-flex anwp-items-center anwp-justify-center",
               onClick: _cache[0] || (_cache[0] = ($event) => editEvent())
-            }, " Add New Event ")
-          ]),
-          createBaseVNode("table", _hoisted_3$q, [
-            createBaseVNode("thead", _hoisted_4$p, [
-              _cache[17] || (_cache[17] = createBaseVNode("tr", null, [
-                createBaseVNode("td", { rowSpan: "3" }, "Icon"),
-                createBaseVNode("td", { rowSpan: "3" }, "Event Name"),
-                createBaseVNode("td", { colSpan: "5" }, "Display Options"),
-                createBaseVNode("td", { rowSpan: "3" }, "Remove"),
-                createBaseVNode("td", { rowSpan: "3" }, "Edit")
-              ], -1)),
-              createBaseVNode("tr", null, [
-                withDirectives((openBlock(), createElementBlock("td", _hoisted_5$o, [
-                  createBaseVNode("div", _hoisted_6$m, [
-                    _cache[15] || (_cache[15] = createTextVNode(" Game Header ", -1)),
-                    createVNode(_sfc_main$x, {
-                      width: "20",
-                      height: "20"
-                    })
-                  ])
-                ])), [
-                  [_directive_tooltip, { content: `<div class='anwp-b-wrap'><img class='p-2 img-fluid anwp-w-300' src='${eventTooltips.value.game_header.img}' alt='tooltip'/></div>`, html: true }]
-                ]),
-                withDirectives((openBlock(), createElementBlock("td", _hoisted_7$m, [
-                  createBaseVNode("div", _hoisted_8$i, [
-                    _cache[16] || (_cache[16] = createTextVNode(" Player List ", -1)),
-                    createVNode(_sfc_main$x, {
-                      "icon-class": "ml-2 align-bottom",
-                      width: "20",
-                      height: "20"
-                    })
-                  ])
-                ])), [
-                  [_directive_tooltip, { content: `<div class='anwp-b-wrap'><img class='p-2 img-fluid anwp-w-300' src='${eventTooltips.value.player_list.img}' alt='tooltip'/></div>`, html: true }]
-                ])
-              ]),
-              _cache[18] || (_cache[18] = createBaseVNode("tr", null, [
-                createBaseVNode("td", null, "player"),
-                createBaseVNode("td", null, "icon"),
-                createBaseVNode("td", null, "time"),
-                createBaseVNode("td", null, "icon"),
-                createBaseVNode("td", null, "time")
-              ], -1))
+            }, [..._cache[16] || (_cache[16] = [
+              createBaseVNode("span", { class: "dashicons dashicons-plus anwp-dashicons-18 anwp-mr-2" }, null, -1),
+              createTextVNode(" Add First Event ", -1)
+            ])])
+          ])) : (openBlock(), createElementBlock("div", _hoisted_3$q, [
+            createBaseVNode("div", _hoisted_4$p, [
+              _cache[21] || (_cache[21] = createBaseVNode("span", { class: "dashicons dashicons-flag anwp-dashicons-18 anwp-mr-2 anwp-text-gray-700" }, null, -1)),
+              _cache[22] || (_cache[22] = createBaseVNode("span", { class: "anwp-font-semibold anwp-text-gray-800" }, "Event Types", -1)),
+              createBaseVNode("span", _hoisted_5$o, "(" + toDisplayString(eventOptions.value.length) + ")", 1),
+              createBaseVNode("button", {
+                class: "button button-small anwp-ml-auto anwp-d-flex anwp-items-center",
+                onClick: _cache[1] || (_cache[1] = ($event) => editEvent())
+              }, [..._cache[20] || (_cache[20] = [
+                createBaseVNode("span", { class: "dashicons dashicons-plus anwp-dashicons-16 anwp-mr-1" }, null, -1),
+                createTextVNode(" Add Event ", -1)
+              ])])
             ]),
-            eventOptions.value.length ? (openBlock(), createElementBlock("tbody", _hoisted_9$h, [
-              (openBlock(true), createElementBlock(Fragment, null, renderList(eventOptions.value, (eventOption) => {
-                return openBlock(), createElementBlock("tr", {
-                  key: eventOption.id
-                }, [
-                  createBaseVNode("td", _hoisted_10$g, [
-                    eventOption.icon && mapSlugIconUrl[eventOption.icon] ? (openBlock(), createElementBlock("img", {
-                      key: 0,
-                      class: "anwp-sl-edit-event-icon",
-                      src: mapSlugIconUrl[eventOption.icon],
-                      alt: "event icon"
-                    }, null, 8, _hoisted_11$e)) : createCommentVNode("", true),
-                    !eventOption.icon && eventOption.custom_icon ? (openBlock(), createElementBlock("img", {
-                      key: 1,
-                      class: "anwp-sl-edit-event-icon",
-                      src: eventOption.custom_icon,
-                      alt: "event icon"
-                    }, null, 8, _hoisted_12$d)) : createCommentVNode("", true)
-                  ]),
-                  createBaseVNode("td", _hoisted_13$d, toDisplayString(eventOption.name), 1),
-                  createBaseVNode("td", _hoisted_14$d, [
-                    eventOption.show_in_game_header.split("_").includes("player") ? (openBlock(), createBlock(_sfc_main$u, {
-                      key: 0,
-                      "icon-class": "anwp-text-green-600"
-                    })) : (openBlock(), createBlock(_sfc_main$t, {
-                      key: 1,
-                      "icon-class": "anwp-text-red-600"
-                    }))
-                  ]),
-                  createBaseVNode("td", _hoisted_15$d, [
-                    eventOption.show_in_game_header.split("_").includes("icon") ? (openBlock(), createBlock(_sfc_main$u, {
-                      key: 0,
-                      "icon-class": "anwp-text-green-600"
-                    })) : (openBlock(), createBlock(_sfc_main$t, {
-                      key: 1,
-                      "icon-class": "anwp-text-red-600"
-                    }))
-                  ]),
-                  createBaseVNode("td", _hoisted_16$d, [
-                    eventOption.show_in_game_header.split("_").includes("time") ? (openBlock(), createBlock(_sfc_main$u, {
-                      key: 0,
-                      "icon-class": "anwp-text-green-600"
-                    })) : (openBlock(), createBlock(_sfc_main$t, {
-                      key: 1,
-                      "icon-class": "anwp-text-red-600"
-                    }))
-                  ]),
-                  createBaseVNode("td", _hoisted_17$c, [
-                    eventOption.show_in_players_block.split("_").includes("icon") ? (openBlock(), createBlock(_sfc_main$u, {
-                      key: 0,
-                      "icon-class": "anwp-text-green-600"
-                    })) : (openBlock(), createBlock(_sfc_main$t, {
-                      key: 1,
-                      "icon-class": "anwp-text-red-600"
-                    }))
-                  ]),
-                  createBaseVNode("td", _hoisted_18$b, [
-                    eventOption.show_in_players_block.split("_").includes("time") ? (openBlock(), createBlock(_sfc_main$u, {
-                      key: 0,
-                      "icon-class": "anwp-text-green-600"
-                    })) : (openBlock(), createBlock(_sfc_main$t, {
-                      key: 1,
-                      "icon-class": "anwp-text-red-600"
-                    }))
-                  ]),
-                  createBaseVNode("td", _hoisted_19$a, [
-                    createBaseVNode("button", {
-                      onClick: ($event) => openRemoveConfigModal(eventOption.id),
-                      class: "button d-flex align-items-center mx-3 anwp-text-red-600 anwp-border anwp-border-red-600",
-                      type: "button"
-                    }, [
-                      createVNode(_sfc_main$v)
-                    ], 8, _hoisted_20$a)
-                  ]),
-                  createBaseVNode("td", _hoisted_21$9, [
-                    createBaseVNode("button", {
-                      onClick: ($event) => editEvent(eventOption.id),
-                      class: "button d-flex align-items-center mx-3",
-                      type: "button"
-                    }, [
-                      createVNode(_sfc_main$w)
-                    ], 8, _hoisted_22$8)
+            createBaseVNode("div", _hoisted_6$m, [
+              createBaseVNode("table", _hoisted_7$m, [
+                _cache[25] || (_cache[25] = createBaseVNode("thead", { class: "bg-white anwp-text-center" }, [
+                  createBaseVNode("tr", { class: "anwp-table-header-primary" }, [
+                    createBaseVNode("td", { class: "anwp-font-semibold" }, "Icon"),
+                    createBaseVNode("td", { class: "anwp-font-semibold" }, "Event Name"),
+                    createBaseVNode("td", { class: "anwp-font-semibold" }, "Game Header"),
+                    createBaseVNode("td", { class: "anwp-font-semibold" }, "Player List"),
+                    createBaseVNode("td", { class: "anwp-font-semibold" }, "Actions")
                   ])
-                ]);
-              }), 128))
-            ])) : createCommentVNode("", true)
-          ]),
-          createBaseVNode("div", _hoisted_23$8, [
-            createBaseVNode("button", {
-              class: "button button-primary px-4",
-              type: "button",
-              onClick: _cache[1] || (_cache[1] = ($event) => saveEvents()),
-              disabled: "SaveEvents" === activeRequest.value
-            }, " Save Events ", 8, _hoisted_24$8),
-            createBaseVNode("span", {
-              class: normalizeClass(["spinner float-none ml-2 mt-0", "SaveEvents" === activeRequest.value ? "is-active" : ""])
-            }, null, 2)
+                ], -1)),
+                createBaseVNode("tbody", null, [
+                  (openBlock(true), createElementBlock(Fragment, null, renderList(eventOptions.value, (eventOption) => {
+                    return openBlock(), createElementBlock("tr", {
+                      key: eventOption.id
+                    }, [
+                      createBaseVNode("td", _hoisted_8$i, [
+                        eventOption.icon && mapSlugIconUrl[eventOption.icon] ? (openBlock(), createElementBlock("img", {
+                          key: 0,
+                          class: "anwp-sl-edit-event-icon",
+                          src: mapSlugIconUrl[eventOption.icon],
+                          alt: "event icon"
+                        }, null, 8, _hoisted_9$h)) : createCommentVNode("", true),
+                        !eventOption.icon && eventOption.custom_icon ? (openBlock(), createElementBlock("img", {
+                          key: 1,
+                          class: "anwp-sl-edit-event-icon",
+                          src: eventOption.custom_icon,
+                          alt: "event icon"
+                        }, null, 8, _hoisted_10$g)) : createCommentVNode("", true)
+                      ]),
+                      createBaseVNode("td", _hoisted_11$e, [
+                        createBaseVNode("div", _hoisted_12$d, [
+                          createBaseVNode("strong", null, toDisplayString(eventOption.displayName || eventOption.name), 1),
+                          eventOption.displayName ? (openBlock(), createElementBlock("small", _hoisted_13$d, " (" + toDisplayString(eventOption.name) + ") ", 1)) : createCommentVNode("", true)
+                        ])
+                      ]),
+                      createBaseVNode("td", _hoisted_14$d, [
+                        eventOption.show_in_game_header !== "no" ? (openBlock(), createElementBlock("span", _hoisted_15$d, toDisplayString(formatGameHeaderDisplay(eventOption.show_in_game_header)), 1)) : (openBlock(), createElementBlock("span", _hoisted_16$d, "Off"))
+                      ]),
+                      createBaseVNode("td", _hoisted_17$c, [
+                        eventOption.show_in_players_block !== "no" ? (openBlock(), createElementBlock("span", _hoisted_18$b, toDisplayString(formatPlayerListDisplay(eventOption.show_in_players_block)), 1)) : (openBlock(), createElementBlock("span", _hoisted_19$a, "Off"))
+                      ]),
+                      createBaseVNode("td", _hoisted_20$a, [
+                        createBaseVNode("div", _hoisted_21$9, [
+                          createBaseVNode("button", {
+                            class: "button button-small anwp-d-flex anwp-items-center",
+                            onClick: ($event) => editEvent(eventOption.id)
+                          }, [..._cache[23] || (_cache[23] = [
+                            createBaseVNode("span", { class: "dashicons dashicons-edit anwp-dashicons-16 anwp-mr-1" }, null, -1),
+                            createTextVNode(" Edit ", -1)
+                          ])], 8, _hoisted_22$8),
+                          createBaseVNode("button", {
+                            class: "button button-small anwp-d-flex anwp-items-center anwp-text-red-600 anwp-border-red-600",
+                            onClick: ($event) => openRemoveConfigModal(eventOption.id)
+                          }, [..._cache[24] || (_cache[24] = [
+                            createBaseVNode("span", { class: "dashicons dashicons-trash anwp-dashicons-16 anwp-mr-1" }, null, -1),
+                            createTextVNode(" Delete ", -1)
+                          ])], 8, _hoisted_23$8)
+                        ])
+                      ])
+                    ]);
+                  }), 128))
+                ])
+              ])
+            ]),
+            createBaseVNode("div", _hoisted_24$8, [
+              _cache[28] || (_cache[28] = createBaseVNode("span", { class: "anwp-text-sm anwp-text-gray-600" }, " Changes are saved only after clicking Save Events. ", -1)),
+              createBaseVNode("button", {
+                class: "button button-primary anwp-d-flex anwp-items-center",
+                type: "button",
+                onClick: _cache[2] || (_cache[2] = ($event) => saveEvents()),
+                disabled: "SaveEvents" === activeRequest.value
+              }, [
+                "SaveEvents" === activeRequest.value ? (openBlock(), createElementBlock("span", _hoisted_26$8, [..._cache[26] || (_cache[26] = [
+                  createBaseVNode("span", {
+                    class: "spinner is-active anwp-mr-2",
+                    style: { "float": "none", "margin": "0" }
+                  }, null, -1),
+                  createTextVNode(" Saving... ", -1)
+                ])])) : (openBlock(), createElementBlock("span", _hoisted_27$8, [..._cache[27] || (_cache[27] = [
+                  createBaseVNode("span", { class: "dashicons dashicons-saved anwp-dashicons-18 anwp-mr-2" }, null, -1),
+                  createTextVNode(" Save Events ", -1)
+                ])]))
+              ], 8, _hoisted_25$8)
+            ])
+          ])),
+          createBaseVNode("div", _hoisted_28$8, [
+            _cache[31] || (_cache[31] = createBaseVNode("h2", { class: "anwp-mt-0 anwp-mb-2 anwp-text-xl anwp-font-semibold" }, "Event Rendering Examples", -1)),
+            _cache[32] || (_cache[32] = createBaseVNode("p", { class: "anwp-mt-0 anwp-mb-4 anwp-text-sm anwp-text-gray-600" }, " Visual examples showing how events appear in different locations on your site. ", -1)),
+            createBaseVNode("div", _hoisted_29$8, [
+              createBaseVNode("div", _hoisted_30$8, [
+                _cache[29] || (_cache[29] = createStaticVNode('<div class="anwp-d-flex anwp-items-center anwp-gap-2 anwp-px-3 anwp-py-2 anwp-bg-gray-50 anwp-border-bottom anwp-border-gray-400" data-v-6805f88a><span class="dashicons dashicons-megaphone anwp-dashicons-18 anwp-text-gray-600" data-v-6805f88a></span><span class="anwp-font-semibold anwp-text-gray-800" data-v-6805f88a>Game Header</span></div><div class="anwp-px-3 anwp-py-2" data-v-6805f88a><p class="anwp-mt-0 anwp-mb-0 anwp-text-sm anwp-text-gray-700" data-v-6805f88a> Key events with player names, icons, and timing at match page top. </p></div>', 2)),
+                eventTooltips.value.game_header && eventTooltips.value.game_header.img ? (openBlock(), createElementBlock("div", _hoisted_31$8, [
+                  createBaseVNode("div", _hoisted_32$8, [
+                    createBaseVNode("img", {
+                      src: eventTooltips.value.game_header.img,
+                      alt: "Game Header event rendering example",
+                      class: "anwp-d-block anwp-w-full anwp-rounded-sm anwp-border anwp-border-gray-400"
+                    }, null, 8, _hoisted_33$8)
+                  ])
+                ])) : createCommentVNode("", true)
+              ]),
+              createBaseVNode("div", _hoisted_34$7, [
+                _cache[30] || (_cache[30] = createStaticVNode('<div class="anwp-d-flex anwp-items-center anwp-gap-2 anwp-px-3 anwp-py-2 anwp-bg-gray-50 anwp-border-bottom anwp-border-gray-400" data-v-6805f88a><span class="dashicons dashicons-groups anwp-dashicons-18 anwp-text-gray-600" data-v-6805f88a></span><span class="anwp-font-semibold anwp-text-gray-800" data-v-6805f88a>Player List</span></div><div class="anwp-px-3 anwp-py-2" data-v-6805f88a><p class="anwp-mt-0 anwp-mb-0 anwp-text-sm anwp-text-gray-700" data-v-6805f88a> Icons and timing next to individual player names in lineup blocks. </p></div>', 2)),
+                eventTooltips.value.player_list && eventTooltips.value.player_list.img ? (openBlock(), createElementBlock("div", _hoisted_35$7, [
+                  createBaseVNode("div", _hoisted_36$7, [
+                    createBaseVNode("img", {
+                      src: eventTooltips.value.player_list.img,
+                      alt: "Player List event rendering example",
+                      class: "anwp-d-block anwp-w-full anwp-rounded-sm anwp-border anwp-border-gray-400"
+                    }, null, 8, _hoisted_37$7)
+                  ])
+                ])) : createCommentVNode("", true)
+              ])
+            ])
           ]),
           createVNode(unref(Ro), {
             modelValue: isRemoveConfirmModalOpen.value,
-            "onUpdate:modelValue": _cache[5] || (_cache[5] = ($event) => isRemoveConfirmModalOpen.value = $event),
+            "onUpdate:modelValue": _cache[6] || (_cache[6] = ($event) => isRemoveConfirmModalOpen.value = $event),
             "z-index-fn": () => 100060,
             "focus-trap": false,
             "teleport-to": false,
@@ -28559,32 +27730,37 @@ This will fail in production.`
           }, {
             default: withCtx(() => [
               createBaseVNode("button", {
-                class: "anwp-vfm-admin-modal__close button d-flex align-items-center justify-content-center anwp-cursor-pointer border-0",
+                class: "anwp-vfm-admin-modal__close button anwp-d-flex anwp-items-center anwp-justify-center anwp-cursor-pointer border-0",
                 type: "button",
-                onClick: _cache[2] || (_cache[2] = ($event) => isRemoveConfirmModalOpen.value = false)
-              }, [..._cache[19] || (_cache[19] = [
-                createBaseVNode("svg", { class: "anwp-icon d-inline-block anwp-icon--s18 anwp-fill-current anwp-text-gray-600" }, [
+                onClick: _cache[3] || (_cache[3] = ($event) => isRemoveConfirmModalOpen.value = false)
+              }, [..._cache[33] || (_cache[33] = [
+                createBaseVNode("svg", { class: "anwp-icon anwp-d-inline-block anwp-icon--s18 anwp-fill-current anwp-text-gray-600" }, [
                   createBaseVNode("use", { "xlink:href": "#icon-x" })
                 ], -1)
               ])]),
-              _cache[20] || (_cache[20] = createBaseVNode("div", { class: "anwp-vfm-admin-modal__title d-flex flex-wrap align-items-center" }, [
-                createBaseVNode("h4", { class: "my-0" }, " Confirm Delete ")
+              _cache[38] || (_cache[38] = createBaseVNode("div", { class: "anwp-vfm-admin-modal__title anwp-d-flex anwp-flex-wrap anwp-items-center" }, [
+                createBaseVNode("h4", { class: "anwp-my-0" }, " Confirm Delete ")
               ], -1)),
-              _cache[21] || (_cache[21] = createBaseVNode("div", { class: "anwp-vfm-admin-modal__content" }, [
-                createBaseVNode("h3", { class: "mb-2 mt-4 anwp-text-center" }, "Are you sure?"),
-                createBaseVNode("p", { class: "anwp-text-center" }, "Do you really want to delete this Event?")
-              ], -1)),
-              createBaseVNode("div", _hoisted_25$8, [
-                createBaseVNode("div", _hoisted_26$8, [
+              createBaseVNode("div", _hoisted_38$6, [
+                _cache[36] || (_cache[36] = createBaseVNode("h3", { class: "anwp-mb-2 anwp-mt-4 anwp-text-center" }, "Are you sure?", -1)),
+                createBaseVNode("p", _hoisted_39$5, [
+                  _cache[34] || (_cache[34] = createTextVNode(" Do you really want to delete the event ", -1)),
+                  createBaseVNode("strong", _hoisted_40$4, ' "' + toDisplayString(getEventById(removeConfirmId.value)?.displayName || getEventById(removeConfirmId.value)?.name) + '" ', 1),
+                  _cache[35] || (_cache[35] = createTextVNode("? ", -1))
+                ]),
+                _cache[37] || (_cache[37] = createBaseVNode("p", { class: "anwp-text-center anwp-small anwp-text-gray-600 anwp-mt-0" }, " This action cannot be undone. ", -1))
+              ]),
+              createBaseVNode("div", _hoisted_41$4, [
+                createBaseVNode("div", _hoisted_42$4, [
                   createBaseVNode("button", {
                     type: "button",
-                    class: "button button-secondary text-capitalize ml-auto",
-                    onClick: _cache[3] || (_cache[3] = withModifiers(($event) => isRemoveConfirmModalOpen.value = false, ["prevent"]))
-                  }, " Close "),
+                    class: "button button-link",
+                    onClick: _cache[4] || (_cache[4] = withModifiers(($event) => isRemoveConfirmModalOpen.value = false, ["prevent"]))
+                  }, " Cancel "),
                   createBaseVNode("button", {
                     type: "button",
-                    class: "button anwp-text-red-600 anwp-border anwp-border-red-600 px-3 ml-3",
-                    onClick: _cache[4] || (_cache[4] = withModifiers(($event) => deleteEvent(), ["prevent"]))
+                    class: "button anwp-text-red-600 anwp-border anwp-border-red-600 anwp-px-3",
+                    onClick: _cache[5] || (_cache[5] = withModifiers(($event) => deleteEvent(), ["prevent"]))
                   }, " Delete Event ")
                 ])
               ])
@@ -28593,7 +27769,7 @@ This will fail in production.`
           }, 8, ["modelValue"]),
           createVNode(unref(Ro), {
             modelValue: isEditModalOpen.value,
-            "onUpdate:modelValue": _cache[14] || (_cache[14] = ($event) => isEditModalOpen.value = $event),
+            "onUpdate:modelValue": _cache[15] || (_cache[15] = ($event) => isEditModalOpen.value = $event),
             "z-index-fn": () => 100060,
             "focus-trap": false,
             "teleport-to": false,
@@ -28603,131 +27779,143 @@ This will fail in production.`
           }, {
             default: withCtx(() => [
               createBaseVNode("button", {
-                class: "anwp-vfm-admin-modal__close button d-flex align-items-center justify-content-center anwp-cursor-pointer border-0",
+                class: "anwp-vfm-admin-modal__close button anwp-d-flex anwp-items-center anwp-justify-center anwp-cursor-pointer border-0",
                 type: "button",
-                onClick: _cache[6] || (_cache[6] = ($event) => isEditModalOpen.value = false)
-              }, [..._cache[22] || (_cache[22] = [
-                createBaseVNode("svg", { class: "anwp-icon d-inline-block anwp-icon--s18 anwp-fill-current anwp-text-gray-600" }, [
+                onClick: _cache[7] || (_cache[7] = ($event) => isEditModalOpen.value = false)
+              }, [..._cache[39] || (_cache[39] = [
+                createBaseVNode("svg", { class: "anwp-icon anwp-d-inline-block anwp-icon--s18 anwp-fill-current anwp-text-gray-600" }, [
                   createBaseVNode("use", { "xlink:href": "#icon-x" })
                 ], -1)
               ])]),
-              createBaseVNode("div", _hoisted_27$8, [
-                createBaseVNode("h4", _hoisted_28$8, toDisplayString(isIconSelectMode.value ? "Select Icon" : "Add/Edit Event"), 1)
+              createBaseVNode("div", _hoisted_43$4, [
+                createBaseVNode("h4", _hoisted_44$4, toDisplayString(eventInModal.isNewEvent ? "Add New Event" : "Edit Event"), 1)
               ]),
-              createBaseVNode("div", _hoisted_29$8, [
-                isIconSelectMode.value ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
-                  createBaseVNode("div", _hoisted_30$8, [
-                    (openBlock(true), createElementBlock(Fragment, null, renderList(unref(eventIcons), (icon) => {
-                      return openBlock(), createElementBlock("img", {
-                        class: "mr-2 mb-2 border p-1 anwp-sl-edit-event-icon anwp-cursor-pointer",
-                        alt: "event icon",
-                        src: icon.url,
-                        key: icon.slug,
-                        onClick: ($event) => setEventIcon(icon.slug)
-                      }, null, 8, _hoisted_31$8);
-                    }), 128))
-                  ]),
-                  createBaseVNode("div", _hoisted_32$8, [
-                    createVNode(_sfc_main$s, {
-                      "icon-class": "anwp-text-blue-500 mr-2",
-                      width: 16,
-                      height: 16
-                    }),
-                    _cache[23] || (_cache[23] = createTextVNode(" Want more icons? Feel free to ask at support forum - ", -1)),
-                    _cache[24] || (_cache[24] = createBaseVNode("a", {
-                      href: "https://anwppro.userecho.com/communities/4-sports-leagues",
-                      target: "_blank",
-                      rel: "noreferrer"
-                    }, "Sports Leagues Community", -1))
-                  ]),
-                  createBaseVNode("div", _hoisted_33$8, [
-                    createBaseVNode("button", {
-                      type: "button",
-                      class: "button button-secondary",
-                      onClick: _cache[7] || (_cache[7] = withModifiers(($event) => {
-                        isIconSelectMode.value = false;
-                      }, ["prevent"]))
-                    }, " Cancel ")
-                  ])
-                ], 64)) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
-                  createBaseVNode("div", _hoisted_34$7, [
-                    _cache[25] || (_cache[25] = createBaseVNode("label", {
-                      class: "d-block mb-1",
-                      for: "anwp-sl-input-event-name"
-                    }, "Event Name", -1)),
+              createBaseVNode("div", _hoisted_45$3, [
+                createBaseVNode("div", _hoisted_46$3, [
+                  createBaseVNode("div", _hoisted_47$3, [
+                    _cache[40] || (_cache[40] = createBaseVNode("label", {
+                      class: "anwp-d-block anwp-mb-1",
+                      for: "anwp-sl-input-event-display-name"
+                    }, " Display Name * ", -1)),
                     withDirectives(createBaseVNode("input", {
                       type: "text",
-                      class: "w-100",
-                      id: "anwp-sl-input-event-name",
-                      "onUpdate:modelValue": _cache[8] || (_cache[8] = ($event) => eventInModal.name = $event)
-                    }, null, 512), [
+                      class: "anwp-w-full",
+                      id: "anwp-sl-input-event-display-name",
+                      "onUpdate:modelValue": _cache[8] || (_cache[8] = ($event) => eventInModal.displayName = $event),
+                      onInput: handleDisplayNameInput,
+                      placeholder: "e.g., 1-Point Shot, Goal, Yellow Card"
+                    }, null, 544), [
+                      [vModelText, eventInModal.displayName]
+                    ]),
+                    _cache[41] || (_cache[41] = createBaseVNode("small", { class: "anwp-text-gray-600 anwp-d-block anwp-mt-1" }, " Shown to users, can be changed anytime ", -1))
+                  ]),
+                  createBaseVNode("div", _hoisted_48$3, [
+                    _cache[42] || (_cache[42] = createBaseVNode("label", {
+                      class: "anwp-d-block anwp-mb-1",
+                      for: "anwp-sl-input-event-slug"
+                    }, " Event Slug * ", -1)),
+                    withDirectives(createBaseVNode("input", {
+                      type: "text",
+                      class: normalizeClass(["anwp-w-full", { "anwp-bg-gray-100": !eventInModal.isNewEvent }]),
+                      id: "anwp-sl-input-event-slug",
+                      "onUpdate:modelValue": _cache[9] || (_cache[9] = ($event) => eventInModal.name = $event),
+                      readonly: !eventInModal.isNewEvent,
+                      placeholder: "e.g., 1_point_shot, goal, yellow_card"
+                    }, null, 10, _hoisted_49$2), [
                       [vModelText, eventInModal.name]
-                    ])
-                  ]),
-                  createBaseVNode("div", _hoisted_35$7, [
-                    createBaseVNode("label", _hoisted_36$7, [
-                      _cache[26] || (_cache[26] = createTextVNode(" Event Icon ", -1)),
-                      eventInModal.icon || eventInModal.custom_icon ? (openBlock(), createElementBlock("a", {
-                        key: 0,
-                        href: "#",
-                        class: "ml-auto text-danger",
-                        onClick: _cache[9] || (_cache[9] = ($event) => {
-                          eventInModal.icon = "";
-                          eventInModal.custom_icon = "";
-                          eventInModal.custom_icon_id = "";
-                        })
-                      }, "remove icon")) : createCommentVNode("", true)
                     ]),
-                    createBaseVNode("div", _hoisted_37$7, [
-                      createBaseVNode("div", _hoisted_38$6, [
-                        createBaseVNode("button", {
-                          type: "button",
-                          class: "button button-secondary",
-                          onClick: _cache[10] || (_cache[10] = ($event) => {
-                            isIconSelectMode.value = true;
-                          })
-                        }, " Select Icon ")
-                      ]),
-                      createBaseVNode("div", { class: "mr-2" }, [
-                        createBaseVNode("button", {
-                          type: "button",
-                          class: "button button-secondary",
-                          onClick: openMedia
-                        }, " Load Custom Icon ")
-                      ]),
-                      eventInModal.icon && mapSlugIconUrl[eventInModal.icon] ? (openBlock(), createElementBlock("div", _hoisted_39$5, [
-                        createBaseVNode("img", {
-                          class: "anwp-sl-edit-event-icon",
-                          src: mapSlugIconUrl[eventInModal.icon],
-                          alt: "event icon"
-                        }, null, 8, _hoisted_40$4)
-                      ])) : createCommentVNode("", true),
-                      !eventInModal.icon && eventInModal.custom_icon ? (openBlock(), createElementBlock("div", _hoisted_41$4, [
-                        createBaseVNode("img", {
-                          src: eventInModal.custom_icon,
+                    !eventInModal.isNewEvent ? (openBlock(), createElementBlock("small", _hoisted_50$2, " Slug is locked to protect data integrity ")) : (openBlock(), createElementBlock("small", _hoisted_51$1, " Auto-generated, editable before saving "))
+                  ])
+                ]),
+                _cache[51] || (_cache[51] = createBaseVNode("hr", { class: "anwp-my-4" }, null, -1)),
+                createBaseVNode("div", _hoisted_52$1, [
+                  createBaseVNode("label", _hoisted_53$1, [
+                    _cache[43] || (_cache[43] = createTextVNode(" Event Icon ", -1)),
+                    eventInModal.icon || eventInModal.custom_icon ? (openBlock(), createElementBlock("a", {
+                      key: 0,
+                      href: "#",
+                      class: "anwp-ml-auto anwp-text-red-600",
+                      onClick: _cache[10] || (_cache[10] = withModifiers(($event) => {
+                        eventInModal.icon = "";
+                        eventInModal.custom_icon = "";
+                        eventInModal.custom_icon_id = "";
+                      }, ["prevent"]))
+                    }, "remove icon")) : createCommentVNode("", true)
+                  ]),
+                  createBaseVNode("div", _hoisted_54$1, [
+                    createBaseVNode("button", {
+                      type: "button",
+                      class: "button",
+                      onClick: _cache[11] || (_cache[11] = ($event) => showIconPicker.value = !showIconPicker.value)
+                    }, toDisplayString(showIconPicker.value ? "Hide Icons" : "Select Icon"), 1),
+                    createBaseVNode("button", {
+                      type: "button",
+                      class: "button",
+                      onClick: openMedia
+                    }, " Upload Custom "),
+                    eventInModal.icon && mapSlugIconUrl[eventInModal.icon] ? (openBlock(), createElementBlock("div", _hoisted_55$1, [
+                      createBaseVNode("img", {
+                        class: "anwp-sl-edit-event-icon",
+                        src: mapSlugIconUrl[eventInModal.icon],
+                        alt: "event icon"
+                      }, null, 8, _hoisted_56$1)
+                    ])) : createCommentVNode("", true),
+                    !eventInModal.icon && eventInModal.custom_icon ? (openBlock(), createElementBlock("div", _hoisted_57$1, [
+                      createBaseVNode("img", {
+                        src: eventInModal.custom_icon,
+                        alt: "event icon",
+                        class: "anwp-sl-edit-event-icon"
+                      }, null, 8, _hoisted_58)
+                    ])) : createCommentVNode("", true)
+                  ]),
+                  withDirectives(createBaseVNode("div", _hoisted_59, [
+                    createBaseVNode("div", _hoisted_60, [
+                      (openBlock(true), createElementBlock(Fragment, null, renderList(unref(eventIcons), (icon) => {
+                        return openBlock(), createElementBlock("img", {
+                          class: "anwp-mr-2 anwp-mb-2 anwp-border anwp-p-1 anwp-sl-edit-event-icon anwp-cursor-pointer",
                           alt: "event icon",
-                          class: "anwp-sl-edit-event-icon"
-                        }, null, 8, _hoisted_42$4)
-                      ])) : createCommentVNode("", true)
+                          src: icon.url,
+                          key: icon.slug,
+                          onClick: ($event) => setEventIcon(icon.slug)
+                        }, null, 8, _hoisted_61);
+                      }), 128))
                     ]),
-                    _cache[27] || (_cache[27] = createBaseVNode("div", { class: "anwp-small" }, [
-                      createBaseVNode("b", null, "Select Icon"),
-                      createTextVNode(" - select from a list of predefined icons"),
-                      createBaseVNode("br"),
-                      createBaseVNode("b", null, "Load Custom Icon"),
-                      createTextVNode(" - load custom image with a help of WordPress Media Library. ")
-                    ], -1))
+                    createBaseVNode("div", _hoisted_62, [
+                      createVNode(_sfc_main$s, {
+                        "icon-class": "anwp-text-blue-500 anwp-mr-2",
+                        width: 16,
+                        height: 16
+                      }),
+                      _cache[44] || (_cache[44] = createTextVNode(" Want more icons? Feel free to ask at support forum - ", -1)),
+                      _cache[45] || (_cache[45] = createBaseVNode("a", {
+                        href: "https://anwppro.userecho.com/communities/4-sports-leagues",
+                        target: "_blank",
+                        rel: "noreferrer"
+                      }, "Sports Leagues Community", -1))
+                    ])
+                  ], 512), [
+                    [vShow, showIconPicker.value]
                   ]),
-                  createBaseVNode("div", _hoisted_43$4, [
-                    _cache[29] || (_cache[29] = createBaseVNode("label", {
-                      class: "d-block mb-1",
+                  _cache[46] || (_cache[46] = createBaseVNode("div", { class: "anwp-small anwp-text-gray-600" }, [
+                    createBaseVNode("b", null, "Select Icon"),
+                    createTextVNode(" - select from a list of predefined icons"),
+                    createBaseVNode("br"),
+                    createBaseVNode("b", null, "Upload Custom"),
+                    createTextVNode(" - load custom image with a help of WordPress Media Library. ")
+                  ], -1))
+                ]),
+                _cache[52] || (_cache[52] = createBaseVNode("hr", { class: "anwp-my-4" }, null, -1)),
+                createBaseVNode("div", _hoisted_63, [
+                  createBaseVNode("div", _hoisted_64, [
+                    _cache[48] || (_cache[48] = createBaseVNode("label", {
+                      class: "anwp-d-block anwp-mb-1",
                       for: "anwp-sl-input-event-show-game-header"
                     }, "Show in Game Header", -1)),
                     withDirectives(createBaseVNode("select", {
                       id: "anwp-sl-input-event-show-game-header",
-                      class: "w-100",
-                      "onUpdate:modelValue": _cache[11] || (_cache[11] = ($event) => eventInModal.show_in_game_header = $event)
-                    }, [..._cache[28] || (_cache[28] = [
+                      class: "anwp-w-full",
+                      "onUpdate:modelValue": _cache[12] || (_cache[12] = ($event) => eventInModal.show_in_game_header = $event)
+                    }, [..._cache[47] || (_cache[47] = [
                       createBaseVNode("option", { value: "no" }, "No", -1),
                       createBaseVNode("option", { value: "player_icon_time" }, "Yes: player, icon, time", -1),
                       createBaseVNode("option", { value: "player_icon" }, "Yes: player, icon", -1)
@@ -28735,36 +27923,41 @@ This will fail in production.`
                       [vModelSelect, eventInModal.show_in_game_header]
                     ])
                   ]),
-                  createBaseVNode("div", _hoisted_44$4, [
-                    _cache[31] || (_cache[31] = createBaseVNode("label", {
-                      class: "d-block mb-1",
+                  createBaseVNode("div", _hoisted_65, [
+                    _cache[50] || (_cache[50] = createBaseVNode("label", {
+                      class: "anwp-d-block anwp-mb-1",
                       for: "anwp-sl-input-event-show-player-block"
                     }, "Show in Players Block", -1)),
                     withDirectives(createBaseVNode("select", {
                       id: "anwp-sl-input-event-show-player-block",
-                      class: "w-100",
-                      "onUpdate:modelValue": _cache[12] || (_cache[12] = ($event) => eventInModal.show_in_players_block = $event)
-                    }, [..._cache[30] || (_cache[30] = [
+                      class: "anwp-w-full",
+                      "onUpdate:modelValue": _cache[13] || (_cache[13] = ($event) => eventInModal.show_in_players_block = $event)
+                    }, [..._cache[49] || (_cache[49] = [
                       createBaseVNode("option", { value: "no" }, "No", -1),
                       createBaseVNode("option", { value: "icon_time" }, "Yes: icon, time", -1),
                       createBaseVNode("option", { value: "icon" }, "Yes: icon", -1)
                     ])], 512), [
                       [vModelSelect, eventInModal.show_in_players_block]
                     ])
-                  ]),
-                  createBaseVNode("div", _hoisted_45$3, [
-                    createBaseVNode("button", {
-                      onClick: addEvent,
-                      type: "button",
-                      class: "button button-primary mr-2"
-                    }, "Apply Changes "),
-                    createBaseVNode("button", {
-                      type: "button",
-                      class: "button button-secondary",
-                      onClick: _cache[13] || (_cache[13] = ($event) => isEditModalOpen.value = false)
-                    }, " Close ")
                   ])
-                ], 64))
+                ])
+              ]),
+              createBaseVNode("div", _hoisted_66, [
+                createBaseVNode("div", _hoisted_67, [
+                  createBaseVNode("button", {
+                    type: "button",
+                    class: "button button-link",
+                    onClick: _cache[14] || (_cache[14] = ($event) => isEditModalOpen.value = false)
+                  }, " Cancel "),
+                  createBaseVNode("button", {
+                    type: "button",
+                    class: "button button-primary anwp-d-flex anwp-items-center",
+                    onClick: addEvent
+                  }, [
+                    _cache[53] || (_cache[53] = createBaseVNode("span", { class: "dashicons dashicons-yes anwp-dashicons-18 anwp-mr-2" }, null, -1)),
+                    createTextVNode(" " + toDisplayString(eventInModal.isNewEvent ? "Add Event" : "Save Changes"), 1)
+                  ])
+                ])
               ])
             ]),
             _: 1
@@ -28773,6 +27966,7 @@ This will fail in production.`
       };
     }
   };
+  const AppEvents = /* @__PURE__ */ _export_sfc$1(_sfc_main$r, [["__scopeId", "data-v-6805f88a"]]);
   var freeGlobal = typeof global == "object" && global && global.Object === Object && global;
   var freeSelf = typeof self == "object" && self && self.Object === Object && self;
   var root = freeGlobal || freeSelf || Function("return this")();
@@ -29842,7 +29036,7 @@ This will fail in production.`
     var minutes = absOffset % 60;
     return sign + pad(hours, 2) + delimeter + pad(minutes, 2);
   }
-  var meridiem = function meridiem2(h2, _2, isLowercase) {
+  var meridiem = function meridiem2(h2, _, isLowercase) {
     var word = h2 < 12 ? "AM" : "PM";
     return isLowercase ? word.toLocaleLowerCase() : word;
   };
@@ -29874,7 +29068,7 @@ This will fail in production.`
       return locale2.months[date.getMonth()];
     },
     // Day of month: 1, 2, ..., 31
-    D: function D2(date) {
+    D: function D(date) {
       return date.getDate();
     },
     // Day of month: 01, 02, ..., 31
@@ -30453,7 +29647,7 @@ This will fail in production.`
   }
   function camelcase(str) {
     const camelizeRE2 = /-(\w)/g;
-    return str.replace(camelizeRE2, (_2, c2) => c2 ? c2.toUpperCase() : "");
+    return str.replace(camelizeRE2, (_, c2) => c2 ? c2.toUpperCase() : "");
   }
   const localeContextKey = "datepicker_locale";
   const prefixClassKey = "datepicker_prefixClass";
@@ -38984,56 +38178,56 @@ This will fail in production.`
       };
     }
   };
-  var oe$3 = Object.defineProperty;
-  var K$1 = Object.getOwnPropertySymbols;
-  var ue$3 = Object.prototype.hasOwnProperty, fe$2 = Object.prototype.propertyIsEnumerable;
-  var N$2 = (e2, t2, n2) => t2 in e2 ? oe$3(e2, t2, { enumerable: true, configurable: true, writable: true, value: n2 }) : e2[t2] = n2, d$x = (e2, t2) => {
-    for (var n2 in t2 || (t2 = {})) ue$3.call(t2, n2) && N$2(e2, n2, t2[n2]);
-    if (K$1) for (var n2 of K$1(t2)) fe$2.call(t2, n2) && N$2(e2, n2, t2[n2]);
+  var ie$3 = Object.defineProperty;
+  var K = Object.getOwnPropertySymbols;
+  var se$2 = Object.prototype.hasOwnProperty, ae$3 = Object.prototype.propertyIsEnumerable;
+  var N$3 = (e2, t2, n2) => t2 in e2 ? ie$3(e2, t2, { enumerable: true, configurable: true, writable: true, value: n2 }) : e2[t2] = n2, d$x = (e2, t2) => {
+    for (var n2 in t2 || (t2 = {})) se$2.call(t2, n2) && N$3(e2, n2, t2[n2]);
+    if (K) for (var n2 of K(t2)) ae$3.call(t2, n2) && N$3(e2, n2, t2[n2]);
     return e2;
   };
-  function a$G(e2) {
+  function l$h(e2) {
     return e2 == null || e2 === "" || Array.isArray(e2) && e2.length === 0 || !(e2 instanceof Date) && typeof e2 == "object" && Object.keys(e2).length === 0;
   }
-  function R$1(e2, t2, n2 = /* @__PURE__ */ new WeakSet()) {
+  function b$6(e2, t2, n2 = /* @__PURE__ */ new WeakSet()) {
     if (e2 === t2) return true;
     if (!e2 || !t2 || typeof e2 != "object" || typeof t2 != "object" || n2.has(e2) || n2.has(t2)) return false;
     n2.add(e2).add(t2);
-    let r2 = Array.isArray(e2), o2 = Array.isArray(t2), u2, f2, h2;
-    if (r2 && o2) {
+    let o2 = Array.isArray(e2), r2 = Array.isArray(t2), u2, f2, T2;
+    if (o2 && r2) {
       if (f2 = e2.length, f2 != t2.length) return false;
-      for (u2 = f2; u2-- !== 0; ) if (!R$1(e2[u2], t2[u2], n2)) return false;
+      for (u2 = f2; u2-- !== 0; ) if (!b$6(e2[u2], t2[u2], n2)) return false;
       return true;
     }
-    if (r2 != o2) return false;
-    let A2 = e2 instanceof Date, S2 = t2 instanceof Date;
-    if (A2 != S2) return false;
-    if (A2 && S2) return e2.getTime() == t2.getTime();
+    if (o2 != r2) return false;
+    let S2 = e2 instanceof Date, A2 = t2 instanceof Date;
+    if (S2 != A2) return false;
+    if (S2 && A2) return e2.getTime() == t2.getTime();
     let I2 = e2 instanceof RegExp, L = t2 instanceof RegExp;
     if (I2 != L) return false;
     if (I2 && L) return e2.toString() == t2.toString();
-    let O2 = Object.keys(e2);
-    if (f2 = O2.length, f2 !== Object.keys(t2).length) return false;
-    for (u2 = f2; u2-- !== 0; ) if (!Object.prototype.hasOwnProperty.call(t2, O2[u2])) return false;
-    for (u2 = f2; u2-- !== 0; ) if (h2 = O2[u2], !R$1(e2[h2], t2[h2], n2)) return false;
+    let R2 = Object.keys(e2);
+    if (f2 = R2.length, f2 !== Object.keys(t2).length) return false;
+    for (u2 = f2; u2-- !== 0; ) if (!Object.prototype.hasOwnProperty.call(t2, R2[u2])) return false;
+    for (u2 = f2; u2-- !== 0; ) if (T2 = R2[u2], !b$6(e2[T2], t2[T2], n2)) return false;
     return true;
   }
   function y$1(e2, t2) {
-    return R$1(e2, t2);
+    return b$6(e2, t2);
   }
-  function l$h(e2) {
+  function c$s(e2) {
     return typeof e2 == "function" && "call" in e2 && "apply" in e2;
   }
   function s$c(e2) {
-    return !a$G(e2);
+    return !l$h(e2);
   }
-  function c$r(e2, t2) {
+  function p$5(e2, t2) {
     return null;
   }
   function k$5(e2, t2, n2) {
-    return n2 ? c$r() === c$r() : y$1(e2, t2);
+    return n2 ? p$5() === p$5() : y$1(e2, t2);
   }
-  function B$1(e2, t2) {
+  function q$2(e2, t2) {
     if (e2 != null && t2 && t2.length) {
       for (let n2 of t2) if (k$5(e2, n2)) return true;
     }
@@ -39044,58 +38238,58 @@ This will fail in production.`
   }
   function $$3(e2 = {}, t2 = {}) {
     let n2 = d$x({}, e2);
-    return Object.keys(t2).forEach((r2) => {
-      let o2 = r2;
-      i$s(t2[o2]) && o2 in e2 && i$s(e2[o2]) ? n2[o2] = $$3(e2[o2], t2[o2]) : n2[o2] = t2[o2];
+    return Object.keys(t2).forEach((o2) => {
+      let r2 = o2;
+      i$s(t2[r2]) && r2 in e2 && i$s(e2[r2]) ? n2[r2] = $$3(e2[r2], t2[r2]) : n2[r2] = t2[r2];
     }), n2;
   }
   function w(...e2) {
-    return e2.reduce((t2, n2, r2) => r2 === 0 ? n2 : $$3(t2, n2), {});
+    return e2.reduce((t2, n2, o2) => o2 === 0 ? n2 : $$3(t2, n2), {});
   }
   function m$5(e2, ...t2) {
-    return l$h(e2) ? e2(...t2) : e2;
+    return c$s(e2) ? e2(...t2) : e2;
   }
-  function p$6(e2, t2 = true) {
+  function a$G(e2, t2 = true) {
     return typeof e2 == "string" && (t2 || e2 !== "");
   }
   function g$7(e2) {
-    return p$6(e2) ? e2.replace(/(-|_)/g, "").toLowerCase() : e2;
+    return a$G(e2) ? e2.replace(/(-|_)/g, "").toLowerCase() : e2;
   }
   function F$1(e2, t2 = "", n2 = {}) {
-    let r2 = g$7(t2).split("."), o2 = r2.shift();
-    if (o2) {
+    let o2 = g$7(t2).split("."), r2 = o2.shift();
+    if (r2) {
       if (i$s(e2)) {
-        let u2 = Object.keys(e2).find((f2) => g$7(f2) === o2) || "";
-        return F$1(m$5(e2[u2], n2), r2.join("."), n2);
+        let u2 = Object.keys(e2).find((f2) => g$7(f2) === r2) || "";
+        return F$1(m$5(e2[u2], n2), o2.join("."), n2);
       }
       return;
     }
     return m$5(e2, n2);
   }
-  function b$6(e2, t2 = true) {
+  function C$4(e2, t2 = true) {
     return Array.isArray(e2) && (t2 || e2.length !== 0);
   }
-  function _(e2) {
+  function z$2(e2) {
     return s$c(e2) && !isNaN(e2);
   }
-  function z$1(e2, t2) {
+  function G$1(e2, t2) {
     if (t2) {
       let n2 = t2.test(e2);
       return t2.lastIndex = 0, n2;
     }
     return false;
   }
-  function U$2(...e2) {
+  function H$2(...e2) {
     return w(...e2);
   }
-  function G$2(e2) {
+  function Y$3(e2) {
     return e2 && e2.replace(/\/\*(?:(?!\*\/)[\s\S])*\*\/|[\r\n\t]+/g, "").replace(/ {2,}/g, " ").replace(/ ([{:}]) /g, "$1").replace(/([;,]) /g, "$1").replace(/ !/g, "!").replace(/: /g, ":").trim();
   }
-  function v$5(e2) {
-    return p$6(e2, false) ? e2[0].toUpperCase() + e2.slice(1) : e2;
+  function ne$3(e2) {
+    return a$G(e2, false) ? e2[0].toUpperCase() + e2.slice(1) : e2;
   }
-  function ee$2(e2) {
-    return p$6(e2) ? e2.replace(/(_)/g, "-").replace(/[A-Z]/g, (t2, n2) => n2 === 0 ? t2 : "-" + t2.toLowerCase()).toLowerCase() : e2;
+  function re$2(e2) {
+    return a$G(e2) ? e2.replace(/(_)/g, "-").replace(/([a-z])([A-Z])/g, "$1-$2").toLowerCase() : e2;
   }
   function s$b() {
     let r2 = /* @__PURE__ */ new Map();
@@ -39141,7 +38335,7 @@ This will fail in production.`
       [e2].flat().filter(Boolean).forEach((n2) => n2.split(" ").forEach(o2));
     }
   }
-  function O$1(t2, e2) {
+  function P$1(t2, e2) {
     if (t2 && e2) {
       let o2 = (n2) => {
         t2.classList ? t2.classList.remove(n2) : t2.className = t2.className.replace(new RegExp("(^|\\b)" + n2.split(" ").join("|") + "(\\b|$)", "gi"), " ");
@@ -39153,12 +38347,12 @@ This will fail in production.`
     let t2 = window, e2 = document, o2 = e2.documentElement, n2 = e2.getElementsByTagName("body")[0], r2 = t2.innerWidth || o2.clientWidth || n2.clientWidth, i2 = t2.innerHeight || o2.clientHeight || n2.clientHeight;
     return { width: r2, height: i2 };
   }
-  function E$2(t2) {
+  function E$3(t2) {
     return t2 ? Math.abs(t2.scrollLeft) : 0;
   }
   function k$4() {
     let t2 = document.documentElement;
-    return (window.pageXOffset || E$2(t2)) - (t2.clientLeft || 0);
+    return (window.pageXOffset || E$3(t2)) - (t2.clientLeft || 0);
   }
   function $$2() {
     let t2 = document.documentElement;
@@ -39178,14 +38372,14 @@ This will fail in production.`
     }
     return null;
   }
-  function T$1(t2) {
+  function T$2(t2) {
     return !!(t2 !== null && typeof t2 != "undefined" && t2.nodeName && y(t2));
   }
-  function p$5(t2) {
+  function c$r(t2) {
     return typeof Element != "undefined" ? t2 instanceof Element : t2 !== null && typeof t2 == "object" && t2.nodeType === 1 && typeof t2.nodeName == "string";
   }
   function A(t2, e2 = {}) {
-    if (p$5(t2)) {
+    if (c$r(t2)) {
       let o2 = (n2, r2) => {
         var l2, d2;
         let i2 = (l2 = t2 == null ? void 0 : t2.$attrs) != null && l2[n2] ? [(d2 = t2 == null ? void 0 : t2.$attrs) == null ? void 0 : d2[n2]] : [];
@@ -39194,8 +38388,8 @@ This will fail in production.`
             let u2 = typeof a2;
             if (u2 === "string" || u2 === "number") s2.push(a2);
             else if (u2 === "object") {
-              let c2 = Array.isArray(a2) ? o2(n2, a2) : Object.entries(a2).map(([f2, g2]) => n2 === "style" && (g2 || g2 === 0) ? `${f2.replace(/([a-z])([A-Z])/g, "$1-$2").toLowerCase()}:${g2}` : g2 ? f2 : void 0);
-              s2 = c2.length ? s2.concat(c2.filter((f2) => !!f2)) : s2;
+              let p2 = Array.isArray(a2) ? o2(n2, a2) : Object.entries(a2).map(([f2, g2]) => n2 === "style" && (g2 || g2 === 0) ? `${f2.replace(/([a-z])([A-Z])/g, "$1-$2").toLowerCase()}:${g2}` : g2 ? f2 : void 0);
+              s2 = p2.length ? s2.concat(p2.filter((f2) => !!f2)) : s2;
             }
           }
           return s2;
@@ -39224,11 +38418,11 @@ This will fail in production.`
       r2();
     }
   }
-  function z(t2, e2) {
-    return p$5(t2) ? t2.matches(e2) ? t2 : t2.querySelector(e2) : null;
+  function z$1(t2, e2) {
+    return c$r(t2) ? t2.matches(e2) ? t2 : t2.querySelector(e2) : null;
   }
-  function Q$2(t2, e2) {
-    if (p$5(t2)) {
+  function Q$3(t2, e2) {
+    if (c$r(t2)) {
       let o2 = t2.getAttribute(e2);
       return isNaN(o2) ? o2 === "true" || o2 === "false" ? o2 === "true" : o2 : +o2;
     }
@@ -39240,14 +38434,14 @@ This will fail in production.`
     }
     return 0;
   }
-  function M$2(t2, e2 = []) {
+  function M$1(t2, e2 = []) {
     let o2 = y(t2);
-    return o2 === null ? e2 : M$2(o2, e2.concat([o2]));
+    return o2 === null ? e2 : M$1(o2, e2.concat([o2]));
   }
   function At$1(t2) {
     let e2 = [];
     if (t2) {
-      let o2 = M$2(t2), n2 = /(auto|scroll)/, r2 = (i2) => {
+      let o2 = M$1(t2), n2 = /(auto|scroll)/, r2 = (i2) => {
         try {
           let l2 = window.getComputedStyle(i2, null);
           return n2.test(l2.getPropertyValue("overflow")) || n2.test(l2.getPropertyValue("overflowX")) || n2.test(l2.getPropertyValue("overflowY"));
@@ -39260,7 +38454,7 @@ This will fail in production.`
         if (l2) {
           let d2 = l2.split(",");
           for (let s2 of d2) {
-            let a2 = z(i2, s2);
+            let a2 = z$1(i2, s2);
             a2 && r2(a2) && e2.push(a2);
           }
         }
@@ -39272,11 +38466,11 @@ This will fail in production.`
   function tt$1() {
     return !!(typeof window != "undefined" && window.document && window.document.createElement);
   }
-  function Yt() {
+  function Yt$1() {
     return "ontouchstart" in window || navigator.maxTouchPoints > 0 || navigator.msMaxTouchPoints > 0;
   }
-  function Kt$1(t2, e2 = "", o2) {
-    p$5(t2) && o2 !== null && o2 !== void 0 && t2.setAttribute(e2, o2);
+  function _t$1(t2, e2 = "", o2) {
+    c$r(t2) && o2 !== null && o2 !== void 0 && t2.setAttribute(e2, o2);
   }
   var t$F = {};
   function s$a(n2 = "pui_id_") {
@@ -39311,48 +38505,48 @@ This will fail in production.`
     if (e2 != null && F) for (var s2 of F(e2)) t2.indexOf(s2) < 0 && be$2.call(e2, s2) && (r2[s2] = e2[s2]);
     return r2;
   };
-  var at$1 = s$b(), N$1 = at$1;
-  var k$3 = /{([^}]*)}/g, ne$1 = /(\d+\s+[\+\-\*\/]\s+\d+)/g, ie$2 = /var\([^)]+\)/g;
-  function oe$2(e2) {
-    return p$6(e2) ? e2.replace(/[A-Z]/g, (t2, r2) => r2 === 0 ? t2 : "." + t2.toLowerCase()).toLowerCase() : e2;
+  var at = s$b(), N$2 = at;
+  var k$3 = /{([^}]*)}/g, ne$2 = /(\d+\s+[\+\-\*\/]\s+\d+)/g, ie$2 = /var\([^)]+\)/g;
+  function oe$1(e2) {
+    return a$G(e2) ? e2.replace(/[A-Z]/g, (t2, r2) => r2 === 0 ? t2 : "." + t2.toLowerCase()).toLowerCase() : e2;
   }
   function ve$2(e2) {
     return i$s(e2) && e2.hasOwnProperty("$value") && e2.hasOwnProperty("$type") ? e2.$value : e2;
   }
-  function dt$1(e2) {
+  function dt(e2) {
     return e2.replaceAll(/ /g, "").replace(/[^\w]/g, "-");
   }
-  function Q$1(e2 = "", t2 = "") {
-    return dt$1(`${p$6(e2, false) && p$6(t2, false) ? `${e2}-` : e2}${t2}`);
+  function Q$2(e2 = "", t2 = "") {
+    return dt(`${a$G(e2, false) && a$G(t2, false) ? `${e2}-` : e2}${t2}`);
   }
-  function ae$1(e2 = "", t2 = "") {
-    return `--${Q$1(e2, t2)}`;
+  function ae$2(e2 = "", t2 = "") {
+    return `--${Q$2(e2, t2)}`;
   }
   function ht$1(e2 = "") {
     let t2 = (e2.match(/{/g) || []).length, r2 = (e2.match(/}/g) || []).length;
     return (t2 + r2) % 2 !== 0;
   }
-  function Y$1(e2, t2 = "", r2 = "", s2 = [], i2) {
-    if (p$6(e2)) {
+  function Y$2(e2, t2 = "", r2 = "", s2 = [], i2) {
+    if (a$G(e2)) {
       let a2 = e2.trim();
       if (ht$1(a2)) return;
-      if (z$1(a2, k$3)) {
+      if (G$1(a2, k$3)) {
         let n2 = a2.replaceAll(k$3, (l2) => {
-          let c2 = l2.replace(/{|}/g, "").split(".").filter((m2) => !s2.some((d2) => z$1(m2, d2)));
-          return `var(${ae$1(r2, ee$2(c2.join("-")))}${s$c(i2) ? `, ${i2}` : ""})`;
+          let c2 = l2.replace(/{|}/g, "").split(".").filter((m2) => !s2.some((d2) => G$1(m2, d2)));
+          return `var(${ae$2(r2, re$2(c2.join("-")))}${s$c(i2) ? `, ${i2}` : ""})`;
         });
-        return z$1(n2.replace(ie$2, "0"), ne$1) ? `calc(${n2})` : n2;
+        return G$1(n2.replace(ie$2, "0"), ne$2) ? `calc(${n2})` : n2;
       }
       return a2;
-    } else if (_(e2)) return e2;
+    } else if (z$2(e2)) return e2;
   }
   function Re$1(e2, t2, r2) {
-    p$6(t2, false) && e2.push(`${t2}:${r2};`);
+    a$G(t2, false) && e2.push(`${t2}:${r2};`);
   }
   function C$2(e2, t2) {
     return e2 ? `${e2}{${t2}}` : "";
   }
-  function le$2(e2, t2) {
+  function le$1(e2, t2) {
     if (e2.indexOf("dt(") === -1) return e2;
     function r2(n2, l2) {
       let o2 = [], c2 = 0, m2 = "", d2 = null, u2 = 0;
@@ -39360,7 +38554,7 @@ This will fail in production.`
         let g2 = n2[c2];
         if ((g2 === '"' || g2 === "'" || g2 === "`") && n2[c2 - 1] !== "\\" && (d2 = d2 === g2 ? null : g2), !d2 && (g2 === "(" && u2++, g2 === ")" && u2--, (g2 === "," || c2 === n2.length) && u2 === 0)) {
           let f2 = m2.trim();
-          f2.startsWith("dt(") ? o2.push(le$2(f2, l2)) : o2.push(s2(f2)), m2 = "", c2++;
+          f2.startsWith("dt(") ? o2.push(le$1(f2, l2)) : o2.push(s2(f2)), m2 = "", c2++;
           continue;
         }
         g2 !== void 0 && (m2 += g2), c2++;
@@ -39386,10 +38580,10 @@ This will fail in production.`
     }
     return e2;
   }
-  var E$1 = (...e2) => ue$2(S$2.getTheme(), ...e2), ue$2 = (e2 = {}, t2, r2, s2) => {
+  var E$2 = (...e2) => ue$2(S$2.getTheme(), ...e2), ue$2 = (e2 = {}, t2, r2, s2) => {
     if (t2) {
-      let { variable: i2, options: a2 } = S$2.defaults || {}, { prefix: n2, transform: l2 } = (e2 == null ? void 0 : e2.options) || a2 || {}, o2 = z$1(t2, k$3) ? t2 : `{${t2}}`;
-      return s2 === "value" || a$G(s2) && l2 === "strict" ? S$2.getTokenValue(t2) : Y$1(o2, void 0, n2, [i2.excludedKeyRegex], r2);
+      let { variable: i2, options: a2 } = S$2.defaults || {}, { prefix: n2, transform: l2 } = (e2 == null ? void 0 : e2.options) || a2 || {}, o2 = G$1(t2, k$3) ? t2 : `{${t2}}`;
+      return s2 === "value" || l$h(s2) && l2 === "strict" ? S$2.getTokenValue(t2) : Y$2(o2, void 0, n2, [i2.excludedKeyRegex], r2);
     }
     return "";
   };
@@ -39397,21 +38591,21 @@ This will fail in production.`
     if (e2 instanceof Array) {
       let r2 = e2.reduce((s2, i2, a2) => {
         var n2;
-        return s2 + i2 + ((n2 = m$5(t2[a2], { dt: E$1 })) != null ? n2 : "");
+        return s2 + i2 + ((n2 = m$5(t2[a2], { dt: E$2 })) != null ? n2 : "");
       }, "");
-      return le$2(r2, E$1);
+      return le$1(r2, E$2);
     }
-    return m$5(e2, { dt: E$1 });
+    return m$5(e2, { dt: E$2 });
   }
   function de$2(e2, t2 = {}) {
     let r2 = S$2.defaults.variable, { prefix: s2 = r2.prefix, selector: i2 = r2.selector, excludedKeyRegex: a2 = r2.excludedKeyRegex } = t2, n2 = [], l2 = [], o2 = [{ node: e2, path: s2 }];
     for (; o2.length; ) {
       let { node: m2, path: d2 } = o2.pop();
       for (let u2 in m2) {
-        let g2 = m2[u2], f2 = ve$2(g2), p2 = z$1(u2, a2) ? Q$1(d2) : Q$1(d2, ee$2(u2));
+        let g2 = m2[u2], f2 = ve$2(g2), p2 = G$1(u2, a2) ? Q$2(d2) : Q$2(d2, re$2(u2));
         if (i$s(f2)) o2.push({ node: f2, path: p2 });
         else {
-          let y2 = ae$1(p2), R2 = Y$1(f2, p2, s2, [a2]);
+          let y2 = ae$2(p2), R2 = Y$2(f2, p2, s2, [a2]);
           Re$1(l2, y2, R2);
           let T2 = p2;
           s2 && T2.startsWith(s2 + "-") && (T2 = T2.slice(s2.length + 1)), n2.push(T2.replace(/-/g, "."));
@@ -39443,20 +38637,20 @@ This will fail in production.`
     var R2, T2, j2, O2, M2, z2, V2;
     let { preset: a2, options: n2 } = t2, l2, o2, c2, m2, d2, u2, g2;
     if (s$c(a2) && n2.transform !== "strict") {
-      let { primitive: L, semantic: te2, extend: re2 } = a2, f2 = te2 || {}, { colorScheme: K2 } = f2, A2 = v$3(f2, ["colorScheme"]), x2 = re2 || {}, { colorScheme: X2 } = x2, G2 = v$3(x2, ["colorScheme"]), p2 = K2 || {}, { dark: U2 } = p2, B2 = v$3(p2, ["dark"]), y2 = X2 || {}, { dark: I2 } = y2, H2 = v$3(y2, ["dark"]), W2 = s$c(L) ? this._toVariables({ primitive: L }, n2) : {}, q2 = s$c(A2) ? this._toVariables({ semantic: A2 }, n2) : {}, Z2 = s$c(B2) ? this._toVariables({ light: B2 }, n2) : {}, pe2 = s$c(U2) ? this._toVariables({ dark: U2 }, n2) : {}, fe2 = s$c(G2) ? this._toVariables({ semantic: G2 }, n2) : {}, ye2 = s$c(H2) ? this._toVariables({ light: H2 }, n2) : {}, Se2 = s$c(I2) ? this._toVariables({ dark: I2 }, n2) : {}, [Me2, ze2] = [(R2 = W2.declarations) != null ? R2 : "", W2.tokens], [Ke2, Xe2] = [(T2 = q2.declarations) != null ? T2 : "", q2.tokens || []], [Ge2, Ue2] = [(j2 = Z2.declarations) != null ? j2 : "", Z2.tokens || []], [Be2, Ie2] = [(O2 = pe2.declarations) != null ? O2 : "", pe2.tokens || []], [He2, We2] = [(M2 = fe2.declarations) != null ? M2 : "", fe2.tokens || []], [qe2, Ze2] = [(z2 = ye2.declarations) != null ? z2 : "", ye2.tokens || []], [Fe2, Je2] = [(V2 = Se2.declarations) != null ? V2 : "", Se2.tokens || []];
+      let { primitive: L, semantic: te2, extend: re2 } = a2, f2 = te2 || {}, { colorScheme: K2 } = f2, A2 = v$3(f2, ["colorScheme"]), x2 = re2 || {}, { colorScheme: X2 } = x2, G2 = v$3(x2, ["colorScheme"]), p2 = K2 || {}, { dark: U2 } = p2, B = v$3(p2, ["dark"]), y2 = X2 || {}, { dark: I2 } = y2, H2 = v$3(y2, ["dark"]), W2 = s$c(L) ? this._toVariables({ primitive: L }, n2) : {}, q2 = s$c(A2) ? this._toVariables({ semantic: A2 }, n2) : {}, Z2 = s$c(B) ? this._toVariables({ light: B }, n2) : {}, pe2 = s$c(U2) ? this._toVariables({ dark: U2 }, n2) : {}, fe2 = s$c(G2) ? this._toVariables({ semantic: G2 }, n2) : {}, ye2 = s$c(H2) ? this._toVariables({ light: H2 }, n2) : {}, Se2 = s$c(I2) ? this._toVariables({ dark: I2 }, n2) : {}, [Me2, ze2] = [(R2 = W2.declarations) != null ? R2 : "", W2.tokens], [Ke2, Xe2] = [(T2 = q2.declarations) != null ? T2 : "", q2.tokens || []], [Ge2, Ue2] = [(j2 = Z2.declarations) != null ? j2 : "", Z2.tokens || []], [Be2, Ie2] = [(O2 = pe2.declarations) != null ? O2 : "", pe2.tokens || []], [He2, We2] = [(M2 = fe2.declarations) != null ? M2 : "", fe2.tokens || []], [qe, Ze2] = [(z2 = ye2.declarations) != null ? z2 : "", ye2.tokens || []], [Fe2, Je2] = [(V2 = Se2.declarations) != null ? V2 : "", Se2.tokens || []];
       l2 = this.transformCSS(e2, Me2, "light", "variable", n2, s2, i2), o2 = ze2;
       let Qe2 = this.transformCSS(e2, `${Ke2}${Ge2}`, "light", "variable", n2, s2, i2), Ye2 = this.transformCSS(e2, `${Be2}`, "dark", "variable", n2, s2, i2);
       c2 = `${Qe2}${Ye2}`, m2 = [.../* @__PURE__ */ new Set([...Xe2, ...Ue2, ...Ie2])];
-      let et2 = this.transformCSS(e2, `${He2}${qe2}color-scheme:light`, "light", "variable", n2, s2, i2), tt2 = this.transformCSS(e2, `${Fe2}color-scheme:dark`, "dark", "variable", n2, s2, i2);
-      d2 = `${et2}${tt2}`, u2 = [.../* @__PURE__ */ new Set([...We2, ...Ze2, ...Je2])], g2 = m$5(a2.css, { dt: E$1 });
+      let et2 = this.transformCSS(e2, `${He2}${qe}color-scheme:light`, "light", "variable", n2, s2, i2), tt2 = this.transformCSS(e2, `${Fe2}color-scheme:dark`, "dark", "variable", n2, s2, i2);
+      d2 = `${et2}${tt2}`, u2 = [.../* @__PURE__ */ new Set([...We2, ...Ze2, ...Je2])], g2 = m$5(a2.css, { dt: E$2 });
     }
     return { primitive: { css: l2, tokens: o2 }, semantic: { css: c2, tokens: m2 }, global: { css: d2, tokens: u2 }, style: g2 };
   }, getPreset({ name: e2 = "", preset: t2 = {}, options: r2, params: s2, set: i2, defaults: a2, selector: n2 }) {
     var f2, x2, p2;
     let l2, o2, c2;
     if (s$c(t2) && r2.transform !== "strict") {
-      let y2 = e2.replace("-directive", ""), m2 = t2, { colorScheme: R2, extend: T2, css: j2 } = m2, O2 = v$3(m2, ["colorScheme", "extend", "css"]), d2 = T2 || {}, { colorScheme: M2 } = d2, z2 = v$3(d2, ["colorScheme"]), u2 = R2 || {}, { dark: V2 } = u2, L = v$3(u2, ["dark"]), g2 = M2 || {}, { dark: te2 } = g2, re2 = v$3(g2, ["dark"]), K2 = s$c(O2) ? this._toVariables({ [y2]: h$6(h$6({}, O2), z2) }, r2) : {}, A2 = s$c(L) ? this._toVariables({ [y2]: h$6(h$6({}, L), re2) }, r2) : {}, X2 = s$c(V2) ? this._toVariables({ [y2]: h$6(h$6({}, V2), te2) }, r2) : {}, [G2, U2] = [(f2 = K2.declarations) != null ? f2 : "", K2.tokens || []], [B2, I2] = [(x2 = A2.declarations) != null ? x2 : "", A2.tokens || []], [H2, W2] = [(p2 = X2.declarations) != null ? p2 : "", X2.tokens || []], q2 = this.transformCSS(y2, `${G2}${B2}`, "light", "variable", r2, i2, a2, n2), Z2 = this.transformCSS(y2, H2, "dark", "variable", r2, i2, a2, n2);
-      l2 = `${q2}${Z2}`, o2 = [.../* @__PURE__ */ new Set([...U2, ...I2, ...W2])], c2 = m$5(j2, { dt: E$1 });
+      let y2 = e2.replace("-directive", ""), m2 = t2, { colorScheme: R2, extend: T2, css: j2 } = m2, O2 = v$3(m2, ["colorScheme", "extend", "css"]), d2 = T2 || {}, { colorScheme: M2 } = d2, z2 = v$3(d2, ["colorScheme"]), u2 = R2 || {}, { dark: V2 } = u2, L = v$3(u2, ["dark"]), g2 = M2 || {}, { dark: te2 } = g2, re2 = v$3(g2, ["dark"]), K2 = s$c(O2) ? this._toVariables({ [y2]: h$6(h$6({}, O2), z2) }, r2) : {}, A2 = s$c(L) ? this._toVariables({ [y2]: h$6(h$6({}, L), re2) }, r2) : {}, X2 = s$c(V2) ? this._toVariables({ [y2]: h$6(h$6({}, V2), te2) }, r2) : {}, [G2, U2] = [(f2 = K2.declarations) != null ? f2 : "", K2.tokens || []], [B, I2] = [(x2 = A2.declarations) != null ? x2 : "", A2.tokens || []], [H2, W2] = [(p2 = X2.declarations) != null ? p2 : "", X2.tokens || []], q2 = this.transformCSS(y2, `${G2}${B}`, "light", "variable", r2, i2, a2, n2), Z2 = this.transformCSS(y2, H2, "dark", "variable", r2, i2, a2, n2);
+      l2 = `${q2}${Z2}`, o2 = [.../* @__PURE__ */ new Set([...U2, ...I2, ...W2])], c2 = m$5(j2, { dt: E$2 });
     }
     return { css: l2, tokens: o2, style: c2 };
   }, getPresetC({ name: e2 = "", theme: t2 = {}, params: r2, set: s2, defaults: i2 }) {
@@ -39479,7 +38673,7 @@ This will fail in production.`
     let n2 = this.getCommon({ name: e2, theme: t2, params: r2, set: i2, defaults: a2 }), l2 = Object.entries(s2).reduce((o2, [c2, m2]) => o2.push(`${c2}="${m2}"`) && o2, []).join(" ");
     return Object.entries(n2 || {}).reduce((o2, [c2, m2]) => {
       if (i$s(m2) && Object.hasOwn(m2, "css")) {
-        let d2 = G$2(m2.css), u2 = `${c2}-variables`;
+        let d2 = Y$3(m2.css), u2 = `${c2}-variables`;
         o2.push(`<style type="text/css" data-primevue-style-id="${u2}" ${l2}>${d2}</style>`);
       }
       return o2;
@@ -39487,7 +38681,7 @@ This will fail in production.`
   }, getStyleSheet({ name: e2 = "", theme: t2 = {}, params: r2, props: s2 = {}, set: i2, defaults: a2 }) {
     var c2;
     let n2 = { name: e2, theme: t2, params: r2, set: i2, defaults: a2 }, l2 = (c2 = e2.includes("-directive") ? this.getPresetD(n2) : this.getPresetC(n2)) == null ? void 0 : c2.css, o2 = Object.entries(s2).reduce((m2, [d2, u2]) => m2.push(`${d2}="${u2}"`) && m2, []).join(" ");
-    return l2 ? `<style type="text/css" data-primevue-style-id="${e2}-variables" ${o2}>${G$2(l2)}</style>` : "";
+    return l2 ? `<style type="text/css" data-primevue-style-id="${e2}-variables" ${o2}>${Y$3(l2)}</style>` : "";
   }, createTokens(e2 = {}, t2, r2 = "", s2 = "", i2 = {}) {
     let a2 = function(l2, o2 = {}, c2 = []) {
       if (c2.includes(this.path)) return console.warn(`Circular reference detected at ${this.path}`), { colorScheme: l2, path: this.path, paths: o2, value: void 0 };
@@ -39501,12 +38695,12 @@ This will fail in production.`
           let p2 = x2.computed(l2, o2, c2);
           return Array.isArray(p2) && p2.length === 2 ? `light-dark(${p2[0].value},${p2[1].value})` : (y2 = p2 == null ? void 0 : p2.value) != null ? y2 : "__UNRESOLVED__";
         });
-        m2 = ne$1.test(u2.replace(ie$2, "0")) ? `calc(${u2})` : u2;
+        m2 = ne$2.test(u2.replace(ie$2, "0")) ? `calc(${u2})` : u2;
       }
-      return a$G(o2.binding) && delete o2.binding, c2.pop(), { colorScheme: l2, path: this.path, paths: o2, value: m2.includes("__UNRESOLVED__") ? void 0 : m2 };
+      return l$h(o2.binding) && delete o2.binding, c2.pop(), { colorScheme: l2, path: this.path, paths: o2, value: m2.includes("__UNRESOLVED__") ? void 0 : m2 };
     }, n2 = (l2, o2, c2) => {
       Object.entries(l2).forEach(([m2, d2]) => {
-        let u2 = z$1(m2, t2.variable.excludedKeyRegex) ? o2 : o2 ? `${o2}.${oe$2(m2)}` : oe$2(m2), g2 = c2 ? `${c2}.${m2}` : m2;
+        let u2 = G$1(m2, t2.variable.excludedKeyRegex) ? o2 : o2 ? `${o2}.${oe$1(m2)}` : oe$1(m2), g2 = c2 ? `${c2}.${m2}` : m2;
         i$s(d2) ? n2(d2, u2, g2) : (i2[u2] || (i2[u2] = { paths: [], computed: (f2, x2 = {}, p2 = []) => {
           if (i2[u2].paths.length === 1) return i2[u2].paths[0].computed(i2[u2].paths[0].scheme, x2.binding, p2);
           if (f2 && f2 !== "none") for (let y2 = 0; y2 < i2[u2].paths.length; y2++) {
@@ -39520,7 +38714,7 @@ This will fail in production.`
     return n2(e2, r2, s2), i2;
   }, getTokenValue(e2, t2, r2) {
     var l2;
-    let i2 = ((o2) => o2.split(".").filter((m2) => !z$1(m2.toLowerCase(), r2.variable.excludedKeyRegex)).join("."))(t2), a2 = t2.includes("colorScheme.light") ? "light" : t2.includes("colorScheme.dark") ? "dark" : void 0, n2 = [(l2 = e2[i2]) == null ? void 0 : l2.computed(a2)].flat().filter((o2) => o2);
+    let i2 = ((o2) => o2.split(".").filter((m2) => !G$1(m2.toLowerCase(), r2.variable.excludedKeyRegex)).join("."))(t2), a2 = t2.includes("colorScheme.light") ? "light" : t2.includes("colorScheme.dark") ? "dark" : void 0, n2 = [(l2 = e2[i2]) == null ? void 0 : l2.computed(a2)].flat().filter((o2) => o2);
     return n2.length === 1 ? n2[0].value : n2.reduce((o2 = {}, c2) => {
       let u2 = c2, { colorScheme: m2 } = u2, d2 = v$3(u2, ["colorScheme"]);
       return o2[m2] = d2, o2;
@@ -39558,15 +38752,15 @@ This will fail in production.`
   }, getTheme() {
     return this.theme;
   }, setTheme(e2) {
-    this.update({ theme: e2 }), N$1.emit("theme:change", e2);
+    this.update({ theme: e2 }), N$2.emit("theme:change", e2);
   }, getPreset() {
     return this.preset;
   }, setPreset(e2) {
-    this._theme = $$1(h$6({}, this.theme), { preset: e2 }), this._tokens = b$5.createTokens(e2, this.defaults), this.clearLoadedStyleNames(), N$1.emit("preset:change", e2), N$1.emit("theme:change", this.theme);
+    this._theme = $$1(h$6({}, this.theme), { preset: e2 }), this._tokens = b$5.createTokens(e2, this.defaults), this.clearLoadedStyleNames(), N$2.emit("preset:change", e2), N$2.emit("theme:change", this.theme);
   }, getOptions() {
     return this.options;
   }, setOptions(e2) {
-    this._theme = $$1(h$6({}, this.theme), { options: e2 }), this.clearLoadedStyleNames(), N$1.emit("options:change", e2), N$1.emit("theme:change", this.theme);
+    this._theme = $$1(h$6({}, this.theme), { options: e2 }), this.clearLoadedStyleNames(), N$2.emit("options:change", e2), N$2.emit("theme:change", this.theme);
   }, getLayerNames() {
     return [...this._layerNames];
   }, setLayerNames(e2) {
@@ -39607,7 +38801,7 @@ This will fail in production.`
   }, onStyleUpdated(e2) {
     this._loadingStyles.add(e2);
   }, onStyleLoaded(e2, { name: t2 }) {
-    this._loadingStyles.size && (this._loadingStyles.delete(t2), N$1.emit(`theme:${t2}:load`, e2), !this._loadingStyles.size && N$1.emit("theme:load"));
+    this._loadingStyles.size && (this._loadingStyles.delete(t2), N$2.emit(`theme:${t2}:load`, e2), !this._loadingStyles.size && N$2.emit("theme:load"));
   } };
   var FilterMatchMode = {
     STARTS_WITH: "startsWith",
@@ -39625,7 +38819,7 @@ This will fail in production.`
     DATE_BEFORE: "dateBefore",
     DATE_AFTER: "dateAfter"
   };
-  var style$2 = "\n    *,\n    ::before,\n    ::after {\n        box-sizing: border-box;\n    }\n\n    /* Non vue overlay animations */\n    .p-connected-overlay {\n        opacity: 0;\n        transform: scaleY(0.8);\n        transition:\n            transform 0.12s cubic-bezier(0, 0, 0.2, 1),\n            opacity 0.12s cubic-bezier(0, 0, 0.2, 1);\n    }\n\n    .p-connected-overlay-visible {\n        opacity: 1;\n        transform: scaleY(1);\n    }\n\n    .p-connected-overlay-hidden {\n        opacity: 0;\n        transform: scaleY(1);\n        transition: opacity 0.1s linear;\n    }\n\n    /* Vue based overlay animations */\n    .p-connected-overlay-enter-from {\n        opacity: 0;\n        transform: scaleY(0.8);\n    }\n\n    .p-connected-overlay-leave-to {\n        opacity: 0;\n    }\n\n    .p-connected-overlay-enter-active {\n        transition:\n            transform 0.12s cubic-bezier(0, 0, 0.2, 1),\n            opacity 0.12s cubic-bezier(0, 0, 0.2, 1);\n    }\n\n    .p-connected-overlay-leave-active {\n        transition: opacity 0.1s linear;\n    }\n\n    /* Toggleable Content */\n    .p-toggleable-content-enter-from,\n    .p-toggleable-content-leave-to {\n        max-height: 0;\n    }\n\n    .p-toggleable-content-enter-to,\n    .p-toggleable-content-leave-from {\n        max-height: 1000px;\n    }\n\n    .p-toggleable-content-leave-active {\n        overflow: hidden;\n        transition: max-height 0.45s cubic-bezier(0, 1, 0, 1);\n    }\n\n    .p-toggleable-content-enter-active {\n        overflow: hidden;\n        transition: max-height 1s ease-in-out;\n    }\n\n    .p-disabled,\n    .p-disabled * {\n        cursor: default;\n        pointer-events: none;\n        user-select: none;\n    }\n\n    .p-disabled,\n    .p-component:disabled {\n        opacity: dt('disabled.opacity');\n    }\n\n    .pi {\n        font-size: dt('icon.size');\n    }\n\n    .p-icon {\n        width: dt('icon.size');\n        height: dt('icon.size');\n    }\n\n    .p-overlay-mask {\n        background: dt('mask.background');\n        color: dt('mask.color');\n        position: fixed;\n        top: 0;\n        left: 0;\n        width: 100%;\n        height: 100%;\n    }\n\n    .p-overlay-mask-enter {\n        animation: p-overlay-mask-enter-animation dt('mask.transition.duration') forwards;\n    }\n\n    .p-overlay-mask-leave {\n        animation: p-overlay-mask-leave-animation dt('mask.transition.duration') forwards;\n    }\n\n    @keyframes p-overlay-mask-enter-animation {\n        from {\n            background: transparent;\n        }\n        to {\n            background: dt('mask.background');\n        }\n    }\n    @keyframes p-overlay-mask-leave-animation {\n        from {\n            background: dt('mask.background');\n        }\n        to {\n            background: transparent;\n        }\n    }\n";
+  var style$2 = "\n    *,\n    ::before,\n    ::after {\n        box-sizing: border-box;\n    }\n\n    .p-collapsible-enter-active {\n        animation: p-animate-collapsible-expand 0.2s ease-out;\n        overflow: hidden;\n    }\n\n    .p-collapsible-leave-active {\n        animation: p-animate-collapsible-collapse 0.2s ease-out;\n        overflow: hidden;\n    }\n\n    @keyframes p-animate-collapsible-expand {\n        from {\n            grid-template-rows: 0fr;\n        }\n        to {\n            grid-template-rows: 1fr;\n        }\n    }\n\n    @keyframes p-animate-collapsible-collapse {\n        from {\n            grid-template-rows: 1fr;\n        }\n        to {\n            grid-template-rows: 0fr;\n        }\n    }\n\n    .p-disabled,\n    .p-disabled * {\n        cursor: default;\n        pointer-events: none;\n        user-select: none;\n    }\n\n    .p-disabled,\n    .p-component:disabled {\n        opacity: dt('disabled.opacity');\n    }\n\n    .pi {\n        font-size: dt('icon.size');\n    }\n\n    .p-icon {\n        width: dt('icon.size');\n        height: dt('icon.size');\n    }\n\n    .p-overlay-mask {\n        background: var(--px-mask-background, dt('mask.background'));\n        color: dt('mask.color');\n        position: fixed;\n        top: 0;\n        left: 0;\n        width: 100%;\n        height: 100%;\n    }\n\n    .p-overlay-mask-enter-active {\n        animation: p-animate-overlay-mask-enter dt('mask.transition.duration') forwards;\n    }\n\n    .p-overlay-mask-leave-active {\n        animation: p-animate-overlay-mask-leave dt('mask.transition.duration') forwards;\n    }\n\n    @keyframes p-animate-overlay-mask-enter {\n        from {\n            background: transparent;\n        }\n        to {\n            background: var(--px-mask-background, dt('mask.background'));\n        }\n    }\n    @keyframes p-animate-overlay-mask-leave {\n        from {\n            background: var(--px-mask-background, dt('mask.background'));\n        }\n        to {\n            background: transparent;\n        }\n    }\n\n    .p-anchored-overlay-enter-active {\n        animation: p-animate-anchored-overlay-enter 300ms cubic-bezier(.19,1,.22,1);\n    }\n\n    .p-anchored-overlay-leave-active {\n        animation: p-animate-anchored-overlay-leave 300ms cubic-bezier(.19,1,.22,1);\n    }\n\n    @keyframes p-animate-anchored-overlay-enter {\n        from {\n            opacity: 0;\n            transform: scale(0.93);\n        }\n    }\n\n    @keyframes p-animate-anchored-overlay-leave {\n        to {\n            opacity: 0;\n            transform: scale(0.93);\n        }\n    }\n";
   function _typeof$7(o2) {
     "@babel/helpers - typeof";
     return _typeof$7 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o3) {
@@ -39703,7 +38897,7 @@ This will fail in production.`
           nonce: _nonce
         });
         first ? document2.head.prepend(styleRef.value) : document2.head.appendChild(styleRef.value);
-        Kt$1(styleRef.value, "data-primevue-style-id", _name);
+        _t$1(styleRef.value, "data-primevue-style-id", _name);
         A(styleRef.value, _styleProps);
         styleRef.value.onload = function(event) {
           return onStyleLoaded === null || onStyleLoaded === void 0 ? void 0 : onStyleLoaded(event, {
@@ -39724,7 +38918,7 @@ This will fail in production.`
     var unload = function unload2() {
       if (!document2 || !isLoaded.value) return;
       stop();
-      T$1(styleRef.value) && document2.head.removeChild(styleRef.value);
+      T$2(styleRef.value) && document2.head.removeChild(styleRef.value);
       isLoaded.value = false;
       styleRef.value = null;
     };
@@ -39847,7 +39041,7 @@ This will fail in production.`
         return cs;
       };
       var computedStyle = transform(ar(_templateObject || (_templateObject = _taggedTemplateLiteral(["", ""])), style2));
-      return s$c(computedStyle) ? useStyle(G$2(computedStyle), _objectSpread$4({
+      return s$c(computedStyle) ? useStyle(Y$3(computedStyle), _objectSpread$4({
         name: this.name
       }, options)) : {};
     },
@@ -39884,9 +39078,9 @@ This will fail in production.`
       var props = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {};
       if (this.css) {
         var _css = m$5(this.css, {
-          dt: E$1
+          dt: E$2
         }) || "";
-        var _style = G$2(ar(_templateObject3 || (_templateObject3 = _taggedTemplateLiteral(["", "", ""])), _css, extendedCSS));
+        var _style = Y$3(ar(_templateObject3 || (_templateObject3 = _taggedTemplateLiteral(["", "", ""])), _css, extendedCSS));
         var _props = Object.entries(props).reduce(function(acc, _ref2) {
           var _ref3 = _slicedToArray$3(_ref2, 2), k2 = _ref3[0], v2 = _ref3[1];
           return acc.push("".concat(k2, '="').concat(v2, '"')) && acc;
@@ -39905,9 +39099,9 @@ This will fail in production.`
       if (this.style) {
         var name = this.name === "base" ? "global-style" : "".concat(this.name, "-style");
         var _css = ar(_templateObject4 || (_templateObject4 = _taggedTemplateLiteral(["", ""])), m$5(this.style, {
-          dt: E$1
+          dt: E$2
         }));
-        var _style = G$2(S$2.transformCSS(name, _css));
+        var _style = Y$3(S$2.transformCSS(name, _css));
         var _props = Object.entries(props).reduce(function(acc, _ref4) {
           var _ref5 = _slicedToArray$3(_ref4, 2), k2 = _ref5[0], v2 = _ref5[1];
           return acc.push("".concat(k2, '="').concat(v2, '"')) && acc;
@@ -40117,7 +39311,7 @@ This will fail in production.`
       nonce: void 0
     }
   };
-  var PrimeVueSymbol = Symbol();
+  var PrimeVueSymbol = /* @__PURE__ */ Symbol();
   function setup(app, options) {
     var PrimeVue2 = {
       config: reactive(options)
@@ -40130,7 +39324,7 @@ This will fail in production.`
   }
   var stopWatchers = [];
   function clearConfig() {
-    N$1.clear();
+    N$2.clear();
     stopWatchers.forEach(function(fn) {
       return fn === null || fn === void 0 ? void 0 : fn();
     });
@@ -40162,7 +39356,7 @@ This will fail in production.`
         S$2.setLoadedStyleName("common");
       }
     };
-    N$1.on("theme:change", function(newTheme) {
+    N$2.on("theme:change", function(newTheme) {
       if (!isThemeChanged.value) {
         app.config.globalProperties.$primevue.config.theme = newTheme;
         isThemeChanged.value = true;
@@ -40227,7 +39421,7 @@ This will fail in production.`
   }
   var PrimeVue = {
     install: function install(app, options) {
-      var configOptions = U$2(defaultOptions, options);
+      var configOptions = H$2(defaultOptions, options);
       setup(app, configOptions);
     }
   };
@@ -40517,7 +39711,7 @@ This will fail in production.`
       var searchInDefaultPT = arguments.length > 4 && arguments[4] !== void 0 ? arguments[4] : true;
       var getValue2 = function getValue3() {
         var value = BaseDirective._getOptionValue.apply(BaseDirective, arguments);
-        return p$6(value) || b$6(value) ? {
+        return a$G(value) || C$4(value) ? {
           "class": value
         } : value;
       };
@@ -40565,8 +39759,8 @@ This will fail in production.`
         var originalValue = fn(pt2.originalValue);
         var value = fn(pt2.value);
         if (originalValue === void 0 && value === void 0) return void 0;
-        else if (p$6(value)) return value;
-        else if (p$6(originalValue)) return originalValue;
+        else if (a$G(value)) return value;
+        else if (a$G(originalValue)) return originalValue;
         return mergeSections || !mergeSections && value ? useMergeProps ? BaseDirective._mergeProps(instance, useMergeProps, originalValue, value) : _objectSpread$2(_objectSpread$2({}, originalValue), value) : value;
       }
       return fn(pt2);
@@ -40668,16 +39862,16 @@ This will fail in production.`
       var callback = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : function() {
       };
       Base.clearLoadedStyleNames();
-      N$1.on("theme:change", callback);
+      N$2.on("theme:change", callback);
     },
     _removeThemeListeners: function _removeThemeListeners() {
       var instance = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : {};
-      N$1.off("theme:change", instance.$loadStyles);
+      N$2.off("theme:change", instance.$loadStyles);
       instance.$loadStyles = void 0;
     },
     _hook: function _hook(directiveName, hookName, el, binding, vnode, prevVnode) {
       var _binding$value, _config$pt;
-      var name = "on".concat(v$5(hookName));
+      var name = "on".concat(ne$3(hookName));
       var config = BaseDirective._getConfig(binding, vnode);
       var instance = el === null || el === void 0 ? void 0 : el.$instance;
       var selfHook = BaseDirective._usePT(instance, BaseDirective._getPT(binding === null || binding === void 0 || (_binding$value = binding.value) === null || _binding$value === void 0 ? void 0 : _binding$value.pt, directiveName), BaseDirective._getOptionValue, "hooks.".concat(name));
@@ -40697,7 +39891,7 @@ This will fail in production.`
       for (var _len = arguments.length, args = new Array(_len > 2 ? _len - 2 : 0), _key2 = 2; _key2 < _len; _key2++) {
         args[_key2 - 2] = arguments[_key2];
       }
-      return l$h(fn) ? fn.apply(void 0, args) : mergeProps.apply(void 0, args);
+      return c$s(fn) ? fn.apply(void 0, args) : mergeProps.apply(void 0, args);
     },
     _extend: function _extend(name) {
       var options = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {};
@@ -40706,7 +39900,7 @@ This will fail in production.`
         el._$instances = el._$instances || {};
         var config = BaseDirective._getConfig(binding, vnode);
         var $prevInstance = el._$instances[name] || {};
-        var $options = a$G($prevInstance) ? _objectSpread$2(_objectSpread$2({}, options), options === null || options === void 0 ? void 0 : options.methods) : {};
+        var $options = l$h($prevInstance) ? _objectSpread$2(_objectSpread$2({}, options), options === null || options === void 0 ? void 0 : options.methods) : {};
         el._$instances[name] = _objectSpread$2(_objectSpread$2({}, $prevInstance), {}, {
           /* new instance variables to pass in directive methods */
           $name: name,
@@ -40961,7 +40155,7 @@ This will fail in production.`
         target.$_ptooltipHideDelay = 0;
         target.$_ptooltipAutoHide = true;
       } else if (_typeof$3(options.value) === "object" && options.value) {
-        if (a$G(options.value.value) || options.value.value.trim() === "") return;
+        if (l$h(options.value.value) || options.value.value.trim() === "") return;
         else {
           target.$_ptooltipValue = options.value.value;
           target.$_ptooltipDisabled = !!options.value.disabled === options.value.disabled ? options.value.disabled : false;
@@ -40996,7 +40190,7 @@ This will fail in production.`
         target.$_ptooltipAutoHide = true;
         this.bindEvents(target, options);
       } else if (_typeof$3(options.value) === "object" && options.value) {
-        if (a$G(options.value.value) || options.value.value.trim() === "") {
+        if (l$h(options.value.value) || options.value.value.trim() === "") {
           this.unbindEvents(target, options);
           return;
         } else {
@@ -41094,7 +40288,7 @@ This will fail in production.`
         var hideDelay = el.$_ptooltipHideDelay;
         var autoHide = el.$_ptooltipAutoHide;
         if (!autoHide) {
-          var valid = Q$2(event.target, "data-pc-name") === "tooltip" || Q$2(event.target, "data-pc-section") === "arrow" || Q$2(event.target, "data-pc-section") === "text" || Q$2(event.relatedTarget, "data-pc-name") === "tooltip" || Q$2(event.relatedTarget, "data-pc-section") === "arrow" || Q$2(event.relatedTarget, "data-pc-section") === "text";
+          var valid = Q$3(event.target, "data-pc-name") === "tooltip" || Q$3(event.target, "data-pc-section") === "arrow" || Q$3(event.target, "data-pc-section") === "text" || Q$3(event.relatedTarget, "data-pc-name") === "tooltip" || Q$3(event.relatedTarget, "data-pc-section") === "arrow" || Q$3(event.relatedTarget, "data-pc-section") === "text";
           !valid && this.hide(el, hideDelay);
         } else {
           this.hide(el, hideDelay);
@@ -41121,13 +40315,13 @@ This will fail in production.`
         event.code === "Escape" && this.hide(event.currentTarget, hideDelay);
       },
       onWindowResize: function onWindowResize(el) {
-        if (!Yt()) {
+        if (!Yt$1()) {
           this.hide(el);
         }
         window.removeEventListener("resize", el.$_pWindowResizeEvent);
       },
       tooltipActions: function tooltipActions(el, options) {
-        if (el.$_ptooltipDisabled || !T$1(el) || !el.$_ptooltipPendingShow) {
+        if (el.$_ptooltipDisabled || !T$2(el) || !el.$_ptooltipPendingShow) {
           return;
         }
         el.$_ptooltipPendingShow = false;
@@ -41181,7 +40375,7 @@ This will fail in production.`
       },
       getArrowElement: function getArrowElement(el) {
         var tooltipElement = this.getTooltipElement(el);
-        return z(tooltipElement, '[data-pc-section="arrow"]');
+        return z$1(tooltipElement, '[data-pc-section="arrow"]');
       },
       create: function create(el) {
         var modifiers = el.$_ptooltipModifiers;
@@ -41365,7 +40559,7 @@ This will fail in production.`
         var tooltipElement = this.getTooltipElement(el);
         tooltipElement.style.left = "-999px";
         tooltipElement.style.top = "-999px";
-        O$1(tooltipElement, "p-tooltip-".concat(tooltipElement.$_ptooltipPosition));
+        P$1(tooltipElement, "p-tooltip-".concat(tooltipElement.$_ptooltipPosition));
         !this.isUnstyled() && W$2(tooltipElement, "p-tooltip-".concat(position));
         tooltipElement.$_ptooltipPosition = position;
         tooltipElement.setAttribute("data-p-position", position);
@@ -41382,7 +40576,7 @@ This will fail in production.`
       },
       getTarget: function getTarget(el) {
         var _findSingle;
-        return R(el, "p-inputwrapper") ? (_findSingle = z(el, "input")) !== null && _findSingle !== void 0 ? _findSingle : el : el;
+        return R(el, "p-inputwrapper") ? (_findSingle = z$1(el, "input")) !== null && _findSingle !== void 0 ? _findSingle : el : el;
       },
       getModifiers: function getModifiers(options) {
         if (options.modifiers && Object.keys(options.modifiers).length) {
@@ -41530,7 +40724,7 @@ This will fail in production.`
       isUnstyled: {
         immediate: true,
         handler: function handler(newValue) {
-          N$1.off("theme:change", this._loadCoreStyles);
+          N$2.off("theme:change", this._loadCoreStyles);
           if (!newValue) {
             this._loadCoreStyles();
             this._themeChangeListener(this._loadCoreStyles);
@@ -41541,7 +40735,7 @@ This will fail in production.`
         immediate: true,
         handler: function handler(newValue, oldValue) {
           var _this = this;
-          N$1.off("theme:change", this._themeScopedListener);
+          N$2.off("theme:change", this._themeScopedListener);
           if (newValue) {
             this._loadScopedThemeStyles(newValue);
             this._themeScopedListener = function() {
@@ -41576,7 +40770,7 @@ This will fail in production.`
     },
     beforeMount: function beforeMount() {
       var _this$$el;
-      this.rootEl = z(p$5(this.$el) ? this.$el : (_this$$el = this.$el) === null || _this$$el === void 0 ? void 0 : _this$$el.parentElement, "[".concat(this.$attrSelector, "]"));
+      this.rootEl = z$1(c$r(this.$el) ? this.$el : (_this$$el = this.$el) === null || _this$$el === void 0 ? void 0 : _this$$el.parentElement, "[".concat(this.$attrSelector, "]"));
       if (this.rootEl) {
         this.rootEl.$pc = _objectSpread$1({
           name: this.$.type.name,
@@ -41616,7 +40810,7 @@ This will fail in production.`
         for (var _len = arguments.length, args = new Array(_len > 1 ? _len - 1 : 0), _key2 = 1; _key2 < _len; _key2++) {
           args[_key2 - 1] = arguments[_key2];
         }
-        return l$h(fn) ? fn.apply(void 0, args) : mergeProps.apply(void 0, args);
+        return c$s(fn) ? fn.apply(void 0, args) : mergeProps.apply(void 0, args);
       },
       _load: function _load() {
         if (!Base.isStyleNameLoaded("base")) {
@@ -41701,12 +40895,12 @@ This will fail in production.`
         var callback = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : function() {
         };
         Base.clearLoadedStyleNames();
-        N$1.on("theme:change", callback);
+        N$2.on("theme:change", callback);
       },
       _removeThemeListeners: function _removeThemeListeners() {
-        N$1.off("theme:change", this._loadCoreStyles);
-        N$1.off("theme:change", this._load);
-        N$1.off("theme:change", this._themeScopedListener);
+        N$2.off("theme:change", this._loadCoreStyles);
+        N$2.off("theme:change", this._load);
+        N$2.off("theme:change", this._themeScopedListener);
       },
       _getHostInstance: function _getHostInstance(instance) {
         return instance ? this.$options.hostName ? instance.$.type.name === this.$options.hostName ? instance : this._getHostInstance(instance.$parentInstance) : instance.$parentInstance : void 0;
@@ -41756,7 +40950,7 @@ This will fail in production.`
       },
       _getPTClassValue: function _getPTClassValue() {
         var value = this._getOptionValue.apply(this, arguments);
-        return p$6(value) || b$6(value) ? {
+        return a$G(value) || C$4(value) ? {
           "class": value
         } : value;
       },
@@ -41788,8 +40982,8 @@ This will fail in production.`
           var originalValue = fn(pt2.originalValue);
           var value = fn(pt2.value);
           if (originalValue === void 0 && value === void 0) return void 0;
-          else if (p$6(value)) return value;
-          else if (p$6(originalValue)) return originalValue;
+          else if (a$G(value)) return value;
+          else if (a$G(originalValue)) return originalValue;
           return mergeSections || !mergeSections && value ? useMergeProps ? this._mergeProps(useMergeProps, originalValue, value) : _objectSpread$1(_objectSpread$1({}, originalValue), value) : value;
         }
         return fn(pt2);
@@ -41918,7 +41112,7 @@ This will fail in production.`
           return key === null || key === void 0 ? void 0 : key.startsWith("pt:");
         }).reduce(function(result, _ref12) {
           var _ref13 = _slicedToArray(_ref12, 2), key = _ref13[0], value = _ref13[1];
-          var _key$split = key.split(":"), _key$split2 = _toArray(_key$split), rest = _key$split2.slice(1);
+          var _key$split = key.split(":"), _key$split2 = _toArray(_key$split), rest = _arrayLikeToArray$3(_key$split2).slice(1);
           rest === null || rest === void 0 || rest.reduce(function(currentObj, nestedKey, index2, array) {
             !currentObj[nestedKey] && (currentObj[nestedKey] = index2 === array.length - 1 ? value : {});
             return currentObj[nestedKey];
@@ -42011,7 +41205,7 @@ This will fail in production.`
     },
     methods: {
       pti: function pti() {
-        var isLabelEmpty = a$G(this.label);
+        var isLabelEmpty = l$h(this.label);
         return _objectSpread(_objectSpread({}, !this.isUnstyled && {
           "class": ["p-icon", {
             "p-icon-spin": this.spin
@@ -42500,7 +41694,7 @@ This will fail in production.`
       },
       checked: function checked() {
         var value = this.$pcCheckboxGroup ? this.$pcCheckboxGroup.d_value : this.d_value;
-        return this.d_indeterminate ? false : this.binary ? value === this.trueValue : B$1(this.value, value);
+        return this.d_indeterminate ? false : this.binary ? value === this.trueValue : q$2(this.value, value);
       },
       dataP: function dataP() {
         return f$c(_defineProperty({
@@ -42623,18 +41817,18 @@ This will fail in production.`
   b.render = function(e2, l2, b2, k2, y2, O2) {
     return openBlock(), createElementBlock("div", mergeProps({ class: e2.classList.container, tabindex: b2.disabled ? void 0 : 0, "aria-checked": e2.checked, "aria-describedby": b2.describedby, "aria-labelledby": b2.labelledby, role: "switch" }, b2.aria, { onKeypress: l2[1] || (l2[1] = withKeys(withModifiers(((...l3) => e2.handleSpace && e2.handleSpace(...l3)), ["prevent"]), ["space"])) }), [withDirectives(createBaseVNode("input", { type: "checkbox", id: b2.id, name: b2.name, value: b2.trueValue, checked: e2.checked, disabled: b2.disabled }, null, 8, h$1), [[vShow, false]]), createBaseVNode("div", { class: normalizeClass(e2.classList.toggle), onClick: l2[0] || (l2[0] = (...l3) => e2.handleClick && e2.handleClick(...l3)) }, [createBaseVNode("span", { class: normalizeClass(e2.classList.handle) }, null, 2), renderSlot(e2.$slots, "label", { checked: e2.checked, classList: e2.classList }, (() => [createBaseVNode("span", { class: normalizeClass(e2.classList.label), innerHTML: e2.label }, null, 10, v)])), b2.required ? (openBlock(), createElementBlock("input", { key: 0, type: "checkbox", style: { appearance: "none", height: "1px", margin: "0", padding: "0", fontSize: "0", background: "transparent", position: "absolute", width: "100%", bottom: "0", outline: "none" }, checked: e2.checked, "aria-hidden": "true", tabindex: "-1", required: "" }, null, 8, p$1)) : createCommentVNode("v-if", true)], 2)], 16, f$1);
   }, b.__file = "src/Toggle.vue";
-  var E = Object.defineProperty, M$1 = Object.defineProperties;
+  var E$1 = Object.defineProperty, M = Object.defineProperties;
   var x = Object.getOwnPropertyDescriptors;
   var V$1 = Object.getOwnPropertySymbols;
-  var I$1 = Object.prototype.hasOwnProperty, N = Object.prototype.propertyIsEnumerable;
-  var C$1 = (e2, t2, s2) => t2 in e2 ? E(e2, t2, { enumerable: true, configurable: true, writable: true, value: s2 }) : e2[t2] = s2, f = (e2, t2) => {
+  var I = Object.prototype.hasOwnProperty, N$1 = Object.prototype.propertyIsEnumerable;
+  var C$1 = (e2, t2, s2) => t2 in e2 ? E$1(e2, t2, { enumerable: true, configurable: true, writable: true, value: s2 }) : e2[t2] = s2, f = (e2, t2) => {
     for (var s2 in t2 || (t2 = {}))
-      I$1.call(t2, s2) && C$1(e2, s2, t2[s2]);
+      I.call(t2, s2) && C$1(e2, s2, t2[s2]);
     if (V$1)
       for (var s2 of V$1(t2))
-        N.call(t2, s2) && C$1(e2, s2, t2[s2]);
+        N$1.call(t2, s2) && C$1(e2, s2, t2[s2]);
     return e2;
-  }, m = (e2, t2) => M$1(e2, x(t2));
+  }, m = (e2, t2) => M(e2, x(t2));
   const U = {
     props: {
       autoscroll: {
@@ -42744,17 +41938,17 @@ This will fail in production.`
     for (const [n2, l2] of t2)
       s2[n2] = l2;
     return s2;
-  }, H = {}, X$1 = {
+  }, H$1 = {}, X = {
     xmlns: "http://www.w3.org/2000/svg",
     width: "10",
     height: "10"
-  }, Y = /* @__PURE__ */ createBaseVNode("path", { d: "M6.895455 5l2.842897-2.842898c.348864-.348863.348864-.914488 0-1.263636L9.106534.261648c-.348864-.348864-.914489-.348864-1.263636 0L5 3.104545 2.157102.261648c-.348863-.348864-.914488-.348864-1.263636 0L.261648.893466c-.348864.348864-.348864.914489 0 1.263636L3.104545 5 .261648 7.842898c-.348864.348863-.348864.914488 0 1.263636l.631818.631818c.348864.348864.914773.348864 1.263636 0L5 6.895455l2.842898 2.842897c.348863.348864.914772.348864 1.263636 0l.631818-.631818c.348864-.348864.348864-.914489 0-1.263636L6.895455 5z" }, null, -1), Q = [
-    Y
+  }, Y$1 = /* @__PURE__ */ createBaseVNode("path", { d: "M6.895455 5l2.842897-2.842898c.348864-.348863.348864-.914488 0-1.263636L9.106534.261648c-.348864-.348864-.914489-.348864-1.263636 0L5 3.104545 2.157102.261648c-.348863-.348864-.914488-.348864-1.263636 0L.261648.893466c-.348864.348864-.348864.914489 0 1.263636L3.104545 5 .261648 7.842898c-.348864.348863-.348864.914488 0 1.263636l.631818.631818c.348864.348864.914773.348864 1.263636 0L5 6.895455l2.842898 2.842897c.348863.348864.914772.348864 1.263636 0l.631818-.631818c.348864-.348864.348864-.914489 0-1.263636L6.895455 5z" }, null, -1), Q$1 = [
+    Y$1
   ];
-  function G$1(e2, t2) {
-    return openBlock(), createElementBlock("svg", X$1, Q);
+  function G(e2, t2) {
+    return openBlock(), createElementBlock("svg", X, Q$1);
   }
-  const W$1 = /* @__PURE__ */ S$1(H, [["render", G$1]]), Z$1 = {}, ee$1 = {
+  const W$1 = /* @__PURE__ */ S$1(H$1, [["render", G]]), Z$1 = {}, ee = {
     xmlns: "http://www.w3.org/2000/svg",
     width: "14",
     height: "10"
@@ -42762,12 +41956,12 @@ This will fail in production.`
     te$1
   ];
   function ie$1(e2, t2) {
-    return openBlock(), createElementBlock("svg", ee$1, se$1);
+    return openBlock(), createElementBlock("svg", ee, se$1);
   }
-  const oe$1 = /* @__PURE__ */ S$1(Z$1, [["render", ie$1]]), T = {
+  const oe = /* @__PURE__ */ S$1(Z$1, [["render", ie$1]]), T$1 = {
     Deselect: W$1,
-    OpenIndicator: oe$1
-  }, ne = {
+    OpenIndicator: oe
+  }, ne$1 = {
     mounted(e2, { instance: t2 }) {
       if (t2.appendToBody) {
         const {
@@ -42788,19 +41982,19 @@ This will fail in production.`
       t2.appendToBody && (e2.unbindPosition && typeof e2.unbindPosition == "function" && e2.unbindPosition(), e2.parentNode && e2.parentNode.removeChild(e2));
     }
   };
-  function le$1(e2) {
+  function le(e2) {
     const t2 = {};
     return Object.keys(e2).sort().forEach((s2) => {
       t2[s2] = e2[s2];
     }), JSON.stringify(t2);
   }
-  let ae = 0;
+  let ae$1 = 0;
   function re$1() {
-    return ++ae;
+    return ++ae$1;
   }
   const de$1 = {
-    components: f({}, T),
-    directives: { appendToBody: ne },
+    components: f({}, T$1),
+    directives: { appendToBody: ne$1 },
     mixins: [U, q$1, J$1],
     compatConfig: {
       MODE: 3
@@ -42899,7 +42093,7 @@ https://vue-select.org/api/props.html#getoptionlabel`) : e2;
           if (typeof e2 != "object")
             return e2;
           try {
-            return e2.hasOwnProperty("id") ? e2.id : le$1(e2);
+            return e2.hasOwnProperty("id") ? e2.id : le(e2);
           } catch (t2) {
             return console.warn(`[vue-select warn]: Could not stringify this option to generate unique key. Please provide'getOptionKey' prop to return a unique key for each option.
 https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
@@ -43090,7 +42284,7 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
         };
       },
       childComponents() {
-        return f(f({}, T), this.components);
+        return f(f({}, T$1), this.components);
       },
       stateClasses() {
         return {
@@ -43256,7 +42450,7 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
           return n2[e2.keyCode](e2);
       }
     }
-  }, he$1 = ["dir"], ce = ["id", "aria-expanded", "aria-owns"], ue$1 = {
+  }, he$1 = ["dir"], ce$1 = ["id", "aria-expanded", "aria-owns"], ue$1 = {
     ref: "selectedOptions",
     class: "vs__selected-options"
   }, pe$1 = ["disabled", "title", "aria-label", "onClick"], fe$1 = {
@@ -43339,7 +42533,7 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
             ])
           ])
         ], 512)
-      ], 40, ce),
+      ], 40, ce$1),
       createVNode(Transition, { name: s2.transition }, {
         default: withCtx(() => [
           i2.dropdownOpen ? withDirectives((openBlock(), createElementBlock("ul", {
@@ -43392,97 +42586,90 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
     ], 10, he$1);
   }
   const Ce$1 = /* @__PURE__ */ S$1(de$1, [["render", ve$1]]);
-  var rn = Object.defineProperty;
-  var Ne = Object.getOwnPropertySymbols;
-  var vt = Object.prototype.hasOwnProperty, bt = Object.prototype.propertyIsEnumerable;
-  var mt = (t2, e2, n2) => e2 in t2 ? rn(t2, e2, { enumerable: true, configurable: true, writable: true, value: n2 }) : t2[e2] = n2, fe = (t2, e2) => {
+  var an = Object.defineProperty;
+  var Pe = Object.getOwnPropertySymbols;
+  var yt = Object.prototype.hasOwnProperty, wt = Object.prototype.propertyIsEnumerable;
+  var bt = (t2, e2, n2) => e2 in t2 ? an(t2, e2, { enumerable: true, configurable: true, writable: true, value: n2 }) : t2[e2] = n2, fe = (t2, e2) => {
     for (var n2 in e2 || (e2 = {}))
-      vt.call(e2, n2) && mt(t2, n2, e2[n2]);
-    if (Ne)
-      for (var n2 of Ne(e2))
-        bt.call(e2, n2) && mt(t2, n2, e2[n2]);
+      yt.call(e2, n2) && bt(t2, n2, e2[n2]);
+    if (Pe)
+      for (var n2 of Pe(e2))
+        wt.call(e2, n2) && bt(t2, n2, e2[n2]);
     return t2;
   };
-  var Ve = (t2, e2) => {
+  var $e = (t2, e2) => {
     var n2 = {};
     for (var o2 in t2)
-      vt.call(t2, o2) && e2.indexOf(o2) < 0 && (n2[o2] = t2[o2]);
-    if (t2 != null && Ne)
-      for (var o2 of Ne(t2))
-        e2.indexOf(o2) < 0 && bt.call(t2, o2) && (n2[o2] = t2[o2]);
+      yt.call(t2, o2) && e2.indexOf(o2) < 0 && (n2[o2] = t2[o2]);
+    if (t2 != null && Pe)
+      for (var o2 of Pe(t2))
+        e2.indexOf(o2) < 0 && wt.call(t2, o2) && (n2[o2] = t2[o2]);
     return n2;
   };
-  const Bt = "[vue-draggable-plus]: ";
-  function gn(t2) {
-    console.warn(Bt + t2);
-  }
+  const Ht = "[vue-draggable-plus]: ";
   function mn(t2) {
-    console.error(Bt + t2);
-  }
-  function wt(t2, e2, n2) {
-    return n2 >= 0 && n2 < t2.length && t2.splice(n2, 0, t2.splice(e2, 1)[0]), t2;
+    console.warn(Ht + t2);
   }
   function vn(t2) {
-    return t2.replace(/-(\w)/g, (e2, n2) => n2 ? n2.toUpperCase() : "");
-  }
-  function bn(t2) {
-    return Object.keys(t2).reduce((e2, n2) => (typeof t2[n2] != "undefined" && (e2[vn(n2)] = t2[n2]), e2), {});
-  }
-  function Et(t2, e2) {
-    return Array.isArray(t2) && t2.splice(e2, 1), t2;
+    console.error(Ht + t2);
   }
   function St(t2, e2, n2) {
-    return Array.isArray(t2) && t2.splice(e2, 0, n2), t2;
+    return n2 >= 0 && n2 < t2.length && t2.splice(n2, 0, t2.splice(e2, 1)[0]), t2;
+  }
+  function bn(t2) {
+    return t2.replace(/-(\w)/g, (e2, n2) => n2 ? n2.toUpperCase() : "");
   }
   function yn(t2) {
-    return typeof t2 == "undefined";
+    return Object.keys(t2).reduce((e2, n2) => (typeof t2[n2] != "undefined" && (e2[bn(n2)] = t2[n2]), e2), {});
+  }
+  function Dt(t2, e2) {
+    return Array.isArray(t2) && t2.splice(e2, 1), t2;
+  }
+  function _t(t2, e2, n2) {
+    return Array.isArray(t2) && t2.splice(e2, 0, n2), t2;
   }
   function wn(t2) {
+    return typeof t2 == "undefined";
+  }
+  function En(t2) {
     return typeof t2 == "string";
   }
-  function Dt(t2, e2, n2) {
+  function Tt(t2, e2, n2) {
     const o2 = t2.children[n2];
     t2.insertBefore(e2, o2);
   }
-  function qe(t2) {
+  function Ke(t2) {
     t2.parentNode && t2.parentNode.removeChild(t2);
   }
-  function En(t2, e2 = document) {
+  function Sn(t2, e2 = document) {
     var o2;
     let n2 = null;
-    return typeof (e2 == null ? void 0 : e2.querySelector) == "function" ? n2 = (o2 = e2 == null ? void 0 : e2.querySelector) == null ? void 0 : o2.call(e2, t2) : n2 = document.querySelector(t2), n2 || gn(`Element not found: ${t2}`), n2;
+    return typeof (e2 == null ? void 0 : e2.querySelector) == "function" ? n2 = (o2 = e2 == null ? void 0 : e2.querySelector) == null ? void 0 : o2.call(e2, t2) : n2 = document.querySelector(t2), n2 || mn(`Element not found: ${t2}`), n2;
   }
-  function Sn(t2, e2, n2 = null) {
+  function Dn(t2, e2, n2 = null) {
     return function(...o2) {
       return t2.apply(n2, o2), e2.apply(n2, o2);
     };
   }
-  function Dn(t2, e2) {
+  function _n(t2, e2) {
     const n2 = fe({}, t2);
     return Object.keys(e2).forEach((o2) => {
-      n2[o2] ? n2[o2] = Sn(t2[o2], e2[o2]) : n2[o2] = e2[o2];
+      n2[o2] ? n2[o2] = Dn(t2[o2], e2[o2]) : n2[o2] = e2[o2];
     }), n2;
   }
-  function _n(t2) {
+  function Tn(t2) {
     return t2 instanceof HTMLElement;
   }
-  function _t(t2, e2) {
+  function Ct(t2, e2) {
     Object.keys(t2).forEach((n2) => {
       e2(n2, t2[n2]);
     });
   }
-  function Tn(t2) {
-    return t2.charCodeAt(0) === 111 && t2.charCodeAt(1) === 110 && // uppercase letter
-    (t2.charCodeAt(2) > 122 || t2.charCodeAt(2) < 97);
+  function Cn(t2) {
+    return t2.charCodeAt(0) === 111 && t2.charCodeAt(1) === 110 && (t2.charCodeAt(2) > 122 || t2.charCodeAt(2) < 97);
   }
-  const Cn = Object.assign;
-  /**!
-   * Sortable 1.15.2
-   * @author	RubaXa   <trash@rubaxa.org>
-   * @author	owenm    <owen23355@gmail.com>
-   * @license MIT
-   */
-  function Tt(t2, e2) {
+  const On = Object.assign;
+  function Ot(t2, e2) {
     var n2 = Object.keys(t2);
     if (Object.getOwnPropertySymbols) {
       var o2 = Object.getOwnPropertySymbols(t2);
@@ -43492,26 +42679,26 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
     }
     return n2;
   }
-  function te(t2) {
+  function ne(t2) {
     for (var e2 = 1; e2 < arguments.length; e2++) {
       var n2 = arguments[e2] != null ? arguments[e2] : {};
-      e2 % 2 ? Tt(Object(n2), true).forEach(function(o2) {
-        On(t2, o2, n2[o2]);
-      }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(t2, Object.getOwnPropertyDescriptors(n2)) : Tt(Object(n2)).forEach(function(o2) {
+      e2 % 2 ? Ot(Object(n2), true).forEach(function(o2) {
+        In(t2, o2, n2[o2]);
+      }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(t2, Object.getOwnPropertyDescriptors(n2)) : Ot(Object(n2)).forEach(function(o2) {
         Object.defineProperty(t2, o2, Object.getOwnPropertyDescriptor(n2, o2));
       });
     }
     return t2;
   }
-  function Xe(t2) {
+  function Ye(t2) {
     "@babel/helpers - typeof";
-    return typeof Symbol == "function" && typeof Symbol.iterator == "symbol" ? Xe = function(e2) {
+    return typeof Symbol == "function" && typeof Symbol.iterator == "symbol" ? Ye = function(e2) {
       return typeof e2;
-    } : Xe = function(e2) {
+    } : Ye = function(e2) {
       return e2 && typeof Symbol == "function" && e2.constructor === Symbol && e2 !== Symbol.prototype ? "symbol" : typeof e2;
-    }, Xe(t2);
+    }, Ye(t2);
   }
-  function On(t2, e2, n2) {
+  function In(t2, e2, n2) {
     return e2 in t2 ? Object.defineProperty(t2, e2, {
       value: n2,
       enumerable: true,
@@ -43519,17 +42706,17 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
       writable: true
     }) : t2[e2] = n2, t2;
   }
-  function re() {
-    return re = Object.assign || function(t2) {
+  function ie() {
+    return ie = Object.assign || function(t2) {
       for (var e2 = 1; e2 < arguments.length; e2++) {
         var n2 = arguments[e2];
         for (var o2 in n2)
           Object.prototype.hasOwnProperty.call(n2, o2) && (t2[o2] = n2[o2]);
       }
       return t2;
-    }, re.apply(this, arguments);
+    }, ie.apply(this, arguments);
   }
-  function In(t2, e2) {
+  function An(t2, e2) {
     if (t2 == null)
       return {};
     var n2 = {}, o2 = Object.keys(t2), r2, i2;
@@ -43537,10 +42724,10 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
       r2 = o2[i2], !(e2.indexOf(r2) >= 0) && (n2[r2] = t2[r2]);
     return n2;
   }
-  function An(t2, e2) {
+  function xn(t2, e2) {
     if (t2 == null)
       return {};
-    var n2 = In(t2, e2), o2, r2;
+    var n2 = An(t2, e2), o2, r2;
     if (Object.getOwnPropertySymbols) {
       var i2 = Object.getOwnPropertySymbols(t2);
       for (r2 = 0; r2 < i2.length; r2++)
@@ -43548,22 +42735,22 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
     }
     return n2;
   }
-  var xn = "1.15.2";
-  function oe(t2) {
+  var Nn = "1.15.2";
+  function re(t2) {
     if (typeof window != "undefined" && window.navigator)
       return !!/* @__PURE__ */ navigator.userAgent.match(t2);
   }
-  var ie = oe(/(?:Trident.*rv[ :]?11\.|msie|iemobile|Windows Phone)/i), Ae = oe(/Edge/i), Ct = oe(/firefox/i), _e = oe(/safari/i) && !oe(/chrome/i) && !oe(/android/i), kt = oe(/iP(ad|od|hone)/i), Ht = oe(/chrome/i) && oe(/android/i), Lt = {
+  var ae = re(/(?:Trident.*rv[ :]?11\.|msie|iemobile|Windows Phone)/i), xe = re(/Edge/i), It = re(/firefox/i), Te = re(/safari/i) && !re(/chrome/i) && !re(/android/i), Lt = re(/iP(ad|od|hone)/i), Wt = re(/chrome/i) && re(/android/i), Gt = {
     capture: false,
     passive: false
   };
-  function D(t2, e2, n2) {
-    t2.addEventListener(e2, n2, !ie && Lt);
-  }
   function S(t2, e2, n2) {
-    t2.removeEventListener(e2, n2, !ie && Lt);
+    t2.addEventListener(e2, n2, !ae && Gt);
   }
-  function Le(t2, e2) {
+  function E(t2, e2, n2) {
+    t2.removeEventListener(e2, n2, !ae && Gt);
+  }
+  function We(t2, e2) {
     if (e2) {
       if (e2[0] === ">" && (e2 = e2.substring(1)), t2)
         try {
@@ -43579,29 +42766,29 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
       return false;
     }
   }
-  function Nn(t2) {
+  function Pn(t2) {
     return t2.host && t2 !== document && t2.host.nodeType ? t2.host : t2.parentNode;
   }
-  function Z(t2, e2, n2, o2) {
+  function Q(t2, e2, n2, o2) {
     if (t2) {
       n2 = n2 || document;
       do {
-        if (e2 != null && (e2[0] === ">" ? t2.parentNode === n2 && Le(t2, e2) : Le(t2, e2)) || o2 && t2 === n2)
+        if (e2 != null && (e2[0] === ">" ? t2.parentNode === n2 && We(t2, e2) : We(t2, e2)) || o2 && t2 === n2)
           return t2;
         if (t2 === n2)
           break;
-      } while (t2 = Nn(t2));
+      } while (t2 = Pn(t2));
     }
     return null;
   }
-  var Ot = /\s+/g;
+  var At = /\s+/g;
   function V(t2, e2, n2) {
     if (t2 && e2)
       if (t2.classList)
         t2.classList[n2 ? "add" : "remove"](e2);
       else {
-        var o2 = (" " + t2.className + " ").replace(Ot, " ").replace(" " + e2 + " ", " ");
-        t2.className = (o2 + (n2 ? " " + e2 : "")).replace(Ot, " ");
+        var o2 = (" " + t2.className + " ").replace(At, " ").replace(" " + e2 + " ", " ");
+        t2.className = (o2 + (n2 ? " " + e2 : "")).replace(At, " ");
       }
   }
   function h(t2, e2, n2) {
@@ -43624,7 +42811,7 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
     var r2 = window.DOMMatrix || window.WebKitCSSMatrix || window.CSSMatrix || window.MSCSSMatrix;
     return r2 && new r2(n2);
   }
-  function Wt(t2, e2, n2) {
+  function jt(t2, e2, n2) {
     if (t2) {
       var o2 = t2.getElementsByTagName(e2), r2 = 0, i2 = o2.length;
       if (n2)
@@ -43634,14 +42821,14 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
     }
     return [];
   }
-  function ee() {
+  function te() {
     var t2 = document.scrollingElement;
     return t2 || document.documentElement;
   }
-  function M(t2, e2, n2, o2, r2) {
+  function P(t2, e2, n2, o2, r2) {
     if (!(!t2.getBoundingClientRect && t2 !== window)) {
       var i2, a2, l2, s2, u2, d2, f2;
-      if (t2 !== window && t2.parentNode && t2 !== ee() ? (i2 = t2.getBoundingClientRect(), a2 = i2.top, l2 = i2.left, s2 = i2.bottom, u2 = i2.right, d2 = i2.height, f2 = i2.width) : (a2 = 0, l2 = 0, s2 = window.innerHeight, u2 = window.innerWidth, d2 = window.innerHeight, f2 = window.innerWidth), (e2 || n2) && t2 !== window && (r2 = r2 || t2.parentNode, !ie))
+      if (t2 !== window && t2.parentNode && t2 !== te() ? (i2 = t2.getBoundingClientRect(), a2 = i2.top, l2 = i2.left, s2 = i2.bottom, u2 = i2.right, d2 = i2.height, f2 = i2.width) : (a2 = 0, l2 = 0, s2 = window.innerHeight, u2 = window.innerWidth, d2 = window.innerHeight, f2 = window.innerWidth), (e2 || n2) && t2 !== window && (r2 = r2 || t2.parentNode, !ae))
         do
           if (r2 && r2.getBoundingClientRect && (h(r2, "transform") !== "none" || n2 && h(r2, "position") !== "static")) {
             var m2 = r2.getBoundingClientRect();
@@ -43650,8 +42837,8 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
           }
         while (r2 = r2.parentNode);
       if (o2 && t2 !== window) {
-        var y2 = ye(r2 || t2), b2 = y2 && y2.a, E2 = y2 && y2.d;
-        y2 && (a2 /= E2, l2 /= b2, f2 /= b2, d2 /= E2, s2 = a2 + d2, u2 = l2 + f2);
+        var y2 = ye(r2 || t2), b2 = y2 && y2.a, w2 = y2 && y2.d;
+        y2 && (a2 /= w2, l2 /= b2, f2 /= b2, d2 /= w2, s2 = a2 + d2, u2 = l2 + f2);
       }
       return {
         top: a2,
@@ -43663,20 +42850,20 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
       };
     }
   }
-  function It(t2, e2, n2) {
-    for (var o2 = ue(t2, true), r2 = M(t2)[e2]; o2; ) {
-      var i2 = M(o2)[n2], a2 = void 0;
+  function xt(t2, e2, n2) {
+    for (var o2 = ce(t2, true), r2 = P(t2)[e2]; o2; ) {
+      var i2 = P(o2)[n2], a2 = void 0;
       if (a2 = r2 >= i2, !a2)
         return o2;
-      if (o2 === ee())
+      if (o2 === te())
         break;
-      o2 = ue(o2, false);
+      o2 = ce(o2, false);
     }
     return false;
   }
   function we(t2, e2, n2, o2) {
     for (var r2 = 0, i2 = 0, a2 = t2.children; i2 < a2.length; ) {
-      if (a2[i2].style.display !== "none" && a2[i2] !== p.ghost && (o2 || a2[i2] !== p.dragged) && Z(a2[i2], n2.draggable, t2, false)) {
+      if (a2[i2].style.display !== "none" && a2[i2] !== p.ghost && (o2 || a2[i2] !== p.dragged) && Q(a2[i2], n2.draggable, t2, false)) {
         if (r2 === e2)
           return a2[i2];
         r2++;
@@ -43685,21 +42872,21 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
     }
     return null;
   }
-  function dt(t2, e2) {
-    for (var n2 = t2.lastElementChild; n2 && (n2 === p.ghost || h(n2, "display") === "none" || e2 && !Le(n2, e2)); )
+  function ht(t2, e2) {
+    for (var n2 = t2.lastElementChild; n2 && (n2 === p.ghost || h(n2, "display") === "none" || e2 && !We(n2, e2)); )
       n2 = n2.previousElementSibling;
     return n2 || null;
   }
-  function K(t2, e2) {
+  function J(t2, e2) {
     var n2 = 0;
     if (!t2 || !t2.parentNode)
       return -1;
     for (; t2 = t2.previousElementSibling; )
-      t2.nodeName.toUpperCase() !== "TEMPLATE" && t2 !== p.clone && (!e2 || Le(t2, e2)) && n2++;
+      t2.nodeName.toUpperCase() !== "TEMPLATE" && t2 !== p.clone && (!e2 || We(t2, e2)) && n2++;
     return n2;
   }
-  function At(t2) {
-    var e2 = 0, n2 = 0, o2 = ee();
+  function Nt(t2) {
+    var e2 = 0, n2 = 0, o2 = te();
     if (t2)
       do {
         var r2 = ye(t2), i2 = r2.a, a2 = r2.d;
@@ -43707,7 +42894,7 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
       } while (t2 !== o2 && (t2 = t2.parentNode));
     return [e2, n2];
   }
-  function Pn(t2, e2) {
+  function Mn(t2, e2) {
     for (var n2 in t2)
       if (t2.hasOwnProperty(n2)) {
         for (var o2 in e2)
@@ -43716,66 +42903,66 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
       }
     return -1;
   }
-  function ue(t2, e2) {
+  function ce(t2, e2) {
     if (!t2 || !t2.getBoundingClientRect)
-      return ee();
+      return te();
     var n2 = t2, o2 = false;
     do
       if (n2.clientWidth < n2.scrollWidth || n2.clientHeight < n2.scrollHeight) {
         var r2 = h(n2);
         if (n2.clientWidth < n2.scrollWidth && (r2.overflowX == "auto" || r2.overflowX == "scroll") || n2.clientHeight < n2.scrollHeight && (r2.overflowY == "auto" || r2.overflowY == "scroll")) {
           if (!n2.getBoundingClientRect || n2 === document.body)
-            return ee();
+            return te();
           if (o2 || e2)
             return n2;
           o2 = true;
         }
       }
     while (n2 = n2.parentNode);
-    return ee();
+    return te();
   }
-  function Mn(t2, e2) {
+  function Fn(t2, e2) {
     if (t2 && e2)
       for (var n2 in e2)
         e2.hasOwnProperty(n2) && (t2[n2] = e2[n2]);
     return t2;
   }
-  function Ke(t2, e2) {
+  function Je(t2, e2) {
     return Math.round(t2.top) === Math.round(e2.top) && Math.round(t2.left) === Math.round(e2.left) && Math.round(t2.height) === Math.round(e2.height) && Math.round(t2.width) === Math.round(e2.width);
   }
-  var Te;
-  function Gt(t2, e2) {
+  var Ce;
+  function zt(t2, e2) {
     return function() {
-      if (!Te) {
+      if (!Ce) {
         var n2 = arguments, o2 = this;
-        n2.length === 1 ? t2.call(o2, n2[0]) : t2.apply(o2, n2), Te = setTimeout(function() {
-          Te = void 0;
+        n2.length === 1 ? t2.call(o2, n2[0]) : t2.apply(o2, n2), Ce = setTimeout(function() {
+          Ce = void 0;
         }, e2);
       }
     };
   }
-  function Fn() {
-    clearTimeout(Te), Te = void 0;
+  function Rn() {
+    clearTimeout(Ce), Ce = void 0;
   }
-  function jt(t2, e2, n2) {
+  function Ut(t2, e2, n2) {
     t2.scrollLeft += e2, t2.scrollTop += n2;
   }
-  function zt(t2) {
+  function Vt(t2) {
     var e2 = window.Polymer, n2 = window.jQuery || window.Zepto;
     return e2 && e2.dom ? e2.dom(t2).cloneNode(true) : n2 ? n2(t2).clone(true)[0] : t2.cloneNode(true);
   }
-  function Ut(t2, e2, n2) {
+  function $t(t2, e2, n2) {
     var o2 = {};
     return Array.from(t2.children).forEach(function(r2) {
       var i2, a2, l2, s2;
-      if (!(!Z(r2, e2.draggable, t2, false) || r2.animated || r2 === n2)) {
-        var u2 = M(r2);
+      if (!(!Q(r2, e2.draggable, t2, false) || r2.animated || r2 === n2)) {
+        var u2 = P(r2);
         o2.left = Math.min((i2 = o2.left) !== null && i2 !== void 0 ? i2 : 1 / 0, u2.left), o2.top = Math.min((a2 = o2.top) !== null && a2 !== void 0 ? a2 : 1 / 0, u2.top), o2.right = Math.max((l2 = o2.right) !== null && l2 !== void 0 ? l2 : -1 / 0, u2.right), o2.bottom = Math.max((s2 = o2.bottom) !== null && s2 !== void 0 ? s2 : -1 / 0, u2.bottom);
       }
     }), o2.width = o2.right - o2.left, o2.height = o2.bottom - o2.top, o2.x = o2.left, o2.y = o2.top, o2;
   }
   var q = "Sortable" + (/* @__PURE__ */ new Date()).getTime();
-  function Rn() {
+  function Xn() {
     var t2 = [], e2;
     return {
       captureAnimationState: function() {
@@ -43785,9 +42972,9 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
             if (!(h(r2, "display") === "none" || r2 === p.ghost)) {
               t2.push({
                 target: r2,
-                rect: M(r2)
+                rect: P(r2)
               });
-              var i2 = te({}, t2[t2.length - 1].rect);
+              var i2 = ne({}, t2[t2.length - 1].rect);
               if (r2.thisAnimationDuration) {
                 var a2 = ye(r2, true);
                 a2 && (i2.top -= a2.f, i2.left -= a2.e);
@@ -43801,7 +42988,7 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
         t2.push(o2);
       },
       removeAnimationState: function(o2) {
-        t2.splice(Pn(t2, {
+        t2.splice(Mn(t2, {
           target: o2
         }), 1);
       },
@@ -43813,9 +43000,9 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
         }
         var i2 = false, a2 = 0;
         t2.forEach(function(l2) {
-          var s2 = 0, u2 = l2.target, d2 = u2.fromRect, f2 = M(u2), m2 = u2.prevFromRect, y2 = u2.prevToRect, b2 = l2.rect, E2 = ye(u2, true);
-          E2 && (f2.top -= E2.f, f2.left -= E2.e), u2.toRect = f2, u2.thisAnimationDuration && Ke(m2, f2) && !Ke(d2, f2) && // Make sure animatingRect is on line between toRect & fromRect
-          (b2.top - f2.top) / (b2.left - f2.left) === (d2.top - f2.top) / (d2.left - f2.left) && (s2 = Yn(b2, m2, y2, r2.options)), Ke(f2, d2) || (u2.prevFromRect = d2, u2.prevToRect = f2, s2 || (s2 = r2.options.animation), r2.animate(u2, b2, f2, s2)), s2 && (i2 = true, a2 = Math.max(a2, s2), clearTimeout(u2.animationResetTimer), u2.animationResetTimer = setTimeout(function() {
+          var s2 = 0, u2 = l2.target, d2 = u2.fromRect, f2 = P(u2), m2 = u2.prevFromRect, y2 = u2.prevToRect, b2 = l2.rect, w2 = ye(u2, true);
+          w2 && (f2.top -= w2.f, f2.left -= w2.e), u2.toRect = f2, u2.thisAnimationDuration && Je(m2, f2) && !Je(d2, f2) && // Make sure animatingRect is on line between toRect & fromRect
+          (b2.top - f2.top) / (b2.left - f2.left) === (d2.top - f2.top) / (d2.left - f2.left) && (s2 = Bn(b2, m2, y2, r2.options)), Je(f2, d2) || (u2.prevFromRect = d2, u2.prevToRect = f2, s2 || (s2 = r2.options.animation), r2.animate(u2, b2, f2, s2)), s2 && (i2 = true, a2 = Math.max(a2, s2), clearTimeout(u2.animationResetTimer), u2.animationResetTimer = setTimeout(function() {
             u2.animationTime = 0, u2.prevFromRect = null, u2.fromRect = null, u2.prevToRect = null, u2.thisAnimationDuration = null;
           }, s2), u2.thisAnimationDuration = s2);
         }), clearTimeout(e2), i2 ? e2 = setTimeout(function() {
@@ -43826,25 +43013,25 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
         if (a2) {
           h(o2, "transition", ""), h(o2, "transform", "");
           var l2 = ye(this.el), s2 = l2 && l2.a, u2 = l2 && l2.d, d2 = (r2.left - i2.left) / (s2 || 1), f2 = (r2.top - i2.top) / (u2 || 1);
-          o2.animatingX = !!d2, o2.animatingY = !!f2, h(o2, "transform", "translate3d(" + d2 + "px," + f2 + "px,0)"), this.forRepaintDummy = Xn(o2), h(o2, "transition", "transform " + a2 + "ms" + (this.options.easing ? " " + this.options.easing : "")), h(o2, "transform", "translate3d(0,0,0)"), typeof o2.animated == "number" && clearTimeout(o2.animated), o2.animated = setTimeout(function() {
+          o2.animatingX = !!d2, o2.animatingY = !!f2, h(o2, "transform", "translate3d(" + d2 + "px," + f2 + "px,0)"), this.forRepaintDummy = Yn(o2), h(o2, "transition", "transform " + a2 + "ms" + (this.options.easing ? " " + this.options.easing : "")), h(o2, "transform", "translate3d(0,0,0)"), typeof o2.animated == "number" && clearTimeout(o2.animated), o2.animated = setTimeout(function() {
             h(o2, "transition", ""), h(o2, "transform", ""), o2.animated = false, o2.animatingX = false, o2.animatingY = false;
           }, a2);
         }
       }
     };
   }
-  function Xn(t2) {
+  function Yn(t2) {
     return t2.offsetWidth;
   }
-  function Yn(t2, e2, n2, o2) {
+  function Bn(t2, e2, n2, o2) {
     return Math.sqrt(Math.pow(e2.top - t2.top, 2) + Math.pow(e2.left - t2.left, 2)) / Math.sqrt(Math.pow(e2.top - n2.top, 2) + Math.pow(e2.left - n2.left, 2)) * o2.animation;
   }
-  var ge = [], Je = {
+  var ge = [], Ze = {
     initializeByDefault: true
-  }, xe = {
+  }, Ne = {
     mount: function(e2) {
-      for (var n2 in Je)
-        Je.hasOwnProperty(n2) && !(n2 in e2) && (e2[n2] = Je[n2]);
+      for (var n2 in Ze)
+        Ze.hasOwnProperty(n2) && !(n2 in e2) && (e2[n2] = Ze[n2]);
       ge.forEach(function(o2) {
         if (o2.pluginName === e2.pluginName)
           throw "Sortable: Cannot mount plugin ".concat(e2.pluginName, " more than once");
@@ -43857,9 +43044,9 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
       };
       var i2 = e2 + "Global";
       ge.forEach(function(a2) {
-        n2[a2.pluginName] && (n2[a2.pluginName][i2] && n2[a2.pluginName][i2](te({
+        n2[a2.pluginName] && (n2[a2.pluginName][i2] && n2[a2.pluginName][i2](ne({
           sortable: n2
-        }, o2)), n2.options[a2.pluginName] && n2[a2.pluginName][e2] && n2[a2.pluginName][e2](te({
+        }, o2)), n2.options[a2.pluginName] && n2[a2.pluginName][e2] && n2[a2.pluginName][e2](ne({
           sortable: n2
         }, o2)));
       });
@@ -43869,7 +43056,7 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
         var s2 = l2.pluginName;
         if (!(!e2.options[s2] && !l2.initializeByDefault)) {
           var u2 = new l2(e2, n2, e2.options);
-          u2.sortable = e2, u2.options = e2.options, e2[s2] = u2, re(o2, u2.defaults);
+          u2.sortable = e2, u2.options = e2.options, e2[s2] = u2, ie(o2, u2.defaults);
         }
       });
       for (var i2 in e2.options)
@@ -43881,7 +43068,7 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
     getEventProperties: function(e2, n2) {
       var o2 = {};
       return ge.forEach(function(r2) {
-        typeof r2.eventProperties == "function" && re(o2, r2.eventProperties.call(n2[r2.pluginName], e2));
+        typeof r2.eventProperties == "function" && ie(o2, r2.eventProperties.call(n2[r2.pluginName], e2));
       }), o2;
     },
     modifyOption: function(e2, n2, o2) {
@@ -43891,46 +43078,46 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
       }), r2;
     }
   };
-  function Bn(t2) {
+  function kn(t2) {
     var e2 = t2.sortable, n2 = t2.rootEl, o2 = t2.name, r2 = t2.targetEl, i2 = t2.cloneEl, a2 = t2.toEl, l2 = t2.fromEl, s2 = t2.oldIndex, u2 = t2.newIndex, d2 = t2.oldDraggableIndex, f2 = t2.newDraggableIndex, m2 = t2.originalEvent, y2 = t2.putSortable, b2 = t2.extraEventProperties;
     if (e2 = e2 || n2 && n2[q], !!e2) {
-      var E2, k2 = e2.options, H2 = "on" + o2.charAt(0).toUpperCase() + o2.substr(1);
-      window.CustomEvent && !ie && !Ae ? E2 = new CustomEvent(o2, {
+      var w2, L = e2.options, G2 = "on" + o2.charAt(0).toUpperCase() + o2.substr(1);
+      window.CustomEvent && !ae && !xe ? w2 = new CustomEvent(o2, {
         bubbles: true,
         cancelable: true
-      }) : (E2 = document.createEvent("Event"), E2.initEvent(o2, true, true)), E2.to = a2 || n2, E2.from = l2 || n2, E2.item = r2 || n2, E2.clone = i2, E2.oldIndex = s2, E2.newIndex = u2, E2.oldDraggableIndex = d2, E2.newDraggableIndex = f2, E2.originalEvent = m2, E2.pullMode = y2 ? y2.lastPutMode : void 0;
-      var F2 = te(te({}, b2), xe.getEventProperties(o2, e2));
-      for (var A2 in F2)
-        E2[A2] = F2[A2];
-      n2 && n2.dispatchEvent(E2), k2[H2] && k2[H2].call(e2, E2);
+      }) : (w2 = document.createEvent("Event"), w2.initEvent(o2, true, true)), w2.to = a2 || n2, w2.from = l2 || n2, w2.item = r2 || n2, w2.clone = i2, w2.oldIndex = s2, w2.newIndex = u2, w2.oldDraggableIndex = d2, w2.newDraggableIndex = f2, w2.originalEvent = m2, w2.pullMode = y2 ? y2.lastPutMode : void 0;
+      var R2 = ne(ne({}, b2), Ne.getEventProperties(o2, e2));
+      for (var j2 in R2)
+        w2[j2] = R2[j2];
+      n2 && n2.dispatchEvent(w2), L[G2] && L[G2].call(e2, w2);
     }
   }
-  var kn = ["evt"], G = function(e2, n2) {
-    var o2 = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : {}, r2 = o2.evt, i2 = An(o2, kn);
-    xe.pluginEvent.bind(p)(e2, n2, te({
+  var Hn = ["evt"], z = function(e2, n2) {
+    var o2 = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : {}, r2 = o2.evt, i2 = xn(o2, Hn);
+    Ne.pluginEvent.bind(p)(e2, n2, ne({
       dragEl: c,
-      parentEl: I,
+      parentEl: O,
       ghostEl: g,
-      rootEl: C,
+      rootEl: T,
       nextEl: pe,
-      lastDownEl: Ye,
-      cloneEl: O,
-      cloneHidden: se,
-      dragStarted: Ee,
-      putSortable: X,
+      lastDownEl: Be,
+      cloneEl: C,
+      cloneHidden: ue,
+      dragStarted: Se,
+      putSortable: Y,
       activeSortable: p.active,
       originalEvent: r2,
       oldIndex: be,
-      oldDraggableIndex: Ce,
+      oldDraggableIndex: Oe,
       newIndex: $,
-      newDraggableIndex: le,
-      hideGhostForTarget: Kt,
-      unhideGhostForTarget: Jt,
+      newDraggableIndex: se,
+      hideGhostForTarget: Zt,
+      unhideGhostForTarget: Qt,
       cloneNowHidden: function() {
-        se = true;
+        ue = true;
       },
       cloneNowShown: function() {
-        se = false;
+        ue = false;
       },
       dispatchSortableEvent: function(l2) {
         W({
@@ -43942,26 +43129,26 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
     }, i2));
   };
   function W(t2) {
-    Bn(te({
-      putSortable: X,
-      cloneEl: O,
+    kn(ne({
+      putSortable: Y,
+      cloneEl: C,
       targetEl: c,
-      rootEl: C,
+      rootEl: T,
       oldIndex: be,
-      oldDraggableIndex: Ce,
+      oldDraggableIndex: Oe,
       newIndex: $,
-      newDraggableIndex: le
+      newDraggableIndex: se
     }, t2));
   }
-  var c, I, g, C, pe, Ye, O, se, be, $, Ce, le, Pe, X, ve = false, We = false, Ge = [], de, J, Ze, Qe, xt, Nt, Ee, me, Oe, Ie = false, Me = false, Be, B, et = [], at = false, je = [], Ue = typeof document != "undefined", Fe = kt, Pt = Ae || ie ? "cssFloat" : "float", Hn = Ue && !Ht && !kt && "draggable" in document.createElement("div"), Vt = (function() {
-    if (Ue) {
-      if (ie)
+  var c, O, g, T, pe, Be, C, ue, be, $, Oe, se, Me, Y, ve = false, Ge = false, je = [], de, Z, Qe, et, Pt, Mt, Se, me, Ie, Ae = false, Fe = false, ke, H, tt = [], lt = false, ze = [], Ve = typeof document != "undefined", Re = Lt, Ft = xe || ae ? "cssFloat" : "float", Ln = Ve && !Wt && !Lt && "draggable" in document.createElement("div"), qt = (function() {
+    if (Ve) {
+      if (ae)
         return false;
       var t2 = document.createElement("x");
       return t2.style.cssText = "pointer-events:auto", t2.style.pointerEvents === "auto";
     }
-  })(), $t = function(e2, n2) {
-    var o2 = h(e2), r2 = parseInt(o2.width) - parseInt(o2.paddingLeft) - parseInt(o2.paddingRight) - parseInt(o2.borderLeftWidth) - parseInt(o2.borderRightWidth), i2 = we(e2, 0, n2), a2 = we(e2, 1, n2), l2 = i2 && h(i2), s2 = a2 && h(a2), u2 = l2 && parseInt(l2.marginLeft) + parseInt(l2.marginRight) + M(i2).width, d2 = s2 && parseInt(s2.marginLeft) + parseInt(s2.marginRight) + M(a2).width;
+  })(), Kt = function(e2, n2) {
+    var o2 = h(e2), r2 = parseInt(o2.width) - parseInt(o2.paddingLeft) - parseInt(o2.paddingRight) - parseInt(o2.borderLeftWidth) - parseInt(o2.borderRightWidth), i2 = we(e2, 0, n2), a2 = we(e2, 1, n2), l2 = i2 && h(i2), s2 = a2 && h(a2), u2 = l2 && parseInt(l2.marginLeft) + parseInt(l2.marginRight) + P(i2).width, d2 = s2 && parseInt(s2.marginLeft) + parseInt(s2.marginRight) + P(a2).width;
     if (o2.display === "flex")
       return o2.flexDirection === "column" || o2.flexDirection === "column-reverse" ? "vertical" : "horizontal";
     if (o2.display === "grid")
@@ -43970,21 +43157,21 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
       var f2 = l2.float === "left" ? "left" : "right";
       return a2 && (s2.clear === "both" || s2.clear === f2) ? "vertical" : "horizontal";
     }
-    return i2 && (l2.display === "block" || l2.display === "flex" || l2.display === "table" || l2.display === "grid" || u2 >= r2 && o2[Pt] === "none" || a2 && o2[Pt] === "none" && u2 + d2 > r2) ? "vertical" : "horizontal";
-  }, Ln = function(e2, n2, o2) {
+    return i2 && (l2.display === "block" || l2.display === "flex" || l2.display === "table" || l2.display === "grid" || u2 >= r2 && o2[Ft] === "none" || a2 && o2[Ft] === "none" && u2 + d2 > r2) ? "vertical" : "horizontal";
+  }, Wn = function(e2, n2, o2) {
     var r2 = o2 ? e2.left : e2.top, i2 = o2 ? e2.right : e2.bottom, a2 = o2 ? e2.width : e2.height, l2 = o2 ? n2.left : n2.top, s2 = o2 ? n2.right : n2.bottom, u2 = o2 ? n2.width : n2.height;
     return r2 === l2 || i2 === s2 || r2 + a2 / 2 === l2 + u2 / 2;
-  }, Wn = function(e2, n2) {
+  }, Gn = function(e2, n2) {
     var o2;
-    return Ge.some(function(r2) {
+    return je.some(function(r2) {
       var i2 = r2[q].options.emptyInsertThreshold;
-      if (!(!i2 || dt(r2))) {
-        var a2 = M(r2), l2 = e2 >= a2.left - i2 && e2 <= a2.right + i2, s2 = n2 >= a2.top - i2 && n2 <= a2.bottom + i2;
+      if (!(!i2 || ht(r2))) {
+        var a2 = P(r2), l2 = e2 >= a2.left - i2 && e2 <= a2.right + i2, s2 = n2 >= a2.top - i2 && n2 <= a2.bottom + i2;
         if (l2 && s2)
           return o2 = r2;
       }
     }), o2;
-  }, qt = function(e2) {
+  }, Jt = function(e2) {
     function n2(i2, a2) {
       return function(l2, s2, u2, d2) {
         var f2 = l2.options.group.name && s2.options.group.name && l2.options.group.name === s2.options.group.name;
@@ -44001,22 +43188,22 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
       };
     }
     var o2 = {}, r2 = e2.group;
-    (!r2 || Xe(r2) != "object") && (r2 = {
+    (!r2 || Ye(r2) != "object") && (r2 = {
       name: r2
     }), o2.name = r2.name, o2.checkPull = n2(r2.pull, true), o2.checkPut = n2(r2.put), o2.revertClone = r2.revertClone, e2.group = o2;
-  }, Kt = function() {
-    !Vt && g && h(g, "display", "none");
-  }, Jt = function() {
-    !Vt && g && h(g, "display", "");
+  }, Zt = function() {
+    !qt && g && h(g, "display", "none");
+  }, Qt = function() {
+    !qt && g && h(g, "display", "");
   };
-  Ue && !Ht && document.addEventListener("click", function(t2) {
-    if (We)
-      return t2.preventDefault(), t2.stopPropagation && t2.stopPropagation(), t2.stopImmediatePropagation && t2.stopImmediatePropagation(), We = false, false;
+  Ve && !Wt && document.addEventListener("click", function(t2) {
+    if (Ge)
+      return t2.preventDefault(), t2.stopPropagation && t2.stopPropagation(), t2.stopImmediatePropagation && t2.stopImmediatePropagation(), Ge = false, false;
   }, true);
   var he = function(e2) {
     if (c) {
       e2 = e2.touches ? e2.touches[0] : e2;
-      var n2 = Wn(e2.clientX, e2.clientY);
+      var n2 = Gn(e2.clientX, e2.clientY);
       if (n2) {
         var o2 = {};
         for (var r2 in e2)
@@ -44024,13 +43211,13 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
         o2.target = o2.rootEl = n2, o2.preventDefault = void 0, o2.stopPropagation = void 0, n2[q]._onDragOver(o2);
       }
     }
-  }, Gn = function(e2) {
+  }, jn = function(e2) {
     c && c.parentNode[q]._isOutsideThisEl(e2.target);
   };
   function p(t2, e2) {
     if (!(t2 && t2.nodeType && t2.nodeType === 1))
       throw "Sortable: `el` must be an HTMLElement, not ".concat({}.toString.call(t2));
-    this.el = t2, this.options = e2 = re({}, e2), t2[q] = this;
+    this.el = t2, this.options = e2 = ie({}, e2), t2[q] = this;
     var n2 = {
       group: null,
       sort: true,
@@ -44046,7 +43233,7 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
       // will be set to same as swapThreshold if default
       removeCloneOnHide: true,
       direction: function() {
-        return $t(t2, this.options);
+        return Kt(t2, this.options);
       },
       ghostClass: "sortable-ghost",
       chosenClass: "sortable-chosen",
@@ -44073,16 +43260,16 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
         x: 0,
         y: 0
       },
-      supportPointer: p.supportPointer !== false && "PointerEvent" in window && !_e,
+      supportPointer: p.supportPointer !== false && "PointerEvent" in window && !Te,
       emptyInsertThreshold: 5
     };
-    xe.initializePlugins(this, t2, n2);
+    Ne.initializePlugins(this, t2, n2);
     for (var o2 in n2)
       !(o2 in e2) && (e2[o2] = n2[o2]);
-    qt(e2);
+    Jt(e2);
     for (var r2 in this)
       r2.charAt(0) === "_" && typeof this[r2] == "function" && (this[r2] = this[r2].bind(this));
-    this.nativeDraggable = e2.forceFallback ? false : Hn, this.nativeDraggable && (this.options.touchStartThreshold = 1), e2.supportPointer ? D(t2, "pointerdown", this._onTapStart) : (D(t2, "mousedown", this._onTapStart), D(t2, "touchstart", this._onTapStart)), this.nativeDraggable && (D(t2, "dragover", this), D(t2, "dragenter", this)), Ge.push(this.el), e2.store && e2.store.get && this.sort(e2.store.get(this) || []), re(this, Rn());
+    this.nativeDraggable = e2.forceFallback ? false : Ln, this.nativeDraggable && (this.options.touchStartThreshold = 1), e2.supportPointer ? S(t2, "pointerdown", this._onTapStart) : (S(t2, "mousedown", this._onTapStart), S(t2, "touchstart", this._onTapStart)), this.nativeDraggable && (S(t2, "dragover", this), S(t2, "dragenter", this)), je.push(this.el), e2.store && e2.store.get && this.sort(e2.store.get(this) || []), ie(this, Xn());
   }
   p.prototype = /** @lends Sortable.prototype */
   {
@@ -44096,8 +43283,8 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
     _onTapStart: function(e2) {
       if (e2.cancelable) {
         var n2 = this, o2 = this.el, r2 = this.options, i2 = r2.preventOnFilter, a2 = e2.type, l2 = e2.touches && e2.touches[0] || e2.pointerType && e2.pointerType === "touch" && e2, s2 = (l2 || e2).target, u2 = e2.target.shadowRoot && (e2.path && e2.path[0] || e2.composedPath && e2.composedPath()[0]) || s2, d2 = r2.filter;
-        if (Jn(o2), !c && !(/mousedown|pointerdown/.test(a2) && e2.button !== 0 || r2.disabled) && !u2.isContentEditable && !(!this.nativeDraggable && _e && s2 && s2.tagName.toUpperCase() === "SELECT") && (s2 = Z(s2, r2.draggable, o2, false), !(s2 && s2.animated) && Ye !== s2)) {
-          if (be = K(s2), Ce = K(s2, r2.draggable), typeof d2 == "function") {
+        if (Zn(o2), !c && !(/mousedown|pointerdown/.test(a2) && e2.button !== 0 || r2.disabled) && !u2.isContentEditable && !(!this.nativeDraggable && Te && s2 && s2.tagName.toUpperCase() === "SELECT") && (s2 = Q(s2, r2.draggable, o2, false), !(s2 && s2.animated) && Be !== s2)) {
+          if (be = J(s2), Oe = J(s2, r2.draggable), typeof d2 == "function") {
             if (d2.call(this, e2, s2, this)) {
               W({
                 sortable: n2,
@@ -44106,13 +43293,13 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
                 targetEl: s2,
                 toEl: o2,
                 fromEl: o2
-              }), G("filter", n2, {
+              }), z("filter", n2, {
                 evt: e2
               }), i2 && e2.cancelable && e2.preventDefault();
               return;
             }
           } else if (d2 && (d2 = d2.split(",").some(function(f2) {
-            if (f2 = Z(u2, f2.trim(), o2, false), f2)
+            if (f2 = Q(u2, f2.trim(), o2, false), f2)
               return W({
                 sortable: n2,
                 rootEl: f2,
@@ -44120,47 +43307,47 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
                 targetEl: s2,
                 fromEl: o2,
                 toEl: o2
-              }), G("filter", n2, {
+              }), z("filter", n2, {
                 evt: e2
               }), true;
           }), d2)) {
             i2 && e2.cancelable && e2.preventDefault();
             return;
           }
-          r2.handle && !Z(u2, r2.handle, o2, false) || this._prepareDragStart(e2, l2, s2);
+          r2.handle && !Q(u2, r2.handle, o2, false) || this._prepareDragStart(e2, l2, s2);
         }
       }
     },
     _prepareDragStart: function(e2, n2, o2) {
       var r2 = this, i2 = r2.el, a2 = r2.options, l2 = i2.ownerDocument, s2;
       if (o2 && !c && o2.parentNode === i2) {
-        var u2 = M(o2);
-        if (C = i2, c = o2, I = c.parentNode, pe = c.nextSibling, Ye = o2, Pe = a2.group, p.dragged = c, de = {
+        var u2 = P(o2);
+        if (T = i2, c = o2, O = c.parentNode, pe = c.nextSibling, Be = o2, Me = a2.group, p.dragged = c, de = {
           target: c,
           clientX: (n2 || e2).clientX,
           clientY: (n2 || e2).clientY
-        }, xt = de.clientX - u2.left, Nt = de.clientY - u2.top, this._lastX = (n2 || e2).clientX, this._lastY = (n2 || e2).clientY, c.style["will-change"] = "all", s2 = function() {
-          if (G("delayEnded", r2, {
+        }, Pt = de.clientX - u2.left, Mt = de.clientY - u2.top, this._lastX = (n2 || e2).clientX, this._lastY = (n2 || e2).clientY, c.style["will-change"] = "all", s2 = function() {
+          if (z("delayEnded", r2, {
             evt: e2
           }), p.eventCanceled) {
             r2._onDrop();
             return;
           }
-          r2._disableDelayedDragEvents(), !Ct && r2.nativeDraggable && (c.draggable = true), r2._triggerDragStart(e2, n2), W({
+          r2._disableDelayedDragEvents(), !It && r2.nativeDraggable && (c.draggable = true), r2._triggerDragStart(e2, n2), W({
             sortable: r2,
             name: "choose",
             originalEvent: e2
           }), V(c, a2.chosenClass, true);
         }, a2.ignore.split(",").forEach(function(d2) {
-          Wt(c, d2.trim(), tt);
-        }), D(l2, "dragover", he), D(l2, "mousemove", he), D(l2, "touchmove", he), D(l2, "mouseup", r2._onDrop), D(l2, "touchend", r2._onDrop), D(l2, "touchcancel", r2._onDrop), Ct && this.nativeDraggable && (this.options.touchStartThreshold = 4, c.draggable = true), G("delayStart", this, {
+          jt(c, d2.trim(), nt);
+        }), S(l2, "dragover", he), S(l2, "mousemove", he), S(l2, "touchmove", he), S(l2, "mouseup", r2._onDrop), S(l2, "touchend", r2._onDrop), S(l2, "touchcancel", r2._onDrop), It && this.nativeDraggable && (this.options.touchStartThreshold = 4, c.draggable = true), z("delayStart", this, {
           evt: e2
-        }), a2.delay && (!a2.delayOnTouchOnly || n2) && (!this.nativeDraggable || !(Ae || ie))) {
+        }), a2.delay && (!a2.delayOnTouchOnly || n2) && (!this.nativeDraggable || !(xe || ae))) {
           if (p.eventCanceled) {
             this._onDrop();
             return;
           }
-          D(l2, "mouseup", r2._disableDelayedDrag), D(l2, "touchend", r2._disableDelayedDrag), D(l2, "touchcancel", r2._disableDelayedDrag), D(l2, "mousemove", r2._delayedDragTouchMoveHandler), D(l2, "touchmove", r2._delayedDragTouchMoveHandler), a2.supportPointer && D(l2, "pointermove", r2._delayedDragTouchMoveHandler), r2._dragStartTimer = setTimeout(s2, a2.delay);
+          S(l2, "mouseup", r2._disableDelayedDrag), S(l2, "touchend", r2._disableDelayedDrag), S(l2, "touchcancel", r2._disableDelayedDrag), S(l2, "mousemove", r2._delayedDragTouchMoveHandler), S(l2, "touchmove", r2._delayedDragTouchMoveHandler), a2.supportPointer && S(l2, "pointermove", r2._delayedDragTouchMoveHandler), r2._dragStartTimer = setTimeout(s2, a2.delay);
         } else
           s2();
       }
@@ -44170,26 +43357,26 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
       Math.max(Math.abs(n2.clientX - this._lastX), Math.abs(n2.clientY - this._lastY)) >= Math.floor(this.options.touchStartThreshold / (this.nativeDraggable && window.devicePixelRatio || 1)) && this._disableDelayedDrag();
     },
     _disableDelayedDrag: function() {
-      c && tt(c), clearTimeout(this._dragStartTimer), this._disableDelayedDragEvents();
+      c && nt(c), clearTimeout(this._dragStartTimer), this._disableDelayedDragEvents();
     },
     _disableDelayedDragEvents: function() {
       var e2 = this.el.ownerDocument;
-      S(e2, "mouseup", this._disableDelayedDrag), S(e2, "touchend", this._disableDelayedDrag), S(e2, "touchcancel", this._disableDelayedDrag), S(e2, "mousemove", this._delayedDragTouchMoveHandler), S(e2, "touchmove", this._delayedDragTouchMoveHandler), S(e2, "pointermove", this._delayedDragTouchMoveHandler);
+      E(e2, "mouseup", this._disableDelayedDrag), E(e2, "touchend", this._disableDelayedDrag), E(e2, "touchcancel", this._disableDelayedDrag), E(e2, "mousemove", this._delayedDragTouchMoveHandler), E(e2, "touchmove", this._delayedDragTouchMoveHandler), E(e2, "pointermove", this._delayedDragTouchMoveHandler);
     },
     _triggerDragStart: function(e2, n2) {
-      n2 = n2 || e2.pointerType == "touch" && e2, !this.nativeDraggable || n2 ? this.options.supportPointer ? D(document, "pointermove", this._onTouchMove) : n2 ? D(document, "touchmove", this._onTouchMove) : D(document, "mousemove", this._onTouchMove) : (D(c, "dragend", this), D(C, "dragstart", this._onDragStart));
+      n2 = n2 || e2.pointerType == "touch" && e2, !this.nativeDraggable || n2 ? this.options.supportPointer ? S(document, "pointermove", this._onTouchMove) : n2 ? S(document, "touchmove", this._onTouchMove) : S(document, "mousemove", this._onTouchMove) : (S(c, "dragend", this), S(T, "dragstart", this._onDragStart));
       try {
-        document.selection ? ke(function() {
+        document.selection ? He(function() {
           document.selection.empty();
         }) : window.getSelection().removeAllRanges();
       } catch (o2) {
       }
     },
     _dragStarted: function(e2, n2) {
-      if (ve = false, C && c) {
-        G("dragStarted", this, {
+      if (ve = false, T && c) {
+        z("dragStarted", this, {
           evt: n2
-        }), this.nativeDraggable && D(document, "dragover", Gn);
+        }), this.nativeDraggable && S(document, "dragover", jn);
         var o2 = this.options;
         !e2 && V(c, o2.dragClass, false), V(c, o2.ghostClass, true), p.active = this, e2 && this._appendGhost(), W({
           sortable: this,
@@ -44200,17 +43387,17 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
         this._nulling();
     },
     _emulateDragOver: function() {
-      if (J) {
-        this._lastX = J.clientX, this._lastY = J.clientY, Kt();
-        for (var e2 = document.elementFromPoint(J.clientX, J.clientY), n2 = e2; e2 && e2.shadowRoot && (e2 = e2.shadowRoot.elementFromPoint(J.clientX, J.clientY), e2 !== n2); )
+      if (Z) {
+        this._lastX = Z.clientX, this._lastY = Z.clientY, Zt();
+        for (var e2 = document.elementFromPoint(Z.clientX, Z.clientY), n2 = e2; e2 && e2.shadowRoot && (e2 = e2.shadowRoot.elementFromPoint(Z.clientX, Z.clientY), e2 !== n2); )
           n2 = e2;
         if (c.parentNode[q]._isOutsideThisEl(e2), n2)
           do {
             if (n2[q]) {
               var o2 = void 0;
               if (o2 = n2[q]._onDragOver({
-                clientX: J.clientX,
-                clientY: J.clientY,
+                clientX: Z.clientX,
+                clientY: Z.clientY,
                 target: e2,
                 rootEl: n2
               }), o2 && !this.options.dragoverBubble)
@@ -44218,19 +43405,19 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
             }
             e2 = n2;
           } while (n2 = n2.parentNode);
-        Jt();
+        Qt();
       }
     },
     _onTouchMove: function(e2) {
       if (de) {
-        var n2 = this.options, o2 = n2.fallbackTolerance, r2 = n2.fallbackOffset, i2 = e2.touches ? e2.touches[0] : e2, a2 = g && ye(g, true), l2 = g && a2 && a2.a, s2 = g && a2 && a2.d, u2 = Fe && B && At(B), d2 = (i2.clientX - de.clientX + r2.x) / (l2 || 1) + (u2 ? u2[0] - et[0] : 0) / (l2 || 1), f2 = (i2.clientY - de.clientY + r2.y) / (s2 || 1) + (u2 ? u2[1] - et[1] : 0) / (s2 || 1);
+        var n2 = this.options, o2 = n2.fallbackTolerance, r2 = n2.fallbackOffset, i2 = e2.touches ? e2.touches[0] : e2, a2 = g && ye(g, true), l2 = g && a2 && a2.a, s2 = g && a2 && a2.d, u2 = Re && H && Nt(H), d2 = (i2.clientX - de.clientX + r2.x) / (l2 || 1) + (u2 ? u2[0] - tt[0] : 0) / (l2 || 1), f2 = (i2.clientY - de.clientY + r2.y) / (s2 || 1) + (u2 ? u2[1] - tt[1] : 0) / (s2 || 1);
         if (!p.active && !ve) {
           if (o2 && Math.max(Math.abs(i2.clientX - this._lastX), Math.abs(i2.clientY - this._lastY)) < o2)
             return;
           this._onDragStart(e2, true);
         }
         if (g) {
-          a2 ? (a2.e += d2 - (Ze || 0), a2.f += f2 - (Qe || 0)) : a2 = {
+          a2 ? (a2.e += d2 - (Qe || 0), a2.f += f2 - (et || 0)) : a2 = {
             a: 1,
             b: 0,
             c: 0,
@@ -44239,44 +43426,44 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
             f: f2
           };
           var m2 = "matrix(".concat(a2.a, ",").concat(a2.b, ",").concat(a2.c, ",").concat(a2.d, ",").concat(a2.e, ",").concat(a2.f, ")");
-          h(g, "webkitTransform", m2), h(g, "mozTransform", m2), h(g, "msTransform", m2), h(g, "transform", m2), Ze = d2, Qe = f2, J = i2;
+          h(g, "webkitTransform", m2), h(g, "mozTransform", m2), h(g, "msTransform", m2), h(g, "transform", m2), Qe = d2, et = f2, Z = i2;
         }
         e2.cancelable && e2.preventDefault();
       }
     },
     _appendGhost: function() {
       if (!g) {
-        var e2 = this.options.fallbackOnBody ? document.body : C, n2 = M(c, true, Fe, true, e2), o2 = this.options;
-        if (Fe) {
-          for (B = e2; h(B, "position") === "static" && h(B, "transform") === "none" && B !== document; )
-            B = B.parentNode;
-          B !== document.body && B !== document.documentElement ? (B === document && (B = ee()), n2.top += B.scrollTop, n2.left += B.scrollLeft) : B = ee(), et = At(B);
+        var e2 = this.options.fallbackOnBody ? document.body : T, n2 = P(c, true, Re, true, e2), o2 = this.options;
+        if (Re) {
+          for (H = e2; h(H, "position") === "static" && h(H, "transform") === "none" && H !== document; )
+            H = H.parentNode;
+          H !== document.body && H !== document.documentElement ? (H === document && (H = te()), n2.top += H.scrollTop, n2.left += H.scrollLeft) : H = te(), tt = Nt(H);
         }
-        g = c.cloneNode(true), V(g, o2.ghostClass, false), V(g, o2.fallbackClass, true), V(g, o2.dragClass, true), h(g, "transition", ""), h(g, "transform", ""), h(g, "box-sizing", "border-box"), h(g, "margin", 0), h(g, "top", n2.top), h(g, "left", n2.left), h(g, "width", n2.width), h(g, "height", n2.height), h(g, "opacity", "0.8"), h(g, "position", Fe ? "absolute" : "fixed"), h(g, "zIndex", "100000"), h(g, "pointerEvents", "none"), p.ghost = g, e2.appendChild(g), h(g, "transform-origin", xt / parseInt(g.style.width) * 100 + "% " + Nt / parseInt(g.style.height) * 100 + "%");
+        g = c.cloneNode(true), V(g, o2.ghostClass, false), V(g, o2.fallbackClass, true), V(g, o2.dragClass, true), h(g, "transition", ""), h(g, "transform", ""), h(g, "box-sizing", "border-box"), h(g, "margin", 0), h(g, "top", n2.top), h(g, "left", n2.left), h(g, "width", n2.width), h(g, "height", n2.height), h(g, "opacity", "0.8"), h(g, "position", Re ? "absolute" : "fixed"), h(g, "zIndex", "100000"), h(g, "pointerEvents", "none"), p.ghost = g, e2.appendChild(g), h(g, "transform-origin", Pt / parseInt(g.style.width) * 100 + "% " + Mt / parseInt(g.style.height) * 100 + "%");
       }
     },
     _onDragStart: function(e2, n2) {
       var o2 = this, r2 = e2.dataTransfer, i2 = o2.options;
-      if (G("dragStart", this, {
+      if (z("dragStart", this, {
         evt: e2
       }), p.eventCanceled) {
         this._onDrop();
         return;
       }
-      G("setupClone", this), p.eventCanceled || (O = zt(c), O.removeAttribute("id"), O.draggable = false, O.style["will-change"] = "", this._hideClone(), V(O, this.options.chosenClass, false), p.clone = O), o2.cloneId = ke(function() {
-        G("clone", o2), !p.eventCanceled && (o2.options.removeCloneOnHide || C.insertBefore(O, c), o2._hideClone(), W({
+      z("setupClone", this), p.eventCanceled || (C = Vt(c), C.removeAttribute("id"), C.draggable = false, C.style["will-change"] = "", this._hideClone(), V(C, this.options.chosenClass, false), p.clone = C), o2.cloneId = He(function() {
+        z("clone", o2), !p.eventCanceled && (o2.options.removeCloneOnHide || T.insertBefore(C, c), o2._hideClone(), W({
           sortable: o2,
           name: "clone"
         }));
-      }), !n2 && V(c, i2.dragClass, true), n2 ? (We = true, o2._loopId = setInterval(o2._emulateDragOver, 50)) : (S(document, "mouseup", o2._onDrop), S(document, "touchend", o2._onDrop), S(document, "touchcancel", o2._onDrop), r2 && (r2.effectAllowed = "move", i2.setData && i2.setData.call(o2, r2, c)), D(document, "drop", o2), h(c, "transform", "translateZ(0)")), ve = true, o2._dragStartId = ke(o2._dragStarted.bind(o2, n2, e2)), D(document, "selectstart", o2), Ee = true, _e && h(document.body, "user-select", "none");
+      }), !n2 && V(c, i2.dragClass, true), n2 ? (Ge = true, o2._loopId = setInterval(o2._emulateDragOver, 50)) : (E(document, "mouseup", o2._onDrop), E(document, "touchend", o2._onDrop), E(document, "touchcancel", o2._onDrop), r2 && (r2.effectAllowed = "move", i2.setData && i2.setData.call(o2, r2, c)), S(document, "drop", o2), h(c, "transform", "translateZ(0)")), ve = true, o2._dragStartId = He(o2._dragStarted.bind(o2, n2, e2)), S(document, "selectstart", o2), Se = true, Te && h(document.body, "user-select", "none");
     },
     // Returns true - if no further action is needed (either inserted or another condition)
     _onDragOver: function(e2) {
-      var n2 = this.el, o2 = e2.target, r2, i2, a2, l2 = this.options, s2 = l2.group, u2 = p.active, d2 = Pe === s2, f2 = l2.sort, m2 = X || u2, y2, b2 = this, E2 = false;
-      if (at)
+      var n2 = this.el, o2 = e2.target, r2, i2, a2, l2 = this.options, s2 = l2.group, u2 = p.active, d2 = Me === s2, f2 = l2.sort, m2 = Y || u2, y2, b2 = this, w2 = false;
+      if (lt)
         return;
-      function k2(ce2, nn) {
-        G(ce2, b2, te({
+      function L(ee2, Ee) {
+        z(ee2, b2, ne({
           evt: e2,
           isOwner: d2,
           axis: y2 ? "vertical" : "horizontal",
@@ -44286,145 +43473,145 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
           canSort: f2,
           fromSortable: m2,
           target: o2,
-          completed: F2,
-          onMove: function(gt, on) {
-            return Re(C, n2, c, r2, gt, M(gt), e2, on);
+          completed: R2,
+          onMove: function(vt, rn) {
+            return Xe(T, n2, c, r2, vt, P(vt), e2, rn);
           },
-          changed: A2
-        }, nn));
+          changed: j2
+        }, Ee));
       }
-      function H2() {
-        k2("dragOverAnimationCapture"), b2.captureAnimationState(), b2 !== m2 && m2.captureAnimationState();
+      function G2() {
+        L("dragOverAnimationCapture"), b2.captureAnimationState(), b2 !== m2 && m2.captureAnimationState();
       }
-      function F2(ce2) {
-        return k2("dragOverCompleted", {
-          insertion: ce2
-        }), ce2 && (d2 ? u2._hideClone() : u2._showClone(b2), b2 !== m2 && (V(c, X ? X.options.ghostClass : u2.options.ghostClass, false), V(c, l2.ghostClass, true)), X !== b2 && b2 !== p.active ? X = b2 : b2 === p.active && X && (X = null), m2 === b2 && (b2._ignoreWhileAnimating = o2), b2.animateAll(function() {
-          k2("dragOverAnimationComplete"), b2._ignoreWhileAnimating = null;
-        }), b2 !== m2 && (m2.animateAll(), m2._ignoreWhileAnimating = null)), (o2 === c && !c.animated || o2 === n2 && !o2.animated) && (me = null), !l2.dragoverBubble && !e2.rootEl && o2 !== document && (c.parentNode[q]._isOutsideThisEl(e2.target), !ce2 && he(e2)), !l2.dragoverBubble && e2.stopPropagation && e2.stopPropagation(), E2 = true;
+      function R2(ee2) {
+        return L("dragOverCompleted", {
+          insertion: ee2
+        }), ee2 && (d2 ? u2._hideClone() : u2._showClone(b2), b2 !== m2 && (V(c, Y ? Y.options.ghostClass : u2.options.ghostClass, false), V(c, l2.ghostClass, true)), Y !== b2 && b2 !== p.active ? Y = b2 : b2 === p.active && Y && (Y = null), m2 === b2 && (b2._ignoreWhileAnimating = o2), b2.animateAll(function() {
+          L("dragOverAnimationComplete"), b2._ignoreWhileAnimating = null;
+        }), b2 !== m2 && (m2.animateAll(), m2._ignoreWhileAnimating = null)), (o2 === c && !c.animated || o2 === n2 && !o2.animated) && (me = null), !l2.dragoverBubble && !e2.rootEl && o2 !== document && (c.parentNode[q]._isOutsideThisEl(e2.target), !ee2 && he(e2)), !l2.dragoverBubble && e2.stopPropagation && e2.stopPropagation(), w2 = true;
       }
-      function A2() {
-        $ = K(c), le = K(c, l2.draggable), W({
+      function j2() {
+        $ = J(c), se = J(c, l2.draggable), W({
           sortable: b2,
           name: "change",
           toEl: n2,
           newIndex: $,
-          newDraggableIndex: le,
+          newDraggableIndex: se,
           originalEvent: e2
         });
       }
-      if (e2.preventDefault !== void 0 && e2.cancelable && e2.preventDefault(), o2 = Z(o2, l2.draggable, n2, true), k2("dragOver"), p.eventCanceled)
-        return E2;
+      if (e2.preventDefault !== void 0 && e2.cancelable && e2.preventDefault(), o2 = Q(o2, l2.draggable, n2, true), L("dragOver"), p.eventCanceled)
+        return w2;
       if (c.contains(e2.target) || o2.animated && o2.animatingX && o2.animatingY || b2._ignoreWhileAnimating === o2)
-        return F2(false);
-      if (We = false, u2 && !l2.disabled && (d2 ? f2 || (a2 = I !== C) : X === this || (this.lastPutMode = Pe.checkPull(this, u2, c, e2)) && s2.checkPut(this, u2, c, e2))) {
-        if (y2 = this._getDirection(e2, o2) === "vertical", r2 = M(c), k2("dragOverValid"), p.eventCanceled)
-          return E2;
+        return R2(false);
+      if (Ge = false, u2 && !l2.disabled && (d2 ? f2 || (a2 = O !== T) : Y === this || (this.lastPutMode = Me.checkPull(this, u2, c, e2)) && s2.checkPut(this, u2, c, e2))) {
+        if (y2 = this._getDirection(e2, o2) === "vertical", r2 = P(c), L("dragOverValid"), p.eventCanceled)
+          return w2;
         if (a2)
-          return I = C, H2(), this._hideClone(), k2("revert"), p.eventCanceled || (pe ? C.insertBefore(c, pe) : C.appendChild(c)), F2(true);
-        var L = dt(n2, l2.draggable);
-        if (!L || Vn(e2, y2, this) && !L.animated) {
-          if (L === c)
-            return F2(false);
-          if (L && n2 === e2.target && (o2 = L), o2 && (i2 = M(o2)), Re(C, n2, c, r2, o2, i2, e2, !!o2) !== false)
-            return H2(), L && L.nextSibling ? n2.insertBefore(c, L.nextSibling) : n2.appendChild(c), I = n2, A2(), F2(true);
-        } else if (L && Un(e2, y2, this)) {
-          var ne2 = we(n2, 0, l2, true);
-          if (ne2 === c)
-            return F2(false);
-          if (o2 = ne2, i2 = M(o2), Re(C, n2, c, r2, o2, i2, e2, false) !== false)
-            return H2(), n2.insertBefore(c, ne2), I = n2, A2(), F2(true);
+          return O = T, G2(), this._hideClone(), L("revert"), p.eventCanceled || (pe ? T.insertBefore(c, pe) : T.appendChild(c)), R2(true);
+        var B = ht(n2, l2.draggable);
+        if (!B || $n(e2, y2, this) && !B.animated) {
+          if (B === c)
+            return R2(false);
+          if (B && n2 === e2.target && (o2 = B), o2 && (i2 = P(o2)), Xe(T, n2, c, r2, o2, i2, e2, !!o2) !== false)
+            return G2(), B && B.nextSibling ? n2.insertBefore(c, B.nextSibling) : n2.appendChild(c), O = n2, j2(), R2(true);
+        } else if (B && Vn(e2, y2, this)) {
+          var X2 = we(n2, 0, l2, true);
+          if (X2 === c)
+            return R2(false);
+          if (o2 = X2, i2 = P(o2), Xe(T, n2, c, r2, o2, i2, e2, false) !== false)
+            return G2(), n2.insertBefore(c, X2), O = n2, j2(), R2(true);
         } else if (o2.parentNode === n2) {
-          i2 = M(o2);
-          var j2 = 0, Q2, v2 = c.parentNode !== n2, w2 = !Ln(c.animated && c.toRect || r2, o2.animated && o2.toRect || i2, y2), x2 = y2 ? "top" : "left", N2 = It(o2, "top", "top") || It(c, "top", "top"), _2 = N2 ? N2.scrollTop : void 0;
-          me !== o2 && (Q2 = i2[x2], Ie = false, Me = !w2 && l2.invertSwap || v2), j2 = $n(e2, o2, i2, y2, w2 ? 1 : l2.swapThreshold, l2.invertedSwapThreshold == null ? l2.swapThreshold : l2.invertedSwapThreshold, Me, me === o2);
-          var T2;
-          if (j2 !== 0) {
-            var R2 = K(c);
+          i2 = P(o2);
+          var K2 = 0, oe2, le2 = c.parentNode !== n2, k2 = !Wn(c.animated && c.toRect || r2, o2.animated && o2.toRect || i2, y2), v2 = y2 ? "top" : "left", D = xt(o2, "top", "top") || xt(c, "top", "top"), A2 = D ? D.scrollTop : void 0;
+          me !== o2 && (oe2 = i2[v2], Ae = false, Fe = !k2 && l2.invertSwap || le2), K2 = qn(e2, o2, i2, y2, k2 ? 1 : l2.swapThreshold, l2.invertedSwapThreshold == null ? l2.swapThreshold : l2.invertedSwapThreshold, Fe, me === o2);
+          var I2;
+          if (K2 !== 0) {
+            var _ = J(c);
             do
-              R2 -= j2, T2 = I.children[R2];
-            while (T2 && (h(T2, "display") === "none" || T2 === g));
+              _ -= K2, I2 = O.children[_];
+            while (I2 && (h(I2, "display") === "none" || I2 === g));
           }
-          if (j2 === 0 || T2 === o2)
-            return F2(false);
-          me = o2, Oe = j2;
-          var Y2 = o2.nextElementSibling, z2 = false;
-          z2 = j2 === 1;
-          var ae2 = Re(C, n2, c, r2, o2, i2, e2, z2);
-          if (ae2 !== false)
-            return (ae2 === 1 || ae2 === -1) && (z2 = ae2 === 1), at = true, setTimeout(zn, 30), H2(), z2 && !Y2 ? n2.appendChild(c) : o2.parentNode.insertBefore(c, z2 ? Y2 : o2), N2 && jt(N2, 0, _2 - N2.scrollTop), I = c.parentNode, Q2 !== void 0 && !Me && (Be = Math.abs(Q2 - M(o2)[x2])), A2(), F2(true);
+          if (K2 === 0 || I2 === o2)
+            return R2(false);
+          me = o2, Ie = K2;
+          var x2 = o2.nextElementSibling, M2 = false;
+          M2 = K2 === 1;
+          var F2 = Xe(T, n2, c, r2, o2, i2, e2, M2);
+          if (F2 !== false)
+            return (F2 === 1 || F2 === -1) && (M2 = F2 === 1), lt = true, setTimeout(Un, 30), G2(), M2 && !x2 ? n2.appendChild(c) : o2.parentNode.insertBefore(c, M2 ? x2 : o2), D && Ut(D, 0, A2 - D.scrollTop), O = c.parentNode, oe2 !== void 0 && !Fe && (ke = Math.abs(oe2 - P(o2)[v2])), j2(), R2(true);
         }
         if (n2.contains(c))
-          return F2(false);
+          return R2(false);
       }
       return false;
     },
     _ignoreWhileAnimating: null,
     _offMoveEvents: function() {
-      S(document, "mousemove", this._onTouchMove), S(document, "touchmove", this._onTouchMove), S(document, "pointermove", this._onTouchMove), S(document, "dragover", he), S(document, "mousemove", he), S(document, "touchmove", he);
+      E(document, "mousemove", this._onTouchMove), E(document, "touchmove", this._onTouchMove), E(document, "pointermove", this._onTouchMove), E(document, "dragover", he), E(document, "mousemove", he), E(document, "touchmove", he);
     },
     _offUpEvents: function() {
       var e2 = this.el.ownerDocument;
-      S(e2, "mouseup", this._onDrop), S(e2, "touchend", this._onDrop), S(e2, "pointerup", this._onDrop), S(e2, "touchcancel", this._onDrop), S(document, "selectstart", this);
+      E(e2, "mouseup", this._onDrop), E(e2, "touchend", this._onDrop), E(e2, "pointerup", this._onDrop), E(e2, "touchcancel", this._onDrop), E(document, "selectstart", this);
     },
     _onDrop: function(e2) {
       var n2 = this.el, o2 = this.options;
-      if ($ = K(c), le = K(c, o2.draggable), G("drop", this, {
+      if ($ = J(c), se = J(c, o2.draggable), z("drop", this, {
         evt: e2
-      }), I = c && c.parentNode, $ = K(c), le = K(c, o2.draggable), p.eventCanceled) {
+      }), O = c && c.parentNode, $ = J(c), se = J(c, o2.draggable), p.eventCanceled) {
         this._nulling();
         return;
       }
-      ve = false, Me = false, Ie = false, clearInterval(this._loopId), clearTimeout(this._dragStartTimer), lt(this.cloneId), lt(this._dragStartId), this.nativeDraggable && (S(document, "drop", this), S(n2, "dragstart", this._onDragStart)), this._offMoveEvents(), this._offUpEvents(), _e && h(document.body, "user-select", ""), h(c, "transform", ""), e2 && (Ee && (e2.cancelable && e2.preventDefault(), !o2.dropBubble && e2.stopPropagation()), g && g.parentNode && g.parentNode.removeChild(g), (C === I || X && X.lastPutMode !== "clone") && O && O.parentNode && O.parentNode.removeChild(O), c && (this.nativeDraggable && S(c, "dragend", this), tt(c), c.style["will-change"] = "", Ee && !ve && V(c, X ? X.options.ghostClass : this.options.ghostClass, false), V(c, this.options.chosenClass, false), W({
+      ve = false, Fe = false, Ae = false, clearInterval(this._loopId), clearTimeout(this._dragStartTimer), st(this.cloneId), st(this._dragStartId), this.nativeDraggable && (E(document, "drop", this), E(n2, "dragstart", this._onDragStart)), this._offMoveEvents(), this._offUpEvents(), Te && h(document.body, "user-select", ""), h(c, "transform", ""), e2 && (Se && (e2.cancelable && e2.preventDefault(), !o2.dropBubble && e2.stopPropagation()), g && g.parentNode && g.parentNode.removeChild(g), (T === O || Y && Y.lastPutMode !== "clone") && C && C.parentNode && C.parentNode.removeChild(C), c && (this.nativeDraggable && E(c, "dragend", this), nt(c), c.style["will-change"] = "", Se && !ve && V(c, Y ? Y.options.ghostClass : this.options.ghostClass, false), V(c, this.options.chosenClass, false), W({
         sortable: this,
         name: "unchoose",
-        toEl: I,
+        toEl: O,
         newIndex: null,
         newDraggableIndex: null,
         originalEvent: e2
-      }), C !== I ? ($ >= 0 && (W({
-        rootEl: I,
+      }), T !== O ? ($ >= 0 && (W({
+        rootEl: O,
         name: "add",
-        toEl: I,
-        fromEl: C,
+        toEl: O,
+        fromEl: T,
         originalEvent: e2
       }), W({
         sortable: this,
         name: "remove",
-        toEl: I,
+        toEl: O,
         originalEvent: e2
       }), W({
-        rootEl: I,
+        rootEl: O,
         name: "sort",
-        toEl: I,
-        fromEl: C,
+        toEl: O,
+        fromEl: T,
         originalEvent: e2
       }), W({
         sortable: this,
         name: "sort",
-        toEl: I,
+        toEl: O,
         originalEvent: e2
-      })), X && X.save()) : $ !== be && $ >= 0 && (W({
+      })), Y && Y.save()) : $ !== be && $ >= 0 && (W({
         sortable: this,
         name: "update",
-        toEl: I,
+        toEl: O,
         originalEvent: e2
       }), W({
         sortable: this,
         name: "sort",
-        toEl: I,
+        toEl: O,
         originalEvent: e2
-      })), p.active && (($ == null || $ === -1) && ($ = be, le = Ce), W({
+      })), p.active && (($ == null || $ === -1) && ($ = be, se = Oe), W({
         sortable: this,
         name: "end",
-        toEl: I,
+        toEl: O,
         originalEvent: e2
       }), this.save()))), this._nulling();
     },
     _nulling: function() {
-      G("nulling", this), C = c = I = g = pe = O = Ye = se = de = J = Ee = $ = le = be = Ce = me = Oe = X = Pe = p.dragged = p.ghost = p.clone = p.active = null, je.forEach(function(e2) {
+      z("nulling", this), T = c = O = g = pe = C = Be = ue = de = Z = Se = $ = se = be = Oe = me = Ie = Y = Me = p.dragged = p.ghost = p.clone = p.active = null, ze.forEach(function(e2) {
         e2.checked = true;
-      }), je.length = Ze = Qe = 0;
+      }), ze.length = Qe = et = 0;
     },
     handleEvent: function(e2) {
       switch (e2.type) {
@@ -44434,7 +43621,7 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
           break;
         case "dragenter":
         case "dragover":
-          c && (this._onDragOver(e2), jn(e2));
+          c && (this._onDragOver(e2), zn(e2));
           break;
         case "selectstart":
           e2.preventDefault();
@@ -44447,7 +43634,7 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
      */
     toArray: function() {
       for (var e2 = [], n2, o2 = this.el.children, r2 = 0, i2 = o2.length, a2 = this.options; r2 < i2; r2++)
-        n2 = o2[r2], Z(n2, a2.draggable, this.el, false) && e2.push(n2.getAttribute(a2.dataIdAttr) || Kn(n2));
+        n2 = o2[r2], Q(n2, a2.draggable, this.el, false) && e2.push(n2.getAttribute(a2.dataIdAttr) || Jn(n2));
       return e2;
     },
     /**
@@ -44458,7 +43645,7 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
       var o2 = {}, r2 = this.el;
       this.toArray().forEach(function(i2, a2) {
         var l2 = r2.children[a2];
-        Z(l2, this.options.draggable, r2, false) && (o2[i2] = l2);
+        Q(l2, this.options.draggable, r2, false) && (o2[i2] = l2);
       }, this), n2 && this.captureAnimationState(), e2.forEach(function(i2) {
         o2[i2] && (r2.removeChild(o2[i2]), r2.appendChild(o2[i2]));
       }), n2 && this.animateAll();
@@ -44477,7 +43664,7 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
      * @returns {HTMLElement|null}
      */
     closest: function(e2, n2) {
-      return Z(e2, n2 || this.options.draggable, this.el, false);
+      return Q(e2, n2 || this.options.draggable, this.el, false);
     },
     /**
      * Set/get option
@@ -44489,24 +43676,24 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
       var o2 = this.options;
       if (n2 === void 0)
         return o2[e2];
-      var r2 = xe.modifyOption(this, e2, n2);
-      typeof r2 != "undefined" ? o2[e2] = r2 : o2[e2] = n2, e2 === "group" && qt(o2);
+      var r2 = Ne.modifyOption(this, e2, n2);
+      typeof r2 != "undefined" ? o2[e2] = r2 : o2[e2] = n2, e2 === "group" && Jt(o2);
     },
     /**
      * Destroy
      */
     destroy: function() {
-      G("destroy", this);
+      z("destroy", this);
       var e2 = this.el;
-      e2[q] = null, S(e2, "mousedown", this._onTapStart), S(e2, "touchstart", this._onTapStart), S(e2, "pointerdown", this._onTapStart), this.nativeDraggable && (S(e2, "dragover", this), S(e2, "dragenter", this)), Array.prototype.forEach.call(e2.querySelectorAll("[draggable]"), function(n2) {
+      e2[q] = null, E(e2, "mousedown", this._onTapStart), E(e2, "touchstart", this._onTapStart), E(e2, "pointerdown", this._onTapStart), this.nativeDraggable && (E(e2, "dragover", this), E(e2, "dragenter", this)), Array.prototype.forEach.call(e2.querySelectorAll("[draggable]"), function(n2) {
         n2.removeAttribute("draggable");
-      }), this._onDrop(), this._disableDelayedDragEvents(), Ge.splice(Ge.indexOf(this.el), 1), this.el = e2 = null;
+      }), this._onDrop(), this._disableDelayedDragEvents(), je.splice(je.indexOf(this.el), 1), this.el = e2 = null;
     },
     _hideClone: function() {
-      if (!se) {
-        if (G("hideClone", this), p.eventCanceled)
+      if (!ue) {
+        if (z("hideClone", this), p.eventCanceled)
           return;
-        h(O, "display", "none"), this.options.removeCloneOnHide && O.parentNode && O.parentNode.removeChild(O), se = true;
+        h(C, "display", "none"), this.options.removeCloneOnHide && C.parentNode && C.parentNode.removeChild(C), ue = true;
       }
     },
     _showClone: function(e2) {
@@ -44514,91 +43701,91 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
         this._hideClone();
         return;
       }
-      if (se) {
-        if (G("showClone", this), p.eventCanceled)
+      if (ue) {
+        if (z("showClone", this), p.eventCanceled)
           return;
-        c.parentNode == C && !this.options.group.revertClone ? C.insertBefore(O, c) : pe ? C.insertBefore(O, pe) : C.appendChild(O), this.options.group.revertClone && this.animate(c, O), h(O, "display", ""), se = false;
+        c.parentNode == T && !this.options.group.revertClone ? T.insertBefore(C, c) : pe ? T.insertBefore(C, pe) : T.appendChild(C), this.options.group.revertClone && this.animate(c, C), h(C, "display", ""), ue = false;
       }
     }
   };
-  function jn(t2) {
+  function zn(t2) {
     t2.dataTransfer && (t2.dataTransfer.dropEffect = "move"), t2.cancelable && t2.preventDefault();
   }
-  function Re(t2, e2, n2, o2, r2, i2, a2, l2) {
+  function Xe(t2, e2, n2, o2, r2, i2, a2, l2) {
     var s2, u2 = t2[q], d2 = u2.options.onMove, f2;
-    return window.CustomEvent && !ie && !Ae ? s2 = new CustomEvent("move", {
+    return window.CustomEvent && !ae && !xe ? s2 = new CustomEvent("move", {
       bubbles: true,
       cancelable: true
-    }) : (s2 = document.createEvent("Event"), s2.initEvent("move", true, true)), s2.to = e2, s2.from = t2, s2.dragged = n2, s2.draggedRect = o2, s2.related = r2 || e2, s2.relatedRect = i2 || M(e2), s2.willInsertAfter = l2, s2.originalEvent = a2, t2.dispatchEvent(s2), d2 && (f2 = d2.call(u2, s2, a2)), f2;
+    }) : (s2 = document.createEvent("Event"), s2.initEvent("move", true, true)), s2.to = e2, s2.from = t2, s2.dragged = n2, s2.draggedRect = o2, s2.related = r2 || e2, s2.relatedRect = i2 || P(e2), s2.willInsertAfter = l2, s2.originalEvent = a2, t2.dispatchEvent(s2), d2 && (f2 = d2.call(u2, s2, a2)), f2;
   }
-  function tt(t2) {
+  function nt(t2) {
     t2.draggable = false;
   }
-  function zn() {
-    at = false;
-  }
-  function Un(t2, e2, n2) {
-    var o2 = M(we(n2.el, 0, n2.options, true)), r2 = Ut(n2.el, n2.options, g), i2 = 10;
-    return e2 ? t2.clientX < r2.left - i2 || t2.clientY < o2.top && t2.clientX < o2.right : t2.clientY < r2.top - i2 || t2.clientY < o2.bottom && t2.clientX < o2.left;
+  function Un() {
+    lt = false;
   }
   function Vn(t2, e2, n2) {
-    var o2 = M(dt(n2.el, n2.options.draggable)), r2 = Ut(n2.el, n2.options, g), i2 = 10;
+    var o2 = P(we(n2.el, 0, n2.options, true)), r2 = $t(n2.el, n2.options, g), i2 = 10;
+    return e2 ? t2.clientX < r2.left - i2 || t2.clientY < o2.top && t2.clientX < o2.right : t2.clientY < r2.top - i2 || t2.clientY < o2.bottom && t2.clientX < o2.left;
+  }
+  function $n(t2, e2, n2) {
+    var o2 = P(ht(n2.el, n2.options.draggable)), r2 = $t(n2.el, n2.options, g), i2 = 10;
     return e2 ? t2.clientX > r2.right + i2 || t2.clientY > o2.bottom && t2.clientX > o2.left : t2.clientY > r2.bottom + i2 || t2.clientX > o2.right && t2.clientY > o2.top;
   }
-  function $n(t2, e2, n2, o2, r2, i2, a2, l2) {
+  function qn(t2, e2, n2, o2, r2, i2, a2, l2) {
     var s2 = o2 ? t2.clientY : t2.clientX, u2 = o2 ? n2.height : n2.width, d2 = o2 ? n2.top : n2.left, f2 = o2 ? n2.bottom : n2.right, m2 = false;
     if (!a2) {
-      if (l2 && Be < u2 * r2) {
-        if (!Ie && (Oe === 1 ? s2 > d2 + u2 * i2 / 2 : s2 < f2 - u2 * i2 / 2) && (Ie = true), Ie)
+      if (l2 && ke < u2 * r2) {
+        if (!Ae && (Ie === 1 ? s2 > d2 + u2 * i2 / 2 : s2 < f2 - u2 * i2 / 2) && (Ae = true), Ae)
           m2 = true;
-        else if (Oe === 1 ? s2 < d2 + Be : s2 > f2 - Be)
-          return -Oe;
+        else if (Ie === 1 ? s2 < d2 + ke : s2 > f2 - ke)
+          return -Ie;
       } else if (s2 > d2 + u2 * (1 - r2) / 2 && s2 < f2 - u2 * (1 - r2) / 2)
-        return qn(e2);
+        return Kn(e2);
     }
     return m2 = m2 || a2, m2 && (s2 < d2 + u2 * i2 / 2 || s2 > f2 - u2 * i2 / 2) ? s2 > d2 + u2 / 2 ? 1 : -1 : 0;
   }
-  function qn(t2) {
-    return K(c) < K(t2) ? 1 : -1;
-  }
   function Kn(t2) {
+    return J(c) < J(t2) ? 1 : -1;
+  }
+  function Jn(t2) {
     for (var e2 = t2.tagName + t2.className + t2.src + t2.href + t2.textContent, n2 = e2.length, o2 = 0; n2--; )
       o2 += e2.charCodeAt(n2);
     return o2.toString(36);
   }
-  function Jn(t2) {
-    je.length = 0;
+  function Zn(t2) {
+    ze.length = 0;
     for (var e2 = t2.getElementsByTagName("input"), n2 = e2.length; n2--; ) {
       var o2 = e2[n2];
-      o2.checked && je.push(o2);
+      o2.checked && ze.push(o2);
     }
   }
-  function ke(t2) {
+  function He(t2) {
     return setTimeout(t2, 0);
   }
-  function lt(t2) {
+  function st(t2) {
     return clearTimeout(t2);
   }
-  Ue && D(document, "touchmove", function(t2) {
+  Ve && S(document, "touchmove", function(t2) {
     (p.active || ve) && t2.cancelable && t2.preventDefault();
   });
   p.utils = {
-    on: D,
-    off: S,
+    on: S,
+    off: E,
     css: h,
-    find: Wt,
+    find: jt,
     is: function(e2, n2) {
-      return !!Z(e2, n2, e2, false);
+      return !!Q(e2, n2, e2, false);
     },
-    extend: Mn,
-    throttle: Gt,
-    closest: Z,
+    extend: Fn,
+    throttle: zt,
+    closest: Q,
     toggleClass: V,
-    clone: zt,
-    index: K,
-    nextTick: ke,
-    cancelNextTick: lt,
-    detectDirection: $t,
+    clone: Vt,
+    index: J,
+    nextTick: He,
+    cancelNextTick: st,
+    detectDirection: Kt,
     getChild: we
   };
   p.get = function(t2) {
@@ -44610,15 +43797,15 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
     e2[0].constructor === Array && (e2 = e2[0]), e2.forEach(function(o2) {
       if (!o2.prototype || !o2.prototype.constructor)
         throw "Sortable: Mounted plugin must be a constructor function, not ".concat({}.toString.call(o2));
-      o2.utils && (p.utils = te(te({}, p.utils), o2.utils)), xe.mount(o2);
+      o2.utils && (p.utils = ne(ne({}, p.utils), o2.utils)), Ne.mount(o2);
     });
   };
   p.create = function(t2, e2) {
     return new p(t2, e2);
   };
-  p.version = xn;
-  var P = [], Se, st, ut = false, nt, ot, ze, De;
-  function Zn() {
+  p.version = Nn;
+  var N = [], De, ut, ct = false, ot, rt, Ue, _e;
+  function Qn() {
     function t2() {
       this.defaults = {
         scroll: true,
@@ -44633,74 +43820,74 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
     return t2.prototype = {
       dragStarted: function(n2) {
         var o2 = n2.originalEvent;
-        this.sortable.nativeDraggable ? D(document, "dragover", this._handleAutoScroll) : this.options.supportPointer ? D(document, "pointermove", this._handleFallbackAutoScroll) : o2.touches ? D(document, "touchmove", this._handleFallbackAutoScroll) : D(document, "mousemove", this._handleFallbackAutoScroll);
+        this.sortable.nativeDraggable ? S(document, "dragover", this._handleAutoScroll) : this.options.supportPointer ? S(document, "pointermove", this._handleFallbackAutoScroll) : o2.touches ? S(document, "touchmove", this._handleFallbackAutoScroll) : S(document, "mousemove", this._handleFallbackAutoScroll);
       },
       dragOverCompleted: function(n2) {
         var o2 = n2.originalEvent;
         !this.options.dragOverBubble && !o2.rootEl && this._handleAutoScroll(o2);
       },
       drop: function() {
-        this.sortable.nativeDraggable ? S(document, "dragover", this._handleAutoScroll) : (S(document, "pointermove", this._handleFallbackAutoScroll), S(document, "touchmove", this._handleFallbackAutoScroll), S(document, "mousemove", this._handleFallbackAutoScroll)), Mt(), He(), Fn();
+        this.sortable.nativeDraggable ? E(document, "dragover", this._handleAutoScroll) : (E(document, "pointermove", this._handleFallbackAutoScroll), E(document, "touchmove", this._handleFallbackAutoScroll), E(document, "mousemove", this._handleFallbackAutoScroll)), Rt(), Le(), Rn();
       },
       nulling: function() {
-        ze = st = Se = ut = De = nt = ot = null, P.length = 0;
+        Ue = ut = De = ct = _e = ot = rt = null, N.length = 0;
       },
       _handleFallbackAutoScroll: function(n2) {
         this._handleAutoScroll(n2, true);
       },
       _handleAutoScroll: function(n2, o2) {
         var r2 = this, i2 = (n2.touches ? n2.touches[0] : n2).clientX, a2 = (n2.touches ? n2.touches[0] : n2).clientY, l2 = document.elementFromPoint(i2, a2);
-        if (ze = n2, o2 || this.options.forceAutoScrollFallback || Ae || ie || _e) {
-          rt(n2, this.options, l2, o2);
-          var s2 = ue(l2, true);
-          ut && (!De || i2 !== nt || a2 !== ot) && (De && Mt(), De = setInterval(function() {
-            var u2 = ue(document.elementFromPoint(i2, a2), true);
-            u2 !== s2 && (s2 = u2, He()), rt(n2, r2.options, u2, o2);
-          }, 10), nt = i2, ot = a2);
+        if (Ue = n2, o2 || this.options.forceAutoScrollFallback || xe || ae || Te) {
+          it(n2, this.options, l2, o2);
+          var s2 = ce(l2, true);
+          ct && (!_e || i2 !== ot || a2 !== rt) && (_e && Rt(), _e = setInterval(function() {
+            var u2 = ce(document.elementFromPoint(i2, a2), true);
+            u2 !== s2 && (s2 = u2, Le()), it(n2, r2.options, u2, o2);
+          }, 10), ot = i2, rt = a2);
         } else {
-          if (!this.options.bubbleScroll || ue(l2, true) === ee()) {
-            He();
+          if (!this.options.bubbleScroll || ce(l2, true) === te()) {
+            Le();
             return;
           }
-          rt(n2, this.options, ue(l2, false), false);
+          it(n2, this.options, ce(l2, false), false);
         }
       }
-    }, re(t2, {
+    }, ie(t2, {
       pluginName: "scroll",
       initializeByDefault: true
     });
   }
-  function He() {
-    P.forEach(function(t2) {
+  function Le() {
+    N.forEach(function(t2) {
       clearInterval(t2.pid);
-    }), P = [];
+    }), N = [];
   }
-  function Mt() {
-    clearInterval(De);
+  function Rt() {
+    clearInterval(_e);
   }
-  var rt = Gt(function(t2, e2, n2, o2) {
+  var it = zt(function(t2, e2, n2, o2) {
     if (e2.scroll) {
-      var r2 = (t2.touches ? t2.touches[0] : t2).clientX, i2 = (t2.touches ? t2.touches[0] : t2).clientY, a2 = e2.scrollSensitivity, l2 = e2.scrollSpeed, s2 = ee(), u2 = false, d2;
-      st !== n2 && (st = n2, He(), Se = e2.scroll, d2 = e2.scrollFn, Se === true && (Se = ue(n2, true)));
-      var f2 = 0, m2 = Se;
+      var r2 = (t2.touches ? t2.touches[0] : t2).clientX, i2 = (t2.touches ? t2.touches[0] : t2).clientY, a2 = e2.scrollSensitivity, l2 = e2.scrollSpeed, s2 = te(), u2 = false, d2;
+      ut !== n2 && (ut = n2, Le(), De = e2.scroll, d2 = e2.scrollFn, De === true && (De = ce(n2, true)));
+      var f2 = 0, m2 = De;
       do {
-        var y2 = m2, b2 = M(y2), E2 = b2.top, k2 = b2.bottom, H2 = b2.left, F2 = b2.right, A2 = b2.width, L = b2.height, ne2 = void 0, j2 = void 0, Q2 = y2.scrollWidth, v2 = y2.scrollHeight, w2 = h(y2), x2 = y2.scrollLeft, N2 = y2.scrollTop;
-        y2 === s2 ? (ne2 = A2 < Q2 && (w2.overflowX === "auto" || w2.overflowX === "scroll" || w2.overflowX === "visible"), j2 = L < v2 && (w2.overflowY === "auto" || w2.overflowY === "scroll" || w2.overflowY === "visible")) : (ne2 = A2 < Q2 && (w2.overflowX === "auto" || w2.overflowX === "scroll"), j2 = L < v2 && (w2.overflowY === "auto" || w2.overflowY === "scroll"));
-        var _2 = ne2 && (Math.abs(F2 - r2) <= a2 && x2 + A2 < Q2) - (Math.abs(H2 - r2) <= a2 && !!x2), T2 = j2 && (Math.abs(k2 - i2) <= a2 && N2 + L < v2) - (Math.abs(E2 - i2) <= a2 && !!N2);
-        if (!P[f2])
-          for (var R2 = 0; R2 <= f2; R2++)
-            P[R2] || (P[R2] = {});
-        (P[f2].vx != _2 || P[f2].vy != T2 || P[f2].el !== y2) && (P[f2].el = y2, P[f2].vx = _2, P[f2].vy = T2, clearInterval(P[f2].pid), (_2 != 0 || T2 != 0) && (u2 = true, P[f2].pid = setInterval(function() {
-          o2 && this.layer === 0 && p.active._onTouchMove(ze);
-          var Y2 = P[this.layer].vy ? P[this.layer].vy * l2 : 0, z2 = P[this.layer].vx ? P[this.layer].vx * l2 : 0;
-          typeof d2 == "function" && d2.call(p.dragged.parentNode[q], z2, Y2, t2, ze, P[this.layer].el) !== "continue" || jt(P[this.layer].el, z2, Y2);
+        var y2 = m2, b2 = P(y2), w2 = b2.top, L = b2.bottom, G2 = b2.left, R2 = b2.right, j2 = b2.width, B = b2.height, X2 = void 0, K2 = void 0, oe2 = y2.scrollWidth, le2 = y2.scrollHeight, k2 = h(y2), v2 = y2.scrollLeft, D = y2.scrollTop;
+        y2 === s2 ? (X2 = j2 < oe2 && (k2.overflowX === "auto" || k2.overflowX === "scroll" || k2.overflowX === "visible"), K2 = B < le2 && (k2.overflowY === "auto" || k2.overflowY === "scroll" || k2.overflowY === "visible")) : (X2 = j2 < oe2 && (k2.overflowX === "auto" || k2.overflowX === "scroll"), K2 = B < le2 && (k2.overflowY === "auto" || k2.overflowY === "scroll"));
+        var A2 = X2 && (Math.abs(R2 - r2) <= a2 && v2 + j2 < oe2) - (Math.abs(G2 - r2) <= a2 && !!v2), I2 = K2 && (Math.abs(L - i2) <= a2 && D + B < le2) - (Math.abs(w2 - i2) <= a2 && !!D);
+        if (!N[f2])
+          for (var _ = 0; _ <= f2; _++)
+            N[_] || (N[_] = {});
+        (N[f2].vx != A2 || N[f2].vy != I2 || N[f2].el !== y2) && (N[f2].el = y2, N[f2].vx = A2, N[f2].vy = I2, clearInterval(N[f2].pid), (A2 != 0 || I2 != 0) && (u2 = true, N[f2].pid = setInterval(function() {
+          o2 && this.layer === 0 && p.active._onTouchMove(Ue);
+          var x2 = N[this.layer].vy ? N[this.layer].vy * l2 : 0, M2 = N[this.layer].vx ? N[this.layer].vx * l2 : 0;
+          typeof d2 == "function" && d2.call(p.dragged.parentNode[q], M2, x2, t2, Ue, N[this.layer].el) !== "continue" || Ut(N[this.layer].el, M2, x2);
         }.bind({
           layer: f2
         }), 24))), f2++;
-      } while (e2.bubbleScroll && m2 !== s2 && (m2 = ue(m2, false)));
-      ut = u2;
+      } while (e2.bubbleScroll && m2 !== s2 && (m2 = ce(m2, false)));
+      ct = u2;
     }
-  }, 30), Zt = function(e2) {
+  }, 30), en = function(e2) {
     var n2 = e2.originalEvent, o2 = e2.putSortable, r2 = e2.dragEl, i2 = e2.activeSortable, a2 = e2.dispatchSortableEvent, l2 = e2.hideGhostForTarget, s2 = e2.unhideGhostForTarget;
     if (n2) {
       var u2 = o2 || i2;
@@ -44712,9 +43899,9 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
       }));
     }
   };
-  function ht() {
+  function pt() {
   }
-  ht.prototype = {
+  pt.prototype = {
     startIndex: null,
     dragStart: function(e2) {
       var n2 = e2.oldDraggableIndex;
@@ -44726,48 +43913,48 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
       var r2 = we(this.sortable.el, this.startIndex, this.options);
       r2 ? this.sortable.el.insertBefore(n2, r2) : this.sortable.el.appendChild(n2), this.sortable.animateAll(), o2 && o2.animateAll();
     },
-    drop: Zt
+    drop: en
   };
-  re(ht, {
+  ie(pt, {
     pluginName: "revertOnSpill"
   });
-  function pt() {
+  function gt() {
   }
-  pt.prototype = {
+  gt.prototype = {
     onSpill: function(e2) {
       var n2 = e2.dragEl, o2 = e2.putSortable, r2 = o2 || this.sortable;
       r2.captureAnimationState(), n2.parentNode && n2.parentNode.removeChild(n2), r2.animateAll();
     },
-    drop: Zt
+    drop: en
   };
-  re(pt, {
+  ie(gt, {
     pluginName: "removeOnSpill"
   });
-  p.mount(new Zn());
-  p.mount(pt, ht);
-  function Qn(t2) {
+  p.mount(new Qn());
+  p.mount(gt, pt);
+  function eo(t2) {
     return t2 == null ? t2 : JSON.parse(JSON.stringify(t2));
   }
-  function eo(t2) {
+  function to(t2) {
     getCurrentInstance() && onUnmounted(t2);
   }
-  function to(t2) {
+  function no(t2) {
     getCurrentInstance() ? onMounted(t2) : nextTick(t2);
   }
-  let Qt = null, en = null;
-  function Ft(t2 = null, e2 = null) {
-    Qt = t2, en = e2;
+  let tn = null, nn = null;
+  function Xt(t2 = null, e2 = null) {
+    tn = t2, nn = e2;
   }
-  function no() {
+  function oo() {
     return {
-      data: Qt,
-      clonedData: en
+      data: tn,
+      clonedData: nn
     };
   }
-  const Rt = Symbol("cloneElement");
-  function tn(...t2) {
-    var j2, Q2;
-    const e2 = (j2 = getCurrentInstance()) == null ? void 0 : j2.proxy;
+  const Yt = /* @__PURE__ */ Symbol("cloneElement");
+  function on(...t2) {
+    var le2, k2;
+    const e2 = (le2 = getCurrentInstance()) == null ? void 0 : le2.proxy;
     let n2 = null;
     const o2 = t2[0];
     let [, r2, i2] = t2;
@@ -44775,131 +43962,133 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
     let a2 = null;
     const {
       immediate: l2 = true,
-      clone: s2 = Qn,
-      customUpdate: u2
-    } = (Q2 = unref(i2)) != null ? Q2 : {};
-    function d2(v2) {
-      var R2;
-      const { from: w2, oldIndex: x2, item: N2 } = v2;
-      n2 = Array.from(w2.childNodes);
-      const _2 = unref((R2 = unref(r2)) == null ? void 0 : R2[x2]), T2 = s2(_2);
-      Ft(_2, T2), N2[Rt] = T2;
+      clone: s2 = eo,
+      forceFallback: u2,
+      fallbackOnBody: d2,
+      customUpdate: f2
+    } = (k2 = unref(i2)) != null ? k2 : {};
+    function m2(v2) {
+      var F2;
+      const { from: D, oldIndex: A2, item: I2 } = v2, _ = Array.from(D.childNodes);
+      n2 = u2 && !d2 ? _.slice(0, -1) : _;
+      const x2 = unref((F2 = unref(r2)) == null ? void 0 : F2[A2]), M2 = s2(x2);
+      Xt(x2, M2), I2[Yt] = M2;
     }
-    function f2(v2) {
-      const w2 = v2.item[Rt];
-      if (!yn(w2)) {
-        if (qe(v2.item), isRef(r2)) {
-          const x2 = [...unref(r2)];
-          r2.value = St(x2, v2.newDraggableIndex, w2);
+    function y2(v2) {
+      const D = v2.item[Yt];
+      if (!wn(D)) {
+        if (Ke(v2.item), isRef(r2)) {
+          const A2 = [...unref(r2)];
+          r2.value = _t(A2, v2.newDraggableIndex, D);
           return;
         }
-        St(unref(r2), v2.newDraggableIndex, w2);
+        _t(unref(r2), v2.newDraggableIndex, D);
       }
     }
-    function m2(v2) {
-      const { from: w2, item: x2, oldIndex: N2, oldDraggableIndex: _2, pullMode: T2, clone: R2 } = v2;
-      if (Dt(w2, x2, N2), T2 === "clone") {
-        qe(R2);
+    function b2(v2) {
+      const { from: D, item: A2, oldIndex: I2, oldDraggableIndex: _, pullMode: x2, clone: M2 } = v2;
+      if (Tt(D, A2, I2), x2 === "clone") {
+        Ke(M2);
         return;
       }
       if (isRef(r2)) {
-        const Y2 = [...unref(r2)];
-        r2.value = Et(Y2, _2);
+        const F2 = [...unref(r2)];
+        r2.value = Dt(F2, _);
         return;
       }
-      Et(unref(r2), _2);
+      Dt(unref(r2), _);
     }
-    function y2(v2) {
-      if (u2) {
-        u2(v2);
+    function w2(v2) {
+      if (f2) {
+        f2(v2);
         return;
       }
-      const { from: w2, item: x2, oldIndex: N2, oldDraggableIndex: _2, newDraggableIndex: T2 } = v2;
-      if (qe(x2), Dt(w2, x2, N2), isRef(r2)) {
-        const R2 = [...unref(r2)];
-        r2.value = wt(
-          R2,
-          _2,
-          T2
+      const { from: D, item: A2, oldIndex: I2, oldDraggableIndex: _, newDraggableIndex: x2 } = v2;
+      if (Ke(A2), Tt(D, A2, I2), isRef(r2)) {
+        const M2 = [...unref(r2)];
+        r2.value = St(
+          M2,
+          _,
+          x2
         );
         return;
       }
-      wt(unref(r2), _2, T2);
+      St(unref(r2), _, x2);
     }
-    function b2(v2) {
-      const { newIndex: w2, oldIndex: x2, from: N2, to: _2 } = v2;
-      let T2 = null;
-      const R2 = w2 === x2 && N2 === _2;
+    function L(v2) {
+      const { newIndex: D, oldIndex: A2, from: I2, to: _ } = v2;
+      let x2 = null;
+      const M2 = D === A2 && I2 === _;
       try {
-        if (R2) {
-          let Y2 = null;
-          n2 == null || n2.some((z2, ae2) => {
-            if (Y2 && (n2 == null ? void 0 : n2.length) !== _2.childNodes.length)
-              return N2.insertBefore(Y2, z2.nextSibling), true;
-            const ce2 = _2.childNodes[ae2];
-            Y2 = _2 == null ? void 0 : _2.replaceChild(z2, ce2);
+        if (M2) {
+          let F2 = null;
+          n2 == null || n2.some((ee2, Ee) => {
+            if (F2 && (n2 == null ? void 0 : n2.length) !== _.childNodes.length)
+              return I2.insertBefore(F2, ee2.nextSibling), true;
+            const mt = _.childNodes[Ee];
+            F2 = _ == null ? void 0 : _.replaceChild(ee2, mt);
           });
         }
-      } catch (Y2) {
-        T2 = Y2;
+      } catch (F2) {
+        x2 = F2;
       } finally {
         n2 = null;
       }
       nextTick(() => {
-        if (Ft(), T2)
-          throw T2;
+        if (Xt(), x2)
+          throw x2;
       });
     }
-    const E2 = {
-      onUpdate: y2,
-      onStart: d2,
-      onAdd: f2,
-      onRemove: m2,
-      onEnd: b2
+    const G2 = {
+      onUpdate: w2,
+      onStart: m2,
+      onAdd: y2,
+      onRemove: b2,
+      onEnd: L
     };
-    function k2(v2) {
-      const w2 = unref(o2);
-      return v2 || (v2 = wn(w2) ? En(w2, e2 == null ? void 0 : e2.$el) : w2), v2 && !_n(v2) && (v2 = v2.$el), v2 || mn("Root element not found"), v2;
+    function R2(v2) {
+      const D = unref(o2);
+      return v2 || (v2 = En(D) ? Sn(D, e2 == null ? void 0 : e2.$el) : D), v2 && !Tn(v2) && (v2 = v2.$el), v2 || vn("Root element not found"), v2;
     }
-    function H2() {
-      var N2;
-      const _2 = (N2 = unref(i2)) != null ? N2 : {}, { immediate: v2, clone: w2 } = _2, x2 = Ve(_2, ["immediate", "clone"]);
-      return _t(x2, (T2, R2) => {
-        Tn(T2) && (x2[T2] = (Y2, ...z2) => {
-          const ae2 = no();
-          return Cn(Y2, ae2), R2(Y2, ...z2);
+    function j2() {
+      var I2;
+      const _ = (I2 = unref(i2)) != null ? I2 : {}, { immediate: v2, clone: D } = _, A2 = $e(_, ["immediate", "clone"]);
+      return Ct(A2, (x2, M2) => {
+        Cn(x2) && (A2[x2] = (F2, ...ee2) => {
+          const Ee = oo();
+          return On(F2, Ee), M2(F2, ...ee2);
         });
-      }), Dn(
-        r2 === null ? {} : E2,
-        x2
+      }), _n(
+        r2 === null ? {} : G2,
+        A2
       );
     }
-    const F2 = (v2) => {
-      v2 = k2(v2), a2 && A2.destroy(), a2 = new p(v2, H2());
+    const B = (v2) => {
+      v2 = R2(v2), a2 && X2.destroy(), a2 = new p(v2, j2());
     };
     watch(
       () => i2,
       () => {
-        a2 && _t(H2(), (v2, w2) => {
-          a2 == null || a2.option(v2, w2);
+        a2 && Ct(j2(), (v2, D) => {
+          a2 == null || a2.option(v2, D);
         });
       },
       { deep: true }
     );
-    const A2 = {
-      option: (v2, w2) => a2 == null ? void 0 : a2.option(v2, w2),
+    const X2 = {
+      option: (v2, D) => a2 == null ? void 0 : a2.option(v2, D),
       destroy: () => {
         a2 == null || a2.destroy(), a2 = null;
       },
       save: () => a2 == null ? void 0 : a2.save(),
       toArray: () => a2 == null ? void 0 : a2.toArray(),
       closest: (...v2) => a2 == null ? void 0 : a2.closest(...v2)
-    }, L = () => A2 == null ? void 0 : A2.option("disabled", true), ne2 = () => A2 == null ? void 0 : A2.option("disabled", false);
-    return to(() => {
-      l2 && F2();
-    }), eo(A2.destroy), fe({ start: F2, pause: L, resume: ne2 }, A2);
+    }, K2 = () => X2 == null ? void 0 : X2.option("disabled", true), oe2 = () => X2 == null ? void 0 : X2.option("disabled", false);
+    return no(() => {
+      l2 && B();
+    }), to(X2.destroy), fe({ start: B, pause: K2, resume: oe2 }, X2);
   }
-  const ct = [
+  const ft = [
     "update",
     "start",
     "add",
@@ -44912,7 +44101,7 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
     "clone",
     "move",
     "change"
-  ], oo = [
+  ], ro = [
     "clone",
     "animation",
     "ghostClass",
@@ -44956,30 +44145,30 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
     "tag",
     "target",
     "customUpdate",
-    ...ct.map((t2) => `on${t2.replace(/^\S/, (e2) => e2.toUpperCase())}`)
+    ...ft.map((t2) => `on${t2.replace(/^\S/, (e2) => e2.toUpperCase())}`)
   ], lo = /* @__PURE__ */ defineComponent({
     name: "VueDraggable",
     model: {
       prop: "modelValue",
       event: "update:modelValue"
     },
-    props: oo,
-    emits: ["update:modelValue", ...ct],
+    props: ro,
+    emits: ["update:modelValue", ...ft],
     setup(t2, { slots: e2, emit: n2, expose: o2, attrs: r2 }) {
-      const i2 = ct.reduce((d2, f2) => {
+      const i2 = ft.reduce((d2, f2) => {
         const m2 = `on${f2.replace(/^\S/, (y2) => y2.toUpperCase())}`;
         return d2[m2] = (...y2) => n2(f2, ...y2), d2;
       }, {}), a2 = computed(() => {
-        const y2 = toRefs(t2), { modelValue: d2 } = y2, f2 = Ve(y2, ["modelValue"]), m2 = Object.entries(f2).reduce((b2, [E2, k2]) => {
-          const H2 = unref(k2);
-          return H2 !== void 0 && (b2[E2] = H2), b2;
+        const y2 = toRefs(t2), { modelValue: d2 } = y2, f2 = $e(y2, ["modelValue"]), m2 = Object.entries(f2).reduce((b2, [w2, L]) => {
+          const G2 = unref(L);
+          return G2 !== void 0 && (b2[w2] = G2), b2;
         }, {});
-        return fe(fe({}, i2), bn(fe(fe({}, r2), m2)));
+        return fe(fe({}, i2), yn(fe(fe({}, r2), m2)));
       }), l2 = computed({
         get: () => t2.modelValue,
         set: (d2) => n2("update:modelValue", d2)
       }), s2 = ref(), u2 = reactive(
-        tn(t2.target || s2, l2, a2)
+        on(t2.target || s2, l2, a2)
       );
       return o2(u2), () => {
         var d2;
@@ -45009,19 +44198,13 @@ https://vue-select.org/api/props.html#getoptionkey`, e2, t2);
       app.mount("#anwp-sl-batch-import-tool-app");
     }
     if (document.getElementById("sl-app-toolbox--updater")) {
-      const app = createApp(_sfc_main$z);
+      const app = createApp(_sfc_main$t);
       const pinia = createPinia();
       app.use(pinia);
       app.mount("#sl-app-toolbox--updater");
     }
-    if (document.getElementById("sl-admin-dashboard")) {
-      const app = createApp(_sfc_main$y);
-      const vfm = zo();
-      app.use(vfm);
-      app.mount("#sl-admin-dashboard");
-    }
     if (document.getElementById("sl-admin-events")) {
-      const app = createApp(_sfc_main$r);
+      const app = createApp(AppEvents);
       const vfm = zo();
       app.directive("tooltip", Tooltip);
       app.use(PrimeVue, {

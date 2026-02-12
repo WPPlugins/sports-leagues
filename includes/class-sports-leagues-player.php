@@ -58,7 +58,7 @@ class Sports_Leagues_Player {
 			'new_item'              => __( 'New Player', 'sports-leagues' ),
 			'edit_item'             => __( 'Edit Player', 'sports-leagues' ),
 			'view_item'             => __( 'View Player', 'sports-leagues' ),
-			'all_items'             => __( 'All Players', 'sports-leagues' ),
+			'all_items'             => __( 'Players', 'sports-leagues' ),
 			'search_items'          => __( 'Search Players', 'sports-leagues' ),
 			'not_found'             => __( 'No players found.', 'sports-leagues' ),
 			'not_found_in_trash'    => __( 'No players found in Trash.', 'sports-leagues' ),
@@ -73,9 +73,7 @@ class Sports_Leagues_Player {
 			'public'             => true,
 			'publicly_queryable' => true,
 			'show_ui'            => true,
-			'show_in_menu'       => true,
-			'menu_position'      => 44,
-			'menu_icon'          => 'dashicons-groups',
+			'show_in_menu'       => 'edit.php?post_type=sl_player',
 			'query_var'          => true,
 			'rewrite'            => [ 'slug' => $permalink_slug ],
 			'capability_type'    => 'post',
@@ -84,16 +82,9 @@ class Sports_Leagues_Player {
 			'supports'           => [ 'title', 'thumbnail', 'comments' ],
 		];
 
-		if ( apply_filters( 'sports-leagues/config/cpt_only_admin_access', true ) ) {
-			$args['capabilities'] = [
-				'edit_post'         => 'manage_options',
-				'read_post'         => 'manage_options',
-				'delete_post'       => 'manage_options',
-				'edit_posts'        => 'manage_options',
-				'edit_others_posts' => 'manage_options',
-				'delete_posts'      => 'manage_options',
-				'publish_posts'     => 'manage_options',
-			];
+		$capabilities = Sports_Leagues::get_admin_only_capabilities();
+		if ( ! empty( $capabilities ) ) {
+			$args['capabilities'] = $capabilities;
 		}
 
 		register_post_type( 'sl_player', $args );

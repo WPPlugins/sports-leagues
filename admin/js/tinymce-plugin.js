@@ -1,10 +1,21 @@
 /* eslint-disable camelcase */
 
+/**
+ * TinyMCE Shortcode Plugin
+ *
+ * Uses shared Alpine.js shortcodeBuilder component.
+ *
+ * @since 0.5.11
+ * @since 0.14.1 Refactored to use Alpine.js shortcodeBuilder component
+ */
+
+// Initialize plugin object
 window.SportsLeaguesShortcodeButton = window.SportsLeaguesShortcodeButton || {};
-_sl_shortcodes_l10n                 = _sl_shortcodes_l10n || {};
+
+// Localization vars
+window._sl_shortcodes_l10n = window._sl_shortcodes_l10n || {};
 
 ( function( window, document, $, plugin ) {
-
 	'use strict';
 
 	var $c = {};
@@ -36,8 +47,8 @@ _sl_shortcodes_l10n                 = _sl_shortcodes_l10n || {};
 
 	plugin.cache = function() {
 		$c.window = $( window );
-		$c.body   = $( document.body );
-		$c.xhr    = null;
+		$c.body = $( document.body );
+		$c.xhr = null;
 	};
 
 	plugin.bindEvents = function() {
@@ -49,7 +60,6 @@ _sl_shortcodes_l10n                 = _sl_shortcodes_l10n || {};
 	};
 
 	plugin.onPageReady = function() {
-
 		if ( ! $.fn.modaal ) {
 			return;
 		}
@@ -57,24 +67,25 @@ _sl_shortcodes_l10n                 = _sl_shortcodes_l10n || {};
 		var modalOptions = {};
 
 		if ( $c.body.hasClass( 'block-editor-page' ) ) {
-
 			$c.body.append( '<a href="#anwp-sl-shortcode-modal" id="anwp-sl-shortcode-modal-bump"></a><div id="anwp-sl-shortcode-modal"></div>' );
-			$c.modal        = $( '#anwp-sl-shortcode-modal-bump' );
+			$c.modal = $( '#anwp-sl-shortcode-modal-bump' );
 			$c.modalWrapper = $( '#anwp-sl-shortcode-modal' );
 
 			modalOptions = {
 				custom_class: 'anwp-sl-shortcode-modal',
 				hide_close: true,
 				animation: 'none',
+				after_open: function() {
+					plugin.initAlpineComponent();
+				},
 				after_close: function() {
 					tinymce.activeEditor.focus();
-					$c.modalFormWrap.empty();
-					$c.modalSelector.val( '' );
+					plugin.cleanupAlpineComponent();
 				}
 			};
 		} else {
 			$c.body.append( '<div id="anwp-sl-shortcode-modal"></div>' );
-			$c.modal        = $( '.mce-anwp-sl-shortcode-modal-bump' );
+			$c.modal = $( '.mce-anwp-sl-shortcode-modal-bump' );
 			$c.modalWrapper = $( '#anwp-sl-shortcode-modal' );
 
 			modalOptions = {
@@ -82,140 +93,139 @@ _sl_shortcodes_l10n                 = _sl_shortcodes_l10n || {};
 				custom_class: 'anwp-sl-shortcode-modal',
 				hide_close: true,
 				animation: 'none',
+				after_open: function() {
+					plugin.initAlpineComponent();
+				},
 				after_close: function() {
 					tinymce.activeEditor.focus();
-					$c.modalFormWrap.empty();
-					$c.modalSelector.val( '' );
+					plugin.cleanupAlpineComponent();
 				}
 			};
 		}
 
-		// Init
+		// Init modal
 		$c.modal.modaal( modalOptions );
 
-		$.ajax( {
-			url: ajaxurl,
-			type: 'POST',
-			dataType: 'json',
-			data: {
-				action: 'sl_shortcodes_modal_structure',
-				nonce: _sl_shortcodes_l10n.nonce
-			}
-		} ).done( function( response ) {
-			if ( response.success ) {
-				$c.modalWrapper.html( response.data.html );
-
-				plugin.initModalControls();
-			}
-		} );
+		// Create modal structure with Alpine component
+		plugin.createModalContent();
 	};
 
-	plugin.initModalControls = function() {
-		$c.modalSelector  = $c.modalWrapper.find( '#anwp-sl-shortcode-modal__selector' );
-		$c.modalSpinner   = $c.modalWrapper.find( '.anwp-sl-shortcode-modal__header .spinner' );
-		$c.modalBtnInsert = $c.modalWrapper.find( '#anwp-sl-shortcode-modal__insert' );
-		$c.modalBtnClose  = $c.modalWrapper.find( '#anwp-sl-shortcode-modal__cancel' );
-		$c.modalFormWrap  = $c.modalWrapper.find( '.anwp-sl-shortcode-modal__content' );
+	plugin.createModalContent = function() {
+		var shortcodeOptions = plugin.getShortcodeOptionsHtml();
 
-		$c.modalBtnClose.on( 'click', function( e ) {
-			e.preventDefault();
+		var modalHtml = `
+			<div
+				class="anwp-sl-shortcode-modal-content"
+				sl-x-data="shortcodeBuilder({ isModal: true })"
+				sl-x-on:shortcode-inserted.window="closeShortcodeModal()"
+			>
+				<div class="anwp-sl-shortcode-modal__header d-flex align-items-center p-3 border-bottom">
+					<label for="anwp-sl-shortcode-modal__selector" class="mr-2">${ _sl_shortcodes_l10n.shortcode || 'Shortcode' }</label>
+					<select
+						id="anwp-sl-shortcode-modal__selector"
+						class="flex-grow-1"
+						sl-x-model="selectedShortcode"
+						sl-x-on:change="loadForm()"
+					>
+						<option value="">- ${ _sl_shortcodes_l10n.select || 'select' } -</option>
+						${ shortcodeOptions }
+					</select>
+					<span class="spinner ml-2" sl-x-bind:class="{ 'is-active': loading }"></span>
+				</div>
 
-			$c.modal.modaal( 'close' );
+				<div
+					class="anwp-sl-shortcode-modal__content p-3"
+					style="max-height: 400px; overflow-y: auto;"
+					sl-x-ref="formWrap"
+					sl-x-html="formHtml"
+					sl-x-on:input.debounce.150ms="buildShortcode()"
+					sl-x-on:change="buildShortcode()"
+					sl-x-on:update-x-sl-outer-wrapper.window="buildShortcode()"
+				></div>
+
+				<div class="anwp-sl-shortcode-modal__footer p-3 border-top">
+					<button
+						type="button"
+						class="button mr-2"
+						onclick="window.closeShortcodeModal()"
+					>${ _sl_shortcodes_l10n.cancel || 'Close' }</button>
+					<button
+						type="button"
+						class="button button-primary"
+						sl-x-on:click="insertToEditor()"
+						sl-x-bind:disabled="!shortcodeString"
+					>${ _sl_shortcodes_l10n.insert || 'Insert Shortcode' }</button>
+				</div>
+			</div>
+		`;
+
+		$c.modalWrapper.html( modalHtml );
+
+		// Store localization data for Alpine component
+		window._sl_shortcode_builder_l10n = window._sl_shortcode_builder_l10n || {
+			nonce: _sl_shortcodes_l10n.nonce,
+			copied_to_clipboard: _sl_shortcodes_l10n.copied_to_clipboard || 'Copied to Clipboard'
+		};
+	};
+
+	plugin.getShortcodeOptionsHtml = function() {
+		var html = '';
+
+		// Core options first (already sorted alphabetically from PHP)
+		var coreOptions = _sl_shortcodes_l10n.shortcode_options || {};
+		var coreKeys = Object.keys( coreOptions ).sort( function( a, b ) {
+			return coreOptions[ a ].localeCompare( coreOptions[ b ] );
 		} );
 
-		$c.modalBtnInsert.on( 'click', function( e ) {
+		coreKeys.forEach( function( key ) {
+			html += '<option value="' + key + '">' + coreOptions[ key ] + '</option>';
+		} );
 
-			e.preventDefault();
+		// Premium options after core (already sorted alphabetically from PHP)
+		var premiumOptions = _sl_shortcodes_l10n.shortcode_options_premium || {};
+		var premiumKeys = Object.keys( premiumOptions ).sort( function( a, b ) {
+			return premiumOptions[ a ].localeCompare( premiumOptions[ b ] );
+		} );
 
-			if ( $c.modalBtnInsert.prop( 'disabled' ) ) {
-				return false;
+		premiumKeys.forEach( function( key ) {
+			html += '<option value="' + key + '">' + premiumOptions[ key ] + '</option>';
+		} );
+
+		return html;
+	};
+
+	plugin.initAlpineComponent = function() {
+		// Initialize Alpine on modal content if Alpine is available
+		if ( typeof Alpine !== 'undefined' && $c.modalWrapper.length ) {
+			var el = $c.modalWrapper.find( '.anwp-sl-shortcode-modal-content' )[ 0 ];
+			if ( el && ! el._x_dataStack ) {
+				Alpine.initTree( el );
 			}
+		}
+	};
 
-			// Shortcode params
-			var shortcodeTitle = $c.modalFormWrap.find( '.sl-shortcode-name' ).val();
-			var shortcodeAttrs = [];
-
-			$c.modalFormWrap.find( '.sl-shortcode-attr' ).each( function() {
-				var $thisAttr = $( this );
-
-				switch ( $thisAttr.data( 'sl-type' ) ) {
-					case 'text':
-					case 'select':
-						shortcodeAttrs.push( $thisAttr.attr( 'name' ) + '="' + $thisAttr.val() + '"' );
-						break;
-
-					case 'select2':
-						if ( $thisAttr.val() && _.isArray( $thisAttr.val() ) ) {
-							shortcodeAttrs.push( $thisAttr.attr( 'name' ) + '="' + $thisAttr.val().toString() + '"' );
-						} else if ( $thisAttr.val() ) {
-							shortcodeAttrs.push( $thisAttr.attr( 'name' ) + '="' + $thisAttr.val() + '"' );
-						} else {
-							shortcodeAttrs.push( $thisAttr.attr( 'name' ) + '=""' );
-						}
-						break;
-
-					default:
-						shortcodeAttrs.push( $thisAttr.attr( 'name' ) + '="' + $thisAttr.val() + '"' );
+	plugin.cleanupAlpineComponent = function() {
+		// Reset the component state
+		if ( typeof Alpine !== 'undefined' && $c.modalWrapper.length ) {
+			var el = $c.modalWrapper.find( '.anwp-sl-shortcode-modal-content' )[ 0 ];
+			if ( el && el._x_dataStack ) {
+				// Get the component data and reset it
+				var data = Alpine.$data( el );
+				if ( data ) {
+					data.destroy();
+					data.selectedShortcode = '';
+					data.formHtml = '';
+					data.shortcodeString = '';
 				}
-			} );
-
-			tinymce.activeEditor.insertContent( '[' + shortcodeTitle + ' ' + shortcodeAttrs.join( ' ' ) + ']' );
-			$c.modal.modaal( 'close' );
-		} );
-
-		$c.modalSelector.on( 'change', function() {
-			var $this = $( this );
-
-			$c.modalFormWrap.empty();
-			$c.modalBtnInsert.prop( 'disabled', true );
-
-			if ( ! $this.val() ) {
-				return false;
 			}
+		}
+	};
 
-			$c.modalSpinner.addClass( 'is-active' );
-
-			$.ajax( {
-				url: ajaxurl,
-				type: 'POST',
-				dataType: 'json',
-				data: {
-					action: 'sl_shortcodes_modal_form',
-					nonce: _sl_shortcodes_l10n.nonce,
-					shortcode: $this.val()
-				}
-			} ).done( function( response ) {
-				if ( response.success ) {
-					$c.modalFormWrap.html( response.data.html );
-					$c.modalBtnInsert.prop( 'disabled', false );
-
-					if ( $c.modalFormWrap.find( '.sl-shortcode-select2' ).length && $.fn.select2 ) {
-						$c.modalFormWrap.find( '.sl-shortcode-select2' ).each(
-							function() {
-								$( this ).select2( {
-									dropdownParent: $( '.anwp-sl-shortcode-modal .modaal-content-container' ),
-									closeOnSelect: true,
-									scrollAfterSelect: true,
-									dropdownCssClass: 'anwp-shortcode-select2-dropdown',
-									width: '100%'
-								} ).on( 'select2:select', function( e ) {
-									var id     = e.params.data.id;
-									var option = $( e.target ).children( '[value=' + id + ']' );
-									option.detach();
-									$( e.target ).append( option ).trigger( 'change' );
-								} );
-							}
-						);
-					}
-
-					$c.body.trigger( 'anwp-sl-admin-content-updated' );
-				}
-			} ).always( function() {
-				$c.modalSpinner.removeClass( 'is-active' );
-			} );
-		} );
-
-		$c.modalBtnInsert.prop( 'disabled', true );
+	// Global close function
+	window.closeShortcodeModal = function() {
+		if ( $c.modal && $.fn.modaal ) {
+			$c.modal.modaal( 'close' );
+		}
 	};
 
 	plugin.init();

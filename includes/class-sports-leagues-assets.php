@@ -147,8 +147,9 @@ class Sports_Leagues_Assets {
 		// Load styles and scripts (limit to plugin pages)
 		$current_screen = get_current_screen();
 
-		$page_prefix          = sanitize_title( _x( 'Sports Leagues', 'admin menu title', 'sports-leagues' ) );
-		$page_settings_prefix = sanitize_title( _x( 'Sports Settings', 'admin menu title', 'sports-leagues' ) );
+		$page_prefix              = sanitize_title( _x( 'Sports Leagues', 'admin menu title', 'sports-leagues' ) );
+		$page_settings_prefix     = sanitize_title( _x( 'Settings & Tools', 'admin menu title', 'sports-leagues' ) );
+		$page_translations_prefix = sanitize_title( esc_html__( 'Translations', 'sports-leagues' ) );
 
 		$plugin_pages = [
 			'sl_player',
@@ -161,9 +162,13 @@ class Sports_Leagues_Assets {
 			'sl_staff',
 			'toplevel_page_sports-leagues',
 
+			// Support
+			'sports-leagues_page_support',
+			$page_prefix . '_page_support',
+
 			// Settings
 			'toplevel_page_sports_leagues_settings',
-			'sl_standing_page_sl-standing-settings',
+			'tournaments_page_sl-standing-settings',
 
 			'sports-settings_page_sports_leagues_config',
 			$page_settings_prefix . '_page_sports_leagues_config',
@@ -172,9 +177,9 @@ class Sports_Leagues_Assets {
 			'sports-leagues_page_sl-toolbox',
 			$page_prefix . '_page_sl-toolbox',
 
-			// Text Options
-			'sports-settings_page_sports_leagues_text',
-			$page_settings_prefix . '_page_sports_leagues_text',
+			// Text Options (under Translations menu)
+			'translations_page_sports_leagues_text',
+			$page_translations_prefix . '_page_sports_leagues_text',
 
 			// Game Events
 			'sports-settings_page_sports_leagues_event',
@@ -227,10 +232,23 @@ class Sports_Leagues_Assets {
 			|--------------------------------------------------------------------------
 			*/
 			if ( is_rtl() ) {
-				wp_enqueue_style( 'sl_styles_rtl', Sports_Leagues::url( 'admin/css/styles-rtl.css' ), [], Sports_Leagues::VERSION );
+				wp_enqueue_style( 'sl_styles_rtl', Sports_Leagues::url( 'admin/css/styles-rtl.min.css' ), [], Sports_Leagues::VERSION );
 			} else {
 				wp_enqueue_style( 'sl_styles', Sports_Leagues::url( 'admin/css/styles.min.css' ), [], Sports_Leagues::VERSION );
 			}
+
+			/*
+			|--------------------------------------------------------------------------
+			| Migration CSS (deprecated Bootstrap grid from anwp-css)
+			|
+			| Provides .anwp-row, .anwp-col-*, .anwp-container classes for admin pages
+			| that still use Bootstrap-style grid layout.
+			|
+			| @since 0.14.1
+			| @deprecated Will be removed when all admin pages migrate to CSS Grid.
+			|--------------------------------------------------------------------------
+			*/
+			wp_enqueue_style( 'sl_migration', Sports_Leagues::url( 'admin/css/styles-migration.min.css' ), [], Sports_Leagues::VERSION );
 
 			wp_enqueue_style( 'microtip', Sports_Leagues::url( 'admin/css/microtip.min.css' ), [], Sports_Leagues::VERSION );
 
@@ -338,7 +356,7 @@ class Sports_Leagues_Assets {
 
 		$loader_data     = [];
 		$page_prefix     = sanitize_title( _x( 'Sports Leagues', 'admin menu title', 'sports-leagues' ) );
-		$settings_prefix = sanitize_title( _x( 'Sports Settings', 'admin menu title', 'sports-leagues' ) );
+		$settings_prefix = sanitize_title( _x( 'Settings & Tools', 'admin menu title', 'sports-leagues' ) );
 
 		if ( in_array( $current_screen_id, [ 'sports-settings_page_sl-configurator', $settings_prefix . '_page_sl-configurator' ], true ) ) {
 			/*
@@ -356,7 +374,7 @@ class Sports_Leagues_Assets {
 			|--------------------------------------------------------------------------
 			*/
 			$loader_data['src'] = Sports_Leagues::url( 'admin/js/app/roster.min.js' );
-		} elseif ( 'sl_standing_page_sl-standing-settings' === $current_screen_id ) {
+		} elseif ( 'tournaments_page_sl-standing-settings' === $current_screen_id ) {
 			/*
 			|--------------------------------------------------------------------------
 			| Standing Settings
@@ -445,8 +463,8 @@ class Sports_Leagues_Assets {
 	public function include_selector_modaal(): string {
 		ob_start();
 		?>
-		<div sl-x-data sl-x-cloak sl-x-show="$store.selectorSLModal.isOpen" sl-x-trap.inert.noscroll="$store.selectorSLModal.isOpen" class="anwp-d-flex sl-x-modal">
-			<div sl-x-show="$store.selectorSLModal.isOpen" class="anwp-d-flex sl-x-modal__wrapper">
+		<div sl-x-data sl-x-cloak sl-x-show="$store.selectorSLModal.isOpen" sl-x-trap.inert.noscroll="$store.selectorSLModal.isOpen" class="anwp-d-flex--noimp sl-x-modal">
+			<div sl-x-show="$store.selectorSLModal.isOpen" class="anwp-d-flex--noimp sl-x-modal__wrapper">
 				<div class="sl-x-modal__header">
 					<h3 style="margin: 0">SL Selector: <span sl-x-text="$store.selectorSLModal.contextHeader"></span></h3>
 				</div>
@@ -461,9 +479,9 @@ class Sports_Leagues_Assets {
 						<input sl-x-on:input.debounce="$store.selectorSLModal.sendSearchRequest()" sl-x-model="$store.selectorSLModal.s" name="s" type="text" id="sl-x-modal__field__search" value="" class="sl-shortcode-attr code">
 					</div>
 					<div sl-x-show="['player'].includes( $store.selectorSLModal.context ) && ! $store.selectorSLModal.isLoadingGlobals" class="sl-x-modal__bar-group anwp-mr-2 anwp-mt-2">
-						<div class="anwp-d-flex">
+						<div class="anwp-d-flex--noimp">
 							<label for="sl-x-modal__field__club"><?php echo esc_html__( 'Team', 'sports-leagues' ); ?></label>
-							<span class="anwp-d-flex sl-x-modal__clear-filter"
+							<span class="anwp-d-flex--noimp sl-x-modal__clear-filter"
 								sl-x-on:click="$store.selectorSLModal.clearFilter('teams')"
 								sl-x-show="$store.selectorSLModal.filterValues['teams']">X</span>
 						</div>
@@ -472,9 +490,9 @@ class Sports_Leagues_Assets {
 						</select>
 					</div>
 					<div sl-x-show="['game'].includes( $store.selectorSLModal.context ) && ! $store.selectorSLModal.isLoadingGlobals" class="sl-x-modal__bar-group anwp-mr-2 anwp-mt-2">
-						<div class="anwp-d-flex">
+						<div class="anwp-d-flex--noimp">
 							<label for="sl-x-modal__field__club-home"><?php echo esc_html__( 'Team A', 'sports-leagues' ); ?></label>
-							<span class="anwp-d-flex sl-x-modal__clear-filter"
+							<span class="anwp-d-flex--noimp sl-x-modal__clear-filter"
 								sl-x-on:click="$store.selectorSLModal.clearFilter('team_a')"
 								sl-x-show="$store.selectorSLModal.filterValues['team_a']">X</span>
 						</div>
@@ -483,9 +501,9 @@ class Sports_Leagues_Assets {
 						</select>
 					</div>
 					<div sl-x-show="['game'].includes( $store.selectorSLModal.context ) && ! $store.selectorSLModal.isLoadingGlobals" class="sl-x-modal__bar-group anwp-mr-2 anwp-mt-2">
-						<div class="anwp-d-flex">
+						<div class="anwp-d-flex--noimp">
 							<label for="sl-x-modal__field__club-away"><?php echo esc_html__( 'Team B', 'sports-leagues' ); ?></label>
-							<span class="anwp-d-flex sl-x-modal__clear-filter"
+							<span class="anwp-d-flex--noimp sl-x-modal__clear-filter"
 								sl-x-on:click="$store.selectorSLModal.clearFilter('team_b')"
 								sl-x-show="$store.selectorSLModal.filterValues['team_b']">X</span>
 						</div>
@@ -494,11 +512,11 @@ class Sports_Leagues_Assets {
 						</select>
 					</div>
 					<div sl-x-show="['game','tournament'].includes( $store.selectorSLModal.context ) && ! $store.selectorSLModal.isLoadingGlobals" class="sl-x-modal__bar-group anwp-mr-2 anwp-mt-2">
-						<div class="anwp-d-flex">
+						<div class="anwp-d-flex--noimp">
 							<label for="sl-x-modal__field__season">
 								<?php echo esc_html__( 'Season', 'sports-leagues' ); ?>
 							</label>
-							<span class="anwp-d-flex sl-x-modal__clear-filter"
+							<span class="anwp-d-flex--noimp sl-x-modal__clear-filter"
 								sl-x-on:click="$store.selectorSLModal.clearFilter('seasons')"
 								sl-x-show="$store.selectorSLModal.filterValues['seasons']">X</span>
 						</div>
@@ -506,30 +524,30 @@ class Sports_Leagues_Assets {
 						<select name="seasons" id="sl-x-modal__field__season" class="sl-x-modal__select"></select>
 					</div>
 					<div sl-x-show="['tournament'].includes( $store.selectorSLModal.context ) && ! $store.selectorSLModal.isLoadingGlobals" class="sl-x-modal__bar-group anwp-mr-2 anwp-mt-2">
-						<div class="anwp-d-flex">
+						<div class="anwp-d-flex--noimp">
 							<label for="sl-x-modal__field__league"><?php echo esc_html__( 'League', 'sports-leagues' ); ?></label>
-							<span class="anwp-d-flex sl-x-modal__clear-filter"
+							<span class="anwp-d-flex--noimp sl-x-modal__clear-filter"
 								sl-x-on:click="$store.selectorSLModal.clearFilter('leagues')"
 								sl-x-show="$store.selectorSLModal.filterValues['leagues']">X</span>
 						</div>
 						<select name="leagues" id="sl-x-modal__field__league" class="sl-x-modal__select"></select>
 					</div>
 					<div sl-x-show="['player','team'].includes( $store.selectorSLModal.context ) && ! $store.selectorSLModal.isLoadingGlobals" class="sl-x-modal__bar-group anwp-mr-2 anwp-mt-2">
-						<div class="anwp-d-flex">
+						<div class="anwp-d-flex--noimp">
 							<label for="sl-x-modal__field__country"><?php echo esc_html__( 'Country/Nationality', 'sports-leagues' ); ?></label>
-							<span class="anwp-d-flex sl-x-modal__clear-filter"
+							<span class="anwp-d-flex--noimp sl-x-modal__clear-filter"
 								sl-x-on:click="$store.selectorSLModal.clearFilter('countries')"
 								sl-x-show="$store.selectorSLModal.filterValues['countries']">X</span>
 						</div>
 						<select name="countries" id="sl-x-modal__field__country" class="sl-x-modal__select"></select>
 					</div>
 					<div sl-x-show="['game'].includes( $store.selectorSLModal.context )" class="sl-x-modal__bar-group anwp-mr-2 anwp-mt-2">
-						<div class="anwp-d-flex">
+						<div class="anwp-d-flex--noimp">
 							<label for="anwp-x-modal__field__date"><?php echo esc_html__( 'Date', 'sports-leagues' ); ?></label>
 						</div>
 						<input sl-x-on:change="$store.selectorSLModal.sendSearchRequest()" sl-x-model="$store.selectorSLModal.date" name="date" type="date" id="anwp-x-modal__field__date" value="" class="sl-shortcode-attr code">
 					</div>
-					<div sl-x-show="$store.selectorSLModal.isLoadingGlobals" class="anwp-mt-2 anwp-d-flex anwp-align-items-center">
+					<div sl-x-show="$store.selectorSLModal.isLoadingGlobals" class="anwp-mt-2 anwp-d-flex--noimp anwp-align-items-center">
 						<span class="spinner is-active" style="float: none; margin-top: 0;"></span>
 					</div>
 				</div>
@@ -645,8 +663,7 @@ class Sports_Leagues_Assets {
 		$dynamic_css = $this->plugin->customizer->get_customizer_css();
 
 		if ( is_rtl() ) {
-			wp_enqueue_style( 'sl_styles_rtl', Sports_Leagues::url( 'public/css/styles-rtl.css' ), [], Sports_Leagues::VERSION );
-			wp_enqueue_style( 'sl_styles_rtl_extra', Sports_Leagues::url( 'public/css/styles-rtl-extra.css' ), [], Sports_Leagues::VERSION );
+			wp_enqueue_style( 'sl_styles_rtl', Sports_Leagues::url( 'public/css/styles-rtl.min.css' ), [], Sports_Leagues::VERSION );
 
 			if ( $dynamic_css ) {
 				wp_add_inline_style( 'sl_styles_rtl', wp_strip_all_tags( $dynamic_css ) );
@@ -658,6 +675,13 @@ class Sports_Leagues_Assets {
 				wp_add_inline_style( 'sl_styles', wp_strip_all_tags( $dynamic_css ) );
 			}
 		}
+
+		/*
+		|--------------------------------------------------------------------------
+		| Legacy CSS (optional, for backward compatibility)
+		|--------------------------------------------------------------------------
+		*/
+		$this->maybe_load_legacy_css();
 
 		/*
 		|--------------------------------------------------------------------------
@@ -735,5 +759,75 @@ class Sports_Leagues_Assets {
 		];
 
 		wp_add_inline_style( 'sl_styles', implode( ' ', $inline_css ) );
+	}
+
+	/**
+	 * Conditionally load legacy CSS files for backward compatibility.
+	 *
+	 * @since 0.14.1
+	 */
+	protected function maybe_load_legacy_css() {
+
+		/*
+		|--------------------------------------------------------------------------
+		| Legacy Bootstrap CSS (for backwards compatibility)
+		|--------------------------------------------------------------------------
+		*/
+		$load_legacy_bootstrap = 'no' !== Sports_Leagues_Customizer::get_value( 'advanced_css', 'load_legacy_bootstrap', '' );
+
+		/**
+		 * Filter whether to load legacy Bootstrap CSS.
+		 *
+		 * @since 0.14.1
+		 *
+		 * @param bool $load_legacy_bootstrap Whether to load legacy Bootstrap CSS.
+		 */
+		$load_legacy_bootstrap = apply_filters( 'sports-leagues/assets/load_legacy_bootstrap', $load_legacy_bootstrap );
+
+		if ( $load_legacy_bootstrap ) {
+			if ( is_rtl() ) {
+				wp_enqueue_style( 'sl_legacy_bootstrap_rtl', Sports_Leagues::url( 'public/css/styles-legacy-bootstrap-rtl.min.css' ), [ 'sl_styles' ], Sports_Leagues::VERSION );
+			} else {
+				wp_enqueue_style( 'sl_legacy_bootstrap', Sports_Leagues::url( 'public/css/styles-legacy-bootstrap.min.css' ), [ 'sl_styles' ], Sports_Leagues::VERSION );
+			}
+
+			/**
+			 * Fires after legacy Bootstrap CSS is enqueued.
+			 *
+			 * @since 0.14.1
+			 */
+			do_action( 'sports-leagues/legacy_bootstrap_enqueued' );
+		}
+
+		/*
+		|--------------------------------------------------------------------------
+		| Legacy Grid CSS (for backwards compatibility)
+		|--------------------------------------------------------------------------
+		*/
+		$load_legacy_grid = 'no' !== Sports_Leagues_Customizer::get_value( 'advanced_css', 'load_legacy_grid', '' );
+
+		/**
+		 * Filter whether to load legacy Grid CSS.
+		 *
+		 * @since 0.14.1
+		 *
+		 * @param bool $load_legacy_grid Whether to load legacy Grid CSS.
+		 */
+		$load_legacy_grid = apply_filters( 'sports-leagues/assets/load_legacy_grid', $load_legacy_grid );
+
+		if ( $load_legacy_grid ) {
+			if ( is_rtl() ) {
+				wp_enqueue_style( 'sl_legacy_grid_rtl', Sports_Leagues::url( 'public/css/styles-legacy-grid-rtl.min.css' ), [ 'sl_styles' ], Sports_Leagues::VERSION );
+			} else {
+				wp_enqueue_style( 'sl_legacy_grid', Sports_Leagues::url( 'public/css/styles-legacy-grid.min.css' ), [ 'sl_styles' ], Sports_Leagues::VERSION );
+			}
+
+			/**
+			 * Fires after legacy Grid CSS is enqueued.
+			 *
+			 * @since 0.14.1
+			 */
+			do_action( 'sports-leagues/legacy_grid_enqueued' );
+		}
 	}
 }

@@ -269,7 +269,7 @@ abstract class Sports_Leagues_Widget extends WP_Widget {
 							<label for="<?php echo esc_attr( $this->get_field_id( $field['id'] ) ); ?>"><?php echo esc_html( $field['label'] ); ?></label>
 						<?php endif; ?>
 
-						<div class="anwp-x-selector anwp-d-flex" sl-x-data="selectorItem('player',<?php echo esc_attr( 'no' === $field['single'] ? 'false' : 'true' ); ?>)" sl-x-cloak>
+						<div class="anwp-x-selector anwp-d-flex--noimp" sl-x-data="selectorItem('player',<?php echo esc_attr( 'no' === $field['single'] ? 'false' : 'true' ); ?>)" sl-x-cloak>
 							<input sl-x-model.fill="selected" type="text" class="<?php echo esc_attr( $field['classes'] ); ?> anwp-flex-grow-1" id="<?php echo esc_attr( $this->get_field_id( $field['id'] ) ); ?>"
 								name="<?php echo esc_attr( $this->get_field_name( $field['id'] ) ); ?>" value="<?php echo esc_attr( $value ); ?>" />
 							<button sl-x-on:click="openModal()" type="button" class="button anwp-ml-2 postform"><span class="dashicons dashicons-search"></span></button>
@@ -289,7 +289,7 @@ abstract class Sports_Leagues_Widget extends WP_Widget {
 							<label for="<?php echo esc_attr( $this->get_field_id( $field['id'] ) ); ?>"><?php echo esc_html( $field['label'] ); ?></label>
 						<?php endif; ?>
 
-						<div class="anwp-x-selector anwp-d-flex" sl-x-data="selectorItem('team',<?php echo esc_attr( 'no' === $field['single'] ? 'false' : 'true' ); ?>)" sl-x-cloak>
+						<div class="anwp-x-selector anwp-d-flex--noimp" sl-x-data="selectorItem('team',<?php echo esc_attr( 'no' === $field['single'] ? 'false' : 'true' ); ?>)" sl-x-cloak>
 							<input sl-x-model.fill="selected" type="text" class="<?php echo esc_attr( $field['classes'] ); ?> anwp-flex-grow-1" id="<?php echo esc_attr( $this->get_field_id( $field['id'] ) ); ?>"
 								name="<?php echo esc_attr( $this->get_field_name( $field['id'] ) ); ?>" value="<?php echo esc_attr( $value ); ?>" />
 							<button sl-x-on:click="openModal()" type="button" class="button anwp-ml-2 postform"><span class="dashicons dashicons-search"></span></button>
@@ -309,7 +309,7 @@ abstract class Sports_Leagues_Widget extends WP_Widget {
 							<label for="<?php echo esc_attr( $this->get_field_id( $field['id'] ) ); ?>"><?php echo esc_html( $field['label'] ); ?></label>
 						<?php endif; ?>
 
-						<div class="anwp-x-selector anwp-d-flex" sl-x-data="selectorItem('game',<?php echo esc_attr( 'no' === $field['single'] ? 'false' : 'true' ); ?>)" sl-x-cloak>
+						<div class="anwp-x-selector anwp-d-flex--noimp" sl-x-data="selectorItem('game',<?php echo esc_attr( 'no' === $field['single'] ? 'false' : 'true' ); ?>)" sl-x-cloak>
 							<input sl-x-model.fill="selected" type="text" class="<?php echo esc_attr( $field['classes'] ); ?> anwp-flex-grow-1" id="<?php echo esc_attr( $this->get_field_id( $field['id'] ) ); ?>"
 								name="<?php echo esc_attr( $this->get_field_name( $field['id'] ) ); ?>" value="<?php echo esc_attr( $value ); ?>" />
 							<button sl-x-on:click="openModal()" type="button" class="button anwp-ml-2 postform"><span class="dashicons dashicons-search"></span></button>

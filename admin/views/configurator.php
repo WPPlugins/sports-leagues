@@ -121,192 +121,10 @@ $data_options = [
 
 /*
 |--------------------------------------------------------------------
-| Recommended Data
+| Recommended Data (shared from Sports_Leagues_Config class)
 |--------------------------------------------------------------------
 */
-$recommended_config = [
-	'basketball' => [
-		'title'                  => esc_html__( 'Basketball', 'sports-leagues' ),
-		'icon'                   => '🏀',
-		'position'               => esc_html_x( 'Point Guard|P-G;Shooting Guard|S-G;Small Forward|S-F;Power Forward|P-F;Center|C;Power Forward and Center|C-F;Point Guard and Shooting Guard|G;Forward Center|F-C;Small Forward and Power Forward|F;Shooting Guard and Small Forward|G-F', 'config basketball: position', 'sports-leagues' ),
-		'roster_status'          => esc_html_x( 'in team;on loan;on trial', 'config basketball: roster-status', 'sports-leagues' ),
-		'game_player_groups'     => esc_html_x( 'Starters;Bench', 'config basketball: game-player-groups', 'sports-leagues' ),
-		'game_team_stats'        => esc_html_x( 'Field Goals %;Three Pointers %;Free Throws %;Rebounds;Assists;Steals;Blocks;Turnovers;Fouls', 'config basketball: game-team-stats', 'sports-leagues' ),
-		'num_of_periods'         => esc_html_x( '4', 'config basketball: num_of_periods', 'sports-leagues' ),
-		'standing_str__all_win'  => esc_html_x( 'Wins|W', 'config basketball: standing_str__all_win', 'sports-leagues' ),
-		'standing_str__all_loss' => esc_html_x( 'Losses|L', 'config basketball: standing_str__all_loss', 'sports-leagues' ),
-		'standing_str__ratio'    => esc_html_x( 'Winning Percentage|PCT', 'config basketball: standing_str__ratio', 'sports-leagues' ),
-	],
-	'ice_hockey' => [
-		'title'                  => esc_html__( 'Ice Hockey', 'sports-leagues' ),
-		'icon'                   => '🏒',
-		'position'               => esc_html_x( 'Goaltender|G;Left Defenceman|L;Right Defenceman|R;Left Wing|LW;Centre|C;Right Wing|RW', 'config ice_hockey: position', 'sports-leagues' ),
-		'roster_status'          => esc_html_x( 'in team;on loan;on trial', 'config ice_hockey: roster-status', 'sports-leagues' ),
-		'roster_groups'          => esc_html_x( 'Goalies;Defense;Forwards', 'config ice_hockey: roster-groups', 'sports-leagues' ),
-		'game_player_groups'     => esc_html_x( 'Goalies;Defense;Forwards', 'config ice_hockey: game-player-groups', 'sports-leagues' ),
-		'game_team_stats'        => esc_html_x( 'Shots;Hits;Faceoffs Won;Power Play Opportunities;Total Penalties;Penalty Minutes;Blocked Shots;Takeaways;Giveaways', 'config ice_hockey: game-team-stats', 'sports-leagues' ),
-		'num_of_periods'         => esc_html_x( '3', 'config ice_hockey: num_of_periods', 'sports-leagues' ),
-		'points_ft_win'          => esc_html_x( '2', 'config ice_hockey: points_ft_win', 'sports-leagues' ),
-		'points_ov_win'          => esc_html_x( '2', 'config ice_hockey: points_ov_win', 'sports-leagues' ),
-		'points_pen_win'         => esc_html_x( '2', 'config ice_hockey: points_pen_win', 'sports-leagues' ),
-		'points_ft_loss'         => esc_html_x( '0', 'config ice_hockey: points_ft_loss', 'sports-leagues' ),
-		'points_ov_loss'         => esc_html_x( '1', 'config ice_hockey: points_ov_loss', 'sports-leagues' ),
-		'points_pen_loss'        => esc_html_x( '1', 'config ice_hockey: points_pen_loss', 'sports-leagues' ),
-		'standing_str__played'   => esc_html_x( 'Games Played|GP', 'config ice_hockey: standing_str__played', 'sports-leagues' ),
-		'standing_str__all_win'  => esc_html_x( 'Wins|W', 'config ice_hockey: standing_str__all_win', 'sports-leagues' ),
-		'standing_str__ft_loss'  => esc_html_x( 'Losses|L', 'config ice_hockey: standing_str__ft_loss', 'sports-leagues' ),
-		'standing_str__ov_loss'  => esc_html_x( 'Overtime Losses|OTL', 'config ice_hockey: standing_str_ov_loss', 'sports-leagues' ),
-		'standing_str__pen_loss' => esc_html_x( 'Shootout Losses|SOL', 'config ice_hockey: standing_str_pen_loss', 'sports-leagues' ),
-		'standing_str__pts'      => esc_html_x( 'Total Points|PTS', 'config ice_hockey: standing_str__pts', 'sports-leagues' ),
-		'standing_str__sf'       => esc_html_x( 'Goals For|GF', 'config ice_hockey: standing_str__sf', 'sports-leagues' ),
-		'standing_str__sa'       => esc_html_x( 'Goals Against|GA', 'config ice_hockey: standing_str__sa', 'sports-leagues' ),
-		'standing_str__sd'       => esc_html_x( 'Goal Differential|DIFF', 'config ice_hockey: standing_str__sd', 'sports-leagues' ),
-	],
-	'handball'   => [
-		'title'                  => esc_html__( 'Handball', 'sports-leagues' ),
-		'icon'                   => '🤾',
-		'position'               => esc_html_x( 'Goalkeeper|GK;Left Back|LB;Centre Back|CB;Right Back|RB;Left Winger|LW;Right Winger|RW;Line Player|LP', 'config handball: position', 'sports-leagues' ),
-		'roster_status'          => esc_html_x( 'in team;on loan;on trial', 'config handball: roster-status', 'sports-leagues' ),
-		'roster_groups'          => esc_html_x( 'Goalkeepers;Field players', 'config handball: roster-groups', 'sports-leagues' ),
-		'game_player_groups'     => esc_html_x( 'Lineups;Substitutes', 'config handball: game-player-groups', 'sports-leagues' ),
-		'game_team_stats'        => esc_html_x( 'Total Shots;Total Goals;7m Shots;7m Goals;Total Misses;Technical Faults;2 min Suspensions;Warnings;Disqualifications', 'config handball: game-team-stats', 'sports-leagues' ),
-		'num_of_periods'         => esc_html_x( '2', 'config handball: num_of_periods', 'sports-leagues' ),
-		'points_ft_win'          => esc_html_x( '2', 'config handball: points_ft_win', 'sports-leagues' ),
-		'points_draw'            => esc_html_x( '1', 'config handball: points_draw', 'sports-leagues' ),
-		'points_ft_loss'         => esc_html_x( '0', 'config handball: points_ft_loss', 'sports-leagues' ),
-		'standing_str__played'   => esc_html_x( 'Played|Pld', 'config handball: standing_str__played', 'sports-leagues' ),
-		'standing_str__all_win'  => esc_html_x( 'Won|W', 'config handball: standing_str__all_win', 'sports-leagues' ),
-		'standing_str__draw'     => esc_html_x( 'Drawn|D', 'config handball: standing_str__draw', 'sports-leagues' ),
-		'standing_str__all_loss' => esc_html_x( 'Lost|L', 'config handball: standing_str__all_loss', 'sports-leagues' ),
-		'standing_str__sf'       => esc_html_x( 'Goals For|GF', 'config handball: standing_str__sf', 'sports-leagues' ),
-		'standing_str__sa'       => esc_html_x( 'Goals Against|GA', 'config handball: standing_str__sa', 'sports-leagues' ),
-		'standing_str__sd'       => esc_html_x( 'Goal Difference|GD', 'config handball: standing_str__sd', 'sports-leagues' ),
-		'standing_str__pts'      => esc_html_x( 'Points|Pts', 'config handball: standing_str__pts', 'sports-leagues' ),
-	],
-	'rugby'      => [
-		'title'                  => esc_html__( 'Rugby', 'sports-leagues' ),
-		'icon'                   => '🏉',
-		'position'               => esc_html_x( 'Full back;Right wing;Outside centre;Inside centre;Left wing;Fly-half;Scrum-half;Loosehead prop;Hooker;Tighthead prop;Lock;Blindside flanker;Openside flanker;Number eight', 'config rugby: position', 'sports-leagues' ),
-		'roster_status'          => esc_html_x( 'in team;on loan;on trial', 'config rugby: roster-status', 'sports-leagues' ),
-		'game_player_groups'     => esc_html_x( 'Lineups;Substitutes', 'config rugby: game-player-groups', 'sports-leagues' ),
-		'game_team_stats'        => esc_html_x( 'Possession;Territory;Clean breaks;Defenders beaten;Rucks won%;Mauls won;Offloads;Turnovers won;Tackles made;Tackles missed;Tackle success %;Lineouts won;Lineouts lost;Scrums won;Scrums lost;Restarts won;Restarts lost;Penalties conceded;Yellow cards;Red cards', 'config rugby: game-team-stats', 'sports-leagues' ),
-		'num_of_periods'         => esc_html_x( '2', 'config rugby: num_of_periods', 'sports-leagues' ),
-		'points_ft_win'          => esc_html_x( '4', 'config rugby: points_ft_win', 'sports-leagues' ),
-		'points_draw'            => esc_html_x( '2', 'config rugby: points_draw', 'sports-leagues' ),
-		'points_ft_loss'         => esc_html_x( '0', 'config rugby: points_ft_loss', 'sports-leagues' ),
-		'standing_str__played'   => esc_html_x( 'Played|P', 'config rugby: standing_str__played', 'sports-leagues' ),
-		'standing_str__all_win'  => esc_html_x( 'Win|W', 'config rugby: standing_str__all_win', 'sports-leagues' ),
-		'standing_str__draw'     => esc_html_x( 'Draw|D', 'config rugby: standing_str__draw', 'sports-leagues' ),
-		'standing_str__all_loss' => esc_html_x( 'Lose|L', 'config rugby: standing_str__all_loss', 'sports-leagues' ),
-		'standing_str__sf'       => esc_html_x( 'Points For|PF', 'config rugby: standing_str__sf', 'sports-leagues' ),
-		'standing_str__sa'       => esc_html_x( 'Points Against|PA', 'config rugby: standing_str__sa', 'sports-leagues' ),
-		'standing_str__sd'       => esc_html_x( 'Points Difference|PD', 'config rugby: standing_str__sd', 'sports-leagues' ),
-		'standing_str__bpts'     => esc_html_x( 'Bonus Points|BP', 'config rugby: standing_str__bpts', 'sports-leagues' ),
-		'standing_str__pts'      => esc_html_x( 'Points|Pts', 'config rugby: standing_str__pts', 'sports-leagues' ),
-	],
-	'football'   => [
-		'title'                => esc_html__( 'American football', 'sports-leagues' ),
-		'icon'                 => '🏈',
-		'position'             => esc_html_x( 'Safety|S;Cornerback|CB;Defensive end|DE;Defensive tackle|DT;Fullback|FB;Guard|G;Linebacker|LB;Long snapper|LS;Offensive tackle|OT;Punter|P;Placekicker|PK;Quarterback|QB;Running back|RB;Tight end|TE;Wide receiver|WR', 'config football: position', 'sports-leagues' ),
-		'roster_status'        => esc_html_x( 'in team;on loan;on trial', 'config football: roster-status', 'sports-leagues' ),
-		'game_team_stats'      => esc_html_x( 'Total 1st Downs;Passing 1st Downs;Rushing 1st Downs;1st Downs from Penalties;Total Plays;Total Yards;Yards per Play;Total Drives;Total Passing;Yards per Pass;Interceptions Thrown;Sacks-Yards Lost;Total Rushing;Rushing Attempts;Yards per Rush;Penalties;Total Turnovers;Fumbles lost;Turnovers Interceptions;Possession;Total Interceptions;Total Safeties', 'config football: game-team-stats', 'sports-leagues' ),
-		'num_of_periods'       => esc_html_x( '4', 'config football: num_of_periods', 'sports-leagues' ),
-		'bonus_points_hide'    => 'hide',
-		'standing_points_hide' => 'hide',
-		'penalty_hide'         => 'hide',
-	],
-];
-
-$standing_columns = [
-	'standing_str__played',
-	'standing_str__all_win',
-	'standing_str__ft_win',
-	'standing_str__ov_win',
-	'standing_str__pen_win',
-	'standing_str__draw',
-	'standing_str__all_loss',
-	'standing_str__ft_loss',
-	'standing_str__ov_loss',
-	'standing_str__pen_loss',
-	'standing_str__sf',
-	'standing_str__sa',
-	'standing_str__sd',
-	'standing_str__ratio',
-	'standing_str__bpts',
-	'standing_str__pts',
-];
-
-// Parse recommended config
-foreach ( $recommended_config as $sport_slug => $sport_config ) {
-	foreach ( [ 'position' ] as $field_slug ) {
-		$parsed_data = [];
-
-		if ( ! empty( $sport_config[ $field_slug ] ) ) {
-			foreach ( explode( ';', $sport_config[ $field_slug ] ) as $field_data ) {
-				if ( ! empty( $field_data ) ) {
-					$field_data_inner = explode( '|', $field_data );
-
-					$parsed_data[] = [
-						'name' => $field_data_inner[0],
-						'id'   => $field_data_inner[0],
-						'abbr' => isset( $field_data_inner[1] ) ? $field_data_inner[1] : '',
-					];
-				}
-			}
-		}
-
-		$recommended_config[ $sport_slug ][ $field_slug ] = $parsed_data;
-	}
-
-	foreach ( [ 'roster_status' ] as $field_slug_2 ) {
-		$parsed_data = [];
-
-		if ( ! empty( $sport_config[ $field_slug_2 ] ) ) {
-			foreach ( explode( ';', $sport_config[ $field_slug_2 ] ) as $field_data_2 ) {
-				if ( ! empty( $field_data_2 ) ) {
-					$parsed_data[] = $field_data_2;
-				}
-			}
-		}
-
-		$recommended_config[ $sport_slug ][ $field_slug_2 ] = $parsed_data;
-	}
-
-	foreach ( [ 'roster_groups', 'game_player_groups', 'game_team_stats' ] as $field_slug_3 ) {
-		$parsed_data = [];
-
-		if ( ! empty( $sport_config[ $field_slug_3 ] ) ) {
-			foreach ( explode( ';', $sport_config[ $field_slug_3 ] ) as $field_data_3 ) {
-				if ( ! empty( $field_data_3 ) ) {
-					$parsed_data[] = [
-						'name' => $field_data_3,
-						'id'   => $field_data_3,
-					];
-				}
-			}
-		}
-
-		$recommended_config[ $sport_slug ][ $field_slug_3 ] = $parsed_data;
-	}
-
-	foreach ( $standing_columns as $field_slug_4 ) {
-		$parsed_data = [
-			'name' => '',
-			'abbr' => '',
-		];
-
-		if ( ! empty( $sport_config[ $field_slug_4 ] ) ) {
-			$field_data_4 = explode( '|', $sport_config[ $field_slug_4 ] );
-
-			$parsed_data = [
-				'name' => $field_data_4[0],
-				'abbr' => $field_data_4[1],
-			];
-		}
-
-		$recommended_config[ $sport_slug ][ $field_slug_4 ] = $parsed_data;
-	}
-}
+$recommended_config = Sports_Leagues_Config::get_recommended_configs();
 
 ?>
 <script type="text/javascript">
@@ -326,8 +144,8 @@ foreach ( $recommended_config as $sport_slug => $sport_config ) {
 		<div class="clear"></div>
 	</div>
 
-	<div class="d-flex mt-2" id="anwp-sl-metabox-page-nav">
-		<div class="anwp-sl-menu-wrapper mr-3 d-none d-md-block sticky-top align-self-start anwp-flex-none <?php echo esc_attr( $is_menu_collapsed ? 'anwp-sl-collapsed-menu' : '' ); ?>" style="top: 50px;">
+	<div class="d-flex mt-2 align-items-start" id="anwp-sl-metabox-page-nav">
+		<div class="anwp-sl-menu-wrapper mr-3 d-none d-md-block anwp-flex-none <?php echo esc_attr( $is_menu_collapsed ? 'anwp-sl-collapsed-menu' : '' ); ?>" style="position: sticky; top: 50px;">
 
 			<button id="anwp-sl-publish-click-proxy" class="w-100 button button-primary py-2 mb-4 d-flex align-items-center justify-content-center" type="submit">
 				<svg class="anwp-icon anwp-icon--feather anwp-icon--s16"><use xlink:href="#icon-save"></use></svg>
@@ -338,10 +156,17 @@ foreach ( $recommended_config as $sport_slug => $sport_config ) {
 			<ul class="m-0 p-0 list-unstyled">
 				<?php
 				$nav_items = [
+					// Getting Started Group
 					[
 						'icon'  => 'gear',
 						'label' => esc_html__( 'General Info', 'sports-leagues' ),
 						'slug'  => 'anwp-sl-general-metabox',
+					],
+
+					// Players Group
+					[
+						'type'  => 'separator',
+						'label' => esc_html__( 'Players', 'sports-leagues' ),
 					],
 					[
 						'icon'  => 'jersey',
@@ -363,6 +188,12 @@ foreach ( $recommended_config as $sport_slug => $sport_config ) {
 						'label' => esc_html__( 'Player Game Groups', 'sports-leagues' ),
 						'slug'  => 'anwp-sl-player-game-groups-metabox',
 					],
+
+					// Staff & Officials Group
+					[
+						'type'  => 'separator',
+						'label' => esc_html__( 'Staff & Officials', 'sports-leagues' ),
+					],
 					[
 						'icon'  => 'organization',
 						'label' => esc_html__( 'Staff Roster Groups', 'sports-leagues' ),
@@ -377,6 +208,12 @@ foreach ( $recommended_config as $sport_slug => $sport_config ) {
 						'icon'  => 'organization',
 						'label' => esc_html__( 'Official Groups', 'sports-leagues' ),
 						'slug'  => 'anwp-sl-official-groups-metabox',
+					],
+
+					// Game Structure Group
+					[
+						'type'  => 'separator',
+						'label' => esc_html__( 'Game Structure', 'sports-leagues' ),
 					],
 					[
 						'icon'  => 'graph',
@@ -402,6 +239,12 @@ foreach ( $recommended_config as $sport_slug => $sport_config ) {
 						'icon'  => 'note',
 						'label' => esc_html__( 'Team Series (letter)', 'sports-leagues' ),
 						'slug'  => 'anwp-sl-team-series-metabox',
+					],
+
+					// Tournaments Group
+					[
+						'type'  => 'separator',
+						'label' => esc_html__( 'Tournaments', 'sports-leagues' ),
 					],
 					[
 						'icon'  => 'repo-forked',

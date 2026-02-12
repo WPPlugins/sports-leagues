@@ -2,8 +2,8 @@
 Contributors:      anwppro
 Donate link:       https://anwp.pro/
 Tags:              sports, statistics, league, tournament, team
-Tested up to:      6.8
-Stable tag:        0.14.0
+Tested up to:      6.9
+Stable tag:        0.14.1
 License:           GPLv2 or later
 License URI:       http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -176,6 +176,14 @@ Want advanced features? **[Sports Leagues Premium](https://anwp.pro/sports-leagu
 * [Building NBA Live Scores Website](https://anwp.pro/ultimate-guide-to-building-nba-basketball-live-scores-stats-website-in-wordpress/)
 * [Creating NFL Live Scores Site](https://anwp.pro/how-to-create-nfl-live-scores-website-in-wordpress/)
 
+### 🚀 SL Kit — Launch Your Sports Site in 30 Minutes
+
+Want a ready-to-use sports website without building from scratch? **[SL Kit](https://anwp.pro/sl-kit/)** is a complete WordPress starter kit that includes Sports Leagues Premium, pre-configured Kadence theme, 15+ professionally designed pages, and 100+ demo items. Import the demo, add your data, and go live.
+
+Perfect for youth sports, amateur clubs, league administrators, and web designers who need a polished sports site fast.
+
+[Learn More About SL Kit](https://anwp.pro/sl-kit/)
+
 == Installation ==
 
 ### Minimum Requirements
@@ -338,36 +346,44 @@ Yes! Multiple customization options:
 
 == Changelog ==
 
+= 0.14.1 - 2026-02-12 =
+* Update - Admin menu reorganization with grouped CPT structure
+* Add - League and venue support in SL Selector
+* Update - Shortcode Builder with collapsible sections and modern field layout
+* Add - Live preview panel in Shortcode Builder with width toggle
+* Add - Parse existing shortcode to populate form fields
+* Fix - Import tool dropdown fields not mapped correctly when pasting from spreadsheets
+
 = 0.14.0 - 2025-11-12 =
-* Added: Roster shortcode
-* Improved: SL Selector
-* Improved: Game Edit - custom numbers are automatically filled on adding a player to the lineups (if squad number is set)
-* Improved: Game Edit - player statistics interface and usability
-* Improved: Accessibility throughout the plugin
-* Improved: Data Import Tool functionality and reliability
-* Improved: Minor improvements in styles and scripts
+* Add - Roster shortcode
+* Update - SL Selector
+* Update - Game Edit - custom numbers are automatically filled on adding a player to the lineups (if squad number is set)
+* Update - Game Edit - player statistics interface and usability
+* Update - Accessibility throughout the plugin
+* Update - Data Import Tool functionality and reliability
+* Update - Minor improvements in styles and scripts
 
 = 0.13.8 - 2025-04-25 =
-* Added: Option to enable post type archives (Sports Settings > Display)
-* Fixed: Error on non-numeric value in Game Player stats
+* Add - Option to enable post type archives (Sports Settings > Display)
+* Fix - Error on non-numeric value in Game Player stats
 
 = 0.13.7 - 2025-03-27 =
-* Improved: Game Player Stats - added total row in footer, removed zero values for better readability
-* Fixed: Import Tool errors
+* Update - Game Player Stats - added total row in footer, removed zero values for better readability
+* Fix - Import Tool errors
 
 = 0.13.6 - 2024-11-27 =
-* Added: Circle flags (customizable in Customizer > Sports Leagues > General)
-* Added: Continents' names to countries (useful for international competitions)
-* Improved: Minor CSS style improvements on mobile devices
-* Improved: Minor UI improvements and fixes
+* Add - Circle flags (customizable in Customizer > Sports Leagues > General)
+* Add - Continents' names to countries (useful for international competitions)
+* Update - Minor CSS style improvements on mobile devices
+* Update - Minor UI improvements and fixes
 
 = 0.13.5 - 2024-11-08 =
-* Added: Link to player profile in Game > Players section (configurable in Customizer)
-* Fixed: Minor improvements
+* Add - Link to player profile in Game > Players section (configurable in Customizer)
+* Fix - Minor improvements
 
 = 0.13.4 - 2024-09-18 =
-* Improved: Minor UI fixes
-* Fixed: Security fixes
+* Update - Minor UI fixes
+* Fix - Security fixes
 
 [View Full Changelog](https://support.anwp.pro/knowledge-bases/12-sl-changelog/categories/72-basic-version/articles)
 

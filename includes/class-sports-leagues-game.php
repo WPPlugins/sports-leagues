@@ -70,27 +70,18 @@ class Sports_Leagues_Game {
 			'has_archive'        => 'yes' === Sports_Leagues_Options::get_value( 'post_type_archives__game' ),
 			'hierarchical'       => false,
 			'labels'             => $labels,
-			'menu_position'      => 46,
-			'menu_icon'          => Sports_Leagues::SVG_VS,
 			'public'             => true,
 			'publicly_queryable' => true,
 			'rewrite'            => [ 'slug' => $permalink_slug ],
 			'show_in_admin_bar'  => true,
-			'show_in_menu'       => true,
+			'show_in_menu'       => 'edit.php?post_type=sl_tournament',
 			'show_ui'            => true,
 			'supports'           => [ 'thumbnail', 'comments' ],
 		];
 
-		if ( apply_filters( 'sports-leagues/config/cpt_only_admin_access', true ) ) {
-			$args['capabilities'] = [
-				'edit_post'         => 'manage_options',
-				'read_post'         => 'manage_options',
-				'delete_post'       => 'manage_options',
-				'edit_posts'        => 'manage_options',
-				'edit_others_posts' => 'manage_options',
-				'delete_posts'      => 'manage_options',
-				'publish_posts'     => 'manage_options',
-			];
+		$capabilities = Sports_Leagues::get_admin_only_capabilities();
+		if ( ! empty( $capabilities ) ) {
+			$args['capabilities'] = $capabilities;
 		}
 
 		register_post_type( 'sl_game', $args );
@@ -720,7 +711,7 @@ class Sports_Leagues_Game {
 				</div>
 
 				<div class="d-flex mt-2" id="anwp-sl-metabox-page-nav">
-					<div class="anwp-sl-menu-wrapper mr-3 d-none d-md-block sticky-top align-self-start anwp-flex-none <?php echo esc_attr( $is_menu_collapsed ? 'anwp-sl-collapsed-menu' : '' ); ?>" style="top: 50px;">
+					<div class="anwp-sl-menu-wrapper mr-3 d-none d-md-block anwp-sticky align-self-start anwp-flex-none <?php echo esc_attr( $is_menu_collapsed ? 'anwp-sl-collapsed-menu' : '' ); ?>" style="top: 50px;">
 
 						<button id="anwp-sl-publish-click-proxy" class="w-100 button button-primary py-2 mb-4 d-flex align-items-center justify-content-center" type="submit">
 							<svg class="anwp-icon anwp-icon--feather anwp-icon--s16">

@@ -57,7 +57,7 @@ class Sports_Leagues_Official {
 			'new_item'              => __( 'New Official', 'sports-leagues' ),
 			'edit_item'             => __( 'Edit Official', 'sports-leagues' ),
 			'view_item'             => __( 'View Official', 'sports-leagues' ),
-			'all_items'             => __( 'All Officials', 'sports-leagues' ),
+			'all_items'             => __( 'Officials', 'sports-leagues' ),
 			'search_items'          => __( 'Search Officials', 'sports-leagues' ),
 			'not_found'             => __( 'No Officials found.', 'sports-leagues' ),
 			'not_found_in_trash'    => __( 'No Officials found in Trash.', 'sports-leagues' ),
@@ -81,16 +81,9 @@ class Sports_Leagues_Official {
 			'supports'           => [ 'title', 'thumbnail', 'comments' ],
 		];
 
-		if ( apply_filters( 'sports-leagues/config/cpt_only_admin_access', true ) ) {
-			$args['capabilities'] = [
-				'edit_post'         => 'manage_options',
-				'read_post'         => 'manage_options',
-				'delete_post'       => 'manage_options',
-				'edit_posts'        => 'manage_options',
-				'edit_others_posts' => 'manage_options',
-				'delete_posts'      => 'manage_options',
-				'publish_posts'     => 'manage_options',
-			];
+		$capabilities = Sports_Leagues::get_admin_only_capabilities();
+		if ( ! empty( $capabilities ) ) {
+			$args['capabilities'] = $capabilities;
 		}
 
 		register_post_type( 'sl_official', $args );
@@ -618,7 +611,7 @@ class Sports_Leagues_Official {
 			}
 
 			foreach ( $official_group as $item ) {
-				$output .= '<span class="mr-2 d-flex justify-content-center">';
+				$output .= '<span class="mr-2 d-inline-flex align-items-center">';
 
 				if ( mb_strpos( $item, 'temp__' ) !== false ) {
 					$nationality = empty( $temp_officials[ $item ] ) ? false : $temp_officials[ $item ]->country;
@@ -645,9 +638,9 @@ class Sports_Leagues_Official {
 				}
 
 				if ( mb_strpos( $item, 'temp__' ) !== false ) {
-					$output .= empty( $temp_officials[ $item ] ) ? '' : $temp_officials[ $item ]->title;
+					$output .= ( empty( $temp_officials[ $item ] ) ? '' : esc_html( $temp_officials[ $item ]->title ) ) . '</span>';
 				} else {
-					$output .= '<a href="' . esc_url( get_permalink( $item ) ) . '" class="anwp-link-without-effects text-decoration-none">' . get_the_title( $item ) . '</a>;</span>';
+					$output .= '<a href="' . esc_url( get_permalink( $item ) ) . '" class="anwp-link-without-effects text-decoration-none">' . esc_html( get_the_title( $item ) ) . '</a></span>';
 				}
 			}
 		}

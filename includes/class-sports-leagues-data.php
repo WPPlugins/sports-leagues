@@ -486,6 +486,88 @@ class Sports_Leagues_Data {
 	}
 
 	/**
+	 * Get country code by name.
+	 *
+	 * Resolves country name (e.g., "United States") to code (e.g., "us").
+	 * Returns original value if already a valid code or if no match found.
+	 *
+	 * @param string $value Country code or name.
+	 *
+	 * @return string Country code or original value.
+	 * @since 0.14.1
+	 */
+	public function get_country_code_by_name( $value ) {
+
+		if ( empty( $value ) ) {
+			return '';
+		}
+
+		$value = trim( $value );
+
+		// Already a valid code
+		if ( isset( $this->countries[ $value ] ) ) {
+			return $value;
+		}
+
+		// Search by name (case-insensitive)
+		$value_lower = mb_strtolower( $value );
+
+		foreach ( $this->countries as $code => $name ) {
+			if ( mb_strtolower( $name ) === $value_lower ) {
+				return $code;
+			}
+		}
+
+		// No match found, return original value
+		return $value;
+	}
+
+	/**
+	 * Get position key by name.
+	 *
+	 * Resolves position name (e.g., "Goalkeeper") to key (e.g., "gk").
+	 * Returns original value if already a valid key or if no match found.
+	 *
+	 * @param string $value Position key or name.
+	 *
+	 * @return string Position key or original value.
+	 * @since 0.14.1
+	 */
+	public function get_position_key_by_name( $value ) {
+
+		if ( empty( $value ) ) {
+			return '';
+		}
+
+		$value = trim( $value );
+
+		$positions = Sports_Leagues_Config::get_value( 'position' );
+
+		if ( empty( $positions ) || ! is_array( $positions ) ) {
+			return $value;
+		}
+
+		// Check if already a valid key
+		foreach ( $positions as $position ) {
+			if ( $position['id'] === $value ) {
+				return $value;
+			}
+		}
+
+		// Search by name (case-insensitive)
+		$value_lower = mb_strtolower( $value );
+
+		foreach ( $positions as $position ) {
+			if ( mb_strtolower( $position['name'] ) === $value_lower ) {
+				return $position['id'];
+			}
+		}
+
+		// No match found, return original value
+		return $value;
+	}
+
+	/**
 	 * Get import options data.
 	 *
 	 * @return array
@@ -541,237 +623,7 @@ class Sports_Leagues_Data {
 	}
 
 	/**
-	 * Array of localization strings for Dashboard.
-	 *
-	 * @return array
-	 * @since 0.11.0
-	 */
-	public function get_dashboard_data() {
-
-		/*
-		|--------------------------------------------------------------------
-		| Prepare Sport Config
-		|--------------------------------------------------------------------
-		*/
-		$all_config_data = Sports_Leagues_Config::get_value( 'all' );
-		$prepared_config = [];
-
-		// Player Positions
-		if ( ! empty( $all_config_data['position'] ) ) {
-
-			$positions = [];
-
-			foreach ( $all_config_data['position'] as $position ) {
-				if ( $position['name'] ) {
-					$positions[] = $position['name'];
-				}
-			}
-
-			if ( ! empty( $positions ) ) {
-				$prepared_config[] = [
-					'label' => 'Player Position',
-					'data'  => implode( ', ', $positions ),
-				];
-			}
-		}
-
-		// Player Roster Status
-		if ( ! empty( $all_config_data['roster_status'] ) ) {
-
-			$prepared_config[] = [
-				'label' => 'Player Roster Status',
-				'data'  => implode( ', ', $all_config_data['roster_status'] ),
-			];
-		}
-
-		// Player Roster Groups
-		if ( ! empty( $all_config_data['roster_groups'] ) ) {
-
-			$groups = [];
-
-			foreach ( $all_config_data['roster_groups'] as $group ) {
-				if ( $group['name'] ) {
-					$groups[] = $group['name'];
-				}
-			}
-
-			if ( ! empty( $groups ) ) {
-				$prepared_config[] = [
-					'label' => 'Player Roster Groups',
-					'data'  => implode( ', ', $groups ),
-				];
-			}
-		}
-
-		// Player Game Groups
-		if ( ! empty( $all_config_data['game_player_groups'] ) ) {
-
-			$groups = [];
-
-			foreach ( $all_config_data['game_player_groups'] as $group ) {
-				if ( $group['name'] ) {
-					$groups[] = $group['name'];
-				}
-			}
-
-			if ( ! empty( $groups ) ) {
-				$prepared_config[] = [
-					'label' => 'Player Game Groups',
-					'data'  => implode( ', ', $groups ),
-				];
-			}
-		}
-
-		/*
-		|--------------------------------------------------------------------
-		| Prepare Game Events
-		|--------------------------------------------------------------------
-		*/
-		$all_events = Sports_Leagues_Event::get_value( 'all' );
-		$events     = [];
-
-		if ( ! empty( $all_events['events'] ) ) {
-			foreach ( $all_events['events'] as $event ) {
-				$events[] = $event['name'];
-			}
-		}
-
-		/*
-		|--------------------------------------------------------------------
-		| Prepare Game Events
-		|--------------------------------------------------------------------
-		*/
-		$player_stats = get_option( 'sl_columns_game', [] );
-		$stats        = [];
-
-		if ( ! empty( $player_stats ) ) {
-
-			$player_stats = json_decode( $player_stats );
-
-			foreach ( $player_stats as $stat_value ) {
-				if ( ! empty( $stat_value->name ) ) {
-					$stats[] = $stat_value->name;
-				}
-			}
-		}
-
-		return [
-			'dashboardData'    => [
-				'sport' => Sports_Leagues_Config::get_value( 'sport' ),
-			],
-			'addNewLeague'     => admin_url( 'edit-tags.php?taxonomy=sl_league&post_type=sl_tournament' ),
-			'addNewSeason'     => admin_url( 'edit-tags.php?taxonomy=sl_season&post_type=sl_tournament' ),
-			'addNewTournament' => admin_url( 'post-new.php?post_type=sl_tournament' ),
-			'addNewTeam'       => admin_url( 'post-new.php?post_type=sl_team' ),
-			'addNewPlayer'     => admin_url( 'post-new.php?post_type=sl_player' ),
-			'addNewGame'       => admin_url( 'post-new.php?post_type=sl_game' ),
-			'addNewStanding'   => admin_url( 'post-new.php?post_type=sl_standing' ),
-			'addNewOfficial'   => admin_url( 'post-new.php?post_type=sl_official' ),
-			'addNewStaff'      => admin_url( 'post-new.php?post_type=sl_staff' ),
-			'addNewVenue'      => admin_url( 'post-new.php?post_type=sl_venue' ),
-			'allTournaments'   => admin_url( 'edit.php?post_type=sl_tournament' ),
-			'allTeams'         => admin_url( 'edit.php?post_type=sl_team' ),
-			'allPlayers'       => admin_url( 'edit.php?post_type=sl_player' ),
-			'allGames'         => admin_url( 'edit.php?post_type=sl_game' ),
-			'allStandings'     => admin_url( 'edit.php?post_type=sl_standing' ),
-			'allOfficials'     => admin_url( 'edit.php?post_type=sl_official' ),
-			'allStaff'         => admin_url( 'edit.php?post_type=sl_staff' ),
-			'allVenues'        => admin_url( 'edit.php?post_type=sl_venue' ),
-			'importTeams'      => admin_url( 'admin.php?page=sl-import-tool&tool=teams' ),
-			'importPlayers'    => admin_url( 'admin.php?page=sl-import-tool' ),
-			'importOfficials'  => admin_url( 'admin.php?page=sl-import-tool&tool=officials' ),
-			'importStaff'      => admin_url( 'admin.php?page=sl-import-tool&tool=staff' ),
-			'importVenues'     => admin_url( 'admin.php?page=sl-import-tool&tool=venues' ),
-			'openGameEvents'   => admin_url( 'admin.php?page=sports_leagues_event' ),
-			'openPlayerStats'  => admin_url( 'admin.php?page=sl-player-stats' ),
-			'openSportConfig'  => admin_url( 'admin.php?page=sl-configurator' ),
-			'options'          => [
-				'availableSports' => [
-					[
-						'label' => '🏀 ' . esc_html__( 'Basketball', 'sports-leagues' ),
-						'value' => 'basketball',
-					],
-					[
-						'label' => '🤾 ' . esc_html__( 'Handball', 'sports-leagues' ),
-						'value' => 'handball',
-					],
-					[
-						'label' => '🏉 ' . esc_html__( 'Rugby', 'sports-leagues' ),
-						'value' => 'rugby',
-					],
-					[
-						'label' => '🏒 ' . esc_html__( 'Ice Hockey', 'sports-leagues' ),
-						'value' => 'ice_hockey',
-					],
-					[
-						'label' => '🏈 ' . esc_html__( 'American football', 'sports-leagues' ),
-						'value' => 'football',
-					],
-					[
-						'label' => esc_html__( 'Other', 'sports-leagues' ),
-						'value' => 'other',
-					],
-				],
-				'leagues'         => array_values( sports_leagues()->league->get_league_options() ),
-				'seasons'         => array_values( sports_leagues()->season->get_season_options() ),
-				'teams'           => array_values( sports_leagues()->team->get_team_options() ),
-				'tournaments'     => array_values( sports_leagues()->tournament->get_root_tournament_options() ),
-				'configurator'    => $prepared_config,
-				'events'          => $events,
-				'playerStats'     => $stats,
-				'playersNumber'   => get_posts(
-					[
-						'numberposts' => - 1,
-						'post_type'   => 'sl_player',
-						'fields'      => 'ids',
-						'post_status' => [ 'publish', 'sl-hidden' ],
-					]
-				),
-				'gamesNumber'     => get_posts(
-					[
-						'numberposts' => - 1,
-						'post_type'   => 'sl_game',
-						'fields'      => 'ids',
-						'post_status' => [ 'publish', 'sl-hidden' ],
-					]
-				),
-				'standingsNumber' => get_posts(
-					[
-						'numberposts' => - 1,
-						'post_type'   => 'sl_standing',
-						'fields'      => 'ids',
-						'post_status' => [ 'publish', 'sl-hidden' ],
-					]
-				),
-				'officialsNumber' => get_posts(
-					[
-						'numberposts' => - 1,
-						'post_type'   => 'sl_official',
-						'fields'      => 'ids',
-						'post_status' => [ 'publish', 'sl-hidden' ],
-					]
-				),
-				'staffNumber'     => get_posts(
-					[
-						'numberposts' => - 1,
-						'post_type'   => 'sl_staff',
-						'fields'      => 'ids',
-						'post_status' => [ 'publish', 'sl-hidden' ],
-					]
-				),
-				'venuesNumber'    => get_posts(
-					[
-						'numberposts' => - 1,
-						'post_type'   => 'sl_venue',
-						'fields'      => 'ids',
-						'post_status' => [ 'publish', 'sl-hidden' ],
-					]
-				),
-			],
-		];
-	}
-	/**
-	 * Array of localization strings for Dashboard.
+	 * Array of localization strings for Events page.
 	 *
 	 * @return array
 	 * @since 0.11.0

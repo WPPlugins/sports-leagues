@@ -9,6 +9,9 @@
 /**
  * Autoloads files with classes when needed.
  *
+ * Note: Shortcode classes are loaded explicitly via load_shortcodes(),
+ * not via this autoloader. This keeps shortcode loading reliable and debuggable.
+ *
  * @since  0.1.0
  *
  * @param  string $class_name Name of the class being requested.
@@ -23,7 +26,6 @@ function sports_leagues_autoload_classes( $class_name ) {
 	// Set up our filename.
 	$filename = strtolower( str_replace( '_', '-', substr( $class_name, strlen( 'Sports_Leagues_' ) ) ) );
 
-	// Include our file.
 	Sports_Leagues::include_file( 'includes/class-sports-leagues-' . $filename );
 }
 
@@ -66,7 +68,7 @@ final class Sports_Leagues { // phpcs:ignore
 	 * @var    string
 	 * @since  0.1.0
 	 */
-	const VERSION = '0.14.0';
+	const VERSION = '0.14.1';
 
 	/**
 	 * Current DB structure version.
@@ -84,6 +86,7 @@ final class Sports_Leagues { // phpcs:ignore
 	 */
 	const SVG_CUP = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAuNDc5IDEuMDY0IDE5LjA5OSAxOC45MzYiPjxwYXRoIGZpbGw9Im5vbmUiIGQ9Ik02IDE5SDV2MWgxMHYtMWgtMXYtMWgtMS4xMzVhNy4xNjQgNy4xNjQgMCAwIDEtLjc2NS0xLjUgMTAuMTkgMTAuMTkgMCAwIDEtLjU1My0yLjQ3MWMxLjc4LS42MzkgMy4xMjMtMi4zNDcgMy4zOTEtNC40MzcgMS40NjctLjgyOCAzLjIyMi0yLjA2NyAzLjkwNi0zLjMwNS45OC0xLjY1Ny45OC0zLjMxNCAwLTQuMTQzLS45NTUtLjgwNy0yLjg0MS0uODI4LTMuODQ0LjcwM1YxLjA2NEg1LjAxNnYxLjcxOWMtMS4wMTQtMS40NjYtMi44Ni0xLjQzNC0zLjgwMS0uNjM5LS45ODEuODI5LS45ODEgMi40ODYgMCA0LjE0My42NzQgMS4yMjEgMi4zODkgMi40NDEgMy44NDIgMy4yNjguMjU3IDIuMTA3IDEuNjA2IDMuODMxIDMuMzk2IDQuNDc0QTEwLjE5IDEwLjE5IDAgMCAxIDcuOSAxNi41YTcuMTY0IDcuMTY0IDAgMCAxLS43NjUgMS41SDZ2MXoiLz48L3N2Zz4=';
 	const SVG_VS  = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHN0eWxlPSJmaWxsOm5vbmUiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCI+PGRlZnM+PGNsaXBQYXRoIGlkPSJhIj48cGF0aCBkPSJNMCAwaDIwdjIwSDB6Ii8+PC9jbGlwUGF0aD48L2RlZnM+PGcgY2xpcC1wYXRoPSJ1cmwoI2EpIj48cGF0aCBkPSJNNi42NjcgMXMyLjg1NyAyLjEyNSA2LjY2NiAyLjEyNUMxMy4zMzMgMTQuODEyIDYuNjY3IDE4IDYuNjY3IDE4UzAgMTQuODEyIDAgMy4xMjVDMy44MSAzLjEyNSA2LjY2NyAxIDYuNjY3IDF6Ii8+PHBhdGggZD0iTTEzLjMzMyAxUzE2LjE5IDMuMTI1IDIwIDMuMTI1QzIwIDE0LjgxMiAxMy4zMzMgMTggMTMuMzMzIDE4UzYuNjY3IDE0LjgxMiA2LjY2NyAzLjEyNUMxMC40NzYgMy4xMjUgMTMuMzMzIDEgMTMuMzMzIDF6IiBmaWxsLW9wYWNpdHk9Ii40Ii8+PC9nPjwvc3ZnPg==';
+	const SVG_SL  = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNy4wMzkyMiA1LjE4NkM3LjY4MzIyIDUuMTg2IDguMjMzODkgNS4yNzkzNCA4LjY5MTIyIDUuNDY2QzkuMTQ4NTYgNS42NDMzNCA5LjU5MTg5IDUuOTIzMzQgMTAuMDIxMiA2LjMwNkw5LjI5MzIyIDcuMTE4QzguOTI5MjIgNi44Mjg2NyA4LjU2OTg5IDYuNjE4NjcgOC4yMTUyMiA2LjQ4OEM3Ljg2OTg5IDYuMzQ4IDcuNDk2NTYgNi4yNzggNy4wOTUyMiA2LjI3OEM2LjU5MTIyIDYuMjc4IDYuMTc1ODkgNi4zOTQ2NyA1Ljg0OTIyIDYuNjI4QzUuNTIyNTYgNi44NjEzNCA1LjM1OTIyIDcuMjAyIDUuMzU5MjIgNy42NUM1LjM1OTIyIDcuOTMgNS40MTUyMiA4LjE2OCA1LjUyNzIyIDguMzY0QzUuNjM5MjIgOC41NTA2NyA1Ljg0NDU2IDguNzIzMzQgNi4xNDMyMiA4Ljg4MkM2LjQ1MTIyIDkuMDQwNjcgNi44OTQ1NiA5LjIwODY3IDcuNDczMjIgOS4zODZDOC4wNzk4OSA5LjU3MjY3IDguNTgzODkgOS43NzMzNCA4Ljk4NTIyIDkuOTg4MDFDOS4zODY1NiAxMC4yMDI3IDkuNzA4NTYgMTAuNTAxMyA5Ljk1MTIyIDEwLjg4NEMxMC4yMDMyIDExLjI1NzMgMTAuMzI5MiAxMS43MzMzIDEwLjMyOTIgMTIuMzEyQzEwLjMyOTIgMTIuODcyIDEwLjE4OTIgMTMuMzY2NyA5LjkwOTIyIDEzLjc5NkM5LjYzODU2IDE0LjIyNTMgOS4yNDE4OSAxNC41NjEzIDguNzE5MjIgMTQuODA0QzguMjA1ODkgMTUuMDQ2NyA3LjU5NDU2IDE1LjE2OCA2Ljg4NTIyIDE1LjE2OEM1LjU1MDU2IDE1LjE2OCA0LjQ1ODU2IDE0Ljc1MjcgMy42MDkyMiAxMy45MjJMNC4zMzcyMiAxMy4xMUM0LjcyOTIyIDEzLjQyNzMgNS4xMjU4OSAxMy42NyA1LjUyNzIyIDEzLjgzOEM1LjkyODU2IDEzLjk5NjcgNi4zNzY1NiAxNC4wNzYgNi44NzEyMiAxNC4wNzZDNy40Njg1NiAxNC4wNzYgNy45NjMyMiAxMy45MzEzIDguMzU1MjIgMTMuNjQyQzguNzQ3MjIgMTMuMzQzMyA4Ljk0MzIyIDEyLjkxNCA4Ljk0MzIyIDEyLjM1NEM4Ljk0MzIyIDEyLjAzNjcgOC44ODI1NiAxMS43NzUzIDguNzYxMjIgMTEuNTdDOC42Mzk4OSAxMS4zNTUzIDguNDI5ODkgMTEuMTY0IDguMTMxMjIgMTAuOTk2QzcuODQxODkgMTAuODI4IDcuNDE3MjIgMTAuNjYgNi44NTcyMiAxMC40OTJDNS44Njc4OSAxMC4xOTMzIDUuMTQ0NTYgOS44MzQgNC42ODcyMiA5LjQxNEM0LjIyOTg5IDguOTk0IDQuMDAxMjIgOC40MjQ2NyA0LjAwMTIyIDcuNzA2QzQuMDAxMjIgNy4yMjA2NyA0LjEyNzIyIDYuNzg2NjcgNC4zNzkyMiA2LjQwNEM0LjY0MDU2IDYuMDIxMzQgNC45OTk4OSA1LjcyMjY3IDUuNDU3MjIgNS41MDhDNS45MjM4OSA1LjI5MzM0IDYuNDUxMjIgNS4xODYgNy4wMzkyMiA1LjE4NloiIGZpbGw9ImJsYWNrIi8+PHBhdGggZD0iTTEzLjA1ODEgNS4zNTRWMTMuODM4SDE3LjAyMDFMMTYuODY2MSAxNUgxMS43MjgxVjUuMzU0SDEzLjA1ODFaIiBmaWxsPSJibGFjayIvPjxwYXRoIGQ9Ik0wIC04Ljc0MjI4ZS0wN0wyMCAwTDIwIDFMLTQuMzcxMTRlLTA4IDAuOTk5OTk5TDAgLTguNzQyMjhlLTA3WiIgZmlsbD0iYmxhY2siLz48cGF0aCBkPSJNMCAxOUwyMCAxOUwyMCAyMEwtNC4zNzExNGUtMDggMjBMMCAxOVoiIGZpbGw9ImJsYWNrIi8+PHBhdGggZD0iTTIwIDBMMjAgMjBMMTkgMjBMMTkgLTguNzQyMjllLTA4TDIwIDBaIiBmaWxsPSJibGFjayIvPjxwYXRoIGQ9Ik0xIDBMMSAyMEwtMS43ODgxNGUtMDYgMjBMOS4xMzk5MWUtMDcgLTguNzQyMjllLTA4TDEgMFoiIGZpbGw9ImJsYWNrIi8+PC9zdmc+';
 
 	/**
 	 * URL of plugin directory.
@@ -383,15 +386,148 @@ final class Sports_Leagues { // phpcs:ignore
 
 		new Sports_Leagues_Upgrade( $this );
 
-		// Shortcodes
-		require self::dir( 'includes/shortcodes/class-sports-leagues-shortcode.php' );
-		require self::dir( 'includes/shortcodes/class-sports-leagues-shortcode-standing.php' );
-		require self::dir( 'includes/shortcodes/class-sports-leagues-shortcode-teams.php' );
-		require self::dir( 'includes/shortcodes/class-sports-leagues-shortcode-tournament-header.php' );
-		require self::dir( 'includes/shortcodes/class-sports-leagues-shortcode-tournament-list.php' );
-		require self::dir( 'includes/shortcodes/class-sports-leagues-shortcode-games.php' );
-		require self::dir( 'includes/shortcodes/class-sports-leagues-shortcode-players-stats.php' );
-		require self::dir( 'includes/shortcodes/class-sports-leagues-shortcode-roster.php' );
+		// Load shortcodes.
+		$this->load_shortcodes();
+	}
+
+	/**
+	 * Load all shortcode classes.
+	 *
+	 * Load shortcode base classes early.
+	 *
+	 * Called during plugins_loaded to ensure base classes are available
+	 * for premium plugins that extend them on init hook.
+	 *
+	 * @since 0.14.1
+	 */
+	protected function load_shortcode_base_classes(): void {
+		$dir = self::dir( 'includes/shortcodes/' );
+
+		// Load base infrastructure (order matters).
+		// These must be available before premium plugins load their shortcodes.
+		require_once $dir . 'class-sports-leagues-shortcode-base.php';
+		require_once $dir . 'class-sports-leagues-shortcode-field-renderer.php';
+		require_once $dir . 'class-sports-leagues-shortcode.php';
+	}
+
+	/**
+	 * Load and instantiate all shortcodes.
+	 *
+	 * Uses explicit require_once for reliability - no autoloader magic.
+	 * Clear, debuggable loading with centralized instantiation.
+	 *
+	 * Note: Base classes are loaded earlier in load_shortcode_base_classes().
+	 *
+	 * @since 0.14.1
+	 */
+	protected function load_shortcodes(): void {
+		$dir = self::dir( 'includes/shortcodes/' );
+
+		// Instantiate main shortcode controller (TinyMCE, REST API).
+		new Sports_Leagues_Shortcode();
+
+		// Load and instantiate each shortcode from definitions.
+		foreach ( $this->get_shortcode_definitions() as $key => $def ) {
+			$file      = $def['file'] ?? '';
+			$classname = $def['class'] ?? '';
+
+			if ( empty( $file ) || empty( $classname ) ) {
+				continue;
+			}
+
+			// Support both relative (to $dir) and absolute paths.
+			$filepath = str_contains( $file, '/' ) ? $file : $dir . $file;
+
+			if ( ! file_exists( $filepath ) ) {
+				continue;
+			}
+
+			require_once $filepath;
+
+			// Instantiate if class exists (use false to skip autoloader).
+			if ( class_exists( $classname, false ) ) {
+				new $classname();
+			}
+		}
+	}
+
+	/**
+	 * Get core shortcode definitions.
+	 *
+	 * Single source of truth for shortcode loading and UI options.
+	 *
+	 * @since 0.14.1
+	 *
+	 * @return array Shortcode definitions with file, class, and label.
+	 */
+	protected function get_shortcode_definitions(): array {
+		return [
+			'standing' => [
+				'file'  => 'class-sports-leagues-shortcode-standing.php',
+				'class' => 'Sports_Leagues_Shortcode_Standing',
+				'label' => __( 'Standing Table', 'sports-leagues' ),
+			],
+			'teams' => [
+				'file'  => 'class-sports-leagues-shortcode-teams.php',
+				'class' => 'Sports_Leagues_Shortcode_Teams',
+				'label' => __( 'Teams', 'sports-leagues' ),
+			],
+			'tournament-header' => [
+				'file'  => 'class-sports-leagues-shortcode-tournament-header.php',
+				'class' => 'Sports_Leagues_Shortcode_Tournament_Header',
+				'label' => __( 'Tournament Header', 'sports-leagues' ),
+			],
+			'tournament-list' => [
+				'file'  => 'class-sports-leagues-shortcode-tournament-list.php',
+				'class' => 'Sports_Leagues_Shortcode_Tournament_List',
+				'label' => __( 'Tournament List', 'sports-leagues' ),
+			],
+			'games' => [
+				'file'  => 'class-sports-leagues-shortcode-games.php',
+				'class' => 'Sports_Leagues_Shortcode_Games',
+				'label' => __( 'Games', 'sports-leagues' ),
+			],
+			'players-stats' => [
+				'file'  => 'class-sports-leagues-shortcode-players-stats.php',
+				'class' => 'Sports_Leagues_Shortcode_Players_Stats',
+				'label' => __( 'Players Stats', 'sports-leagues' ),
+			],
+			'roster' => [
+				'file'  => 'class-sports-leagues-shortcode-roster.php',
+				'class' => 'Sports_Leagues_Shortcode_Roster',
+				'label' => __( 'Roster', 'sports-leagues' ),
+			],
+			'preview' => [
+				'file'  => 'class-sports-leagues-shortcode-preview.php',
+				'class' => 'Sports_Leagues_Shortcode_Preview',
+				'label' => '', // Internal use, not shown in dropdown.
+			],
+		];
+	}
+
+	/**
+	 * Get shortcode options for UI dropdowns.
+	 *
+	 * Returns key => label pairs for the shortcode builder dropdown.
+	 * Uses definitions as single source of truth.
+	 *
+	 * @since 0.14.1
+	 *
+	 * @return array Shortcode key => label pairs.
+	 */
+	public function get_shortcode_options(): array {
+		$options = [];
+
+		foreach ( $this->get_shortcode_definitions() as $key => $def ) {
+			// Skip shortcodes without labels (internal use).
+			if ( ! empty( $def['label'] ) ) {
+				$options[ $key ] = $def['label'];
+			}
+		}
+
+		asort( $options );
+
+		return $options;
 	}
 
 	/**
@@ -405,6 +541,10 @@ final class Sports_Leagues { // phpcs:ignore
 	 */
 	public function hooks() {
 
+		// Load shortcode base classes early so premium plugins can extend them.
+		// Runs on plugins_loaded (this method is called from plugins_loaded hook).
+		$this->load_shortcode_base_classes();
+
 		// Initialize plugin
 		add_action( 'init', [ $this, 'init' ], 0 );
 
@@ -417,7 +557,12 @@ final class Sports_Leagues { // phpcs:ignore
 		 * @since 0.1.0
 		 */
 		add_action( 'admin_menu', [ $this, 'register_menus' ], 5 );
+		add_action( 'admin_menu', [ $this, 'register_entity_menus' ], 5 );
 		add_action( 'admin_menu', [ $this, 'register_alt_menus' ], 11 );
+
+		// Fix submenu highlighting for custom parent menus.
+		add_filter( 'submenu_file', [ $this, 'fix_submenu_highlight' ] );
+		add_filter( 'parent_file', [ $this, 'fix_parent_highlight' ] );
 
 		/**
 		 * Add body classes
@@ -775,8 +920,8 @@ final class Sports_Leagues { // phpcs:ignore
 			'manage_options',
 			'sports-leagues',
 			[ $this, 'render_dashboard_page' ],
-			'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNy4wMzkyMiA1LjE4NkM3LjY4MzIyIDUuMTg2IDguMjMzODkgNS4yNzkzNCA4LjY5MTIyIDUuNDY2QzkuMTQ4NTYgNS42NDMzNCA5LjU5MTg5IDUuOTIzMzQgMTAuMDIxMiA2LjMwNkw5LjI5MzIyIDcuMTE4QzguOTI5MjIgNi44Mjg2NyA4LjU2OTg5IDYuNjE4NjcgOC4yMTUyMiA2LjQ4OEM3Ljg2OTg5IDYuMzQ4IDcuNDk2NTYgNi4yNzggNy4wOTUyMiA2LjI3OEM2LjU5MTIyIDYuMjc4IDYuMTc1ODkgNi4zOTQ2NyA1Ljg0OTIyIDYuNjI4QzUuNTIyNTYgNi44NjEzNCA1LjM1OTIyIDcuMjAyIDUuMzU5MjIgNy42NUM1LjM1OTIyIDcuOTMgNS40MTUyMiA4LjE2OCA1LjUyNzIyIDguMzY0QzUuNjM5MjIgOC41NTA2NyA1Ljg0NDU2IDguNzIzMzQgNi4xNDMyMiA4Ljg4MkM2LjQ1MTIyIDkuMDQwNjcgNi44OTQ1NiA5LjIwODY3IDcuNDczMjIgOS4zODZDOC4wNzk4OSA5LjU3MjY3IDguNTgzODkgOS43NzMzNCA4Ljk4NTIyIDkuOTg4MDFDOS4zODY1NiAxMC4yMDI3IDkuNzA4NTYgMTAuNTAxMyA5Ljk1MTIyIDEwLjg4NEMxMC4yMDMyIDExLjI1NzMgMTAuMzI5MiAxMS43MzMzIDEwLjMyOTIgMTIuMzEyQzEwLjMyOTIgMTIuODcyIDEwLjE4OTIgMTMuMzY2NyA5LjkwOTIyIDEzLjc5NkM5LjYzODU2IDE0LjIyNTMgOS4yNDE4OSAxNC41NjEzIDguNzE5MjIgMTQuODA0QzguMjA1ODkgMTUuMDQ2NyA3LjU5NDU2IDE1LjE2OCA2Ljg4NTIyIDE1LjE2OEM1LjU1MDU2IDE1LjE2OCA0LjQ1ODU2IDE0Ljc1MjcgMy42MDkyMiAxMy45MjJMNC4zMzcyMiAxMy4xMUM0LjcyOTIyIDEzLjQyNzMgNS4xMjU4OSAxMy42NyA1LjUyNzIyIDEzLjgzOEM1LjkyODU2IDEzLjk5NjcgNi4zNzY1NiAxNC4wNzYgNi44NzEyMiAxNC4wNzZDNy40Njg1NiAxNC4wNzYgNy45NjMyMiAxMy45MzEzIDguMzU1MjIgMTMuNjQyQzguNzQ3MjIgMTMuMzQzMyA4Ljk0MzIyIDEyLjkxNCA4Ljk0MzIyIDEyLjM1NEM4Ljk0MzIyIDEyLjAzNjcgOC44ODI1NiAxMS43NzUzIDguNzYxMjIgMTEuNTdDOC42Mzk4OSAxMS4zNTUzIDguNDI5ODkgMTEuMTY0IDguMTMxMjIgMTAuOTk2QzcuODQxODkgMTAuODI4IDcuNDE3MjIgMTAuNjYgNi44NTcyMiAxMC40OTJDNS44Njc4OSAxMC4xOTMzIDUuMTQ0NTYgOS44MzQgNC42ODcyMiA5LjQxNEM0LjIyOTg5IDguOTk0IDQuMDAxMjIgOC40MjQ2NyA0LjAwMTIyIDcuNzA2QzQuMDAxMjIgNy4yMjA2NyA0LjEyNzIyIDYuNzg2NjcgNC4zNzkyMiA2LjQwNEM0LjY0MDU2IDYuMDIxMzQgNC45OTk4OSA1LjcyMjY3IDUuNDU3MjIgNS41MDhDNS45MjM4OSA1LjI5MzM0IDYuNDUxMjIgNS4xODYgNy4wMzkyMiA1LjE4NloiIGZpbGw9ImJsYWNrIi8+PHBhdGggZD0iTTEzLjA1ODEgNS4zNTRWMTMuODM4SDE3LjAyMDFMMTYuODY2MSAxNUgxMS43MjgxVjUuMzU0SDEzLjA1ODFaIiBmaWxsPSJibGFjayIvPjxwYXRoIGQ9Ik0wIC04Ljc0MjI4ZS0wN0wyMCAwTDIwIDFMLTQuMzcxMTRlLTA4IDAuOTk5OTk5TDAgLTguNzQyMjhlLTA3WiIgZmlsbD0iYmxhY2siLz48cGF0aCBkPSJNMCAxOUwyMCAxOUwyMCAyMEwtNC4zNzExNGUtMDggMjBMMCAxOVoiIGZpbGw9ImJsYWNrIi8+PHBhdGggZD0iTTIwIDBMMjAgMjBMMTkgMjBMMTkgLTguNzQyMjllLTA4TDIwIDBaIiBmaWxsPSJibGFjayIvPjxwYXRoIGQ9Ik0xIDBMMSAyMEwtMS43ODgxNGUtMDYgMjBMOS4xMzk5MWUtMDcgLTguNzQyMjllLTA4TDEgMFoiIGZpbGw9ImJsYWNrIi8+PC9zdmc+',
-			42
+			self::SVG_SL,
+			36
 		);
 
 		/*
@@ -792,22 +937,6 @@ final class Sports_Leagues { // phpcs:ignore
 				'capability'  => 'manage_options',
 				'menu_slug'   => 'sports-leagues',
 				'output_func' => '',
-			],
-			'sl-tutorials' => [
-				'parent_slug' => 'sports-leagues',
-				'page_title'  => esc_html__( 'Quick Start', 'sports-leagues' ),
-				'menu_title'  => esc_html__( 'Quick Start', 'sports-leagues' ),
-				'capability'  => 'manage_options',
-				'menu_slug'   => 'sl-tutorials',
-				'output_func' => [ $this, 'render_tutorials_page' ],
-			],
-			'docs'         => [
-				'parent_slug' => 'sports-leagues',
-				'page_title'  => '',
-				'menu_title'  => esc_html__( 'Documentation', 'sports-leagues' ),
-				'capability'  => 'manage_options',
-				'menu_slug'   => 'redirect_sl_docs',
-				'output_func' => [ $this, 'docs_page_redirect' ],
 			],
 			'shortcodes'   => [
 				'parent_slug' => 'sports-leagues',
@@ -954,6 +1083,246 @@ final class Sports_Leagues { // phpcs:ignore
 	}
 
 	/**
+	 * Register entity group menus.
+	 *
+	 * Creates parent menus for CPT grouping:
+	 * - Teams & People (Players, Officials, Staff, Teams, Venues)
+	 * - Tournaments (Tournaments, Leagues, Seasons, Games, Standings)
+	 * - Translations (Text Strings)
+	 *
+	 * @since 0.15.0
+	 */
+	public function register_entity_menus() {
+
+		// Teams & People (position 40) - links to All Players.
+		add_menu_page(
+			esc_html__( 'Teams & People', 'sports-leagues' ),
+			esc_html__( 'Teams & People', 'sports-leagues' ),
+			'edit_posts',
+			'edit.php?post_type=sl_player',
+			'',
+			self::SVG_VS,
+			40
+		);
+
+		// Tournaments (position 41) - links to All Tournaments.
+		add_menu_page(
+			esc_html__( 'Tournaments', 'sports-leagues' ),
+			esc_html__( 'Tournaments', 'sports-leagues' ),
+			'edit_posts',
+			'edit.php?post_type=sl_tournament',
+			'',
+			self::SVG_CUP,
+			41
+		);
+
+		// Add Leagues taxonomy to Tournaments menu.
+		add_submenu_page(
+			'edit.php?post_type=sl_tournament',
+			esc_html__( 'Leagues', 'sports-leagues' ),
+			esc_html__( 'Leagues', 'sports-leagues' ),
+			'manage_categories',
+			'edit-tags.php?taxonomy=sl_league&post_type=sl_tournament'
+		);
+
+		// Add Seasons taxonomy to Tournaments menu.
+		add_submenu_page(
+			'edit.php?post_type=sl_tournament',
+			esc_html__( 'Seasons', 'sports-leagues' ),
+			esc_html__( 'Seasons', 'sports-leagues' ),
+			'manage_categories',
+			'edit-tags.php?taxonomy=sl_season&post_type=sl_tournament'
+		);
+
+		// Translations (position 38) - links to Text Options CMB2 page.
+		add_menu_page(
+			esc_html__( 'Translations', 'sports-leagues' ),
+			esc_html__( 'Translations', 'sports-leagues' ),
+			'manage_options',
+			'anwp_sl_text',
+			'',
+			'dashicons-translation',
+			38
+		);
+
+		// Add deduplication at the end of admin_menu.
+		add_action( 'admin_menu', [ $this, 'remove_duplicate_submenus' ], 999 );
+	}
+
+	/**
+	 * Remove duplicate submenus and reorder.
+	 *
+	 * When CPTs are grouped under parent menus, WordPress creates duplicate entries.
+	 * This method cleans up and ensures proper ordering.
+	 *
+	 * @since 0.15.0
+	 */
+	public function remove_duplicate_submenus() {
+		global $submenu;
+
+		// Teams & People menu: ensure "Players" is first.
+		$teams_slug = 'edit.php?post_type=sl_player';
+
+		if ( isset( $submenu[ $teams_slug ] ) ) {
+			$player_title = esc_html__( 'Players', 'sports-leagues' );
+			$player_item  = null;
+			$others       = [];
+
+			foreach ( $submenu[ $teams_slug ] as $item ) {
+				// Match "All Players" or "Players".
+				if ( isset( $item[0] ) && ( $item[0] === $player_title || false !== strpos( $item[0], $player_title ) ) ) {
+					$player_item = $item;
+				} else {
+					$others[] = $item;
+				}
+			}
+
+			$new_order = $player_item ? array_merge( [ $player_item ], $others ) : $others;
+
+			$submenu[ $teams_slug ] = [];
+			$pos                    = 5;
+
+			foreach ( $new_order as $item ) {
+				$submenu[ $teams_slug ][ $pos ] = $item;
+				$pos                           += 5;
+			}
+		}
+
+		// Tournaments menu: ensure "Tournaments" is first.
+		$tournament_slug = 'edit.php?post_type=sl_tournament';
+
+		if ( isset( $submenu[ $tournament_slug ] ) ) {
+			$tournament_title = esc_html__( 'Tournaments', 'sports-leagues' );
+			$tournament_item  = null;
+			$others           = [];
+
+			foreach ( $submenu[ $tournament_slug ] as $item ) {
+				// Match "All Tournaments" or "Tournaments".
+				if ( isset( $item[0] ) && ( $item[0] === $tournament_title || false !== strpos( $item[0], $tournament_title ) ) ) {
+					$tournament_item = $item;
+				} else {
+					$others[] = $item;
+				}
+			}
+
+			$new_order = $tournament_item ? array_merge( [ $tournament_item ], $others ) : $others;
+
+			$submenu[ $tournament_slug ] = [];
+			$pos                         = 5;
+
+			foreach ( $new_order as $item ) {
+				$submenu[ $tournament_slug ][ $pos ] = $item;
+				$pos                                += 5;
+			}
+		}
+
+		// Rename "Settings & Tools" submenu to "Sports Settings" for clarity.
+		if ( isset( $submenu['sports_leagues_settings'][0][0] ) ) {
+			$submenu['sports_leagues_settings'][0][0] = esc_html__( 'Sports Settings', 'sports-leagues' );
+		}
+
+		// Translations menu: ensure "Text Options" is first, remove "Translations" duplicate.
+		$translations_slug = 'anwp_sl_text';
+
+		if ( isset( $submenu[ $translations_slug ] ) ) {
+			$text_options_title = esc_html__( 'Text Options', 'sports-leagues' );
+			$text_options_item  = null;
+			$others             = [];
+
+			foreach ( $submenu[ $translations_slug ] as $item ) {
+				// Find the Text Options item (CMB2-created submenu).
+				if ( isset( $item[0] ) && $item[0] === $text_options_title ) {
+					$text_options_item = $item;
+				} elseif ( isset( $item[0] ) && $item[0] !== esc_html__( 'Translations', 'sports-leagues' ) ) {
+					// Keep other items but skip the auto-generated "Translations" duplicate.
+					$others[] = $item;
+				}
+			}
+
+			// Rebuild submenu with Text Options first.
+			if ( $text_options_item ) {
+				$new_order = array_merge( [ $text_options_item ], $others );
+
+				$submenu[ $translations_slug ] = [];
+				$pos                           = 5;
+
+				foreach ( $new_order as $item ) {
+					$submenu[ $translations_slug ][ $pos ] = $item;
+					$pos                                  += 5;
+				}
+			}
+		}
+	}
+
+	/**
+	 * Fix submenu highlighting for custom parent menus.
+	 *
+	 * @since 0.15.0
+	 *
+	 * @param string $submenu_file The current submenu file.
+	 *
+	 * @return string Modified submenu file.
+	 */
+	public function fix_submenu_highlight( $submenu_file ) {
+		global $pagenow;
+
+		// phpcs:ignore WordPress.Security.NonceVerification
+		$taxonomy = isset( $_GET['taxonomy'] ) ? sanitize_key( wp_unslash( $_GET['taxonomy'] ) ) : '';
+
+		// Fix Tournaments submenu highlighting for League/Season taxonomy pages.
+		if ( 'edit-tags.php' === $pagenow && in_array( $taxonomy, [ 'sl_league', 'sl_season' ], true ) ) {
+			return 'edit-tags.php?taxonomy=' . $taxonomy . '&post_type=sl_tournament';
+		}
+
+		return $submenu_file;
+	}
+
+	/**
+	 * Fix parent menu highlighting for grouped CPTs.
+	 *
+	 * @since 0.15.0
+	 *
+	 * @param string $parent_file The current parent file.
+	 *
+	 * @return string Modified parent file.
+	 */
+	public function fix_parent_highlight( $parent_file ) {
+		global $pagenow, $typenow;
+
+		// phpcs:ignore WordPress.Security.NonceVerification
+		$taxonomy = isset( $_GET['taxonomy'] ) ? sanitize_key( wp_unslash( $_GET['taxonomy'] ) ) : '';
+
+		// Fix Tournaments menu parent highlighting for League/Season taxonomy pages.
+		if ( 'edit-tags.php' === $pagenow && in_array( $taxonomy, [ 'sl_league', 'sl_season' ], true ) ) {
+			return 'edit.php?post_type=sl_tournament';
+		}
+
+		// Fix highlighting for CPTs under Teams & People.
+		$teams_people_cpts = [ 'sl_player', 'sl_official', 'sl_staff', 'sl_team', 'sl_venue' ];
+
+		if ( in_array( $typenow, $teams_people_cpts, true ) ) {
+			return 'edit.php?post_type=sl_player';
+		}
+
+		// Fix highlighting for CPTs under Tournaments.
+		$tournament_cpts = [ 'sl_tournament', 'sl_game', 'sl_standing' ];
+
+		if ( in_array( $typenow, $tournament_cpts, true ) ) {
+			return 'edit.php?post_type=sl_tournament';
+		}
+
+		// Fix highlighting for Translations menu pages.
+		// phpcs:ignore WordPress.Security.NonceVerification
+		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
+
+		if ( 'admin.php' === $pagenow && 'anwp_sl_text' === $page ) {
+			return 'anwp_sl_text';
+		}
+
+		return $parent_file;
+	}
+
+	/**
 	 * Rendering Configurator Page
 	 *
 	 * @since 0.10.0
@@ -1051,21 +1420,6 @@ final class Sports_Leagues { // phpcs:ignore
 	}
 
 	/**
-	 * Rendering Tutorials page
-	 *
-	 * @since 0.1.0
-	 */
-	public function render_tutorials_page() {
-
-		//must check that the user has the required capability
-		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'sports-leagues' ) );
-		}
-
-		self::include_file( 'admin/views/tutorials' );
-	}
-
-	/**
 	 * Rendering Dashboard page
 	 *
 	 * @since 0.11.0
@@ -1078,6 +1432,129 @@ final class Sports_Leagues { // phpcs:ignore
 		}
 
 		self::include_file( 'admin/views/dashboard' );
+	}
+
+	/**
+	 * Get dashboard data for the admin dashboard page.
+	 *
+	 * @since 0.14.1
+	 *
+	 * @return array Dashboard data including entity counts, add permissions, and user status.
+	 */
+	public function get_dashboard_data(): array {
+		global $wpdb;
+
+		// Entity counts (WordPress caches these internally).
+		$counts = [
+			'leagues'     => absint( wp_count_terms( [ 'taxonomy' => 'sl_league', 'hide_empty' => false ] ) ),
+			'seasons'     => absint( wp_count_terms( [ 'taxonomy' => 'sl_season', 'hide_empty' => false ] ) ),
+			'teams'       => absint( wp_count_posts( 'sl_team' )->publish ?? 0 ),
+			'players'     => absint( wp_count_posts( 'sl_player' )->publish ?? 0 ),
+			'tournaments' => absint( wp_count_posts( 'sl_tournament' )->publish ?? 0 ),
+			'venues'      => absint( wp_count_posts( 'sl_venue' )->publish ?? 0 ),
+			'staff'       => absint( wp_count_posts( 'sl_staff' )->publish ?? 0 ),
+			'officials'   => absint( wp_count_posts( 'sl_official' )->publish ?? 0 ),
+			'standings'   => absint( wp_count_posts( 'sl_standing' )->publish ?? 0 ),
+			'games'       => absint( $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->prefix}sl_games" ) ?? 0 ),
+		];
+
+		// Dependency checks for conditional Add buttons.
+		$can_add = [
+			'tournaments' => ( $counts['leagues'] > 0 && $counts['seasons'] > 0 ),
+			'games'       => ( $counts['tournaments'] > 0 && $counts['teams'] >= 2 ),
+			'standings'   => ( $counts['tournaments'] > 0 ),
+		];
+
+		// New user detection (no games = new user).
+		$is_new_user = ( 0 === $counts['games'] );
+
+		// Premium API Import check.
+		$is_premium_new = false;
+
+		if ( function_exists( 'sports_leagues_premium' ) ) {
+			$api_config     = get_option( 'sl_api_import_config', [] );
+			$is_premium_new = empty( $api_config['key'] ?? '' );
+		}
+
+		// Sport configuration status.
+		$sport_config = Sports_Leagues_Config::get_value( 'sport' );
+
+		return [
+			'counts'           => $counts,
+			'can_add'          => $can_add,
+			'is_new_user'      => $is_new_user,
+			'is_premium_new'   => $is_premium_new,
+			'has_sport_config' => ! empty( $sport_config ),
+			'current_sport'    => $sport_config,
+		];
+	}
+
+	/**
+	 * Parse changelog file and return structured data.
+	 *
+	 * @since 0.14.1
+	 *
+	 * @param string $file_path Path to changelog.txt file.
+	 * @param int    $limit     Maximum number of versions to return. Default 3.
+	 *
+	 * @return array Array of version data with version, date, and changes.
+	 */
+	public function parse_changelog( string $file_path, int $limit = 3 ): array {
+		if ( ! file_exists( $file_path ) ) {
+			return [];
+		}
+
+		// Emoji map for change type prefixes (supports both Title Case and lowercase).
+		$emoji_map = [
+			'add'         => '🟢',
+			'fix'         => '🟠',
+			'fixed'       => '🟠',
+			'performance' => '🟡',
+			'update'      => '🔵',
+			'improved'    => '🔵',
+			'tweak'       => '⚪',
+			'changed'     => '🔵',
+		];
+
+		$content  = file_get_contents( $file_path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		$versions = [];
+
+		// Match version blocks: = X.Y.Z - DATE = or = X.Y.Z - WIP =
+		preg_match_all( '/^= ([0-9.]+) - ([^=]+) =\s*\n((?:\* .+\n?)+)/m', $content, $matches, PREG_SET_ORDER );
+
+		foreach ( array_slice( $matches, 0, $limit ) as $match ) {
+			$version = $match[1];
+			$date    = trim( $match[2] );
+			$changes = array_filter( array_map( 'trim', explode( "\n", trim( $match[3] ) ) ) );
+
+			// Process each change line: remove "* ", add emoji based on prefix.
+			$changes = array_map(
+				function ( $line ) use ( $emoji_map ) {
+					$line = preg_replace( '/^\*\s*/', '', $line );
+
+					// Extract prefix (first word before " - " or ": ").
+					if ( preg_match( '/^(\w+)\s*[-:]\s*/', $line, $prefix_match ) ) {
+						$prefix = strtolower( $prefix_match[1] );
+						$emoji  = $emoji_map[ $prefix ] ?? '';
+
+						if ( $emoji ) {
+							$line = $emoji . ' ' . $line;
+						}
+					}
+
+					return $line;
+				},
+				$changes
+			);
+
+			$versions[] = [
+				'version' => $version,
+				'date'    => $date,
+				'changes' => array_values( $changes ),
+			];
+		}
+
+		return $versions;
 	}
 
 	/**
@@ -1170,7 +1647,15 @@ final class Sports_Leagues { // phpcs:ignore
 		|--------------------------------------------------------------------------
 		*/
 		require_once self::dir( 'includes/cmb2-fields/class-anwp-sl-cmb2-field-select2.php' );
-		wp_enqueue_script( 'anwp-sl-cmb-select2-init', self::url( 'admin/js/cmb-select2.js' ), [ 'cmb2-scripts', 'jquery-ui-sortable' ], self::VERSION, false );
+
+		add_action(
+			'admin_enqueue_scripts',
+			function () {
+				if ( wp_script_is( 'cmb2-scripts', 'registered' ) ) {
+					wp_enqueue_script( 'anwp-sl-cmb-select2-init', self::url( 'admin/js/cmb-select2.js' ), [ 'cmb2-scripts', 'jquery-ui-sortable' ], self::VERSION, false );
+				}
+			}
+		);
 	}
 
 	/**
@@ -1424,6 +1909,32 @@ final class Sports_Leagues { // phpcs:ignore
 	}
 
 	/**
+	 * Get admin-only capabilities for CPTs.
+	 *
+	 * Returns capabilities array that restricts CPT access to administrators only.
+	 * Used by all plugin CPTs for consistent capability handling.
+	 *
+	 * @since 0.14.0
+	 *
+	 * @return array Capabilities array or empty array if admin-only access is disabled.
+	 */
+	public static function get_admin_only_capabilities(): array {
+		if ( ! apply_filters( 'sports-leagues/config/cpt_only_admin_access', true ) ) {
+			return [];
+		}
+
+		return [
+			'edit_post'         => 'manage_options',
+			'read_post'         => 'manage_options',
+			'delete_post'       => 'manage_options',
+			'edit_posts'        => 'manage_options',
+			'edit_others_posts' => 'manage_options',
+			'delete_posts'      => 'manage_options',
+			'publish_posts'     => 'manage_options',
+		];
+	}
+
+	/**
 	 * Return localized menu prefix.
 	 *
 	 * @return string
@@ -1440,7 +1951,7 @@ final class Sports_Leagues { // phpcs:ignore
 	 * @since 0.6.0
 	 */
 	public function get_l10n_menu_settings_prefix() {
-		return sanitize_title( _x( 'Sports Settings', 'admin menu title', 'sports-leagues' ) );
+		return sanitize_title( _x( 'Settings & Tools', 'admin menu title', 'sports-leagues' ) );
 	}
 
 	/**

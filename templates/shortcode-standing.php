@@ -10,7 +10,7 @@
  * @package       Sports-Leagues/Templates
  * @since         0.1.0
  *
- * @version       0.12.0
+ * @version       0.14.1
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -178,6 +178,11 @@ if ( $data->partial ) {
 				}
 
 				$team = sports_leagues()->team->get_team_by_id( $row->team_id );
+
+				// Skip row if team not found
+				if ( ! $team ) {
+					continue;
+				}
 				?>
 				<tr class="standing-table__row team-<?php echo (int) $row->team_id; ?> place-<?php echo (int) $row->place; ?>">
 

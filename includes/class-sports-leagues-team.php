@@ -66,7 +66,7 @@ class Sports_Leagues_Team {
 			'new_item'              => __( 'New Team', 'sports-leagues' ),
 			'edit_item'             => __( 'Edit Team', 'sports-leagues' ),
 			'view_item'             => __( 'View Team', 'sports-leagues' ),
-			'all_items'             => __( 'All Teams', 'sports-leagues' ),
+			'all_items'             => __( 'Teams', 'sports-leagues' ),
 			'search_items'          => __( 'Search Teams', 'sports-leagues' ),
 			'not_found'             => __( 'No Teams found.', 'sports-leagues' ),
 			'not_found_in_trash'    => __( 'No Teams found in Trash.', 'sports-leagues' ),
@@ -81,9 +81,7 @@ class Sports_Leagues_Team {
 			'public'             => true,
 			'publicly_queryable' => true,
 			'show_ui'            => true,
-			'show_in_menu'       => true,
-			'menu_position'      => 45,
-			'menu_icon'          => 'dashicons-shield',
+			'show_in_menu'       => 'edit.php?post_type=sl_player',
 			'query_var'          => true,
 			'rewrite'            => [ 'slug' => $permalink_slug ],
 			'capability_type'    => 'post',
@@ -92,16 +90,9 @@ class Sports_Leagues_Team {
 			'supports'           => [ 'title', 'thumbnail', 'comments' ],
 		];
 
-		if ( apply_filters( 'sports-leagues/config/cpt_only_admin_access', true ) ) {
-			$args['capabilities'] = [
-				'edit_post'         => 'manage_options',
-				'read_post'         => 'manage_options',
-				'delete_post'       => 'manage_options',
-				'edit_posts'        => 'manage_options',
-				'edit_others_posts' => 'manage_options',
-				'delete_posts'      => 'manage_options',
-				'publish_posts'     => 'manage_options',
-			];
+		$capabilities = Sports_Leagues::get_admin_only_capabilities();
+		if ( ! empty( $capabilities ) ) {
+			$args['capabilities'] = $capabilities;
 		}
 
 		register_post_type( 'sl_team', $args );
@@ -251,7 +242,7 @@ class Sports_Leagues_Team {
 			<div class="anwp-b-wrap sl-roster-metabox-wrapper">
 				<div class="d-flex mt-2" id="anwp-sl-metabox-page-nav">
 
-					<div class="anwp-sl-menu-wrapper mr-3 d-none d-md-block sticky-top align-self-start anwp-flex-none <?php echo esc_attr( $is_menu_collapsed ? 'anwp-sl-collapsed-menu' : '' ); ?>" style="top: 50px;">
+					<div class="anwp-sl-menu-wrapper mr-3 d-none d-md-block anwp-sticky align-self-start anwp-flex-none <?php echo esc_attr( $is_menu_collapsed ? 'anwp-sl-collapsed-menu' : '' ); ?>" style="top: 50px;">
 
 						<button id="anwp-sl-publish-click-proxy" class="w-100 button button-primary py-2 mb-4 d-flex align-items-center justify-content-center" type="submit">
 							<svg class="anwp-icon anwp-icon--feather anwp-icon--s16"><use xlink:href="#icon-save"></use></svg>
@@ -1089,6 +1080,31 @@ class Sports_Leagues_Team {
 		}
 
 		return $options;
+	}
+
+	/**
+	 * Get Team ID by title.
+	 *
+	 * @param string $title Team title to search for.
+	 *
+	 * @return int Team ID or 0 if not found.
+	 * @since 0.14.1
+	 */
+	public function get_team_id_by_title( $title ) {
+
+		if ( empty( $title ) ) {
+			return 0;
+		}
+
+		$title = trim( $title );
+
+		foreach ( $this->get_team_options() as $team_id => $team_name ) {
+			if ( $team_name === $title ) {
+				return (int) $team_id;
+			}
+		}
+
+		return 0;
 	}
 
 	/**

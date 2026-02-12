@@ -6,53 +6,113 @@
  * @package Sports_Leagues
  */
 
-class Sports_Leagues_Shortcode_Tournament_Header {
-
-	private $shortcode = 'sl-tournament-header';
-
-	/**
-	 * Constructor.
-	 */
-	public function __construct() {
-		$this->hooks();
-	}
+/**
+ * Sports Leagues :: Shortcode > Tournament Header.
+ *
+ * @since 0.5.5
+ * @since 0.14.1 Refactored to extend Sports_Leagues_Shortcode_Base.
+ */
+class Sports_Leagues_Shortcode_Tournament_Header extends Sports_Leagues_Shortcode_Base {
 
 	/**
-	 * Initiate our hooks.
-	 */
-	public function hooks() {
-		add_action( 'init', [ $this, 'shortcode_init' ] );
-	}
-
-	/**
-	 * Add shortcode.
-	 */
-	public function shortcode_init() {
-		add_shortcode( $this->shortcode, [ $this, 'render_shortcode' ] );
-	}
-
-	/**
-	 * Rendering shortcode.
-	 *
-	 * @param $atts
+	 * Get the shortcode tag.
 	 *
 	 * @return string
+	 * @since 0.14.1
 	 */
-	public function render_shortcode( $atts ) {
+	protected function get_shortcode_tag(): string {
+		return 'sl-tournament-header';
+	}
 
-		$defaults = [
+	/**
+	 * Get the shortcode key for options/hooks.
+	 *
+	 * @return string
+	 * @since 0.14.1
+	 */
+	protected function get_shortcode_key(): string {
+		return 'tournament-header';
+	}
+
+	/**
+	 * Get the shortcode label for UI.
+	 *
+	 * @return string
+	 * @since 0.14.1
+	 */
+	protected function get_shortcode_label(): string {
+		return __( 'Tournament Header', 'sports-leagues' );
+	}
+
+	/**
+	 * Get default attribute values.
+	 *
+	 * @return array
+	 * @since 0.14.1
+	 */
+	protected function get_defaults(): array {
+		return [
 			'title_as_link'   => 0,
 			'tournament_id'   => '',
 			'stage_id'        => '',
 			'season_selector' => 0,
 		];
+	}
 
-		// Parse defaults and create a shortcode.
-		$atts = shortcode_atts( $defaults, (array) $atts, $this->shortcode );
+	/**
+	 * Get documentation URL.
+	 *
+	 * @return string
+	 * @since 0.14.1
+	 */
+	protected function get_docs_url(): string {
+		return 'https://anwppro.userecho.com/knowledge-bases/6/articles/151-tournament-header-shortcode';
+	}
 
-		return sports_leagues()->template->shortcode_loader( 'tournament-header', $atts );
+	/**
+	 * Get default preview width.
+	 *
+	 * @return int
+	 * @since 0.14.1
+	 */
+	protected function get_default_preview_width(): int {
+		return 700;
+	}
+
+	/**
+	 * Get form field definitions.
+	 *
+	 * @return array
+	 * @since 0.14.1
+	 */
+	protected function get_form_fields(): array {
+		return [
+			[
+				'type'     => 'selector',
+				'name'     => 'tournament_id',
+				'label'    => __( 'Tournament', 'sports-leagues' ),
+				'entity'   => 'tournament',
+				'multiple' => false,
+			],
+			[
+				'type'     => 'selector',
+				'name'     => 'stage_id',
+				'label'    => __( 'Tournament Stage', 'sports-leagues' ),
+				'entity'   => 'stage',
+				'multiple' => false,
+			],
+			[
+				'type'    => 'yes_no',
+				'name'    => 'title_as_link',
+				'label'   => __( 'Title as a Link', 'sports-leagues' ),
+				'default' => '0',
+			],
+			[
+				'type'    => 'yes_no',
+				'name'    => 'season_selector',
+				'label'   => __( 'Show Season Selector', 'sports-leagues' ),
+				'default' => '0',
+			],
+		];
 	}
 }
-
-// Bump
-new Sports_Leagues_Shortcode_Tournament_Header();

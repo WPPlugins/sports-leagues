@@ -6,55 +6,118 @@
  * @package Sports_Leagues
  */
 
-class Sports_Leagues_Shortcode_Roster {
-
-	private string $shortcode = 'sl-roster';
-
-	/**
-	 * Constructor.
-	 */
-	public function __construct() {
-
-		$this->hooks();
-	}
+/**
+ * Sports Leagues :: Shortcode > Roster.
+ *
+ * @since 0.14.0
+ * @since 0.14.1 Refactored to extend Sports_Leagues_Shortcode_Base.
+ */
+class Sports_Leagues_Shortcode_Roster extends Sports_Leagues_Shortcode_Base {
 
 	/**
-	 * Initiate our hooks.
-	 */
-	public function hooks() {
-		add_action( 'init', [ $this, 'shortcode_init' ] );
-	}
-
-	/**
-	 * Add shortcode.
-	 */
-	public function shortcode_init() {
-		add_shortcode( $this->shortcode, [ $this, 'render_shortcode' ] );
-	}
-
-	/**
-	 * Rendering shortcode.
-	 *
-	 * @param $atts
+	 * Get the shortcode tag.
 	 *
 	 * @return string
+	 * @since 0.14.1
 	 */
-	public function render_shortcode( $atts ): string {
+	protected function get_shortcode_tag(): string {
+		return 'sl-roster';
+	}
 
-		$defaults = [
+	/**
+	 * Get the shortcode key for options/hooks.
+	 *
+	 * @return string
+	 * @since 0.14.1
+	 */
+	protected function get_shortcode_key(): string {
+		return 'roster';
+	}
+
+	/**
+	 * Get the shortcode label for UI.
+	 *
+	 * @return string
+	 * @since 0.14.1
+	 */
+	protected function get_shortcode_label(): string {
+		return __( 'Roster', 'sports-leagues' );
+	}
+
+	/**
+	 * Get default attribute values.
+	 *
+	 * @return array
+	 * @since 0.14.1
+	 */
+	protected function get_defaults(): array {
+		return [
 			'title'     => '',
 			'season_id' => '',
 			'team_id'   => '',
 			'layout'    => '',
 			'header'    => false,
 		];
+	}
 
-		// Parse defaults and create a shortcode.
-		$atts = shortcode_atts( $defaults, (array) $atts, $this->shortcode );
+	/**
+	 * Get documentation URL.
+	 *
+	 * @return string
+	 * @since 0.14.1
+	 */
+	protected function get_docs_url(): string {
+		return 'https://anwp.pro/docs/sports-leagues/3-display-shortcodes/roster/';
+	}
 
-		return sports_leagues()->template->shortcode_loader( 'roster', $atts );
+	/**
+	 * Get default preview width.
+	 *
+	 * @return int
+	 * @since 0.14.1
+	 */
+	protected function get_default_preview_width(): int {
+		return 700;
+	}
+
+	/**
+	 * Get form field definitions.
+	 *
+	 * @return array
+	 * @since 0.14.1
+	 */
+	protected function get_form_fields(): array {
+		return [
+			[
+				'type'     => 'selector',
+				'name'     => 'season_id',
+				'label'    => __( 'Season ID', 'sports-leagues' ),
+				'entity'   => 'season',
+				'multiple' => false,
+			],
+			[
+				'type'     => 'selector',
+				'name'     => 'team_id',
+				'label'    => __( 'Team ID', 'sports-leagues' ),
+				'entity'   => 'team',
+				'multiple' => false,
+			],
+			[
+				'type'    => 'text',
+				'name'    => 'title',
+				'label'   => __( 'Title', 'sports-leagues' ),
+				'default' => '',
+			],
+			[
+				'type'    => 'select',
+				'name'    => 'layout',
+				'label'   => __( 'Layout', 'sports-leagues' ),
+				'default' => '',
+				'options' => [
+					''     => __( 'default', 'sports-leagues' ),
+					'grid' => __( 'grid', 'sports-leagues' ),
+				],
+			],
+		];
 	}
 }
-
-// Bump
-new Sports_Leagues_Shortcode_Roster();

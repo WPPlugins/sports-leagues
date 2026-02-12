@@ -498,7 +498,7 @@ $available_options = [
 		<svg class="anwp-icon anwp-icon--s14 anwp-icon--octi mr-1">
 			<use xlink:href="#icon-info"></use>
 		</svg>
-		<a href="https://anwppro.userecho.com/knowledge-bases/6/articles/86-data-import-tool" target="_blank"><?php echo esc_html__( 'more info', 'sports-leagues' ); ?></a><br>
+		<a href="https://anwp.pro/docs/sports-leagues/5-data-management/import-export-tool/" target="_blank"><?php echo esc_html__( 'more info', 'sports-leagues' ); ?></a><br>
 	</div>
 </div>
 

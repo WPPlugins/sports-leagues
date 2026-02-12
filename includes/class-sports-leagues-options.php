@@ -262,34 +262,45 @@ class Sports_Leagues_Options {
 			return;
 		}
 
-		// phpcs:disable WordPress.Security.NonceVerification
-		if ( isset( $_POST['permalink_structure'] ) ) {
-
-			$permalink_settings = wp_parse_args(
-				$this->get_permalink_structure(),
-				[
-					'game'       => 'game',
-					'tournament' => 'tournament',
-					'team'       => 'team',
-					'player'     => 'player',
-					'official'   => 'official',
-					'staff'      => 'staff',
-					'venue'      => 'venue',
-				]
-			);
-
-			$permalink_settings['game']       = isset( $_POST['sl_game_base_slug'] ) ? $this->sanitize_permalink( $_POST['sl_game_base_slug'], $permalink_settings['game'] ) : $permalink_settings['game'];
-			$permalink_settings['tournament'] = isset( $_POST['sl_tournament_base_slug'] ) ? $this->sanitize_permalink( $_POST['sl_tournament_base_slug'], $permalink_settings['tournament'] ) : $permalink_settings['tournament'];
-			$permalink_settings['team']       = isset( $_POST['sl_team_base_slug'] ) ? $this->sanitize_permalink( $_POST['sl_team_base_slug'], $permalink_settings['team'] ) : $permalink_settings['team'];
-			$permalink_settings['player']     = isset( $_POST['sl_player_base_slug'] ) ? $this->sanitize_permalink( $_POST['sl_player_base_slug'], $permalink_settings['player'] ) : $permalink_settings['player'];
-			$permalink_settings['official']   = isset( $_POST['sl_official_base_slug'] ) ? $this->sanitize_permalink( $_POST['sl_official_base_slug'], $permalink_settings['official'] ) : $permalink_settings['official'];
-			$permalink_settings['staff']      = isset( $_POST['sl_staff_base_slug'] ) ? $this->sanitize_permalink( $_POST['sl_staff_base_slug'], $permalink_settings['staff'] ) : $permalink_settings['staff'];
-			$permalink_settings['venue']      = isset( $_POST['sl_venue_base_slug'] ) ? $this->sanitize_permalink( $_POST['sl_venue_base_slug'], $permalink_settings['venue'] ) : $permalink_settings['venue'];
-
-			update_option( 'sl_permalink_structure', wp_json_encode( $permalink_settings ) );
-			flush_rewrite_rules();
+		if ( ! isset( $_POST['permalink_structure'] ) ) {
+			return;
 		}
-		// phpcs:enable WordPress.Security.NonceVerification
+
+		// Verify WordPress permalink settings nonce.
+		if ( ! isset( $_POST['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ), 'update-permalink' ) ) {
+			return;
+		}
+
+		$permalink_settings = wp_parse_args(
+			$this->get_permalink_structure(),
+			[
+				'game'       => 'game',
+				'tournament' => 'tournament',
+				'team'       => 'team',
+				'player'     => 'player',
+				'official'   => 'official',
+				'staff'      => 'staff',
+				'venue'      => 'venue',
+			]
+		);
+
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- sanitize_permalink handles sanitization
+		$permalink_settings['game']       = isset( $_POST['sl_game_base_slug'] ) ? $this->sanitize_permalink( wp_unslash( $_POST['sl_game_base_slug'] ), $permalink_settings['game'] ) : $permalink_settings['game'];
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- sanitize_permalink handles sanitization
+		$permalink_settings['tournament'] = isset( $_POST['sl_tournament_base_slug'] ) ? $this->sanitize_permalink( wp_unslash( $_POST['sl_tournament_base_slug'] ), $permalink_settings['tournament'] ) : $permalink_settings['tournament'];
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- sanitize_permalink handles sanitization
+		$permalink_settings['team']       = isset( $_POST['sl_team_base_slug'] ) ? $this->sanitize_permalink( wp_unslash( $_POST['sl_team_base_slug'] ), $permalink_settings['team'] ) : $permalink_settings['team'];
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- sanitize_permalink handles sanitization
+		$permalink_settings['player']     = isset( $_POST['sl_player_base_slug'] ) ? $this->sanitize_permalink( wp_unslash( $_POST['sl_player_base_slug'] ), $permalink_settings['player'] ) : $permalink_settings['player'];
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- sanitize_permalink handles sanitization
+		$permalink_settings['official']   = isset( $_POST['sl_official_base_slug'] ) ? $this->sanitize_permalink( wp_unslash( $_POST['sl_official_base_slug'] ), $permalink_settings['official'] ) : $permalink_settings['official'];
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- sanitize_permalink handles sanitization
+		$permalink_settings['staff']      = isset( $_POST['sl_staff_base_slug'] ) ? $this->sanitize_permalink( wp_unslash( $_POST['sl_staff_base_slug'] ), $permalink_settings['staff'] ) : $permalink_settings['staff'];
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- sanitize_permalink handles sanitization
+		$permalink_settings['venue']      = isset( $_POST['sl_venue_base_slug'] ) ? $this->sanitize_permalink( wp_unslash( $_POST['sl_venue_base_slug'] ), $permalink_settings['venue'] ) : $permalink_settings['venue'];
+
+		update_option( 'sl_permalink_structure', wp_json_encode( $permalink_settings ) );
+		flush_rewrite_rules();
 	}
 
 	/**
@@ -409,9 +420,9 @@ class Sports_Leagues_Options {
 				'object_types' => [ 'options-page' ],
 				'classes'      => 'anwp-b-wrap anwp-settings',
 				'option_key'   => self::$key,
-				'menu_title'   => esc_html_x( 'Sports Settings', 'admin menu title', 'sports-leagues' ),
-				'icon_url'     => 'dashicons-admin-tools',
-				'position'     => 43,
+				'menu_title'   => esc_html_x( 'Settings & Tools', 'admin menu title', 'sports-leagues' ),
+				'icon_url'     => Sports_Leagues::SVG_SL,
+				'position'     => 37,
 				'capability'   => 'manage_options',
 			]
 		);

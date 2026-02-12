@@ -73,7 +73,7 @@ class Sports_Leagues_Venue {
 			'public'             => true,
 			'publicly_queryable' => true,
 			'show_ui'            => true,
-			'show_in_menu'       => 'edit.php?post_type=sl_team',
+			'show_in_menu'       => 'edit.php?post_type=sl_player',
 			'query_var'          => true,
 			'rewrite'            => [ 'slug' => $permalink_slug ],
 			'capability_type'    => 'post',
@@ -82,16 +82,9 @@ class Sports_Leagues_Venue {
 			'supports'           => [ 'title', 'thumbnail', 'comments' ],
 		];
 
-		if ( apply_filters( 'sports-leagues/config/cpt_only_admin_access', true ) ) {
-			$args['capabilities'] = [
-				'edit_post'         => 'manage_options',
-				'read_post'         => 'manage_options',
-				'delete_post'       => 'manage_options',
-				'edit_posts'        => 'manage_options',
-				'edit_others_posts' => 'manage_options',
-				'delete_posts'      => 'manage_options',
-				'publish_posts'     => 'manage_options',
-			];
+		$capabilities = Sports_Leagues::get_admin_only_capabilities();
+		if ( ! empty( $capabilities ) ) {
+			$args['capabilities'] = $capabilities;
 		}
 
 		register_post_type( 'sl_venue', $args );

@@ -10,7 +10,7 @@
  * @package       Sports-Leagues/Templates
  * @since         0.12.1
  *
- * @version       0.12.1
+ * @version       0.14.1
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -48,10 +48,18 @@ if ( empty( $subteam_list ) ) {
 	</div>
 
 	<?php foreach ( $subteam_list as $subteam_item ) : ?>
-		<div class="m-1 team-subteams__item anwp-sl-btn d-flex align-items-center position-relative py-0 <?php echo absint( $data->team_id ) === absint( $subteam_item['subteam'] ) ? 'team-subteams__item--active anwp-cursor-default' : ''; ?>">
-			<?php echo esc_html( $subteam_item['title'] ); ?>
-			<?php if ( absint( $data->team_id ) !== absint( $subteam_item['subteam'] ) ) : ?>
-				<a href="<?php echo esc_url( get_permalink( $subteam_item['subteam'] ) ); ?>" class="anwp-link-without-effects text-decoration-none anwp-link-cover" aria-label="<?php echo esc_attr( $subteam_item['title'] ); ?>"></a>
+		<?php
+		$subteam_id    = $subteam_item['subteam'] ?? '';
+		$subteam_title = $subteam_item['title'] ?? '';
+
+		if ( ! absint( $subteam_id ) ) {
+			continue;
+		}
+		?>
+		<div class="m-1 team-subteams__item anwp-sl-btn d-flex align-items-center position-relative py-0 <?php echo absint( $data->team_id ) === absint( $subteam_id ) ? 'team-subteams__item--active anwp-cursor-default' : ''; ?>">
+			<?php echo esc_html( $subteam_title ); ?>
+			<?php if ( absint( $data->team_id ) !== absint( $subteam_id ) ) : ?>
+				<a href="<?php echo esc_url( get_permalink( $subteam_id ) ); ?>" class="anwp-link-without-effects text-decoration-none anwp-link-cover" aria-label="<?php echo esc_attr( $subteam_title ); ?>"></a>
 			<?php endif; ?>
 		</div>
 	<?php endforeach; ?>

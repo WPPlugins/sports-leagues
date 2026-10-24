@@ -21,6 +21,6 @@ if ( ! current_user_can( 'manage_options' ) ) {
 <h1 class="my-3">Export CSV files</h1>
 
 <div class="d-inline-block">
-	<a href="<?php echo esc_url( admin_url( 'admin.php?page=sl-import-tool&tab=csv-export&sl_export=players' ) ); ?>" class="button button-secondary anwp-w-300 py-2 my-2 text-center">Export Players</a>
+	<a href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin.php?page=sl-import-tool&tab=csv-export&sl_export=players' ), 'sl_export', 'sl_nonce' ) ); ?>" class="button button-secondary anwp-w-300 py-2 my-2 text-center">Export Players</a>
 </div>
 <br>

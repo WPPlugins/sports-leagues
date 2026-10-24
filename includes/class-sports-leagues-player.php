@@ -1358,8 +1358,8 @@ class Sports_Leagues_Player {
 			$stat_rows = sports_leagues()->player_stats->get_players_aggregate_stats( $data );
 
 			// Save transient
-			if ( ! empty( $players ) ) {
-				sports_leagues()->cache->set( $cache_key, $players, 'sl_game' );
+			if ( ! empty( $stat_rows ) ) {
+				sports_leagues()->cache->set( $cache_key, $stat_rows, 'sl_game' );
 			}
 		}
 

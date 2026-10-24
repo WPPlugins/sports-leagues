@@ -2,8 +2,8 @@
 Contributors:      anwppro
 Donate link:       https://anwp.pro/
 Tags:              sports, statistics, league, tournament, team
-Tested up to:      6.9
-Stable tag:        0.14.1
+Tested up to:      7.1
+Stable tag:        0.14.2
 License:           GPLv2 or later
 License URI:       http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -76,10 +76,10 @@ Perfect for sports clubs, league administrators, team managers, coaches, and spo
 
 **Flexible Display Options**
 
-* 📱 **7 Gutenberg Blocks** - Game Countdown, Tournament Header, Next Game, Last Game, Teams, Games List, Player Stats
-* 📱 **6 Shortcodes** - Standings, Games, Teams, Players Stats, Tournament Header, Player
+* 📱 **8 Gutenberg Blocks** - Game Countdown, Games, Last Game, Next Game, Players Stats, Roster, Teams, Tournament Header
+* 📱 **7 Shortcodes** - Standing, Games, Teams, Players Stats, Roster, Tournament Header, Tournament List
 * 📱 **9 Classic Widgets** - Standing Table, Next Game, Last Game, Players Stats, Teams, Player, Birthdays, Games, Game Video
-* 📱 **101 Template Files** - Fully customizable in your theme
+* 📱 **100 Template Files** - Fully customizable in your theme
 * 📱 **Responsive Design** - Mobile-friendly layouts
 
 **Customization & Configuration**
@@ -155,12 +155,12 @@ https://www.youtube.com/watch?v=aSFw5POd_iA
 
 Want advanced features? **[Sports Leagues Premium](https://anwp.pro/sports-leagues-premium-addon/)** adds:
 
-**API Data Import** - Automatic data sync from api-football.com (NBA, Basketball, NFL)
+**API Data Import** - Automatic data sync from api-sports.io (API-NBA, API-American-Football)
 **Premium Layouts** - Advanced display templates
 **Page Layout Builder** - Custom page designs with tabs
 **Bracket View** - Visual knockout stage brackets
 **Results Matrix** - Head-to-head results table
-**Premium Blocks** - 6 additional Gutenberg blocks
+**Premium Blocks** - 10 additional Gutenberg blocks
 **Standing Advanced** - Conference/Division support, advanced columns
 **User Roles** - Assign game edit rights to users
 **Auto Timezone** - Visitor's local kickoff times
@@ -183,6 +183,17 @@ Want a ready-to-use sports website without building from scratch? **[SL Kit](htt
 Perfect for youth sports, amateur clubs, league administrators, and web designers who need a polished sports site fast.
 
 [Learn More About SL Kit](https://anwp.pro/sl-kit/)
+
+### 🔄 Sports API Hub - Automatic Data Import from Live APIs
+
+Want to skip manual data entry? **[Sports API Hub](https://anwp.pro/sports-api-hub/)** is a separate plugin that connects to live sports APIs and imports real data automatically - scores, box scores, standings, player stats, and odds.
+
+* Basketball, baseball, American football and ice hockey
+* Live scores with real-time polling
+* Box scores, rosters, standings - all imported automatically
+* Background sync runs overnight
+* [Live Demo with Real Data](https://livescoreapi.com)
+* [How to Build an MLB Stats Website](https://anwp.pro/how-to-build-an-mlb-stats-website-with-wordpress-no-manual-data-entry/)
 
 == Installation ==
 
@@ -232,7 +243,7 @@ Perfect for youth sports, amateur clubs, league administrators, and web designer
 
 Yes! Sports Leagues works with most WordPress themes. The plugin uses standard WordPress template hierarchy and includes responsive CSS. If you experience styling issues, our support team can help with custom CSS.
 
-**Note:** Full Site Editing (FSE) themes have limited support. Classic themes and block themes work best.
+**Note:** Classic themes and block (Full Site Editing) themes like Twenty Twenty-Five are both supported.
 
 = Can I use this for multiple sports on the same site? =
 
@@ -271,7 +282,7 @@ The **Premium version** includes User Roles feature - assign game editing rights
 
 = Does it work with Gutenberg? =
 
-Yes! Includes **7 dedicated Gutenberg blocks** with live preview. Also supports Classic Editor via shortcodes and widgets.
+Yes! Includes **8 dedicated Gutenberg blocks** with live preview. Also supports Classic Editor via shortcodes and widgets.
 
 = How do I display standings/games on my site? =
 
@@ -283,7 +294,7 @@ Three methods:
 * Configure options in block settings
 
 **Shortcodes** (Classic Editor or text widgets):
-* Example: `[anwpsl-standing id="123"]`
+* Example: `[sl-standing id="123"]`
 * Use Shortcode Builder tool in admin for easy generation
 
 **Widgets** (Sidebars/widget areas):
@@ -345,6 +356,14 @@ Yes! Multiple customization options:
 18. Sports Configurator - Sport selection and preset configuration
 
 == Changelog ==
+
+= 0.14.2 - 2026-10-24 =
+* Fix - Security hardening (output escaping, CSV export protection)
+* Update - Country flags: 140 flags redrawn, 11% smaller sprite, and admin screens use the round front-end flags (incl. England, Scotland, Wales, Northern Ireland, World, Europe). If you use a page cache or CDN, purge it after updating
+* Fix - Block editor: block previews could be invisible in the WordPress 7.1 editor, and blocks lost their theme spacing in the editor
+* Fix - Block themes (Twenty Twenty-Five and others): plugin pages were printed above the site header instead of in the content area
+* Performance - Player stats shortcode results are now cached instead of recalculated on every page view
+* Fix - Various minor fixes and improvements
 
 = 0.14.1 - 2026-02-12 =
 * Update - Admin menu reorganization with grouped CPT structure

@@ -1926,6 +1926,10 @@ body {
 .anwp-rounded-lg{
   border-radius:8px;
 }
+
+.anwp-rounded-full{
+  border-radius:9999px;
+}
 .anwp-w-10{
   width:10px;
 }
@@ -3063,6 +3067,66 @@ body {
   padding-top:40px !important;
   padding-bottom:40px !important;
 }
+
+.anwp-m-0-5{
+  margin:2px !important;
+}
+
+.anwp-mt-0-5{
+  margin-top:2px !important;
+}
+
+.anwp-mr-0-5{
+  margin-left:2px !important;
+}
+
+.anwp-mb-0-5{
+  margin-bottom:2px !important;
+}
+
+.anwp-ml-0-5{
+  margin-right:2px !important;
+}
+
+.anwp-mx-0-5{
+  margin-right:2px !important;
+  margin-left:2px !important;
+}
+
+.anwp-my-0-5{
+  margin-top:2px !important;
+  margin-bottom:2px !important;
+}
+
+.anwp-p-0-5{
+  padding:2px !important;
+}
+
+.anwp-pt-0-5{
+  padding-top:2px !important;
+}
+
+.anwp-pr-0-5{
+  padding-left:2px !important;
+}
+
+.anwp-pb-0-5{
+  padding-bottom:2px !important;
+}
+
+.anwp-pl-0-5{
+  padding-right:2px !important;
+}
+
+.anwp-px-0-5{
+  padding-right:2px !important;
+  padding-left:2px !important;
+}
+
+.anwp-py-0-5{
+  padding-top:2px !important;
+  padding-bottom:2px !important;
+}
 .anwp-fill-current{
   fill:currentColor;
 }
@@ -3153,10 +3217,6 @@ body {
   font-family:SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
-.anwp-text-justify{
-  text-align:justify;
-}
-
 .anwp-text-wrap{
   white-space:normal;
 }
@@ -3165,62 +3225,6 @@ body {
   white-space:nowrap;
 }
 
-.anwp-text-left{
-  text-align:right;
-}
-
-.anwp-text-right{
-  text-align:left;
-}
-
-.anwp-text-center{
-  text-align:center;
-}
-
-@media (min-width: 576px){
-  .anwp-text-sm-left{
-    text-align:right;
-  }
-  .anwp-text-sm-right{
-    text-align:left;
-  }
-  .anwp-text-sm-center{
-    text-align:center;
-  }
-}
-@media (min-width: 768px){
-  .anwp-text-md-left{
-    text-align:right;
-  }
-  .anwp-text-md-right{
-    text-align:left;
-  }
-  .anwp-text-md-center{
-    text-align:center;
-  }
-}
-@media (min-width: 992px){
-  .anwp-text-lg-left{
-    text-align:right;
-  }
-  .anwp-text-lg-right{
-    text-align:left;
-  }
-  .anwp-text-lg-center{
-    text-align:center;
-  }
-}
-@media (min-width: 1200px){
-  .anwp-text-xl-left{
-    text-align:right;
-  }
-  .anwp-text-xl-right{
-    text-align:left;
-  }
-  .anwp-text-xl-center{
-    text-align:center;
-  }
-}
 .anwp-text-lowercase{
   text-transform:lowercase;
 }
@@ -3315,6 +3319,81 @@ body {
   text-decoration:none !important;
   box-shadow:none !important;
   border-bottom:none !important;
+}
+.anwp-css-body .anwp-text-justify, .anwp-text-justify{
+  text-align:justify;
+}
+
+.anwp-css-body .anwp-text-left,
+.anwp-text-left{
+  text-align:right;
+}
+
+.anwp-css-body .anwp-text-right,
+.anwp-text-right{
+  text-align:left;
+}
+
+.anwp-css-body .anwp-text-center,
+.anwp-text-center{
+  text-align:center;
+}
+
+@media (min-width: 576px){
+  .anwp-css-body .anwp-text-sm-left,
+  .anwp-text-sm-left{
+    text-align:right;
+  }
+  .anwp-css-body .anwp-text-sm-right,
+  .anwp-text-sm-right{
+    text-align:left;
+  }
+  .anwp-css-body .anwp-text-sm-center,
+  .anwp-text-sm-center{
+    text-align:center;
+  }
+}
+@media (min-width: 768px){
+  .anwp-css-body .anwp-text-md-left,
+  .anwp-text-md-left{
+    text-align:right;
+  }
+  .anwp-css-body .anwp-text-md-right,
+  .anwp-text-md-right{
+    text-align:left;
+  }
+  .anwp-css-body .anwp-text-md-center,
+  .anwp-text-md-center{
+    text-align:center;
+  }
+}
+@media (min-width: 992px){
+  .anwp-css-body .anwp-text-lg-left,
+  .anwp-text-lg-left{
+    text-align:right;
+  }
+  .anwp-css-body .anwp-text-lg-right,
+  .anwp-text-lg-right{
+    text-align:left;
+  }
+  .anwp-css-body .anwp-text-lg-center,
+  .anwp-text-lg-center{
+    text-align:center;
+  }
+}
+@media (min-width: 1200px){
+  .anwp-css-body .anwp-text-xl-left,
+  .anwp-text-xl-left{
+    text-align:right;
+  }
+  .anwp-css-body .anwp-text-xl-right,
+  .anwp-text-xl-right{
+    text-align:left;
+  }
+  .anwp-css-body .anwp-text-xl-center,
+  .anwp-text-xl-center{
+    text-align:center;
+  }
 }
 .anwp-z-0{
   z-index:0;

@@ -1,4 +1,4 @@
-(function(factory) {
+(function(){(function(factory) {
   typeof define === "function" && define.amd ? define(factory) : factory();
 })((function() {
   "use strict";
@@ -304,7 +304,7 @@
     var OwnElement = getWindow(node).ShadowRoot;
     return node instanceof OwnElement || node instanceof ShadowRoot;
   }
-  function applyStyles(_ref) {
+  function applyStyles$1(_ref) {
     var state = _ref.state;
     Object.keys(state.elements).forEach(function(name) {
       var style = state.styles[name] || {};
@@ -362,11 +362,11 @@
       });
     };
   }
-  const applyStyles$1 = {
+  const applyStyles = {
     name: "applyStyles",
     enabled: true,
     phase: "write",
-    fn: applyStyles,
+    fn: applyStyles$1,
     effect: effect$2,
     requires: ["computeStyles"]
   };
@@ -552,7 +552,7 @@
     })) : padding;
     return mergePaddingObject(typeof padding !== "number" ? padding : expandToHashMap(padding, basePlacements));
   };
-  function arrow(_ref) {
+  function arrow$1(_ref) {
     var _state$modifiersData$;
     var state = _ref.state, name = _ref.name, options = _ref.options;
     var arrowElement = state.elements.arrow;
@@ -597,11 +597,11 @@
     }
     state.elements.arrow = arrowElement;
   }
-  const arrow$1 = {
+  const arrow = {
     name: "arrow",
     enabled: true,
     phase: "main",
-    fn: arrow,
+    fn: arrow$1,
     effect: effect$1,
     requires: ["popperOffsets"],
     requiresIfExists: ["preventOverflow"]
@@ -690,7 +690,7 @@
     }
     return Object.assign({}, commonStyles, (_Object$assign2 = {}, _Object$assign2[sideY] = hasY ? y + "px" : "", _Object$assign2[sideX] = hasX ? x + "px" : "", _Object$assign2.transform = "", _Object$assign2));
   }
-  function computeStyles(_ref5) {
+  function computeStyles$1(_ref5) {
     var state = _ref5.state, options = _ref5.options;
     var _options$gpuAccelerat = options.gpuAcceleration, gpuAcceleration = _options$gpuAccelerat === void 0 ? true : _options$gpuAccelerat, _options$adaptive = options.adaptive, adaptive = _options$adaptive === void 0 ? true : _options$adaptive, _options$roundOffsets = options.roundOffsets, roundOffsets = _options$roundOffsets === void 0 ? true : _options$roundOffsets;
     var commonStyles = {
@@ -721,11 +721,11 @@
       "data-popper-placement": state.placement
     });
   }
-  const computeStyles$1 = {
+  const computeStyles = {
     name: "computeStyles",
     enabled: true,
     phase: "beforeWrite",
-    fn: computeStyles,
+    fn: computeStyles$1,
     data: {}
   };
   var passive = {
@@ -1041,7 +1041,7 @@
     var oppositePlacement = getOppositePlacement(placement);
     return [getOppositeVariationPlacement(placement), oppositePlacement, getOppositeVariationPlacement(oppositePlacement)];
   }
-  function flip(_ref) {
+  function flip$1(_ref) {
     var state = _ref.state, options = _ref.options, name = _ref.name;
     if (state.modifiersData[name]._skip) {
       return;
@@ -1127,11 +1127,11 @@
       state.reset = true;
     }
   }
-  const flip$1 = {
+  const flip = {
     name: "flip",
     enabled: true,
     phase: "main",
-    fn: flip,
+    fn: flip$1,
     requiresIfExists: ["offset"],
     data: {
       _skip: false
@@ -1156,7 +1156,7 @@
       return overflow[side] >= 0;
     });
   }
-  function hide(_ref) {
+  function hide$1(_ref) {
     var state = _ref.state, name = _ref.name;
     var referenceRect = state.rects.reference;
     var popperRect = state.rects.popper;
@@ -1182,12 +1182,12 @@
       "data-popper-escaped": hasPopperEscaped
     });
   }
-  const hide$1 = {
+  const hide = {
     name: "hide",
     enabled: true,
     phase: "main",
     requiresIfExists: ["preventOverflow"],
-    fn: hide
+    fn: hide$1
   };
   function distanceAndSkiddingToXY(placement, rects, offset2) {
     var basePlacement = getBasePlacement$1(placement);
@@ -1205,7 +1205,7 @@
       y: distance
     };
   }
-  function offset(_ref2) {
+  function offset$1(_ref2) {
     var state = _ref2.state, options = _ref2.options, name = _ref2.name;
     var _options$offset = options.offset, offset2 = _options$offset === void 0 ? [0, 0] : _options$offset;
     var data = placements.reduce(function(acc, placement) {
@@ -1219,14 +1219,14 @@
     }
     state.modifiersData[name] = data;
   }
-  const offset$1 = {
+  const offset = {
     name: "offset",
     enabled: true,
     phase: "main",
     requires: ["popperOffsets"],
-    fn: offset
+    fn: offset$1
   };
-  function popperOffsets(_ref) {
+  function popperOffsets$1(_ref) {
     var state = _ref.state, name = _ref.name;
     state.modifiersData[name] = computeOffsets({
       reference: state.rects.reference,
@@ -1234,17 +1234,17 @@
       placement: state.placement
     });
   }
-  const popperOffsets$1 = {
+  const popperOffsets = {
     name: "popperOffsets",
     enabled: true,
     phase: "read",
-    fn: popperOffsets,
+    fn: popperOffsets$1,
     data: {}
   };
   function getAltAxis(axis) {
     return axis === "x" ? "y" : "x";
   }
-  function preventOverflow(_ref) {
+  function preventOverflow$1(_ref) {
     var state = _ref.state, options = _ref.options, name = _ref.name;
     var _options$mainAxis = options.mainAxis, checkMainAxis = _options$mainAxis === void 0 ? true : _options$mainAxis, _options$altAxis = options.altAxis, checkAltAxis = _options$altAxis === void 0 ? false : _options$altAxis, boundary = options.boundary, rootBoundary = options.rootBoundary, altBoundary = options.altBoundary, padding = options.padding, _options$tether = options.tether, tether = _options$tether === void 0 ? true : _options$tether, _options$tetherOffset = options.tetherOffset, tetherOffset = _options$tetherOffset === void 0 ? 0 : _options$tetherOffset;
     var overflow = detectOverflow(state, {
@@ -1328,11 +1328,11 @@
     }
     state.modifiersData[name] = data;
   }
-  const preventOverflow$1 = {
+  const preventOverflow = {
     name: "preventOverflow",
     enabled: true,
     phase: "main",
-    fn: preventOverflow,
+    fn: preventOverflow$1,
     requiresIfExists: ["offset"]
   };
   function getHTMLElementScroll(element) {
@@ -1590,7 +1590,7 @@
       return instance;
     };
   }
-  var defaultModifiers = [eventListeners, popperOffsets$1, computeStyles$1, applyStyles$1, offset$1, flip$1, preventOverflow$1, arrow$1, hide$1];
+  var defaultModifiers = [eventListeners, popperOffsets, computeStyles, applyStyles, offset, flip, preventOverflow, arrow, hide];
   var createPopper = /* @__PURE__ */ popperGenerator({
     defaultModifiers
   });
@@ -2732,7 +2732,7 @@
   tippy.defaultProps = defaultProps;
   tippy.setDefaultProps = setDefaultProps;
   tippy.currentInput = currentInput;
-  Object.assign({}, applyStyles$1, {
+  Object.assign({}, applyStyles, {
     effect: function effect2(_ref) {
       var state = _ref.state;
       var initialStyles = {
@@ -2822,7 +2822,6 @@
       }
     });
   };
-  /*! js-cookie v3.0.5 | MIT */
   function assign(target) {
     for (var i2 = 1; i2 < arguments.length; i2++) {
       var source = arguments[i2];
@@ -4289,3 +4288,4 @@
     document.addEventListener("DOMContentLoaded", anwpSLLoaded);
   }
 }));
+})();

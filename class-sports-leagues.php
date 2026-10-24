@@ -68,7 +68,7 @@ final class Sports_Leagues { // phpcs:ignore
 	 * @var    string
 	 * @since  0.1.0
 	 */
-	const VERSION = '0.14.1';
+	const VERSION = '0.14.2';
 
 	/**
 	 * Current DB structure version.
@@ -787,6 +787,11 @@ final class Sports_Leagues { // phpcs:ignore
 		}
 
 		$classes[] = 'theme--' . wp_get_theme()->get_template();
+
+		// ANWP-CSS v2.0.0 scope class - boosts specificity of spacing/display/text-align utilities (0,2,0) to beat theme selectors like .entry-content p (0,1,1).
+		if ( ! in_array( 'anwp-css-body', $classes, true ) ) {
+			$classes[] = 'anwp-css-body';
+		}
 
 		return $classes;
 	}
@@ -1651,8 +1656,8 @@ final class Sports_Leagues { // phpcs:ignore
 		add_action(
 			'admin_enqueue_scripts',
 			function () {
-				if ( wp_script_is( 'cmb2-scripts', 'registered' ) ) {
-					wp_enqueue_script( 'anwp-sl-cmb-select2-init', self::url( 'admin/js/cmb-select2.js' ), [ 'cmb2-scripts', 'jquery-ui-sortable' ], self::VERSION, false );
+				if ( wp_script_is( 'anwp-select2', 'enqueued' ) ) {
+					wp_enqueue_script( 'anwp-sl-cmb-select2-init', self::url( 'admin/js/cmb-select2.js' ), [ 'anwp-select2', 'jquery-ui-sortable' ], self::VERSION, false );
 				}
 			}
 		);

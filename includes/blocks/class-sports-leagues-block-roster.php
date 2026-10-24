@@ -58,7 +58,7 @@ class Sports_Leagues_Block_Roster {
 		}
 
 		if ( Sports_Leagues::is_editing_block_on_backend() ) {
-			$attr['class'] .= ' anwp-sl-disable-link ';
+			$attr['class'] = ( $attr['class'] ?? '' ) . ' anwp-sl-disable-link ';
 		}
 
 		return sports_leagues()->template->shortcode_loader( 'roster', $attr );

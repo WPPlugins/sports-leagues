@@ -254,14 +254,6 @@ class Sports_Leagues_Assets {
 
 			/*
 			|--------------------------------------------------------------------------
-			| World Flags Sprite
-			|--------------------------------------------------------------------------
-			*/
-			wp_enqueue_style( 'sl_flags', Sports_Leagues::url( 'vendor/world-flags-sprite/stylesheets/flags32.css' ), [], Sports_Leagues::VERSION );
-			wp_enqueue_style( 'sl_flags_16', Sports_Leagues::url( 'vendor/world-flags-sprite/stylesheets/flags16.css' ), [], Sports_Leagues::VERSION );
-
-			/*
-			|--------------------------------------------------------------------------
 			| FlatPickr Styles
 			|--------------------------------------------------------------------------
 			*/
@@ -326,6 +318,16 @@ class Sports_Leagues_Assets {
 			);
 
 			wp_localize_script( 'sl_admin', 'sl_admin_l10n', $this->plugin->data->get_l10n_admin() );
+
+			// Circle flags in the admin Vue apps (src/vue/components/AppFlag.vue)
+			wp_localize_script(
+				'sl_admin',
+				'sl_admin_flags',
+				[
+					'sprite_url' => $this->plugin->helper->get_flags_sprite_url(),
+					'symbols'    => $this->plugin->data->get_available_circle_flags(),
+				]
+			);
 
 			/*
 			|--------------------------------------------------------------------------
@@ -753,12 +755,11 @@ class Sports_Leagues_Assets {
 		*/
 		$inline_css = [
 			'[sl-x-cloak] { display: none !important; }', // AlpineJS support
-			'.sl-not-ready {opacity: 0; transition: opacity 0.5s ease; visibility: hidden;}', // Hide some content before DOM loaded
-			'.sl-ready .sl-not-ready  {opacity: 1; visibility: visible;}',
-			'body:not(.sl-ready) .sl-not-ready-0 {display: none !important;}',
+			'body:not(.editor-styles-wrapper) .sl-not-ready {opacity: 0; transition: opacity 0.5s ease; visibility: hidden;}', // Hide some content before DOM loaded (never in the iframed editor canvas - it doesn't get .sl-ready)
+			'body.sl-ready .sl-not-ready {opacity: 1; visibility: visible;}',
 		];
 
-		wp_add_inline_style( 'sl_styles', implode( ' ', $inline_css ) );
+		wp_add_inline_style( is_rtl() ? 'sl_styles_rtl' : 'sl_styles', implode( ' ', $inline_css ) );
 	}
 
 	/**

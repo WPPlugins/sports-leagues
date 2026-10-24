@@ -9,8 +9,3 @@
 .editor-styles-wrapper img.anwp-sl-spinner {
     display: none;
 }
-
-html :where(.wp-block) {
-    margin-bottom: 8px !important;
-    margin-top: 8px !important;
-}

@@ -299,7 +299,7 @@ class Sports_Leagues_Options {
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- sanitize_permalink handles sanitization
 		$permalink_settings['venue']      = isset( $_POST['sl_venue_base_slug'] ) ? $this->sanitize_permalink( wp_unslash( $_POST['sl_venue_base_slug'] ), $permalink_settings['venue'] ) : $permalink_settings['venue'];
 
-		update_option( 'sl_permalink_structure', wp_json_encode( $permalink_settings ) );
+		update_option( 'sl_permalink_structure', wp_json_encode( $permalink_settings ), true );
 		flush_rewrite_rules();
 	}
 

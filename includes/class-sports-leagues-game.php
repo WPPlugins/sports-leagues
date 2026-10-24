@@ -2761,7 +2761,7 @@ class Sports_Leagues_Game {
 
 			$prop = 'p' . $p;
 			if ( isset( $scores_home->{$prop} ) && '' !== $scores_home->{$prop} && isset( $scores_away->{$prop} ) && '' !== $scores_away->{$prop} ) {
-				$output .= ' ' . $scores_home->{$prop} . '-' . $scores_away->{$prop} . ';';
+				$output .= ' ' . esc_html( $scores_home->{$prop} ) . '-' . esc_html( $scores_away->{$prop} ) . ';';
 			}
 		}
 
@@ -2769,7 +2769,7 @@ class Sports_Leagues_Game {
 
 			$prop = 'ov' . $o;
 			if ( isset( $scores_home->{$prop} ) && '' !== $scores_home->{$prop} && isset( $scores_away->{$prop} ) && '' !== $scores_away->{$prop} ) {
-				$output .= ' ' . $scores_home->{$prop} . '-' . $scores_away->{$prop} . ';';
+				$output .= ' ' . esc_html( $scores_home->{$prop} ) . '-' . esc_html( $scores_away->{$prop} ) . ';';
 			}
 		}
 

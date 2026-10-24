@@ -83,11 +83,11 @@
       "type": "boolean",
       "default": true
     },
-    "show_game_datetime": {
+     "show_game_datetime": {
       "type": "boolean",
       "default": true
     },
-    "tournament_logo": {
+     "tournament_logo": {
       "type": "boolean",
       "default": true
     },

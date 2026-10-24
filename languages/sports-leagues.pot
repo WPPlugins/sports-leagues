@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2+.
 msgid ""
 msgstr ""
-"Project-Id-Version: Sports Leagues 0.14.0\n"
+"Project-Id-Version: Sports Leagues 0.14.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sports-leagues\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-02-12T19:55:07+00:00\n"
+"POT-Creation-Date: 2026-10-20T16:37:55+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: sports-leagues\n"
@@ -52,15 +52,15 @@ msgstr ""
 #: admin/views/tools-export.php:17
 #: admin/views/tools-import.php:17
 #: admin/views/tools.php:17
-#: class-sports-leagues.php:1014
-#: class-sports-leagues.php:1027
-#: class-sports-leagues.php:1334
-#: class-sports-leagues.php:1371
-#: class-sports-leagues.php:1386
-#: class-sports-leagues.php:1401
-#: class-sports-leagues.php:1416
-#: class-sports-leagues.php:1431
-#: class-sports-leagues.php:1569
+#: class-sports-leagues.php:1019
+#: class-sports-leagues.php:1032
+#: class-sports-leagues.php:1339
+#: class-sports-leagues.php:1376
+#: class-sports-leagues.php:1391
+#: class-sports-leagues.php:1406
+#: class-sports-leagues.php:1421
+#: class-sports-leagues.php:1436
+#: class-sports-leagues.php:1574
 #: includes/class-sports-leagues-standing.php:163
 msgid "You do not have sufficient permissions to access this page."
 msgstr ""
@@ -113,8 +113,8 @@ msgstr ""
 #: admin/views/configurator.php:140
 #: admin/views/dashboard.php:278
 #: admin/views/dashboard.php:574
-#: class-sports-leagues.php:1047
-#: class-sports-leagues.php:1048
+#: class-sports-leagues.php:1052
+#: class-sports-leagues.php:1053
 msgid "Sport Configurator"
 msgstr ""
 
@@ -124,8 +124,8 @@ msgstr ""
 
 #: admin/views/configurator.php:142
 #: admin/views/dashboard.php:627
-#: class-sports-leagues.php:1063
-#: class-sports-leagues.php:1064
+#: class-sports-leagues.php:1068
+#: class-sports-leagues.php:1069
 #: includes/class-sports-leagues-game.php:759
 msgid "Game Events"
 msgstr ""
@@ -146,7 +146,7 @@ msgstr ""
 
 #: admin/views/configurator.php:169
 #: admin/views/dashboard.php:144
-#: class-sports-leagues.php:1167
+#: class-sports-leagues.php:1172
 #: includes/class-sports-leagues-player.php:61
 #: includes/class-sports-leagues-text.php:174
 #: templates/game/game-players.php:72
@@ -213,9 +213,9 @@ msgstr ""
 
 #: admin/views/configurator.php:247
 #: admin/views/dashboard.php:149
-#: class-sports-leagues.php:1110
-#: class-sports-leagues.php:1111
-#: class-sports-leagues.php:1195
+#: class-sports-leagues.php:1115
+#: class-sports-leagues.php:1116
+#: class-sports-leagues.php:1200
 #: includes/class-sports-leagues-tournament.php:61
 msgid "Tournaments"
 msgstr ""
@@ -237,15 +237,15 @@ msgid "Install SiteOrigin CSS"
 msgstr ""
 
 #: admin/views/dashboard.php:129
-#: class-sports-leagues.php:1122
-#: class-sports-leagues.php:1123
+#: class-sports-leagues.php:1127
+#: class-sports-leagues.php:1128
 #: includes/class-sports-leagues-league.php:62
 msgid "Leagues"
 msgstr ""
 
 #: admin/views/dashboard.php:134
-#: class-sports-leagues.php:1131
-#: class-sports-leagues.php:1132
+#: class-sports-leagues.php:1136
+#: class-sports-leagues.php:1137
 #: includes/class-sports-leagues-season.php:61
 msgid "Seasons"
 msgstr ""
@@ -342,14 +342,14 @@ msgid "NBA Live Scores Website"
 msgstr ""
 
 #: admin/views/dashboard.php:233
-#: class-sports-leagues.php:935
-#: class-sports-leagues.php:936
+#: class-sports-leagues.php:940
+#: class-sports-leagues.php:941
 msgid "Dashboard"
 msgstr ""
 
 #: admin/views/dashboard.php:240
 #: admin/views/player-stats.php:168
-#: class-sports-leagues.php:899
+#: class-sports-leagues.php:904
 #: includes/class-sports-leagues-options.php:524
 #: includes/class-sports-leagues-options.php:533
 #: includes/class-sports-leagues-options.php:920
@@ -722,7 +722,7 @@ msgid "Paste an existing shortcode to load its attribute values into the form."
 msgstr ""
 
 #: admin/views/shortcodes-builder.php:266
-#: includes/class-sports-leagues-assets.php:638
+#: includes/class-sports-leagues-assets.php:640
 msgid "Cancel"
 msgstr ""
 
@@ -1018,8 +1018,8 @@ msgstr ""
 
 #: admin/views/tools-import.php:165
 #: admin/views/tools-import.php:310
-#: includes/class-sports-leagues-helper.php:2251
-#: includes/class-sports-leagues-helper.php:2639
+#: includes/class-sports-leagues-helper.php:2293
+#: includes/class-sports-leagues-helper.php:2670
 #: includes/class-sports-leagues-team.php:531
 #: includes/class-sports-leagues-text.php:606
 #: includes/class-sports-leagues-text.php:741
@@ -1094,7 +1094,7 @@ msgid "Staff External ID"
 msgstr ""
 
 #: admin/views/tools-import.php:300
-#: includes/class-sports-leagues-helper.php:2247
+#: includes/class-sports-leagues-helper.php:2289
 msgid "Team Title"
 msgstr ""
 
@@ -1104,7 +1104,7 @@ msgid "Abbreviation"
 msgstr ""
 
 #: admin/views/tools-import.php:315
-#: includes/class-sports-leagues-helper.php:2255
+#: includes/class-sports-leagues-helper.php:2297
 #: includes/class-sports-leagues-league.php:119
 #: includes/class-sports-leagues-team.php:540
 #: includes/class-sports-leagues-text.php:615
@@ -1230,112 +1230,112 @@ msgstr ""
 msgid "It is prohibited to delete a League or a Season that has Competitions linked to it."
 msgstr ""
 
-#: class-sports-leagues.php:854
+#: class-sports-leagues.php:859
 msgid "Activate plugin"
 msgstr ""
 
-#: class-sports-leagues.php:856
+#: class-sports-leagues.php:861
 msgid "Install plugin"
 msgstr ""
 
-#: class-sports-leagues.php:859
+#: class-sports-leagues.php:864
 msgid "Plugin page at wp.org"
 msgstr ""
 
-#: class-sports-leagues.php:900
+#: class-sports-leagues.php:905
 msgid "Changelog"
 msgstr ""
 
-#: class-sports-leagues.php:901
-#: class-sports-leagues.php:968
+#: class-sports-leagues.php:906
+#: class-sports-leagues.php:973
 msgid "Go Premium"
 msgstr ""
 
-#: class-sports-leagues.php:918
+#: class-sports-leagues.php:923
 msgctxt "admin page title"
 msgid "Sports Leagues"
 msgstr ""
 
-#: class-sports-leagues.php:919
-#: class-sports-leagues.php:1944
+#: class-sports-leagues.php:924
+#: class-sports-leagues.php:1949
 #: includes/class-sports-leagues-assets.php:150
-#: includes/class-sports-leagues-assets.php:358
+#: includes/class-sports-leagues-assets.php:360
 msgctxt "admin menu title"
 msgid "Sports Leagues"
 msgstr ""
 
-#: class-sports-leagues.php:943
-#: class-sports-leagues.php:944
+#: class-sports-leagues.php:948
+#: class-sports-leagues.php:949
 #: includes/shortcodes/class-sports-leagues-shortcode-base.php:199
 msgid "Shortcodes"
 msgstr ""
 
-#: class-sports-leagues.php:951
-#: class-sports-leagues.php:952
+#: class-sports-leagues.php:956
+#: class-sports-leagues.php:957
 msgid "Toolbox"
 msgstr ""
 
-#: class-sports-leagues.php:959
-#: class-sports-leagues.php:960
+#: class-sports-leagues.php:964
+#: class-sports-leagues.php:965
 msgid "Support"
 msgstr ""
 
-#: class-sports-leagues.php:975
-#: class-sports-leagues.php:976
+#: class-sports-leagues.php:980
+#: class-sports-leagues.php:981
 msgid "Customize"
 msgstr ""
 
-#: class-sports-leagues.php:983
+#: class-sports-leagues.php:988
 msgid "Import Data"
 msgstr ""
 
-#: class-sports-leagues.php:984
+#: class-sports-leagues.php:989
 msgid "Import Data Tool"
 msgstr ""
 
-#: class-sports-leagues.php:1055
-#: class-sports-leagues.php:1056
+#: class-sports-leagues.php:1060
+#: class-sports-leagues.php:1061
 #: includes/class-sports-leagues-text.php:462
 #: templates/player/player-stats--v1.php:68
 #: templates/player/player-stats.php:74
 msgid "Player Stats"
 msgstr ""
 
-#: class-sports-leagues.php:1099
-#: class-sports-leagues.php:1100
+#: class-sports-leagues.php:1104
+#: class-sports-leagues.php:1105
 msgid "Teams & People"
 msgstr ""
 
-#: class-sports-leagues.php:1139
-#: class-sports-leagues.php:1140
-#: class-sports-leagues.php:1236
+#: class-sports-leagues.php:1144
+#: class-sports-leagues.php:1145
+#: class-sports-leagues.php:1241
 #: includes/class-sports-leagues-assets.php:152
 msgid "Translations"
 msgstr ""
 
-#: class-sports-leagues.php:1221
+#: class-sports-leagues.php:1226
 msgid "Sports Settings"
 msgstr ""
 
-#: class-sports-leagues.php:1228
+#: class-sports-leagues.php:1233
 #: includes/class-sports-leagues-text.php:59
 #: includes/class-sports-leagues-text.php:123
 msgid "Text Options"
 msgstr ""
 
-#: class-sports-leagues.php:1954
+#: class-sports-leagues.php:1959
 #: includes/class-sports-leagues-assets.php:151
-#: includes/class-sports-leagues-assets.php:359
+#: includes/class-sports-leagues-assets.php:361
 #: includes/class-sports-leagues-options.php:423
 msgctxt "admin menu title"
 msgid "Settings & Tools"
 msgstr ""
 
-#: class-sports-leagues.php:2029
+#: class-sports-leagues.php:2034
 msgid "load more"
 msgstr ""
 
-#: class-sports-leagues.php:2069
+#: class-sports-leagues.php:2074
 msgid "Database Updater"
 msgstr ""
 
@@ -1379,7 +1379,7 @@ msgid "Incorrect ID"
 msgstr ""
 
 #: includes/class-sports-leagues-assets.php:127
-#: includes/class-sports-leagues-assets.php:483
+#: includes/class-sports-leagues-assets.php:485
 #: includes/class-sports-leagues-customizer.php:555
 #: includes/class-sports-leagues-data.php:456
 #: includes/class-sports-leagues-options.php:569
@@ -1442,8 +1442,8 @@ msgstr ""
 #: includes/class-sports-leagues-game.php:647
 #: includes/class-sports-leagues-game.php:858
 #: includes/class-sports-leagues-game.php:1760
-#: includes/class-sports-leagues-helper.php:2417
-#: includes/class-sports-leagues-helper.php:2500
+#: includes/class-sports-leagues-helper.php:2448
+#: includes/class-sports-leagues-helper.php:2531
 #: includes/class-sports-leagues-options.php:607
 #: includes/class-sports-leagues-standing.php:540
 #: includes/class-sports-leagues-standing.php:955
@@ -1470,25 +1470,25 @@ msgstr ""
 msgid "Stage"
 msgstr ""
 
-#: includes/class-sports-leagues-assets.php:478
+#: includes/class-sports-leagues-assets.php:480
 msgid "start typing name or title ..."
 msgstr ""
 
-#: includes/class-sports-leagues-assets.php:494
+#: includes/class-sports-leagues-assets.php:496
 msgid "Team A"
 msgstr ""
 
-#: includes/class-sports-leagues-assets.php:505
+#: includes/class-sports-leagues-assets.php:507
 msgid "Team B"
 msgstr ""
 
-#: includes/class-sports-leagues-assets.php:517
+#: includes/class-sports-leagues-assets.php:519
 #: includes/class-sports-leagues-data.php:437
 #: includes/class-sports-leagues-game.php:662
 #: includes/class-sports-leagues-game.php:1631
-#: includes/class-sports-leagues-helper.php:2421
-#: includes/class-sports-leagues-helper.php:2504
-#: includes/class-sports-leagues-helper.php:2555
+#: includes/class-sports-leagues-helper.php:2452
+#: includes/class-sports-leagues-helper.php:2535
+#: includes/class-sports-leagues-helper.php:2586
 #: includes/class-sports-leagues-standing.php:544
 #: includes/class-sports-leagues-tournament.php:186
 #: includes/shortcodes/class-sports-leagues-shortcode-games.php:139
@@ -1499,21 +1499,21 @@ msgstr ""
 msgid "Season"
 msgstr ""
 
-#: includes/class-sports-leagues-assets.php:528
+#: includes/class-sports-leagues-assets.php:530
 #: includes/class-sports-leagues-data.php:394
 #: includes/class-sports-leagues-game.php:656
-#: includes/class-sports-leagues-helper.php:2721
+#: includes/class-sports-leagues-helper.php:2752
 #: includes/shortcodes/class-sports-leagues-shortcode-games.php:146
 #: includes/shortcodes/class-sports-leagues-shortcode-players-stats.php:174
 #: includes/widgets/class-sports-leagues-widget-players-stats.php:100
 msgid "League"
 msgstr ""
 
-#: includes/class-sports-leagues-assets.php:537
+#: includes/class-sports-leagues-assets.php:539
 msgid "Country/Nationality"
 msgstr ""
 
-#: includes/class-sports-leagues-assets.php:546
+#: includes/class-sports-leagues-assets.php:548
 #: includes/class-sports-leagues-text.php:444
 #: includes/class-sports-leagues-text.php:1038
 #: templates/player/player-missed.php:50
@@ -1524,11 +1524,11 @@ msgstr ""
 msgid "Date"
 msgstr ""
 
-#: includes/class-sports-leagues-assets.php:556
+#: includes/class-sports-leagues-assets.php:558
 msgid "Selected Values"
 msgstr ""
 
-#: includes/class-sports-leagues-assets.php:573
+#: includes/class-sports-leagues-assets.php:575
 #: includes/shortcodes/class-sports-leagues-shortcode-games.php:240
 #: includes/shortcodes/class-sports-leagues-shortcode-games.php:251
 #: includes/shortcodes/class-sports-leagues-shortcode-games.php:262
@@ -1541,11 +1541,11 @@ msgstr ""
 msgid "none"
 msgstr ""
 
-#: includes/class-sports-leagues-assets.php:628
+#: includes/class-sports-leagues-assets.php:630
 msgid "nothing found"
 msgstr ""
 
-#: includes/class-sports-leagues-assets.php:641
+#: includes/class-sports-leagues-assets.php:643
 msgid "Insert"
 msgstr ""
 
@@ -1572,7 +1572,7 @@ msgstr ""
 
 #: includes/class-sports-leagues-config.php:153
 #: includes/class-sports-leagues-data.php:371
-#: includes/class-sports-leagues-helper.php:1512
+#: includes/class-sports-leagues-helper.php:1565
 msgid "Draw"
 msgstr ""
 
@@ -2141,7 +2141,7 @@ msgstr ""
 
 #: includes/class-sports-leagues-customizer.php:607
 #: includes/class-sports-leagues-data.php:469
-#: includes/class-sports-leagues-helper.php:2635
+#: includes/class-sports-leagues-helper.php:2666
 #: includes/class-sports-leagues-options.php:626
 #: includes/class-sports-leagues-options.php:722
 #: includes/class-sports-leagues-text.php:669
@@ -3753,12 +3753,12 @@ msgid "from previous round"
 msgstr ""
 
 #: includes/class-sports-leagues-data.php:380
-#: includes/class-sports-leagues-helper.php:1527
+#: includes/class-sports-leagues-helper.php:1580
 msgid "Full-time loss"
 msgstr ""
 
 #: includes/class-sports-leagues-data.php:381
-#: includes/class-sports-leagues-helper.php:1497
+#: includes/class-sports-leagues-helper.php:1550
 msgid "Full-time win"
 msgstr ""
 
@@ -3861,12 +3861,12 @@ msgid "overtime"
 msgstr ""
 
 #: includes/class-sports-leagues-data.php:407
-#: includes/class-sports-leagues-helper.php:1522
+#: includes/class-sports-leagues-helper.php:1575
 msgid "Overtime loss"
 msgstr ""
 
 #: includes/class-sports-leagues-data.php:408
-#: includes/class-sports-leagues-helper.php:1502
+#: includes/class-sports-leagues-helper.php:1555
 msgid "Overtime win"
 msgstr ""
 
@@ -4311,13 +4311,13 @@ msgid "Kick Off"
 msgstr ""
 
 #: includes/class-sports-leagues-game.php:1763
-#: includes/class-sports-leagues-helper.php:2143
-#: includes/class-sports-leagues-helper.php:2259
-#: includes/class-sports-leagues-helper.php:2425
-#: includes/class-sports-leagues-helper.php:2508
-#: includes/class-sports-leagues-helper.php:2559
-#: includes/class-sports-leagues-helper.php:2643
-#: includes/class-sports-leagues-helper.php:2725
+#: includes/class-sports-leagues-helper.php:2185
+#: includes/class-sports-leagues-helper.php:2301
+#: includes/class-sports-leagues-helper.php:2456
+#: includes/class-sports-leagues-helper.php:2539
+#: includes/class-sports-leagues-helper.php:2590
+#: includes/class-sports-leagues-helper.php:2674
+#: includes/class-sports-leagues-helper.php:2756
 #: includes/class-sports-leagues-league.php:182
 #: includes/class-sports-leagues-official.php:405
 #: includes/class-sports-leagues-player.php:996
@@ -4491,11 +4491,11 @@ msgstr ""
 msgid "Please re-save untrashed game to update statistics and events."
 msgstr ""
 
-#: includes/class-sports-leagues-helper.php:1507
+#: includes/class-sports-leagues-helper.php:1560
 msgid "Penalty shootout win"
 msgstr ""
 
-#: includes/class-sports-leagues-helper.php:1517
+#: includes/class-sports-leagues-helper.php:1570
 msgid "Penalty shootout loss"
 msgstr ""
 

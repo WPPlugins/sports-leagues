@@ -13,6 +13,12 @@ class Sports_Leagues_Helper {
 	 */
 	protected ?Sports_Leagues $plugin = null;
 
+	/**
+	 * Flags sprite version - set by ~/dev/anwp-flags/sync.sh sl whenever public/img/flags.svg changes,
+	 * so browsers and CDNs fetch the new file.
+	 */
+	const FLAGS_SPRITE_VERSION = '202610161359';
+
 	private static array $selector_context = [ 'player', 'team', 'game', 'tournament', 'season', 'stage', 'league', 'venue' ];
 
 	/**
@@ -41,6 +47,53 @@ class Sports_Leagues_Helper {
 		add_filter( 'cmb2_get_metabox_form_format', [ $this, 'modify_cmb2_metabox_form_format' ], 10, 3 );
 
 		add_action( 'admin_init', [ $this, 'download_csv' ] );
+
+		// Theme overrides of general/flag.php may hardcode an old sprite file.
+		add_filter( 'sports-leagues/media/modify_url_svg_sprite', [ $this, 'normalize_flags_sprite_url' ], 1 );
+	}
+
+	/**
+	 * Flags sprite URL with the cache-busting version arg.
+	 *
+	 * @return string
+	 */
+	public function get_flags_sprite_url(): string {
+		return Sports_Leagues::url( 'public/img/flags.svg' ) . '?ver=' . self::FLAGS_SPRITE_VERSION;
+	}
+
+	/**
+	 * Points an old sprite file (flags.svg, flags-v{N}.svg) at the current sprite.
+	 *
+	 * @param mixed $url Sprite URL - a filter callback, so a theme may pass a non-string.
+	 *
+	 * @return mixed
+	 */
+	public function normalize_flags_sprite_url( $url ) {
+		$base = Sports_Leagues::url( 'public/img/' );
+
+		if ( is_string( $url ) && str_starts_with( $url, $base ) && preg_match( '/^flags(-v\d+)?\.svg$/', substr( $url, strlen( $base ) ) ) ) {
+			return $this->get_flags_sprite_url();
+		}
+
+		return $url;
+	}
+
+	/**
+	 * Sprite symbol for a country code: "_England" -> "-england", continents -> "--world", unknown -> "xx".
+	 * Use as "#sl-flag--{symbol}".
+	 *
+	 * @param string $country_code Country code as saved (e.g. "it", "_England", "__World").
+	 *
+	 * @return string
+	 */
+	public function get_flag_symbol( string $country_code ): string {
+		if ( in_array( $country_code, [ '__Africa', '__Asia', '__NC_America', '__Oceania', '__South_America' ], true ) ) {
+			return '--world';
+		}
+
+		$symbol = strtolower( str_replace( '_', '-', $country_code ) );
+
+		return in_array( $symbol, sports_leagues()->data->get_available_circle_flags(), true ) ? $symbol : 'xx';
 	}
 
 	/**
@@ -2079,26 +2132,15 @@ class Sports_Leagues_Helper {
 
 		foreach ( $results as $player ) {
 			$country_code = maybe_unserialize( get_post_meta( $player->ID, '_sl_nationality', true ) )[0] ?? '';
-			$code_parsed  = '';
 
 			$team_id       = (int) get_post_meta( $player->ID, '_sl_current_team', true );
 			$teams_options = $this->plugin->team->get_team_options();
-
-			if ( $country_code ) {
-				$code_parsed = mb_strtolower( str_replace( '_', '-', $country_code ) );
-
-				if ( in_array( $country_code, [ '__Africa', '__Asia', '__NC_America', '__Oceania', '__South_America' ], true ) ) {
-					$code_parsed = '--world';
-				} elseif ( ! in_array( $country_code, sports_leagues()->data->get_available_circle_flags(), true ) ) {
-					$code_parsed = 'xx';
-				}
-			}
 
 			$output['rows'][] = [
 				'title'         => $player->post_title,
 				'id'            => $player->ID,
 				'date_of_birth' => get_post_meta( $player->ID, '_sl_date_of_birth', true ),
-				'flag'          => $country_code ? ( Sports_Leagues::url( 'public/img/flags-v2.svg' ) . '#sl-flag--' . $code_parsed ) : '',
+				'flag'          => $country_code ? ( $this->get_flags_sprite_url() . '#sl-flag--' . $this->get_flag_symbol( $country_code ) ) : '',
 				'country'       => $country_code ? ( sports_leagues()->data->get_country_by_code( $country_code ) ) : '',
 				'team'          => $teams_options[ $team_id ] ?? '',
 			];
@@ -2265,23 +2307,12 @@ class Sports_Leagues_Helper {
 		/** @var WP_Post $team */
 		foreach ( $results as $team ) {
 			$country_code = get_post_meta( $team->ID, '_sl_nationality', true );
-			$code_parsed  = '';
-
-			if ( $country_code ) {
-				$code_parsed = mb_strtolower( str_replace( '_', '-', $country_code ) );
-
-				if ( in_array( $country_code, [ '__Africa', '__Asia', '__NC_America', '__Oceania', '__South_America' ], true ) ) {
-					$code_parsed = '--world';
-				} elseif ( ! in_array( $country_code, sports_leagues()->data->get_available_circle_flags(), true ) ) {
-					$code_parsed = 'xx';
-				}
-			}
 
 			$output['rows'][] = [
 				'title'   => $team->post_title,
 				'id'      => $team->ID,
 				'city'    => esc_html( get_post_meta( $team->ID, '_sl_city', true ) ),
-				'flag'    => $country_code ? ( Sports_Leagues::url( 'public/img/flags-v2.svg' ) . '#sl-flag--' . $code_parsed ) : '',
+				'flag'    => $country_code ? ( $this->get_flags_sprite_url() . '#sl-flag--' . $this->get_flag_symbol( $country_code ) ) : '',
 				'country' => $country_code ? ( sports_leagues()->data->get_country_by_code( $country_code ) ) : '',
 				'img'     => sports_leagues()->team->get_team_by_id( $team->ID )->logo_small ?: sports_leagues()->team->get_team_by_id( $team->ID )->logo,
 			];
@@ -2961,7 +2992,7 @@ class Sports_Leagues_Helper {
 			return;
 		}
 
-		// phpcs:ignore WordPress.Security.NonceVerification
+		// phpcs:ignore WordPress.Security.NonceVerification -- presence gate only; nonce verified via check_admin_referer() below.
 		if ( empty( $_GET['sl_export'] ) ) {
 			return;
 		}
@@ -2971,8 +3002,9 @@ class Sports_Leagues_Helper {
 			return;
 		}
 
-		// phpcs:ignore WordPress.Security.NonceVerification
-		$export_type = sanitize_key( $_GET['sl_export'] );
+		check_admin_referer( 'sl_export', 'sl_nonce' );
+
+		$export_type = sanitize_key( wp_unslash( $_GET['sl_export'] ) );
 
 		switch ( $export_type ) {
 			case 'players':
@@ -3169,19 +3201,12 @@ class Sports_Leagues_Helper {
 
 		// Countries
 		$options['countries'] = [];
+		$flags_url = $this->get_flags_sprite_url();
 		foreach ( sports_leagues()->data->get_countries() as $option_key => $option_text ) {
-			$code_parsed = mb_strtolower( str_replace( '_', '-', $option_key ) );
-
-			if ( in_array( $option_key, [ '__Africa', '__Asia', '__NC_America', '__Oceania', '__South_America' ], true ) ) {
-				$code_parsed = '--world';
-			} elseif ( ! in_array( $option_key, sports_leagues()->data->get_available_circle_flags(), true ) ) {
-				$code_parsed = 'xx';
-			}
-
 			$options['countries'][] = [
 				'id'   => $option_key,
 				'text' => $option_text,
-				'flag' => Sports_Leagues::url( 'public/img/flags-v2.svg' ) . '#sl-flag--' . $code_parsed,
+				'flag' => $flags_url . '#sl-flag--' . $this->get_flag_symbol( (string) $option_key ),
 			];
 		}
 

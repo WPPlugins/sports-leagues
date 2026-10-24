@@ -1241,7 +1241,7 @@ class Sports_Leagues_Tournament {
 		foreach ( $stages as $stage ) {
 
 			foreach ( $this->get_stage_groups( $stage->ID ) as $key => $title ) {
-				$output_data .= '<option value="' . $key . '">' . $stage->post_title . ' - ' . $title . '</option>';
+				$output_data .= '<option value="' . esc_attr( $key ) . '">' . esc_html( $stage->post_title ) . ' - ' . esc_html( $title ) . '</option>';
 			}
 		}
 

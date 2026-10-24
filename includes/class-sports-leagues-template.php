@@ -97,6 +97,19 @@ class Sports_Leagues_Template extends Gamajo_Template_Loader {
 
 		if ( $post && in_array( $post->post_type, $this->plugin->get_post_types(), true ) && is_singular() && in_the_loop() && is_main_query() ) {
 
+			/*
+			 * Echo only in a classic body render (the_content after wp_head). A block theme renders
+			 * the whole template - this filter included - before <!DOCTYPE> is printed
+			 * (wp-includes/template-canvas.php), so an echo there lands above the document.
+			 * Anywhere else return the markup like a regular content filter (port of FL-BUG-313).
+			 * The "sports-leagues/template/block_theme_compat" filter set to false = always echo (pre-0.14.2 behavior).
+			 */
+			$echo_output = ! apply_filters( 'sports-leagues/template/block_theme_compat', true ) || ( did_action( 'wp_head' ) && ! doing_action( 'wp_head' ) );
+
+			if ( ! $echo_output ) {
+				ob_start();
+			}
+
 			if ( apply_filters( 'sports-leagues/template/load_default_template', true, $post->post_type, $post ) ) {
 				// Prepare layout
 				$layout = get_post_meta( $post->ID, '_sl_tmpl_layout', true );
@@ -112,7 +125,7 @@ class Sports_Leagues_Template extends Gamajo_Template_Loader {
 			}
 
 			// Disable default content
-			return '';
+			return $echo_output ? '' : (string) ob_get_clean();
 		}
 
 		return $content;

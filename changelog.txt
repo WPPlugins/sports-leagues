@@ -1,5 +1,13 @@
 == Changelog ==
 
+= 0.14.2 - 2026-10-24 =
+* Fix - Security hardening (output escaping, CSV export protection)
+* Update - Country flags: 140 flags redrawn, 11% smaller sprite, and admin screens use the round front-end flags (incl. England, Scotland, Wales, Northern Ireland, World, Europe). If you use a page cache or CDN, purge it after updating
+* Fix - Block editor: block previews could be invisible in the WordPress 7.1 editor, and blocks lost their theme spacing in the editor
+* Fix - Block themes (Twenty Twenty-Five and others): plugin pages were printed above the site header instead of in the content area
+* Performance - Player stats shortcode results are now cached instead of recalculated on every page view
+* Fix - Various minor fixes and improvements
+
 = 0.14.1 - 2026-02-12 =
 * Update - Admin menu reorganization with grouped CPT structure
 * Add - League and venue support in SL Selector

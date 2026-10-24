@@ -400,7 +400,7 @@ CREATE TABLE {$wpdb->prefix}sl_player_statistics (
 		}
 
 		if ( ! empty( $customizer_settings ) ) {
-			update_option( 'anwp-sl-customizer', $customizer_settings );
+			update_option( 'anwp-sl-customizer', $customizer_settings, true );
 		}
 	}
 
@@ -500,8 +500,8 @@ CREATE TABLE {$wpdb->prefix}sl_player_statistics (
 				}
 			}
 
-			update_option( 'sports_leagues_config', $new_config );
-			update_option( 'sports_leagues_config__b10', $old_config );
+			update_option( 'sports_leagues_config', $new_config, true );
+			update_option( 'sports_leagues_config__b10', $old_config, false );
 		}
 	}
 

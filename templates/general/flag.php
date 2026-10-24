@@ -10,7 +10,7 @@
  * @package       Sports-Leagues/Templates
  * @since         0.13.6
  *
- * @version       0.13.6
+ * @version       0.14.2
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -45,7 +45,8 @@ if ( 'legacy' === sports_leagues()->customizer->get_value( 'general', 'flags' ) 
 static $flags_url = null;
 
 if ( null === $flags_url ) {
-	$flags_url = apply_filters( 'sports-leagues/media/modify_url_svg_sprite', Sports_Leagues::url( 'public/img/flags-v2.svg' ) );
+	// Filtered URL must stay same-origin - browsers block cross-origin SVG <use> refs (used below), even with CORS headers.
+	$flags_url = apply_filters( 'sports-leagues/media/modify_url_svg_sprite', sports_leagues()->helper->get_flags_sprite_url() );
 }
 
 /*
@@ -64,13 +65,7 @@ if ( absint( $data['width'] ) > 10 ) {
 | Parsed country code
 |--------------------------------------------------------------------
 */
-$code_parsed = mb_strtolower( str_replace( '_', '-', $data['country_code'] ) );
-
-if ( in_array( $data['country_code'], [ '__Africa', '__Asia', '__NC_America', '__Oceania', '__South_America' ], true ) ) {
-	$code_parsed = '--world';
-} elseif ( ! in_array( $code_parsed, sports_leagues()->data->get_available_circle_flags(), true ) ) {
-	$code_parsed = 'xx';
-}
+$code_parsed = sports_leagues()->helper->get_flag_symbol( (string) $data['country_code'] );
 
 /*
 |--------------------------------------------------------------------

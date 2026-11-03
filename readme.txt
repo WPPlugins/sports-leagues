@@ -3,23 +3,23 @@ Contributors:      anwppro
 Donate link:       https://anwp.pro/
 Tags:              sports, statistics, league, tournament, team
 Tested up to:      7.1
-Stable tag:        0.14.2
+Stable tag:        0.14.3
 License:           GPLv2 or later
 License URI:       http://www.gnu.org/licenses/gpl-2.0.html
 
-Professional sports league management for WordPress. Track teams, players, games, statistics, tournaments & standings for any team sport.
+Run a sports league on WordPress: teams, players, games, stats, tournaments and standings for basketball, hockey, rugby and other team sports.
 
 == Description ==
 
-**Sports Leagues** transforms WordPress into a powerful sports management platform for basketball, ice hockey, rugby, handball, volleyball, cricket, baseball, and all team sports.
+**Sports Leagues** turns WordPress into a league website for basketball, ice hockey, handball, rugby, volleyball, cricket, baseball and other team sports. You enter teams, players and games. The plugin builds the standings, player stats, game pages and tournament pages from them.
 
-Perfect for sports clubs, league administrators, team managers, coaches, and sports bloggers who need professional-grade league management without complex setup.
+It's made for sports clubs, league admins, coaches and sports bloggers. You don't need to write code.
 
-### ⚠️ Important Notes
+### ⚠️ Before You Start
 
-* **One Sport Per Installation** - Plugin configured for one sport at a time
-* **Requires CMB2** - Free [CMB2 plugin](https://wordpress.org/plugins/cmb2/) must be installed
-* **For Soccer/Football** - Use our dedicated [Football Leagues](https://wordpress.org/plugins/football-leagues-by-anwppro/) plugin instead
+* **One sport per site** - each install is set up for one sport, because positions, stats and rules differ between sports
+* **Requires CMB2** - the free [CMB2 plugin](https://wordpress.org/plugins/cmb2/) must be installed
+* **Soccer / football?** - use our [Football Leagues](https://wordpress.org/plugins/football-leagues-by-anwppro/) plugin instead
 
 ### 🏀 Live Demo Sites
 
@@ -33,166 +33,165 @@ Perfect for sports clubs, league administrators, team managers, coaches, and spo
 
 ### ✨ Core Features
 
-**Complete Sports Management**
+**League Management**
 
-* ✅ **Players** - Full profiles with photos, statistics, career history, birthdays
-* ✅ **Teams** - Team management with rosters, logos, social links, galleries
-* ✅ **Games/Matches** - Comprehensive game data: scores, events, lineups, statistics
-* ✅ **Tournaments** - Round-robin, knockout, and multi-stage competitions
-* ✅ **Standings** - Automatic league table calculation with custom ranking rules
-* ✅ **Venues** - Stadium/arena management with maps, photos, upcoming games
-* ✅ **Staff** - Coaches, managers, support staff with profiles
-* ✅ **Officials** - Referee and official tracking
+* ✅ **Players** - profiles with photos, stats, career history and birthdays
+* ✅ **Teams** - rosters, logos, social links and galleries
+* ✅ **Games** - scores, events, lineups and stats
+* ✅ **Tournaments** - round-robin, knockout and multi-stage competitions
+* ✅ **Standings** - calculated from game results, with your own ranking rules
+* ✅ **Venues** - arenas with maps, photos and upcoming games
+* ✅ **Staff** - coaches, managers and support staff
+* ✅ **Officials** - referees and other game officials
 
-**Advanced Statistics Engine**
+**Statistics**
 
-* 📊 Custom player statistics configurator (sport-specific stats)
-* 📊 Game-by-game player performance tracking
-* 📊 Season aggregate statistics (automatic calculation)
-* 📊 Team statistics and comparisons
-* 📊 Dynamic standing table with custom columns
-* 📊 Player position groups and stat categories
+* 📊 Player stats configurator - set up the exact stats your sport tracks
+* 📊 Game-by-game player stats
+* 📊 Season totals, calculated for you
+* 📊 Team stats and comparisons
+* 📊 Standing tables with custom columns
+* 📊 Position groups and stat categories
 
-**Tournament Management**
+**Tournaments**
 
-* 🏆 Knockout stages with bracket visualization
+* 🏆 Knockout stages with a bracket view
 * 🏆 Round-robin group stages
-* 🏆 Multi-stage tournaments (groups → playoffs)
+* 🏆 Multi-stage tournaments (groups, then playoffs)
 * 🏆 Custom rounds and groups
-* 🏆 Game day organization
-* 🏆 Tournament cloning feature
-* 🏆 Season-based organization
+* 🏆 Game days
+* 🏆 Clone a tournament for the next season
+* 🏆 Season-based structure
 
-**Game Features**
+**Games**
 
-* 🏀 Game events timeline (goals, penalties, cards, substitutions)
-* 🏀 Period/quarter scores
-* 🏀 Overtime and penalty shootout support
-* 🏀 Player lineups with positions and numbers
-* 🏀 Missing players/injuries tracking
+* 🏀 Event timeline (goals, penalties, cards, substitutions)
+* 🏀 Period and quarter scores
+* 🏀 Overtime and shootout support
+* 🏀 Lineups with positions and numbers
+* 🏀 Injured and missing players
 * 🏀 Photo galleries and videos
-* 🏀 Countdown timer for upcoming games
-* 🏀 Special status (postponed, TBD)
+* 🏀 Countdown to the next game
+* 🏀 Special statuses (postponed, TBD)
 
-**Flexible Display Options**
+**Display Options**
 
-* 📱 **8 Gutenberg Blocks** - Game Countdown, Games, Last Game, Next Game, Players Stats, Roster, Teams, Tournament Header
-* 📱 **7 Shortcodes** - Standing, Games, Teams, Players Stats, Roster, Tournament Header, Tournament List
-* 📱 **9 Classic Widgets** - Standing Table, Next Game, Last Game, Players Stats, Teams, Player, Birthdays, Games, Game Video
-* 📱 **100 Template Files** - Fully customizable in your theme
-* 📱 **Responsive Design** - Mobile-friendly layouts
+* 📱 **8 Gutenberg blocks** - Game Countdown, Games, Last Game, Next Game, Players Stats, Roster, Teams, Tournament Header
+* 📱 **7 shortcodes** - Standing, Games, Teams, Players Stats, Roster, Tournament Header, Tournament List
+* 📱 **9 classic widgets** - Standing Table, Next Game, Last Game, Players Stats, Teams, Player, Birthdays, Games, Game Video
+* 📱 **100 template files** - override any of them in your theme
+* 📱 **Responsive** - layouts work on phones and tablets
+* 📱 **Block themes** - works with classic themes and block themes like Twenty Twenty-Five
 
-**Customization & Configuration**
+**Customization**
 
-* 🎨 Sport Configurator with presets (Basketball, Hockey, Rugby, etc.)
-* 🎨 Custom player positions per sport
-* 🎨 Custom game event types (configurable icons)
-* 🎨 WordPress Customizer integration (colors, layout options)
-* 🎨 Custom text override (change any frontend text)
+* 🎨 Sport presets (basketball, hockey, rugby and more)
+* 🎨 Your own player positions
+* 🎨 Your own game event types, with icons
+* 🎨 Customizer settings for colors and layout
+* 🎨 Change any front-end text without a translation file
 * 🎨 Standing table color schemes
-* 🎨 Template override system
-* 🎨 RTL (Right-to-Left) support
+* 🎨 Template overrides
+* 🎨 RTL (right-to-left) support
 
 **Data Management**
 
-* 💾 Excel-like import tool (teams, players, venues, staff)
-* 💾 Season-specific team rosters
-* 💾 Player ID & External ID support
+* 💾 Spreadsheet-style import tool - paste teams, players, venues and staff straight from Excel or Google Sheets
+* 💾 Rosters per season
+* 💾 Player IDs and external IDs
 * 💾 Bulk operations
-* 💾 Custom database tables (optimized performance)
-* 💾 Smart caching system
+* 💾 Custom database tables for fast queries
+* 💾 Built-in caching
 
-**Admin Interface**
+**Admin**
 
-* 🖥️ Modern Vue.js admin pages (fast, reactive)
-* 🖥️ Intuitive game editor
-* 🖥️ Visual tournament builder
+* 🖥️ Fast Vue.js admin pages
+* 🖥️ Game editor
+* 🖥️ Tournament builder
 * 🖥️ Statistics configurator
-* 🖥️ Quick setup helper
-* 🖥️ Admin dashboard with insights
+* 🖥️ Setup helper for new sites
+* 🖥️ Admin dashboard
 
-**Developer Friendly**
+**For Developers**
 
-* 🔧 100+ action/filter hooks for extensions
+* 🔧 180+ action and filter hooks
 * 🔧 REST API endpoints
-* 🔧 Template hierarchy system
-* 🔧 WordPress Coding Standards compliant
+* 🔧 Template hierarchy
+* 🔧 Follows the WordPress Coding Standards
 
-### 🎯 Perfect For
+### 🎯 Who It's For
 
 * Sports clubs and organizations
-* League administrators
+* League admins
 * Team managers and coaches
 * Tournament organizers
-* Sports news websites
+* Sports news sites
 * Youth sports programs
-* Amateur and professional leagues
+* Amateur and pro leagues
 
 ### 🚀 Supported Sports
 
-Basketball, Ice Hockey, Handball, Rugby, Volleyball, Cricket, Baseball, American Football, Water Polo, Field Hockey, Lacrosse, Futsal, and most team sports.
+Basketball, Ice Hockey, Handball, Rugby, Volleyball, Cricket, Baseball, American Football, Water Polo, Field Hockey, Lacrosse, Futsal and most other team sports.
 
-**Not suitable for:** Individual sports (tennis, golf, etc.) or combat sports (MMA, boxing). For soccer/football use [Football Leagues plugin](https://wordpress.org/plugins/football-leagues-by-anwppro/).
+**Not a fit for:** individual sports (tennis, golf) or combat sports (MMA, boxing). For soccer use the [Football Leagues plugin](https://wordpress.org/plugins/football-leagues-by-anwppro/).
 
 ### 📚 Documentation & Support
 
-* **[Documentation](https://support.anwp.pro/knowledge-bases/6-sports-leagues)** - Comprehensive guides
-* **[New Documentation Portal (in progress)](https://anwp.pro/docs/sports-leagues/)**
-* **[Quick Start Guide](https://support.anwp.pro/knowledge-bases/6/articles/76-start-guide)** - Get started in 10 minutes
-* **[Community Forum](https://support.anwp.pro/communities/4-sports-leagues)** - Ask questions, request features, report bugs
-* **[Video Tutorials](https://www.youtube.com/watch?v=aSFw5POd_iA)** - Step-by-step visual guides
+* **[Documentation](https://anwp.pro/docs/sports-leagues/)** - setup, display options and premium features
+* **[Getting Started](https://anwp.pro/docs/sports-leagues/1-getting-started/)** - from install to your first game
+* **[Knowledge Base](https://support.anwp.pro/knowledge-bases/6-sports-leagues)** - older how-to articles
+* **[Community Forum](https://support.anwp.pro/communities/4-sports-leagues)** - ask questions, request features, report bugs
+* **[Video Tutorial](https://www.youtube.com/watch?v=aSFw5POd_iA)** - a step-by-step walkthrough
 
 https://www.youtube.com/watch?v=aSFw5POd_iA
 
 ### 🌐 Translation Ready
 
-* Full internationalization support
-* Contribute translations via [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/sports-leagues/)
-* RTL (Right-to-Left) support included
-* Custom text override for any language
+* Fully translatable
+* Help translate it on [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/sports-leagues/)
+* RTL (right-to-left) support included
+* Change any front-end text in the settings, in any language
 
 ### 💎 Premium Version
 
-Want advanced features? **[Sports Leagues Premium](https://anwp.pro/sports-leagues-premium-addon/)** adds:
+Need more? **[Sports Leagues Premium](https://anwp.pro/sports-leagues-premium-addon/)** adds:
 
-**API Data Import** - Automatic data sync from api-sports.io (API-NBA, API-American-Football)
-**Premium Layouts** - Advanced display templates
-**Page Layout Builder** - Custom page designs with tabs
-**Bracket View** - Visual knockout stage brackets
-**Results Matrix** - Head-to-head results table
-**Premium Blocks** - 10 additional Gutenberg blocks
-**Standing Advanced** - Conference/Division support, advanced columns
-**User Roles** - Assign game edit rights to users
-**Auto Timezone** - Visitor's local kickoff times
-**Game Formation** - Team formation display
-**Commentary Block** - Live game commentary
-**Team Trophies** - Trophy/award management
-**Calendar Widget** - Monthly calendar view
-**Priority Support** - Faster response times
+**Premium Layouts** - extra display templates
+**Page Layout Builder** - custom page designs with tabs
+**Bracket View** - visual knockout brackets
+**Results Matrix** - head-to-head results table
+**Premium Blocks** - 10 more Gutenberg blocks
+**Advanced Standings** - conference/division support and extra columns
+**User Roles** - let users edit games
+**Auto Timezone** - kickoff times in each visitor's local time
+**Game Formation** - team formation display
+**Commentary Block** - live game commentary
+**Team Trophies** - trophies and awards
+**Calendar Widget** - monthly calendar view
+**Priority Support** - faster replies
 
 [View All Premium Features](https://anwp.pro/sports-leagues-premium-addon/) | [Premium Demos](https://slpro-nba.anwp.pro/)
 
-**Premium Tutorials:**
-* [Building NBA Live Scores Website](https://anwp.pro/ultimate-guide-to-building-nba-basketball-live-scores-stats-website-in-wordpress/)
-* [Creating NFL Live Scores Site](https://anwp.pro/how-to-create-nfl-live-scores-website-in-wordpress/)
+### 🚀 SL Kit - Launch Your Sports Site in 30 Minutes
 
-### 🚀 SL Kit — Launch Your Sports Site in 30 Minutes
+Don't want to build the site from scratch? **[SL Kit](https://anwp.pro/sl-kit/)** is a WordPress starter kit with Sports Leagues Premium, a pre-configured Kadence theme, 15+ ready-made pages and 100+ demo items. Import the demo, add your data and go live.
 
-Want a ready-to-use sports website without building from scratch? **[SL Kit](https://anwp.pro/sl-kit/)** is a complete WordPress starter kit that includes Sports Leagues Premium, pre-configured Kadence theme, 15+ professionally designed pages, and 100+ demo items. Import the demo, add your data, and go live.
-
-Perfect for youth sports, amateur clubs, league administrators, and web designers who need a polished sports site fast.
+It's a good fit for youth sports, amateur clubs, league admins and web designers who need a finished sports site fast.
 
 [Learn More About SL Kit](https://anwp.pro/sl-kit/)
 
-### 🔄 Sports API Hub - Automatic Data Import from Live APIs
+### 🔄 Sports API Hub - Automatic Data Import
 
-Want to skip manual data entry? **[Sports API Hub](https://anwp.pro/sports-api-hub/)** is a separate plugin that connects to live sports APIs and imports real data automatically - scores, box scores, standings, player stats, and odds.
+Don't want to enter data by hand? **[Sports API Hub](https://anwp.pro/sports-api-hub/)** is a separate plugin that connects to live sports APIs and imports real data for you - scores, box scores, standings, player stats and odds.
+
+It replaces the api-sports.io import from older Premium versions, which is no longer supported.
 
 * Basketball, baseball, American football and ice hockey
 * Live scores with real-time polling
-* Box scores, rosters, standings - all imported automatically
+* Box scores, rosters and standings, all imported automatically
 * Background sync runs overnight
 * [Live Demo with Real Data](https://livescoreapi.com)
+* [How to Build an NFL Stats Website](https://anwp.pro/how-to-build-an-nfl-stats-website-with-wordpress-no-manual-data-entry/)
 * [How to Build an MLB Stats Website](https://anwp.pro/how-to-build-an-mlb-stats-website-with-wordpress-no-manual-data-entry/)
 
 == Installation ==
@@ -314,7 +313,7 @@ Yes! Fully internationalized with:
 
 **Free Version** includes complete league management: teams, players, games, tournaments, standings, statistics, shortcodes, blocks, widgets.
 
-**Premium Version** adds: API data import, bracket view, results matrix, premium layouts, page builder, conference/division standings, user roles, premium blocks, priority support.
+**Premium Version** adds: bracket view, results matrix, premium layouts, page builder, conference/division standings, user roles, premium blocks, priority support.
 
 [Compare Features](https://anwp.pro/sports-leagues-premium-addon/)
 
@@ -356,6 +355,12 @@ Yes! Multiple customization options:
 18. Sports Configurator - Sport selection and preset configuration
 
 == Changelog ==
+
+= 0.14.3 - 2026-11-03 =
+* Fix - Security hardening (author privacy in embeds, feeds, sitemaps and the REST API; "load more" game requests are capped, and game tooltips no longer show draft or password-protected games)
+* Update - Dashboard now recommends Sports API Hub for automatic data import (the api-sports.io import in Premium is no longer supported)
+* Fix - Player page could fail to load when the date of death wasn't in YYYY-MM-DD format
+* Fix - Various minor fixes and improvements
 
 = 0.14.2 - 2026-10-24 =
 * Fix - Security hardening (output escaping, CSV export protection)

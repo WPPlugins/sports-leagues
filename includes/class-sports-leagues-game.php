@@ -3136,6 +3136,11 @@ class Sports_Leagues_Game {
 			return new WP_Error( 'rest_invalid', 'Game is not set', [ 'status' => 400 ] );
 		}
 
+		// sl_games rows outlive Quick Edit unpublish, and password-protected games keep theirs ( SL-BUG-018 ).
+		if ( ! Sports_Leagues_Helper::is_public_entity( $game_id, 'sl_game' ) ) {
+			return new WP_Error( 'rest_not_found', 'Game not found', [ 'status' => 404 ] );
+		}
+
 		$game = sports_leagues()->game->get_game_data( $game_id );
 
 		if ( empty( $game ) ) {
@@ -3318,6 +3323,15 @@ class Sports_Leagues_Game {
 		$args        = $request->get_params();
 		$post_loaded = isset( $args['loaded'] ) ? absint( $args['loaded'] ) : 0;
 		$post_qty    = isset( $args['qty'] ) ? absint( $args['qty'] ) : 0;
+
+		/**
+		 * Most games one public "load more" request returns ( SL-BUG-017 ).
+		 *
+		 * @param int $max_qty Default 50.
+		 *
+		 * @since 0.14.3
+		 */
+		$post_qty = min( $post_qty, absint( apply_filters( 'sports-leagues/game/load_more_max_qty', 50 ) ) );
 
 		// Parse with default values
 		$args = wp_parse_args(

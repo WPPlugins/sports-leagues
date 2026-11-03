@@ -3250,6 +3250,31 @@ class Sports_Leagues_Helper {
 	}
 
 	/**
+	 * Is this entity public - published and not password-protected.
+	 *
+	 * Gate for public REST routes that return or render one entity ( SL-BUG-018 ). The sl_games row is
+	 * not enough: password-protected games keep "publish", and Quick Edit unpublishes a game without
+	 * removing its row. The password is checked on the post row, not the visitor's cookie, because
+	 * public responses can be cached by a CDN.
+	 *
+	 * @param WP_Post|int $post      Post or post ID.
+	 * @param string      $post_type Expected post type; '' = any.
+	 *
+	 * @return bool
+	 * @since 0.14.3
+	 */
+	public static function is_public_entity( $post, string $post_type = '' ): bool {
+
+		$post = get_post( $post );
+
+		if ( ! $post instanceof WP_Post || ( '' !== $post_type && $post_type !== $post->post_type ) ) {
+			return false;
+		}
+
+		return 'publish' === $post->post_status && '' === $post->post_password;
+	}
+
+	/**
 	 * Neutralize spreadsheet formula injection in CSV cells.
 	 * If a value begins (after optional whitespace) with =, +, -, or @,
 	 * prefix it with a single quote to force literal interpretation.

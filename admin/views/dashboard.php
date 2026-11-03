@@ -28,7 +28,7 @@ if ( ! current_user_can( 'manage_options' ) ) {
 | Options:
 |   true           - Show ALL banners at once
 |   'welcome'      - Welcome Banner (normally: new users with 0 games)
-|   'api_import'   - API Import Banner (normally: premium + no API key)
+|   'api_import'   - Sports API Hub Banner (normally: premium + no api-sports key + Sports API Hub not active)
 |   'premium_promo'- Premium Promotion Banner (normally: free users only)
 |   'support'      - Premium Support Ticket button (normally: premium only)
 |
@@ -206,14 +206,9 @@ $tutorials = [
 		'badges' => [ 'core', 'new' ],
 	],
 	[
-		'title'  => __( 'NFL Live Scores Website', 'sports-leagues' ),
-		'url'    => 'https://anwp.pro/how-to-create-nfl-live-scores-website-in-wordpress/',
-		'badges' => [ 'pro' ],
-	],
-	[
-		'title'  => __( 'NBA Live Scores Website', 'sports-leagues' ),
-		'url'    => 'https://anwp.pro/ultimate-guide-to-building-nba-basketball-live-scores-stats-website-in-wordpress/',
-		'badges' => [ 'pro' ],
+		'title'  => __( 'Automatic Data Import (Sports API Hub)', 'sports-leagues' ),
+		'url'    => 'https://anwp.pro/sports-api-hub/',
+		'badges' => [ 'new' ],
 	],
 ];
 ?>
@@ -391,18 +386,13 @@ $tutorials = [
 					<h3 class="anwp-mt-0 anwp-mb-2 anwp-font-semibold">
 						🚀 <?php echo esc_html__( 'Set up automatic data import', 'sports-leagues' ); ?>
 					</h3>
-					<p class="anwp-mb-2"><?php echo esc_html__( 'Import games, standings, and player data automatically from sports APIs.', 'sports-leagues' ); ?></p>
-					<p class="anwp-mb-2 anwp-text-sm">
-						<?php echo esc_html__( 'Available for:', 'sports-leagues' ); ?>
-						<a href="https://anwp.pro/how-to-create-nfl-live-scores-website-in-wordpress/" target="_blank" class="anwp-font-semibold">NFL</a>,
-						<a href="https://anwp.pro/ultimate-guide-to-building-nba-basketball-live-scores-stats-website-in-wordpress/" target="_blank" class="anwp-font-semibold">NBA</a>
-					</p>
+					<p class="anwp-mb-2"><?php echo esc_html__( 'Sports API Hub imports games, box scores, standings, and player stats automatically from live sports APIs.', 'sports-leagues' ); ?></p>
 					<div class="anwp-d-flex anwp-flex-wrap anwp-gap-2">
-						<a href="<?php echo esc_url( admin_url( 'admin.php?page=sports-leagues-api' ) ); ?>" class="button button-primary">
-							<?php echo esc_html__( 'Configure API Import', 'sports-leagues' ); ?> →
+						<a href="https://anwp.pro/sports-api-hub/" target="_blank" class="button button-primary">
+							<?php echo esc_html__( 'Learn about Sports API Hub', 'sports-leagues' ); ?> →
 						</a>
-						<a href="https://anwp.pro/docs/sports-leagues/pro-features/api-import/" target="_blank" class="button">
-							<?php echo esc_html__( 'View Tutorial', 'sports-leagues' ); ?>
+						<a href="https://livescoreapi.com" target="_blank" class="button">
+							<?php echo esc_html__( 'Live Demo', 'sports-leagues' ); ?>
 						</a>
 					</div>
 				</div>
@@ -415,7 +405,7 @@ $tutorials = [
 		(function() {
 			var banner = document.getElementById('anwpsl-api-import-banner');
 			var dismissBtn = document.getElementById('anwpsl-api-import-dismiss');
-			var storageKey = 'anwpsl_api_import_banner_dismissed';
+			var storageKey = 'anwpsl_api_hub_banner_dismissed';
 
 			if (banner && !localStorage.getItem(storageKey)) {
 				banner.style.display = 'block';
@@ -441,10 +431,6 @@ $tutorials = [
 						<?php echo esc_html__( 'Unlock Premium Features', 'sports-leagues' ); ?>
 					</h3>
 					<div class="anwp-d-grid anwp-grid-auto-fill anwp-grid-min-200 anwp-gap-2 anwp-mb-3 anwp-sl-premium-features">
-						<div class="anwp-d-flex anwp-items-center anwp-text-sm">
-							<span class="dashicons dashicons-yes anwp-dashicons-16 anwp-text-orange-600 anwp-mr-1"></span>
-							<?php echo esc_html__( 'Automatic API Import', 'sports-leagues' ); ?> *
-						</div>
 						<div class="anwp-d-flex anwp-items-center anwp-text-sm">
 							<span class="dashicons dashicons-yes anwp-dashicons-16 anwp-text-orange-600 anwp-mr-1"></span>
 							<?php echo esc_html__( 'Layout Builder', 'sports-leagues' ); ?>
@@ -523,15 +509,14 @@ $tutorials = [
 						</div>
 					</div>
 					<p class="anwp-mt-0 anwp-mb-0 anwp-text-xs anwp-text-gray-600">
-						<?php echo esc_html__( '* API Import requires a separate subscription to a sports data provider. Available for', 'sports-leagues' ); ?>
-						<a href="https://anwp.pro/how-to-create-nfl-live-scores-website-in-wordpress/" target="_blank" class="anwp-text-gray-700">NFL</a>,
-						<a href="https://anwp.pro/ultimate-guide-to-building-nba-basketball-live-scores-stats-website-in-wordpress/" target="_blank" class="anwp-text-gray-700">NBA</a>.
+						<?php echo esc_html__( 'Need automatic data import from live sports APIs? It is a separate plugin:', 'sports-leagues' ); ?>
+						<a href="https://anwp.pro/sports-api-hub/" target="_blank" class="anwp-text-gray-700"><?php echo esc_html__( 'Sports API Hub', 'sports-leagues' ); ?></a>.
 					</p>
 				</div>
 				<div class="anwp-shrink-0">
-					<a href="https://anwp.pro/sports-leagues-premium/" target="_blank" class="button button-primary anwp-d-flex anwp-items-center anwp-justify-center">
-						<span class="dashicons dashicons-cart anwp-dashicons-18"></span>
-						<span class="anwp-ml-2"><?php echo esc_html__( 'Get Premium', 'sports-leagues' ); ?></span>
+					<a href="https://anwp.pro/sports-leagues-premium/" target="_blank" class="button button-primary anwp-btn-icon">
+						<span class="dashicons dashicons-cart"></span>
+						<span><?php echo esc_html__( 'Get Premium', 'sports-leagues' ); ?></span>
 					</a>
 				</div>
 			</div>

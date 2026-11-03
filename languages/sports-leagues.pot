@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2+.
 msgid ""
 msgstr ""
-"Project-Id-Version: Sports Leagues 0.14.2\n"
+"Project-Id-Version: Sports Leagues 0.14.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sports-leagues\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-20T16:37:55+00:00\n"
+"POT-Creation-Date: 2026-11-01T17:46:52+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: sports-leagues\n"
@@ -52,15 +52,15 @@ msgstr ""
 #: admin/views/tools-export.php:17
 #: admin/views/tools-import.php:17
 #: admin/views/tools.php:17
-#: class-sports-leagues.php:1019
-#: class-sports-leagues.php:1032
-#: class-sports-leagues.php:1339
-#: class-sports-leagues.php:1376
-#: class-sports-leagues.php:1391
-#: class-sports-leagues.php:1406
-#: class-sports-leagues.php:1421
-#: class-sports-leagues.php:1436
-#: class-sports-leagues.php:1574
+#: class-sports-leagues.php:1110
+#: class-sports-leagues.php:1123
+#: class-sports-leagues.php:1430
+#: class-sports-leagues.php:1467
+#: class-sports-leagues.php:1482
+#: class-sports-leagues.php:1497
+#: class-sports-leagues.php:1512
+#: class-sports-leagues.php:1527
+#: class-sports-leagues.php:1665
 #: includes/class-sports-leagues-standing.php:163
 msgid "You do not have sufficient permissions to access this page."
 msgstr ""
@@ -101,7 +101,7 @@ msgid "Other"
 msgstr ""
 
 #: admin/views/configurator.php:138
-#: admin/views/dashboard.php:233
+#: admin/views/dashboard.php:228
 #: includes/class-sports-leagues-blocks.php:64
 #: includes/class-sports-leagues-customizer.php:228
 #: includes/class-sports-leagues-text.php:59
@@ -111,10 +111,10 @@ msgstr ""
 
 #: admin/views/configurator.php:138
 #: admin/views/configurator.php:140
-#: admin/views/dashboard.php:278
-#: admin/views/dashboard.php:574
-#: class-sports-leagues.php:1052
-#: class-sports-leagues.php:1053
+#: admin/views/dashboard.php:273
+#: admin/views/dashboard.php:559
+#: class-sports-leagues.php:1143
+#: class-sports-leagues.php:1144
 msgid "Sport Configurator"
 msgstr ""
 
@@ -123,9 +123,9 @@ msgid "Player Statistics"
 msgstr ""
 
 #: admin/views/configurator.php:142
-#: admin/views/dashboard.php:627
-#: class-sports-leagues.php:1068
-#: class-sports-leagues.php:1069
+#: admin/views/dashboard.php:612
+#: class-sports-leagues.php:1159
+#: class-sports-leagues.php:1160
 #: includes/class-sports-leagues-game.php:759
 msgid "Game Events"
 msgstr ""
@@ -146,7 +146,7 @@ msgstr ""
 
 #: admin/views/configurator.php:169
 #: admin/views/dashboard.php:144
-#: class-sports-leagues.php:1172
+#: class-sports-leagues.php:1263
 #: includes/class-sports-leagues-player.php:61
 #: includes/class-sports-leagues-text.php:174
 #: templates/game/game-players.php:72
@@ -213,9 +213,9 @@ msgstr ""
 
 #: admin/views/configurator.php:247
 #: admin/views/dashboard.php:149
-#: class-sports-leagues.php:1115
-#: class-sports-leagues.php:1116
-#: class-sports-leagues.php:1200
+#: class-sports-leagues.php:1206
+#: class-sports-leagues.php:1207
+#: class-sports-leagues.php:1291
 #: includes/class-sports-leagues-tournament.php:61
 msgid "Tournaments"
 msgstr ""
@@ -237,15 +237,15 @@ msgid "Install SiteOrigin CSS"
 msgstr ""
 
 #: admin/views/dashboard.php:129
-#: class-sports-leagues.php:1127
-#: class-sports-leagues.php:1128
+#: class-sports-leagues.php:1218
+#: class-sports-leagues.php:1219
 #: includes/class-sports-leagues-league.php:62
 msgid "Leagues"
 msgstr ""
 
 #: admin/views/dashboard.php:134
-#: class-sports-leagues.php:1136
-#: class-sports-leagues.php:1137
+#: class-sports-leagues.php:1227
+#: class-sports-leagues.php:1228
 #: includes/class-sports-leagues-season.php:61
 msgid "Seasons"
 msgstr ""
@@ -318,12 +318,12 @@ msgid "Officials"
 msgstr ""
 
 #: admin/views/dashboard.php:194
-#: admin/views/dashboard.php:462
+#: admin/views/dashboard.php:448
 msgid "AI Writer"
 msgstr ""
 
 #: admin/views/dashboard.php:199
-#: admin/views/dashboard.php:466
+#: admin/views/dashboard.php:452
 msgid "Entity Links"
 msgstr ""
 
@@ -334,22 +334,18 @@ msgid "Shortcode Builder"
 msgstr ""
 
 #: admin/views/dashboard.php:209
-msgid "NFL Live Scores Website"
+msgid "Automatic Data Import (Sports API Hub)"
 msgstr ""
 
-#: admin/views/dashboard.php:214
-msgid "NBA Live Scores Website"
-msgstr ""
-
-#: admin/views/dashboard.php:233
-#: class-sports-leagues.php:940
-#: class-sports-leagues.php:941
+#: admin/views/dashboard.php:228
+#: class-sports-leagues.php:1031
+#: class-sports-leagues.php:1032
 msgid "Dashboard"
 msgstr ""
 
-#: admin/views/dashboard.php:240
+#: admin/views/dashboard.php:235
 #: admin/views/player-stats.php:168
-#: class-sports-leagues.php:904
+#: class-sports-leagues.php:995
 #: includes/class-sports-leagues-options.php:524
 #: includes/class-sports-leagues-options.php:533
 #: includes/class-sports-leagues-options.php:920
@@ -357,248 +353,244 @@ msgstr ""
 msgid "Documentation"
 msgstr ""
 
-#: admin/views/dashboard.php:241
+#: admin/views/dashboard.php:236
 msgid "Documentation (old)"
 msgstr ""
 
-#: admin/views/dashboard.php:242
+#: admin/views/dashboard.php:237
 msgid "Start Guide"
 msgstr ""
 
-#: admin/views/dashboard.php:243
+#: admin/views/dashboard.php:238
 msgid "Community & Support Forum"
 msgstr ""
 
-#: admin/views/dashboard.php:245
+#: admin/views/dashboard.php:240
 msgid "Premium Support Ticket"
 msgstr ""
 
-#: admin/views/dashboard.php:254
+#: admin/views/dashboard.php:249
 msgid "Welcome to Sports Leagues!"
 msgstr ""
 
-#: admin/views/dashboard.php:256
+#: admin/views/dashboard.php:251
 msgid "Get started by creating your first League, Season, and Tournament."
 msgstr ""
 
-#: admin/views/dashboard.php:258
+#: admin/views/dashboard.php:253
 msgid "Read the Start Guide"
 msgstr ""
 
 #. translators: %s: sport name
-#: admin/views/dashboard.php:273
+#: admin/views/dashboard.php:268
 #, php-format
 msgid "Sport: %s"
 msgstr ""
 
-#: admin/views/dashboard.php:286
+#: admin/views/dashboard.php:281
 msgid "Select Your Sport"
 msgstr ""
 
-#: admin/views/dashboard.php:289
+#: admin/views/dashboard.php:284
 msgid "Choose a sport to load recommended settings for positions, roster groups, standings columns, and more."
 msgstr ""
 
-#: admin/views/dashboard.php:302
-#: admin/views/dashboard.php:369
-#: admin/views/dashboard.php:375
+#: admin/views/dashboard.php:297
+#: admin/views/dashboard.php:364
+#: admin/views/dashboard.php:370
 msgid "Load Default Configuration"
 msgstr ""
 
 #. translators: %s: link to configurator page
-#: admin/views/dashboard.php:308
+#: admin/views/dashboard.php:303
 #, php-format
 msgid "or %sconfigure manually%s"
 msgstr ""
 
-#: admin/views/dashboard.php:350
+#: admin/views/dashboard.php:345
 msgid "Loading..."
 msgstr ""
 
-#: admin/views/dashboard.php:370
-#: admin/views/dashboard.php:376
+#: admin/views/dashboard.php:365
+#: admin/views/dashboard.php:371
 msgid "Error saving configuration. Please try again."
 msgstr ""
 
-#: admin/views/dashboard.php:392
+#: admin/views/dashboard.php:387
 msgid "Set up automatic data import"
 msgstr ""
 
-#: admin/views/dashboard.php:394
-msgid "Import games, standings, and player data automatically from sports APIs."
+#: admin/views/dashboard.php:389
+msgid "Sports API Hub imports games, box scores, standings, and player stats automatically from live sports APIs."
 msgstr ""
 
-#: admin/views/dashboard.php:396
-msgid "Available for:"
+#: admin/views/dashboard.php:392
+msgid "Learn about Sports API Hub"
 msgstr ""
 
-#: admin/views/dashboard.php:402
-msgid "Configure API Import"
+#: admin/views/dashboard.php:395
+msgid "Live Demo"
 msgstr ""
 
-#: admin/views/dashboard.php:405
-msgid "View Tutorial"
-msgstr ""
-
-#: admin/views/dashboard.php:409
+#: admin/views/dashboard.php:399
 msgid "Dismiss"
 msgstr ""
 
-#: admin/views/dashboard.php:441
+#: admin/views/dashboard.php:431
 msgid "Unlock Premium Features"
 msgstr ""
 
-#: admin/views/dashboard.php:446
-msgid "Automatic API Import"
-msgstr ""
-
-#: admin/views/dashboard.php:450
+#: admin/views/dashboard.php:436
 msgid "Layout Builder"
 msgstr ""
 
-#: admin/views/dashboard.php:454
+#: admin/views/dashboard.php:440
 msgid "Tournament Brackets"
 msgstr ""
 
-#: admin/views/dashboard.php:458
+#: admin/views/dashboard.php:444
 msgid "Premium Shortcodes"
 msgstr ""
 
-#: admin/views/dashboard.php:470
+#: admin/views/dashboard.php:456
 msgid "Live Search"
 msgstr ""
 
-#: admin/views/dashboard.php:474
+#: admin/views/dashboard.php:460
 msgid "Results Matrix"
 msgstr ""
 
-#: admin/views/dashboard.php:478
+#: admin/views/dashboard.php:464
 msgid "Bracket Layout"
 msgstr ""
 
-#: admin/views/dashboard.php:482
+#: admin/views/dashboard.php:468
 msgid "Commentary / Play-by-Play"
 msgstr ""
 
-#: admin/views/dashboard.php:486
+#: admin/views/dashboard.php:472
 msgid "Team Trophies"
 msgstr ""
 
-#: admin/views/dashboard.php:490
+#: admin/views/dashboard.php:476
 msgid "Teams Formation"
 msgstr ""
 
-#: admin/views/dashboard.php:494
+#: admin/views/dashboard.php:480
 msgid "Advanced Standing Columns"
 msgstr ""
 
-#: admin/views/dashboard.php:498
+#: admin/views/dashboard.php:484
 msgid "Conference / Division Support"
 msgstr ""
 
-#: admin/views/dashboard.php:502
+#: admin/views/dashboard.php:488
 msgid "Advanced Buttons"
 msgstr ""
 
-#: admin/views/dashboard.php:506
+#: admin/views/dashboard.php:492
 msgid "Premium Layouts"
 msgstr ""
 
-#: admin/views/dashboard.php:510
+#: admin/views/dashboard.php:496
 msgid "User Roles & Game Edit Rights"
 msgstr ""
 
-#: admin/views/dashboard.php:514
+#: admin/views/dashboard.php:500
 msgid "SEO Options in Layout Builder"
 msgstr ""
 
-#: admin/views/dashboard.php:518
+#: admin/views/dashboard.php:504
 msgid "Automatic User Timezone"
 msgstr ""
 
-#: admin/views/dashboard.php:522
+#: admin/views/dashboard.php:508
 msgid "Priority Support"
 msgstr ""
 
-#: admin/views/dashboard.php:526
-msgid "* API Import requires a separate subscription to a sports data provider. Available for"
+#: admin/views/dashboard.php:512
+msgid "Need automatic data import from live sports APIs? It is a separate plugin:"
 msgstr ""
 
-#: admin/views/dashboard.php:534
+#: admin/views/dashboard.php:513
+msgid "Sports API Hub"
+msgstr ""
+
+#: admin/views/dashboard.php:519
 msgid "Get Premium"
 msgstr ""
 
-#: admin/views/dashboard.php:543
+#: admin/views/dashboard.php:528
 msgid "Your Data"
 msgstr ""
 
-#: admin/views/dashboard.php:554
-#: admin/views/dashboard.php:556
+#: admin/views/dashboard.php:539
+#: admin/views/dashboard.php:541
 msgid "Add"
 msgstr ""
 
-#: admin/views/dashboard.php:566
+#: admin/views/dashboard.php:551
 msgid "Configuration & Statistics"
 msgstr ""
 
-#: admin/views/dashboard.php:588
+#: admin/views/dashboard.php:573
 msgid "No sport configured yet"
 msgstr ""
 
-#: admin/views/dashboard.php:593
+#: admin/views/dashboard.php:578
 msgid "Open Sport Configurator"
 msgstr ""
 
-#: admin/views/dashboard.php:602
+#: admin/views/dashboard.php:587
 msgid "Player Statistics Setup"
 msgstr ""
 
-#: admin/views/dashboard.php:613
+#: admin/views/dashboard.php:598
 msgid "No statistics configured yet"
 msgstr ""
 
-#: admin/views/dashboard.php:618
+#: admin/views/dashboard.php:603
 msgid "Open Player Statistics Setup"
 msgstr ""
 
-#: admin/views/dashboard.php:638
+#: admin/views/dashboard.php:623
 msgid "No events configured yet"
 msgstr ""
 
-#: admin/views/dashboard.php:643
+#: admin/views/dashboard.php:628
 msgid "Open Game Events Setup"
 msgstr ""
 
-#: admin/views/dashboard.php:653
+#: admin/views/dashboard.php:638
 msgid "What's New"
 msgstr ""
 
-#: admin/views/dashboard.php:658
+#: admin/views/dashboard.php:643
 msgid "Core Plugin"
 msgstr ""
 
-#: admin/views/dashboard.php:670
-#: admin/views/dashboard.php:693
+#: admin/views/dashboard.php:655
+#: admin/views/dashboard.php:678
 msgid "Full Changelog"
 msgstr ""
 
-#: admin/views/dashboard.php:676
+#: admin/views/dashboard.php:661
 msgid "Premium"
 msgstr ""
 
-#: admin/views/dashboard.php:696
+#: admin/views/dashboard.php:681
 msgid "Discover new features and improvements in the Premium version."
 msgstr ""
 
-#: admin/views/dashboard.php:698
+#: admin/views/dashboard.php:683
 msgid "View Premium Changelog"
 msgstr ""
 
-#: admin/views/dashboard.php:704
+#: admin/views/dashboard.php:689
 msgid "Latest Tutorials"
 msgstr ""
 
-#: admin/views/dashboard.php:723
+#: admin/views/dashboard.php:708
 msgid "All Documentation"
 msgstr ""
 
@@ -1222,108 +1214,108 @@ msgstr ""
 msgid "Roster"
 msgstr ""
 
-#: class-sports-leagues.php:665
+#: class-sports-leagues.php:675
 msgid "It is prohibited to delete a Tournament with Games. First, remove the attached Games."
 msgstr ""
 
-#: class-sports-leagues.php:702
+#: class-sports-leagues.php:712
 msgid "It is prohibited to delete a League or a Season that has Competitions linked to it."
 msgstr ""
 
-#: class-sports-leagues.php:859
+#: class-sports-leagues.php:950
 msgid "Activate plugin"
 msgstr ""
 
-#: class-sports-leagues.php:861
+#: class-sports-leagues.php:952
 msgid "Install plugin"
 msgstr ""
 
-#: class-sports-leagues.php:864
+#: class-sports-leagues.php:955
 msgid "Plugin page at wp.org"
 msgstr ""
 
-#: class-sports-leagues.php:905
+#: class-sports-leagues.php:996
 msgid "Changelog"
 msgstr ""
 
-#: class-sports-leagues.php:906
-#: class-sports-leagues.php:973
+#: class-sports-leagues.php:997
+#: class-sports-leagues.php:1064
 msgid "Go Premium"
 msgstr ""
 
-#: class-sports-leagues.php:923
+#: class-sports-leagues.php:1014
 msgctxt "admin page title"
 msgid "Sports Leagues"
 msgstr ""
 
-#: class-sports-leagues.php:924
-#: class-sports-leagues.php:1949
+#: class-sports-leagues.php:1015
+#: class-sports-leagues.php:2040
 #: includes/class-sports-leagues-assets.php:150
 #: includes/class-sports-leagues-assets.php:360
 msgctxt "admin menu title"
 msgid "Sports Leagues"
 msgstr ""
 
-#: class-sports-leagues.php:948
-#: class-sports-leagues.php:949
+#: class-sports-leagues.php:1039
+#: class-sports-leagues.php:1040
 #: includes/shortcodes/class-sports-leagues-shortcode-base.php:199
 msgid "Shortcodes"
 msgstr ""
 
-#: class-sports-leagues.php:956
-#: class-sports-leagues.php:957
+#: class-sports-leagues.php:1047
+#: class-sports-leagues.php:1048
 msgid "Toolbox"
 msgstr ""
 
-#: class-sports-leagues.php:964
-#: class-sports-leagues.php:965
+#: class-sports-leagues.php:1055
+#: class-sports-leagues.php:1056
 msgid "Support"
 msgstr ""
 
-#: class-sports-leagues.php:980
-#: class-sports-leagues.php:981
+#: class-sports-leagues.php:1071
+#: class-sports-leagues.php:1072
 msgid "Customize"
 msgstr ""
 
-#: class-sports-leagues.php:988
+#: class-sports-leagues.php:1079
 msgid "Import Data"
 msgstr ""
 
-#: class-sports-leagues.php:989
+#: class-sports-leagues.php:1080
 msgid "Import Data Tool"
 msgstr ""
 
-#: class-sports-leagues.php:1060
-#: class-sports-leagues.php:1061
+#: class-sports-leagues.php:1151
+#: class-sports-leagues.php:1152
 #: includes/class-sports-leagues-text.php:462
 #: templates/player/player-stats--v1.php:68
 #: templates/player/player-stats.php:74
 msgid "Player Stats"
 msgstr ""
 
-#: class-sports-leagues.php:1104
-#: class-sports-leagues.php:1105
+#: class-sports-leagues.php:1195
+#: class-sports-leagues.php:1196
 msgid "Teams & People"
 msgstr ""
 
-#: class-sports-leagues.php:1144
-#: class-sports-leagues.php:1145
-#: class-sports-leagues.php:1241
+#: class-sports-leagues.php:1235
+#: class-sports-leagues.php:1236
+#: class-sports-leagues.php:1332
 #: includes/class-sports-leagues-assets.php:152
 msgid "Translations"
 msgstr ""
 
-#: class-sports-leagues.php:1226
+#: class-sports-leagues.php:1317
 msgid "Sports Settings"
 msgstr ""
 
-#: class-sports-leagues.php:1233
+#: class-sports-leagues.php:1324
 #: includes/class-sports-leagues-text.php:59
 #: includes/class-sports-leagues-text.php:123
 msgid "Text Options"
 msgstr ""
 
-#: class-sports-leagues.php:1959
+#: class-sports-leagues.php:2050
 #: includes/class-sports-leagues-assets.php:151
 #: includes/class-sports-leagues-assets.php:361
 #: includes/class-sports-leagues-options.php:423
@@ -1331,11 +1323,11 @@ msgctxt "admin menu title"
 msgid "Settings & Tools"
 msgstr ""
 
-#: class-sports-leagues.php:2034
+#: class-sports-leagues.php:2125
 msgid "load more"
 msgstr ""
 
-#: class-sports-leagues.php:2074
+#: class-sports-leagues.php:2165
 msgid "Database Updater"
 msgstr ""
 
@@ -3765,7 +3757,7 @@ msgstr ""
 #: includes/class-sports-leagues-data.php:382
 #: includes/class-sports-leagues-game.php:1646
 #: includes/class-sports-leagues-game.php:1947
-#: includes/class-sports-leagues-game.php:3433
+#: includes/class-sports-leagues-game.php:3447
 #: includes/class-sports-leagues-text.php:129
 #: includes/class-sports-leagues-text.php:732
 #: includes/class-sports-leagues-text.php:876
@@ -3961,7 +3953,7 @@ msgid "Round"
 msgstr ""
 
 #: includes/class-sports-leagues-data.php:433
-#: includes/class-sports-leagues-game.php:3407
+#: includes/class-sports-leagues-game.php:3421
 #: templates/shortcode-games.php:136
 msgid "Round Title"
 msgstr ""

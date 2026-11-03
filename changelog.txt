@@ -1,5 +1,11 @@
 == Changelog ==
 
+= 0.14.3 - 2026-11-03 =
+* Fix - Security hardening (author privacy in embeds, feeds, sitemaps and the REST API; "load more" game requests are capped, and game tooltips no longer show draft or password-protected games)
+* Update - Dashboard now recommends Sports API Hub for automatic data import (the api-sports.io import in Premium is no longer supported)
+* Fix - Player page could fail to load when the date of death wasn't in YYYY-MM-DD format
+* Fix - Various minor fixes and improvements
+
 = 0.14.2 - 2026-10-24 =
 * Fix - Security hardening (output escaping, CSV export protection)
 * Update - Country flags: 140 flags redrawn, 11% smaller sprite, and admin screens use the round front-end flags (incl. England, Scotland, Wales, Northern Ireland, World, Europe). If you use a page cache or CDN, purge it after updating

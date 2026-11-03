@@ -2,6 +2,12 @@ body {
   direction: rtl;
   unicode-bidi: embed;
 }
+:root{
+  --anwp-border-color:#cdcfd1;
+  --anwp-surface-alt:#f8f9fa;
+  --anwp-radius:4px;
+  --anwp-ring-color:#4299e1;
+}
 .anwp-aspect-auto{
   aspect-ratio:auto;
 }

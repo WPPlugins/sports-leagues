@@ -10,7 +10,7 @@
  * @package       Sports-Leagues/Templates
  * @since         0.1.0
  *
- * @version       0.13.7
+ * @version       0.14.3
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -197,7 +197,8 @@ do_action( 'sports-leagues/tmpl-player/before_header', $player, $data );
 
 				if ( $player->birth_date ) {
 					$birth_date_obj = DateTime::createFromFormat( 'Y-m-d', $player->birth_date );
-					$death_age      = $birth_date_obj ? $birth_date_obj->diff( DateTime::createFromFormat( 'Y-m-d', $player->death_date ) )->y : '-';
+					$death_date_obj = DateTime::createFromFormat( 'Y-m-d', $player->death_date );
+					$death_age      = ( $birth_date_obj && $death_date_obj ) ? $birth_date_obj->diff( $death_date_obj )->y : '-';
 				}
 
 				?>

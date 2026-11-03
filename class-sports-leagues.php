@@ -68,7 +68,7 @@ final class Sports_Leagues { // phpcs:ignore
 	 * @var    string
 	 * @since  0.1.0
 	 */
-	const VERSION = '0.14.2';
+	const VERSION = '0.14.3';
 
 	/**
 	 * Current DB structure version.
@@ -633,6 +633,17 @@ final class Sports_Leagues { // phpcs:ignore
 		add_action( 'pre_delete_term', [ $this, 'maybe_prevent_delete_term' ], 10, 2 );
 		add_filter( 'pre_delete_post', [ $this, 'maybe_prevent_delete_tournament' ], 10, 2 );
 		add_filter( 'pre_trash_post', [ $this, 'maybe_prevent_delete_tournament' ], 10, 2 );
+
+		/**
+		 * Don't expose the users who created plugin posts (oEmbed, feeds, users sitemap, REST users list + single user).
+		 *
+		 * @since 0.14.3
+		 */
+		add_filter( 'oembed_response_data', [ $this, 'hide_oembed_author' ], 10, 2 );
+		add_filter( 'wp_sitemaps_users_query_args', [ $this, 'exclude_plugin_authors' ] );
+		add_filter( 'rest_user_query', [ $this, 'exclude_plugin_authors_rest' ] );
+		add_filter( 'rest_request_before_callbacks', [ $this, 'hide_plugin_author_rest_item' ], 10, 3 );
+		add_filter( 'the_author', [ $this, 'hide_feed_author' ] );
 	}
 
 	/**
@@ -739,6 +750,128 @@ final class Sports_Leagues { // phpcs:ignore
 		}
 
 		return $bool;
+	}
+
+	/**
+	 * Replace the post author in oEmbed data of plugin posts with the site name.
+	 * Same values WP uses for a post without an author.
+	 *
+	 * @param array   $data The response data.
+	 * @param WP_Post $post The post object.
+	 *
+	 * @return array
+	 * @since 0.14.3
+	 */
+	public function hide_oembed_author( $data, $post ) {
+
+		if ( in_array( $post->post_type, $this->plugin_post_types, true ) ) {
+			$data['author_name'] = get_bloginfo( 'name' );
+			$data['author_url']  = get_home_url();
+		}
+
+		return $data;
+	}
+
+	/**
+	 * Don't count plugin posts when listing authors (users sitemap).
+	 *
+	 * An empty "has_published_posts" means "all users" in WP_User_Query,
+	 * so a list left with plugin post types only matches nobody.
+	 *
+	 * @param array $args WP_User_Query arguments.
+	 *
+	 * @return array
+	 * @since 0.14.3
+	 */
+	public function exclude_plugin_authors( $args ) {
+
+		if ( empty( $args['has_published_posts'] ) || ! is_array( $args['has_published_posts'] ) ) {
+			return $args;
+		}
+
+		$args['has_published_posts'] = array_values( array_diff( $args['has_published_posts'], $this->plugin_post_types ) );
+
+		if ( empty( $args['has_published_posts'] ) ) {
+			$args['include'] = [ 0 ];
+		}
+
+		return $args;
+	}
+
+	/**
+	 * Don't count plugin posts in the public REST users list (/wp/v2/users).
+	 * Users who can list users get the full list.
+	 *
+	 * @param array $args WP_User_Query arguments.
+	 *
+	 * @return array
+	 * @since 0.14.3
+	 */
+	public function exclude_plugin_authors_rest( $args ) {
+
+		if ( current_user_can( 'list_users' ) ) {
+			return $args;
+		}
+
+		return $this->exclude_plugin_authors( $args );
+	}
+
+	/**
+	 * Don't let plugin posts make a user public in the REST single-user endpoint (/wp/v2/users/<id>).
+	 *
+	 * WP core shows a user to anyone who has a published post in a REST post type (sl_tournament is one).
+	 * Recount without the plugin post types and return core's own "cannot view" error when nothing is left.
+	 * Runs before the endpoint's permission check; unknown users fall through to core's 404.
+	 *
+	 * @param WP_REST_Response|WP_HTTP_Response|WP_Error|mixed $response Result to send to the client.
+	 * @param array                                            $handler  Route handler used for the request.
+	 * @param WP_REST_Request                                  $request  Request used to generate the response.
+	 *
+	 * @return WP_REST_Response|WP_HTTP_Response|WP_Error|mixed
+	 * @since 0.14.3
+	 */
+	public function hide_plugin_author_rest_item( $response, $handler, $request ) {
+
+		$callback = $handler['callback'] ?? null;
+
+		if ( is_wp_error( $response ) || ! is_array( $callback ) || ! ( $callback[0] instanceof WP_REST_Users_Controller ) || 'get_item' !== ( $callback[1] ?? '' ) ) {
+			return $response;
+		}
+
+		$user_id = absint( $request['id'] );
+
+		if ( ! $user_id || ! get_userdata( $user_id ) || get_current_user_id() === $user_id || current_user_can( 'list_users' ) || current_user_can( 'edit_user', $user_id ) ) {
+			return $response;
+		}
+
+		$types = array_values( array_diff( get_post_types( [ 'show_in_rest' => true ], 'names' ), $this->plugin_post_types ) );
+
+		if ( ! empty( $types ) && count_user_posts( $user_id, $types ) ) {
+			return $response;
+		}
+
+		return new WP_Error(
+			'rest_user_cannot_view',
+			__( 'Sorry, you are not allowed to list users.' ), // phpcs:ignore WordPress.WP.I18n.MissingArgDomain -- WP core's own message for this case, translated by core.
+			[ 'status' => rest_authorization_required_code() ]
+		);
+	}
+
+	/**
+	 * Show the site name as the author of plugin posts in feeds (<dc:creator>).
+	 *
+	 * @param string|null $display_name The author's display name.
+	 *
+	 * @return string|null
+	 * @since 0.14.3
+	 */
+	public function hide_feed_author( $display_name ) {
+
+		if ( is_feed() && in_array( get_post_type(), $this->plugin_post_types, true ) ) {
+			return get_bloginfo( 'name' );
+		}
+
+		return $display_name;
 	}
 
 	/**
@@ -1478,7 +1611,7 @@ final class Sports_Leagues { // phpcs:ignore
 
 		if ( function_exists( 'sports_leagues_premium' ) ) {
 			$api_config     = get_option( 'sl_api_import_config', [] );
-			$is_premium_new = empty( $api_config['key'] ?? '' );
+			$is_premium_new = empty( $api_config['key'] ?? '' ) && ! function_exists( 'anwp_hub' );
 		}
 
 		// Sport configuration status.

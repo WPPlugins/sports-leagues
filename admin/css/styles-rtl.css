@@ -3,6 +3,12 @@ body {
   unicode-bidi: embed;
 }
 @charset "UTF-8";
+:root{
+  --anwp-border-color:#cdcfd1;
+  --anwp-surface-alt:#f8f9fa;
+  --anwp-radius:4px;
+  --anwp-ring-color:#4299e1;
+}
 .anwp-aspect-auto{
   aspect-ratio:auto;
 }
@@ -80,6 +86,25 @@ body {
 
 .anwp-box-content{
   box-sizing:content-box;
+}
+.wp-core-ui .button.anwp-btn-icon{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  line-height:1;
+}
+.wp-core-ui .button.anwp-btn-icon .dashicons{
+  font-size:18px;
+  width:18px;
+  height:18px;
+  line-height:1;
+  vertical-align:baseline;
+}
+.wp-core-ui .button.anwp-btn-icon.button-small .dashicons{
+  font-size:16px;
+  width:16px;
+  height:16px;
 }
 :root{
   --anwp-color-black:#000;

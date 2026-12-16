@@ -69,7 +69,7 @@ class Sports_Leagues_Shortcode_Teams extends Sports_Leagues_Shortcode_Base {
 	 * @since 0.14.1
 	 */
 	protected function get_docs_url(): string {
-		return 'https://anwppro.userecho.com/knowledge-bases/6/articles/150-teams-shortcode';
+		return Sports_Leagues_Docs::url( 'teams' );
 	}
 
 	/**
@@ -80,6 +80,34 @@ class Sports_Leagues_Shortcode_Teams extends Sports_Leagues_Shortcode_Base {
 	 */
 	protected function get_default_preview_width(): int {
 		return 700;
+	}
+
+	/**
+	 * Validate and sanitize attributes.
+	 *
+	 * The logo sizes are printed into a style attribute, where esc_attr() doesn't stop
+	 * a second declaration ("50px;position:fixed;..."). Anything but one CSS length
+	 * or "auto" falls back to the default.
+	 *
+	 * @param array $atts Raw attributes.
+	 *
+	 * @return array Validated attributes.
+	 * @since 0.15.0
+	 */
+	protected function validate_atts( array $atts ): array {
+		$defaults = $this->get_defaults();
+
+		foreach ( [ 'logo_height', 'logo_width' ] as $size_key ) {
+			$size = strtolower( trim( (string) $atts[ $size_key ] ) );
+
+			if ( 'auto' !== $size && ! preg_match( '/^(\d+|\d*\.\d+)(px|em|rem|%|vw|vh|vmin|vmax|ch|pt)$/', $size ) ) {
+				$size = $defaults[ $size_key ];
+			}
+
+			$atts[ $size_key ] = $size;
+		}
+
+		return $atts;
 	}
 
 	/**

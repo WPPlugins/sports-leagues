@@ -85,7 +85,7 @@ class Sports_Leagues_Shortcode_Players_Stats extends Sports_Leagues_Shortcode_Ba
 	 * @since 0.14.1
 	 */
 	protected function get_docs_url(): string {
-		return 'https://anwppro.userecho.com/knowledge-bases/6/articles/611-players-stats-shortcode';
+		return Sports_Leagues_Docs::url( 'players-stats' );
 	}
 
 	/**

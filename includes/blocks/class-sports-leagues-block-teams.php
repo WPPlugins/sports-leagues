@@ -106,77 +106,27 @@ class Sports_Leagues_Block_Teams {
 			return ob_get_clean();
 		}
 
-		$attr['width']   = ! absint( $attr['width'] ) ? 50 : absint( $attr['width'] );
-		$style_font_size = absint( $attr['text_size'] ) ? ( 'font-size:' . absint( $attr['text_size'] ) . 'px' ) : '';
+		ob_end_clean();
 
-		$wrapper_class = '';
+		// Since 0.15.0 ( step 7.13a ) the [sl-teams] tiles ( templates/shortcode-teams.php ): the block's own markup
+		// overlapped its names once the Bootstrap classes were gone and linked a Hidden team to the current page.
+		$logo_px = ( absint( $attr['width'] ) ?: 50 ) . 'px';
 
-		if ( Sports_Leagues::is_editing_block_on_backend() ) {
-			$wrapper_class .= ' anwp-sl-disable-link ';
-		}
-		?>
-		<div class="anwp-b-wrap teams-gutenblock <?php echo esc_attr( $wrapper_class ); ?>">
-			<?php
-			if ( 'list' === $attr['layout'] ) :
-				foreach ( $teams_array as $team_id ) :
-					$team_obj = sports_leagues()->team->get_team_by_id( $team_id );
-
-					if ( empty( $team_obj ) ) {
-						continue;
-					}
-
-					$logo  = empty( $attr['logo_size'] ) && $team_obj->logo_small ? $team_obj->logo_small : $team_obj->logo;
-					$title = 'title' === $attr['team_title'] ? $team_obj->title : $team_obj->abbr;
-					?>
-					<div class="d-flex align-items-center teams-shortcode__wrapper position-relative anwp-border-bottom anwp-border-light py-2">
-						<img loading="lazy" class="teams-shortcode__logo anwp-object-contain mr-2"
-								style="width: <?php echo absint( $attr['width'] ); ?>px; height: <?php echo esc_attr( $attr['width'] ); ?>px;"
-								src="<?php echo esc_url( $logo ); ?>" alt="<?php echo esc_attr( $team_obj->title ); ?>">
-
-						<?php if ( Sports_Leagues::string_to_bool( $attr['show_team_name'] ) ) : ?>
-							<div class="teams-shortcode__text anwp-leading-1" style="<?php echo esc_attr( $style_font_size ); ?>">
-								<?php echo esc_html( $title ); ?>
-							</div>
-						<?php endif; ?>
-
-						<a class="anwp-link-without-effects anwp-link-cover" href="<?php echo esc_url( $team_obj->link ); ?>"
-							aria-label="<?php echo esc_attr( sprintf( /* translators: %s: Team name */ __( 'View %s team page', 'sports-leagues' ), $team_obj->title ) ); ?>"></a>
-					</div>
-				<?php endforeach; ?>
-			<?php else : ?>
-				<div class="d-flex flex-wrap">
-					<?php
-					foreach ( $teams_array as $team_id ) :
-						$team_obj = sports_leagues()->team->get_team_by_id( $team_id );
-
-						if ( empty( $team_obj ) ) {
-							continue;
-						}
-
-						$logo  = empty( $attr['logo_size'] ) && $team_obj->logo_small ? $team_obj->logo_small : $team_obj->logo;
-						$title = 'title' === $attr['team_title'] ? $team_obj->title : $team_obj->abbr;
-						?>
-						<div class="teams-shortcode__wrapper team-logo position-relative anwp-text-center p-2 m-1 anwp-border anwp-border-light d-flex flex-column">
-							<img loading="lazy" class="teams-shortcode__logo anwp-object-contain mx-auto"
-									style="width: <?php echo absint( $attr['width'] ); ?>px; height: <?php echo esc_attr( $attr['width'] ); ?>px;"
-									src="<?php echo esc_url( $logo ); ?>" alt="<?php echo esc_attr( $team_obj->title ); ?>">
-
-							<?php if ( Sports_Leagues::string_to_bool( $attr['show_team_name'] ) ) : ?>
-								<div class="teams-shortcode__text anwp-text-center mt-auto anwp-leading-1 pt-1"
-										style="width: <?php echo esc_attr( $attr['width'] ); ?>px; <?php echo esc_attr( $style_font_size ); ?>">
-									<?php echo esc_html( $title ); ?>
-								</div>
-							<?php endif; ?>
-
-							<a class="anwp-link-without-effects anwp-link-cover" href="<?php echo esc_url( $team_obj->link ); ?>"
-							aria-label="<?php echo esc_attr( sprintf( /* translators: %s: Team name */ __( 'View %s team page', 'sports-leagues' ), $team_obj->title ) ); ?>"></a>
-						</div>
-					<?php endforeach; ?>
-				</div>
-			<?php endif; ?>
-		</div>
-		<?php
-		return ob_get_clean();
+		return sports_leagues()->template->shortcode_loader(
+			'teams',
+			[
+				'include_ids'    => implode( ',', array_map( 'absint', $teams_array ) ),
+				'layout'         => 'list' === $attr['layout'] ? 'list' : '',
+				'context'        => 'block',
+				'logo_width'     => $logo_px,
+				'logo_height'    => $logo_px,
+				'show_team_name' => $attr['show_team_name'],
+				'name'           => 'title' === $attr['team_title'] ? 'title' : 'abbr',
+				'logo_size'      => empty( $attr['logo_size'] ) ? 'small' : 'big',
+				'text_size'      => absint( $attr['text_size'] ),
+				'class'          => Sports_Leagues::is_editing_block_on_backend() ? 'anwp-sl-disable-link' : '',
+			]
+		);
 	}
 }
 

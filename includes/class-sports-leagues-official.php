@@ -96,13 +96,6 @@ class Sports_Leagues_Official {
 	 */
 	public function hooks() {
 
-		// Create CMB2 metabox
-		add_action( 'cmb2_admin_init', [ $this, 'init_cmb2_metaboxes' ] );
-
-		// Add tabs functionality for metabox
-		add_action( 'cmb2_before_post_form_sl_official_metabox', [ $this, 'cmb2_before_metabox' ] );
-		add_action( 'cmb2_after_post_form_sl_official_metabox', [ $this, 'cmb2_after_metabox' ] );
-
 		// Filters the title field placeholder text.
 		add_filter( 'enter_title_here', [ $this, 'title' ], 10, 2 );
 
@@ -126,160 +119,6 @@ class Sports_Leagues_Official {
 	}
 
 	/**
-	 * Create CMB2 metaboxes
-	 *
-	 * @since 0.5.13
-	 */
-	public function init_cmb2_metaboxes() {
-
-		// Start with an underscore to hide fields from custom fields list
-		$prefix = '_sl_';
-
-		/**
-		 * Initiate the metabox
-		 */
-		$cmb = new_cmb2_box(
-			[
-				'id'           => 'sl_official_metabox',
-				'title'        => esc_html__( 'Official Data', 'sports-leagues' ),
-				'object_types' => [ 'sl_official' ],
-				'context'      => 'normal',
-				'classes'      => [ 'anwp-b-wrap' ],
-				'priority'     => 'high',
-				'show_names'   => true,
-			]
-		);
-
-		// Short Name
-		$cmb->add_field(
-			[
-				'name'       => esc_html__( 'Short Name', 'sports-leagues' ),
-				'id'         => $prefix . 'short_name',
-				'type'       => 'text',
-				'before_row' => '<div id="anwp-tabs-general-sl_official_metabox" class="anwp-metabox-tabs__content-item">',
-			]
-		);
-
-		// Position
-		$cmb->add_field(
-			[
-				'name'             => esc_html__( 'Group', 'sports-leagues' ),
-				'id'               => $prefix . 'group',
-				'type'             => 'select',
-				'show_option_none' => esc_html__( '- not selected -', 'sports-leagues' ),
-				'options_cb'       => [ $this, 'get_official_groups' ],
-			]
-		);
-
-		// Place of Birth
-		$cmb->add_field(
-			[
-				'name' => esc_html__( 'Place of Birth', 'sports-leagues' ),
-				'id'   => $prefix . 'place_of_birth',
-				'type' => 'text',
-			]
-		);
-
-		// Date of Birth
-		$cmb->add_field(
-			[
-				'name'        => esc_html__( 'Date of Birth', 'sports-leagues' ),
-				'id'          => $prefix . 'date_of_birth',
-				'type'        => 'text_date',
-				'date_format' => 'Y-m-d',
-			]
-		);
-
-		// Nationality
-		$cmb->add_field(
-			[
-				'name'       => esc_html__( 'Nationality', 'sports-leagues' ),
-				'id'         => $prefix . 'nationality',
-				'type'       => 'anwp_sl_multiselect',
-				'options_cb' => [ $this->plugin->data, 'get_countries' ],
-			]
-		);
-
-		$cmb->add_field(
-			[
-				'name'        => esc_html__( 'External ID', 'sports-leagues' ),
-				'id'          => $prefix . 'official_external_id',
-				'type'        => 'text',
-				'description' => esc_html__( 'Used on Data Import', 'sports-leagues' ),
-				'after_row'   => '</div>',
-			]
-		);
-
-		// Player Bio
-		$cmb->add_field(
-			[
-				'name'       => esc_html__( 'Bio', 'sports-leagues' ),
-				'id'         => $prefix . 'bio',
-				'type'       => 'wysiwyg',
-				'options'    => [
-					'wpautop'       => true,
-					'media_buttons' => true,
-					'textarea_name' => 'sl_official_bio_input',
-					'textarea_rows' => 10,
-					'teeny'         => false,
-					'dfw'           => false,
-					'tinymce'       => true,
-					'quicktags'     => true,
-				],
-				'show_names' => false,
-				'after_row'  => '</div>',
-				'before_row' => '<div id="anwp-tabs-bio-sl_official_metabox" class="anwp-metabox-tabs__content-item d-none">',
-			]
-		);
-
-		// Custom Fields
-		$cmb->add_field(
-			[
-				'name'        => esc_html__( 'Custom Fields', 'sports-leagues' ),
-				'id'          => $prefix . 'custom_fields',
-				'type'        => 'anwp_custom_fields',
-				'option_slug' => 'official_custom_fields',
-				'after_row'   => '</div>',
-				'before_row'  => '<div id="anwp-tabs-custom_fields-sl_official_metabox" class="anwp-metabox-tabs__content-item d-none">',
-			]
-		);
-
-		$cmb->add_field(
-			[
-				'name'       => esc_html__( 'Content', 'sports-leagues' ),
-				'id'         => $prefix . 'bottom_content',
-				'type'       => 'wysiwyg',
-				'options'    => [
-					'wpautop'       => true,
-					'media_buttons' => true,
-					'textarea_name' => 'sl_bottom_post_content',
-					'textarea_rows' => 5,
-					'teeny'         => false,
-					'dfw'           => false,
-					'tinymce'       => true,
-					'quicktags'     => true,
-				],
-				'show_names' => false,
-				'after_row'  => '</div>',
-				'before_row' => '<div id="anwp-tabs-bottom_content-sl_official_metabox" class="anwp-metabox-tabs__content-item d-none">',
-			]
-		);
-
-		/**
-		 * Adds extra fields to the metabox.
-		 *
-		 * @since 0.5.13
-		 */
-		$extra_fields = apply_filters( 'sports-leagues/cmb2_tabs_content/official', [] );
-
-		if ( ! empty( $extra_fields ) && is_array( $extra_fields ) ) {
-			foreach ( $extra_fields as $field ) {
-				$cmb->add_field( $field );
-			}
-		}
-	}
-
-	/**
 	 * Get list of registered Official groups.
 	 *
 	 * @return array
@@ -294,68 +133,6 @@ class Sports_Leagues_Official {
 		}
 
 		return $options;
-	}
-
-	/**
-	 * Renders tabs for metabox. Helper HTML before.
-	 *
-	 * @since 0.1.0
-	 */
-	public function cmb2_before_metabox() {
-		// @formatter:off
-		ob_start();
-		?>
-		<div class="anwp-b-wrap">
-			<div class="anwp-metabox-tabs d-sm-flex">
-				<div class="anwp-metabox-tabs__controls d-flex flex-sm-column">
-					<div class="p-3 anwp-metabox-tabs__control-item" data-target="#anwp-tabs-general-sl_official_metabox">
-						<svg class="anwp-icon d-inline-block"><use xlink:href="#icon-person"></use></svg>
-						<span class="d-block"><?php echo esc_html__( 'General', 'sports-leagues' ); ?></span>
-					</div>
-					<div class="p-3 anwp-metabox-tabs__control-item" data-target="#anwp-tabs-bio-sl_official_metabox">
-						<svg class="anwp-icon d-inline-block"><use xlink:href="#icon-note"></use></svg>
-						<span class="d-block"><?php echo esc_html__( 'Bio', 'sports-leagues' ); ?></span>
-					</div>
-					<div class="p-3 anwp-metabox-tabs__control-item" data-target="#anwp-tabs-custom_fields-sl_official_metabox">
-						<svg class="anwp-icon d-inline-block"><use xlink:href="#icon-server"></use></svg>
-						<span class="d-block"><?php echo esc_html__( 'Custom Fields', 'sports-leagues' ); ?></span>
-					</div>
-					<div class="p-3 anwp-metabox-tabs__control-item" data-target="#anwp-tabs-bottom_content-sl_official_metabox">
-						<svg class="anwp-icon d-inline-block"><use xlink:href="#icon-repo-push"></use></svg>
-						<span class="d-block"><?php echo esc_html__( 'Bottom Content', 'sports-leagues' ); ?></span>
-					</div>
-					<?php
-					/**
-					 * Fires in the bottom of official tabs.
-					 *
-					 * @since 0.5.13
-					 */
-					do_action( 'sports-leagues/cmb2_tabs_control/official' );
-					?>
-				</div>
-				<div class="anwp-metabox-tabs__content pl-4 pb-4">
-		<?php
-		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		echo ob_get_clean();
-		// @formatter:on
-	}
-
-	/**
-	 * Renders tabs for metabox. Helper HTML after.
-	 *
-	 * @since 0.1.0
-	 */
-	public function cmb2_after_metabox() {
-		// @formatter:off
-		ob_start();
-		?>
-				</div>
-			</div>
-		</div>
-		<?php
-		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		echo ob_get_clean();
-		// @formatter:on
 	}
 
 	/**
@@ -616,7 +393,7 @@ class Sports_Leagues_Official {
 				if ( mb_strpos( $item, 'temp__' ) !== false ) {
 					$nationality = empty( $temp_officials[ $item ] ) ? false : $temp_officials[ $item ]->country;
 				} else {
-					$nationality = maybe_unserialize( get_post_meta( $item, '_sl_nationality', true ) );
+					$nationality = get_post_meta( $item, '_sl_nationality', true );
 				}
 
 				if ( $nationality && is_array( $nationality ) ) {

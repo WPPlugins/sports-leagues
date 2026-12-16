@@ -69,7 +69,7 @@ class Sports_Leagues_Shortcode_Tournament_List extends Sports_Leagues_Shortcode_
 	 * @since 0.14.1
 	 */
 	protected function get_docs_url(): string {
-		return 'https://anwppro.userecho.com/knowledge-bases/6/articles/257-tournament-list-shortcode';
+		return Sports_Leagues_Docs::url( 'tournament-list' );
 	}
 
 	/**

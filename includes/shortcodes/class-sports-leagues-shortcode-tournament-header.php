@@ -66,7 +66,7 @@ class Sports_Leagues_Shortcode_Tournament_Header extends Sports_Leagues_Shortcod
 	 * @since 0.14.1
 	 */
 	protected function get_docs_url(): string {
-		return 'https://anwppro.userecho.com/knowledge-bases/6/articles/151-tournament-header-shortcode';
+		return Sports_Leagues_Docs::url( 'tournament-header' );
 	}
 
 	/**

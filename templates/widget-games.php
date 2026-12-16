@@ -10,7 +10,7 @@
  * @package       Sports_Leagues/Templates
  * @since         0.5.9
  *
- * @version       0.9.2
+ * @version       0.15.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -48,10 +48,6 @@ $data = (object) wp_parse_args(
 echo sports_leagues()->template->shortcode_loader( 'games', $data );
 
 if ( ! empty( $data->link_text ) && ! empty( $data->link_target ) ) : ?>
-	<div class="anwp-b-wrap">
-		<p class="anwp-text-center mt-1">
-			<a class="btn btn-sm btn-outline-secondary w-100" target="_blank" href="<?php echo esc_url( $data->link_target ); ?>"><?php echo esc_html( $data->link_text ); ?></a>
-		</p>
-	</div>
+	<a class="anwp-sl-lb__more-btn anwp-sl-lb__wgames-link" target="_blank" href="<?php echo esc_url( $data->link_target ); ?>"><?php echo esc_html( $data->link_text ); ?></a>
 	<?php
 endif;

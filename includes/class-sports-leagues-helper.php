@@ -43,11 +43,6 @@ class Sports_Leagues_Helper {
 	public function hooks() {
 		add_action( 'rest_api_init', [ $this, 'add_rest_routes' ] );
 
-		// Modify CMB2 metabox form
-		add_filter( 'cmb2_get_metabox_form_format', [ $this, 'modify_cmb2_metabox_form_format' ], 10, 3 );
-
-		add_action( 'admin_init', [ $this, 'download_csv' ] );
-
 		// Theme overrides of general/flag.php may hardcode an old sprite file.
 		add_filter( 'sports-leagues/media/modify_url_svg_sprite', [ $this, 'normalize_flags_sprite_url' ], 1 );
 	}
@@ -188,32 +183,40 @@ class Sports_Leagues_Helper {
 
 		$params = $request->get_params();
 
-		$import_status = [
-			'result'     => 'error',
-			'post_title' => '',
-			'post_url'   => '',
-			'post_edit'  => '',
-		];
+		// A cell copied from our CSV export keeps its formula-guard apostrophe: take it off before any type reads the row
+		if ( isset( $params['row_data'] ) && is_array( $params['row_data'] ) ) {
+			$params['row_data'] = array_map( [ $this->plugin->data_port, 'remove_formula_guard' ], $params['row_data'] );
+		}
+
+		$import_status = $this->get_import_error( __( 'Unknown import type', 'sports-leagues' ) );
 
 		switch ( $params['type'] ) {
 			case 'teams':
-				$import_status = $this->import_teams( $params, $import_status );
+				$import_status = $this->import_teams( $params );
 				break;
 
 			case 'players':
-				$import_status = $this->import_players( $params, $import_status );
+				$import_status = $this->import_players( $params );
 				break;
 
 			case 'staff':
-				$import_status = $this->import_staff( $params, $import_status );
+				$import_status = $this->import_staff( $params );
 				break;
 
 			case 'officials':
-				$import_status = $this->import_official( $params, $import_status );
+				$import_status = $this->import_official( $params );
 				break;
 
 			case 'venues':
-				$import_status = $this->import_venues( $params, $import_status );
+				$import_status = $this->import_venues( $params );
+				break;
+
+			case 'games':
+				$import_status = $this->plugin->data_port->import_game( $params );
+				break;
+
+			case 'standings':
+				$import_status = $this->plugin->data_port->recalculate_game_standings( $params );
 				break;
 		}
 
@@ -221,15 +224,124 @@ class Sports_Leagues_Helper {
 	}
 
 	/**
+	 * Import row result: an error.
+	 *
+	 * @param string $message Error text shown in the row result.
+	 *
+	 * @return array {state, message, links, id}
+	 * @since 0.15.0
+	 */
+	public function get_import_error( string $message ): array {
+		return [
+			'state'   => 'error',
+			'message' => $message,
+			'links'   => [],
+			'id'      => 0,
+		];
+	}
+
+	/**
+	 * Import row result after wp_insert_post() / wp_update_post().
+	 *
+	 * @param int|WP_Error $post_id     Saved post ID (0 or WP_Error on failure).
+	 * @param bool         $insert_mode Insert (created) or Update (updated).
+	 *
+	 * @return array {state, message, links, id}
+	 * @since 0.15.0
+	 */
+	public function get_import_result( $post_id, bool $insert_mode ): array {
+
+		$post_obj = absint( $post_id ) ? get_post( $post_id ) : null;
+
+		if ( ! $post_obj ) {
+			return $this->get_import_error( __( 'Import failed', 'sports-leagues' ) );
+		}
+
+		return [
+			'state'   => $insert_mode ? 'created' : 'updated',
+			'message' => $post_obj->post_title,
+			'links'   => [
+				[
+					'label' => __( 'View', 'sports-leagues' ),
+					'url'   => get_permalink( $post_obj ),
+				],
+				[
+					'label' => __( 'Edit', 'sports-leagues' ),
+					'url'   => get_edit_post_link( $post_obj, 'raw' ),
+				],
+			],
+			'id'      => $post_obj->ID,
+		];
+	}
+
+	/**
+	 * First date column in the row that isn't a real Y-m-d date (SL-BUG-022). Empty cells pass.
+	 *
+	 * @param array $row_data Import row.
+	 * @param array $slugs    Date column slugs.
+	 *
+	 * @return string Error message, '' when every date is valid.
+	 * @since 0.15.0
+	 */
+	protected function get_import_date_error( array $row_data, array $slugs ): string {
+
+		foreach ( $slugs as $slug ) {
+			$value = isset( $row_data[ $slug ] ) && is_scalar( $row_data[ $slug ] ) ? trim( (string) $row_data[ $slug ] ) : '';
+
+			if ( '' === $value ) {
+				continue;
+			}
+
+			$date = DateTime::createFromFormat( '!Y-m-d', $value );
+
+			if ( ! $date || $date->format( 'Y-m-d' ) !== $value ) {
+				/* translators: %s: import column slug, e.g. date_of_birth */
+				return sprintf( __( 'Invalid date in %s: use YYYY-MM-DD', 'sports-leagues' ), $slug );
+			}
+		}
+
+		return '';
+	}
+
+	/**
+	 * Nationality codes after an import row: Nationality 1 / 2 replace their own position in the
+	 * stored pair, so a row with only one of them keeps the other.
+	 *
+	 * @param array $row_data Import row.
+	 * @param int   $post_id  Updated post ID, 0 on insert.
+	 *
+	 * @return array|null Codes to save, null when the row has no nationality.
+	 * @since 0.15.0
+	 */
+	protected function get_import_nationality( array $row_data, int $post_id ): ?array {
+
+		$codes = [];
+
+		foreach ( [ 'nationality_1', 'nationality_2' ] as $index => $slug ) {
+			if ( ! empty( $row_data[ $slug ] ) && is_scalar( $row_data[ $slug ] ) ) {
+				$codes[ $index ] = sports_leagues()->data->get_country_code_by_name( sanitize_text_field( $row_data[ $slug ] ) );
+			}
+		}
+
+		if ( empty( $codes ) ) {
+			return null;
+		}
+
+		$stored = $post_id ? get_post_meta( $post_id, '_sl_nationality', true ) : [];
+		$stored = is_array( $stored ) ? array_values( $stored ) : [];
+
+		return array_values( array_filter( array_replace( $stored, $codes ) ) );
+	}
+
+	/**
 	 * Import Teams.
 	 *
 	 * @param $params
-	 * @param $import_status
 	 *
 	 * @return array
 	 * @since 0.5.2
 	 */
-	protected function import_teams( $params, $import_status ) {
+	protected function import_teams( $params ) {
 
 		$current_user_id = get_current_user_id();
 		$current_time    = current_time( 'mysql' );
@@ -252,9 +364,7 @@ class Sports_Leagues_Helper {
 			];
 
 			if ( empty( trim( $row_data['team_title'] ) ) ) {
-				$import_status['post_title'] = 'Empty title not allowed';
-
-				return $import_status;
+				return $this->get_import_error( __( 'Empty title not allowed', 'sports-leagues' ) );
 			}
 		} else {
 			$team_data = [
@@ -278,9 +388,7 @@ class Sports_Leagues_Helper {
 			}
 
 			if ( empty( $team_data['ID'] ) ) {
-				$import_status['post_title'] = 'Invalid Team ID or External Team ID';
-
-				return $import_status;
+				return $this->get_import_error( __( 'Invalid Team ID or External Team ID', 'sports-leagues' ) );
 			}
 		}
 
@@ -325,9 +433,8 @@ class Sports_Leagues_Helper {
 					break;
 
 				case 'is_national_team':
-					if ( 'yes' === sanitize_text_field( $value ) ) {
-						$team_data['meta_input']['_sl_is_national_team'] = 'yes';
-					}
+					// "no" clears the flag: the team editor stores "no" as an empty value
+					$team_data['meta_input']['_sl_is_national_team'] = 'yes' === strtolower( sanitize_text_field( $value ) ) ? 'yes' : '';
 					break;
 
 				default:
@@ -344,7 +451,7 @@ class Sports_Leagues_Helper {
 
 		// Custom Fields
 		if ( ! empty( $custom_fields_data ) ) {
-			$custom_fields_old = get_post_meta( $team_data['ID'], '_sl_custom_fields', true );
+			$custom_fields_old = get_post_meta( $team_data['ID'] ?? 0, '_sl_custom_fields', true );
 
 			if ( ! empty( $custom_fields_old ) && is_array( $custom_fields_old ) ) {
 				$custom_fields_data = array_merge( $custom_fields_old, $custom_fields_data );
@@ -357,28 +464,18 @@ class Sports_Leagues_Helper {
 
 		$post_id = $insert_mode ? wp_insert_post( $team_data ) : wp_update_post( $team_data );
 
-		if ( absint( $post_id ) ) {
-			$post_obj = get_post( $post_id );
-
-			$import_status['result']     = 'success';
-			$import_status['post_title'] = $post_obj->post_title;
-			$import_status['post_url']   = get_permalink( $post_obj );
-			$import_status['post_edit']  = get_edit_post_link( $post_obj );
-		}
-
-		return $import_status;
+		return $this->get_import_result( $post_id, $insert_mode );
 	}
 
 	/**
 	 * Import Venues.
 	 *
 	 * @param $params
-	 * @param $import_status
 	 *
 	 * @return array
 	 * @since 0.10.3
 	 */
-	protected function import_venues( $params, $import_status ) {
+	protected function import_venues( $params ) {
 
 		$current_user_id = get_current_user_id();
 		$current_time    = current_time( 'mysql' );
@@ -401,9 +498,7 @@ class Sports_Leagues_Helper {
 			];
 
 			if ( empty( trim( $row_data['venue_title'] ) ) ) {
-				$import_status['post_title'] = 'Empty title not allowed';
-
-				return $import_status;
+				return $this->get_import_error( __( 'Empty title not allowed', 'sports-leagues' ) );
 			}
 		} else {
 			$venue_data = [
@@ -427,9 +522,7 @@ class Sports_Leagues_Helper {
 			}
 
 			if ( empty( $venue_data['ID'] ) ) {
-				$import_status['post_title'] = 'Invalid Venue ID or External Venue ID';
-
-				return $import_status;
+				return $this->get_import_error( __( 'Invalid Venue ID or External Venue ID', 'sports-leagues' ) );
 			}
 		}
 
@@ -486,7 +579,7 @@ class Sports_Leagues_Helper {
 
 		// Custom Fields
 		if ( ! empty( $custom_fields_data ) ) {
-			$custom_fields_old = get_post_meta( $venue_data['ID'], '_sl_custom_fields', true );
+			$custom_fields_old = get_post_meta( $venue_data['ID'] ?? 0, '_sl_custom_fields', true );
 
 			if ( ! empty( $custom_fields_old ) && is_array( $custom_fields_old ) ) {
 				$custom_fields_data = array_merge( $custom_fields_old, $custom_fields_data );
@@ -499,28 +592,18 @@ class Sports_Leagues_Helper {
 
 		$post_id = $insert_mode ? wp_insert_post( $venue_data ) : wp_update_post( $venue_data );
 
-		if ( absint( $post_id ) ) {
-			$post_obj = get_post( $post_id );
-
-			$import_status['result']     = 'success';
-			$import_status['post_title'] = $post_obj->post_title;
-			$import_status['post_url']   = get_permalink( $post_obj );
-			$import_status['post_edit']  = get_edit_post_link( $post_obj );
-		}
-
-		return $import_status;
+		return $this->get_import_result( $post_id, $insert_mode );
 	}
 
 	/**
 	 * Import Players.
 	 *
 	 * @param $params
-	 * @param $import_status
 	 *
 	 * @return array
 	 * @since 0.5.2
 	 */
-	protected function import_players( $params, $import_status ) {
+	protected function import_players( $params ) {
 
 		$current_user_id = get_current_user_id();
 		$current_time    = current_time( 'mysql' );
@@ -543,9 +626,7 @@ class Sports_Leagues_Helper {
 			];
 
 			if ( empty( trim( $row_data['player_name'] ) ) ) {
-				$import_status['post_title'] = 'Empty Name not allowed';
-
-				return $import_status;
+				return $this->get_import_error( __( 'Empty Name not allowed', 'sports-leagues' ) );
 			}
 		} else {
 			$player_data = [
@@ -569,10 +650,14 @@ class Sports_Leagues_Helper {
 			}
 
 			if ( empty( $player_data['ID'] ) ) {
-				$import_status['post_title'] = 'Invalid Player ID or External Player ID';
-
-				return $import_status;
+				return $this->get_import_error( __( 'Invalid Player ID or External Player ID', 'sports-leagues' ) );
 			}
+		}
+
+		$date_error = $this->get_import_date_error( $row_data, [ 'date_of_birth', 'date_of_death' ] );
+
+		if ( $date_error ) {
+			return $this->get_import_error( $date_error );
 		}
 
 		foreach ( $row_data as $slug => $value ) {
@@ -634,8 +719,7 @@ class Sports_Leagues_Helper {
 
 				case 'nationality_1':
 				case 'nationality_2':
-					// Resolve country name to code if not already a valid code
-					$player_data['meta_input']['_sl_nationality'][] = sports_leagues()->data->get_country_code_by_name( sanitize_text_field( $value ) );
+					// Merged into the stored pair after the loop (get_import_nationality)
 					break;
 
 				case 'country_of_birth':
@@ -665,7 +749,7 @@ class Sports_Leagues_Helper {
 
 		// Custom Fields
 		if ( ! empty( $custom_fields_data ) ) {
-			$custom_fields_old = get_post_meta( $player_data['ID'], '_sl_custom_fields', true );
+			$custom_fields_old = get_post_meta( $player_data['ID'] ?? 0, '_sl_custom_fields', true );
 
 			if ( ! empty( $custom_fields_old ) && is_array( $custom_fields_old ) ) {
 				$custom_fields_data = array_merge( $custom_fields_old, $custom_fields_data );
@@ -676,30 +760,26 @@ class Sports_Leagues_Helper {
 			$player_data['meta_input']['_sl_custom_fields'] = $custom_fields_data;
 		}
 
-		$post_id = $insert_mode ? wp_insert_post( $player_data ) : wp_update_post( $player_data );
+		$nationality = $this->get_import_nationality( $row_data, $insert_mode ? 0 : absint( $player_data['ID'] ) );
 
-		if ( absint( $post_id ) ) {
-			$post_obj = get_post( $post_id );
-
-			$import_status['result']     = 'success';
-			$import_status['post_title'] = $post_obj->post_title;
-			$import_status['post_url']   = get_permalink( $post_obj );
-			$import_status['post_edit']  = get_edit_post_link( $post_obj );
+		if ( null !== $nationality ) {
+			$player_data['meta_input']['_sl_nationality'] = $nationality;
 		}
 
-		return $import_status;
+		$post_id = $insert_mode ? wp_insert_post( $player_data ) : wp_update_post( $player_data );
+
+		return $this->get_import_result( $post_id, $insert_mode );
 	}
 
 	/**
 	 * Import Staff.
 	 *
 	 * @param $params
-	 * @param $import_status
 	 *
 	 * @return array
 	 * @since 0.10.3
 	 */
-	protected function import_staff( $params, $import_status ) {
+	protected function import_staff( $params ) {
 
 		$current_user_id = get_current_user_id();
 		$current_time    = current_time( 'mysql' );
@@ -722,9 +802,7 @@ class Sports_Leagues_Helper {
 			];
 
 			if ( empty( trim( $row_data['staff_name'] ) ) ) {
-				$import_status['staff_name'] = 'Empty Name not allowed';
-
-				return $import_status;
+				return $this->get_import_error( __( 'Empty Name not allowed', 'sports-leagues' ) );
 			}
 		} else {
 			$staff_data = [
@@ -748,10 +826,14 @@ class Sports_Leagues_Helper {
 			}
 
 			if ( empty( $staff_data['ID'] ) ) {
-				$import_status['post_title'] = 'Invalid Staff ID or External Staff ID';
-
-				return $import_status;
+				return $this->get_import_error( __( 'Invalid Staff ID or External Staff ID', 'sports-leagues' ) );
 			}
+		}
+
+		$date_error = $this->get_import_date_error( $row_data, [ 'date_of_birth' ] );
+
+		if ( $date_error ) {
+			return $this->get_import_error( $date_error );
 		}
 
 		foreach ( $row_data as $slug => $value ) {
@@ -804,8 +886,7 @@ class Sports_Leagues_Helper {
 
 				case 'nationality_1':
 				case 'nationality_2':
-					// Resolve country name to code if not already a valid code
-					$staff_data['meta_input']['_sl_nationality'][] = sports_leagues()->data->get_country_code_by_name( sanitize_text_field( $value ) );
+					// Merged into the stored pair after the loop (get_import_nationality)
 					break;
 
 				case 'staff_external_id':
@@ -826,7 +907,7 @@ class Sports_Leagues_Helper {
 
 		// Custom Fields
 		if ( ! empty( $custom_fields_data ) ) {
-			$custom_fields_old = get_post_meta( $staff_data['ID'], '_sl_custom_fields', true );
+			$custom_fields_old = get_post_meta( $staff_data['ID'] ?? 0, '_sl_custom_fields', true );
 
 			if ( ! empty( $custom_fields_old ) && is_array( $custom_fields_old ) ) {
 				$custom_fields_data = array_merge( $custom_fields_old, $custom_fields_data );
@@ -837,30 +918,26 @@ class Sports_Leagues_Helper {
 			$staff_data['meta_input']['_sl_custom_fields'] = $custom_fields_data;
 		}
 
-		$post_id = $insert_mode ? wp_insert_post( $staff_data ) : wp_update_post( $staff_data );
+		$nationality = $this->get_import_nationality( $row_data, $insert_mode ? 0 : absint( $staff_data['ID'] ) );
 
-		if ( absint( $post_id ) ) {
-			$post_obj = get_post( $post_id );
-
-			$import_status['result']     = 'success';
-			$import_status['post_title'] = $post_obj->post_title;
-			$import_status['post_url']   = get_permalink( $post_obj );
-			$import_status['post_edit']  = get_edit_post_link( $post_obj );
+		if ( null !== $nationality ) {
+			$staff_data['meta_input']['_sl_nationality'] = $nationality;
 		}
 
-		return $import_status;
+		$post_id = $insert_mode ? wp_insert_post( $staff_data ) : wp_update_post( $staff_data );
+
+		return $this->get_import_result( $post_id, $insert_mode );
 	}
 
 	/**
 	 * Import Official.
 	 *
 	 * @param $params
-	 * @param $import_status
 	 *
 	 * @return array
 	 * @since 0.10.3
 	 */
-	protected function import_official( $params, $import_status ) {
+	protected function import_official( $params ) {
 
 		$current_user_id = get_current_user_id();
 		$current_time    = current_time( 'mysql' );
@@ -883,9 +960,7 @@ class Sports_Leagues_Helper {
 			];
 
 			if ( empty( trim( $row_data['official_name'] ) ) ) {
-				$import_status['post_title'] = 'Empty name not allowed';
-
-				return $import_status;
+				return $this->get_import_error( __( 'Empty name not allowed', 'sports-leagues' ) );
 			}
 		} else {
 			$official_data = [
@@ -909,10 +984,14 @@ class Sports_Leagues_Helper {
 			}
 
 			if ( empty( $official_data['ID'] ) ) {
-				$import_status['post_title'] = 'Invalid Official ID or External Official ID';
-
-				return $import_status;
+				return $this->get_import_error( __( 'Invalid Official ID or External Official ID', 'sports-leagues' ) );
 			}
+		}
+
+		$date_error = $this->get_import_date_error( $row_data, [ 'date_of_birth' ] );
+
+		if ( $date_error ) {
+			return $this->get_import_error( $date_error );
 		}
 
 		foreach ( $row_data as $slug => $value ) {
@@ -944,8 +1023,7 @@ class Sports_Leagues_Helper {
 
 				case 'nationality_1':
 				case 'nationality_2':
-					// Resolve country name to code if not already a valid code
-					$official_data['meta_input']['_sl_nationality'][] = sports_leagues()->data->get_country_code_by_name( sanitize_text_field( $value ) );
+					// Merged into the stored pair after the loop (get_import_nationality)
 					break;
 
 				case 'official_external_id':
@@ -966,7 +1044,7 @@ class Sports_Leagues_Helper {
 
 		// Custom Fields
 		if ( ! empty( $custom_fields_data ) ) {
-			$custom_fields_old = get_post_meta( $official_data['ID'], '_sl_custom_fields', true );
+			$custom_fields_old = get_post_meta( $official_data['ID'] ?? 0, '_sl_custom_fields', true );
 
 			if ( ! empty( $custom_fields_old ) && is_array( $custom_fields_old ) ) {
 				$custom_fields_data = array_merge( $custom_fields_old, $custom_fields_data );
@@ -977,18 +1055,15 @@ class Sports_Leagues_Helper {
 			$official_data['meta_input']['_sl_custom_fields'] = $custom_fields_data;
 		}
 
-		$post_id = $insert_mode ? wp_insert_post( $official_data ) : wp_update_post( $official_data );
+		$nationality = $this->get_import_nationality( $row_data, $insert_mode ? 0 : absint( $official_data['ID'] ) );
 
-		if ( absint( $post_id ) ) {
-			$post_obj = get_post( $post_id );
-
-			$import_status['result']     = 'success';
-			$import_status['post_title'] = $post_obj->post_title;
-			$import_status['post_url']   = get_permalink( $post_obj );
-			$import_status['post_edit']  = get_edit_post_link( $post_obj );
+		if ( null !== $nationality ) {
+			$official_data['meta_input']['_sl_nationality'] = $nationality;
 		}
 
-		return $import_status;
+		$post_id = $insert_mode ? wp_insert_post( $official_data ) : wp_update_post( $official_data );
+
+		return $this->get_import_result( $post_id, $insert_mode );
 	}
 
 	/**
@@ -1145,25 +1220,29 @@ class Sports_Leagues_Helper {
 		return empty( $options[ $type ][ absint( $id ) ] ) ? [] : $options[ $type ][ absint( $id ) ];
 	}
 
-	public function season_dropdown( $season_id, $echo = true, $class = '', $filter = [] ) {
+	/**
+	 * Seasons a page's season switch offers ( the classic `<select>` and the team page's season pills, 7.7a ).
+	 *
+	 * Every season, or with Settings › "Hide seasons without games in season selectors" only the entity's own.
+	 * The season the page opens on without `?season=` links to the page without the arg.
+	 *
+	 * @param int|string $season_id The page's season.
+	 * @param array      $filter    { context: team|player|staff|official|venue|..., id }.
+	 *
+	 * @return array[] Each: { slug, name, url, current } - [] when fewer than 2 seasons exist or none is left.
+	 * @since 0.15.0
+	 */
+	public function get_season_switch( $season_id, $filter = [] ): array {
 
 		// Get all season options
 		$season_options = sports_leagues()->season->get_season_slug_options();
 
-		/*
-		|--------------------------------------------------------------------
-		| Hide dropdown when number of seasons < 2
-		|--------------------------------------------------------------------
-		*/
+		// Hide the switch when number of seasons < 2
 		if ( count( $season_options ) < 2 ) {
-			return '';
+			return [];
 		}
 
-		/*
-		|--------------------------------------------------------------------
-		| Get filtered season options
-		|--------------------------------------------------------------------
-		*/
+		// Get filtered season options
 		if ( 'yes' === Sports_Leagues_Options::get_value( 'hide_not_used_seasons' ) && ! empty( $filter['context'] ) && absint( $filter['id'] ) ) {
 			$season_slugs     = $this->get_filtered_seasons( $filter['context'], absint( $filter['id'] ) );
 			$filtered_options = [];
@@ -1182,29 +1261,48 @@ class Sports_Leagues_Helper {
 		}
 
 		if ( empty( $season_options ) ) {
-			return '';
+			return [];
 		}
 
-		/*
-		|--------------------------------------------------------------------
-		| Prepare season data
-		|--------------------------------------------------------------------
-		*/
+		// A team / player page may open on another season than the site's ( owner answer 2 ): the season
+		// without `?season=` must be the one the page opens on, or the site's season can't be picked.
+		if ( empty( $active_season_id ) && in_array( $filter['context'] ?? '', [ 'team', 'player' ], true ) && absint( $filter['id'] ?? 0 ) ) {
+			$active_season_id = sports_leagues()->get_active_instance_season( absint( $filter['id'] ), $filter['context'] );
+		}
+
 		if ( empty( $active_season_id ) ) {
 			$active_season_id = sports_leagues()->get_active_season();
 		}
 
 		$active_season_slug = sports_leagues()->season->get_season_slug_by_id( $active_season_id );
 		$selected_season    = intval( $season_id ) === $active_season_id ? $active_season_slug : sports_leagues()->season->get_season_slug_by_id( $season_id );
+		$switch             = [];
+
+		foreach ( $season_options as $s ) {
+			$switch[] = [
+				'slug'    => (string) $s['slug'],
+				'name'    => (string) $s['name'],
+				'url'     => $s['slug'] === $active_season_slug ? remove_query_arg( 'season' ) : add_query_arg( 'season', $s['slug'] ),
+				'current' => $s['slug'] === $selected_season,
+			];
+		}
+
+		return $switch;
+	}
+
+	public function season_dropdown( $season_id, $echo = true, $class = '', $filter = [] ) {
+
+		$season_options = $this->get_season_switch( $season_id, $filter );
+
+		if ( empty( $season_options ) ) {
+			return '';
+		}
 
 		ob_start();
 		?>
 		<select class="anwp-season-dropdown w-auto <?php echo esc_attr( $class ); ?>">
-			<?php
-			foreach ( $season_options as $s ) :
-				$data_url = $s['slug'] === $active_season_slug ? remove_query_arg( 'season' ) : add_query_arg( 'season', $s['slug'] );
-				?>
-				<option <?php selected( $s['slug'], $selected_season ); ?> data-href="<?php echo esc_url( $data_url ); ?>" value="<?php echo esc_attr( $s['slug'] ); ?>"><?php echo esc_attr( $s['name'] ); ?></option>
+			<?php foreach ( $season_options as $s ) : ?>
+				<option <?php selected( $s['current'] ); ?> data-href="<?php echo esc_url( $s['url'] ); ?>" value="<?php echo esc_attr( $s['slug'] ); ?>"><?php echo esc_attr( $s['name'] ); ?></option>
 			<?php endforeach; ?>
 		</select>
 		<?php
@@ -1263,180 +1361,86 @@ class Sports_Leagues_Helper {
 
 		global $wpdb;
 
-		$params = $request->get_query_params();
-		$option = empty( $params['option'] ) ? 0 : intval( $params['option'] );
+		// The Toolbox posts it in the body
+		$option = intval( $request->get_param( 'option' ) );
 
 		$rows_affected = 0;
 
 		if ( empty( $option ) ) {
 
-			// Reset games statistics
-			$wpdb->query( 'TRUNCATE ' . $wpdb->prefix . 'sl_games' );
+			// Drop rows of games that are gone, not published or not fixed. Not TRUNCATE: it would wipe extra_info.
+			$this->plugin->game->delete_non_public_rows();
 
-			// Get all fixed games
-			$games = get_posts(
+			$game_ids = get_posts(
 				[
 					'numberposts' => - 1,
 					'post_type'   => 'sl_game',
-					'post_status' => [ 'publish', 'sl-hidden' ],
+					'post_status' => 'publish',
+					'fields'      => 'ids',
 				]
 			);
 
 			$wpdb->query( 'SET autocommit = 0;' );
 
-			foreach ( $games as $game ) {
-
-				if ( 'yes' === get_post_meta( $game->ID, '_sl_fixed', true ) ) {
-
-					// Prepare data
-					$data = [
-						'game_id'       => $game->ID,
-						'tournament_id' => get_post_meta( $game->ID, '_sl_tournament_id', true ),
-						'stage_id'      => get_post_meta( $game->ID, '_sl_stage_id', true ),
-						'league_id'     => get_post_meta( $game->ID, '_sl_league_id', true ),
-						'season_id'     => get_post_meta( $game->ID, '_sl_season_id', true ),
-						'group_id'      => get_post_meta( $game->ID, '_sl_group_id', true ),
-						'round_id'      => get_post_meta( $game->ID, '_sl_group_id', true ),
-						'team_home'     => get_post_meta( $game->ID, '_sl_team_home', true ),
-						'team_away'     => get_post_meta( $game->ID, '_sl_team_away', true ),
-						'datetime'      => get_post_meta( $game->ID, '_sl_datetime', true ) ?: '0000-00-00 00:00:00',
-						'venue_id'      => get_post_meta( $game->ID, '_sl_venue_id', true ),
-						'gameday'       => get_post_meta( $game->ID, '_sl_gameday', true ),
-						'priority'      => get_post_meta( $game->ID, '_sl_game_priority', true ),
-						'status'        => get_post_meta( $game->ID, '_sl_status', true ),
-
-					];
-
-					$data['stage_status'] = intval( $data['stage_id'] ) ? get_post_meta( $data['stage_id'], '_sl_stage_status', true ) : '';
-
-					/*
-					|--------------------------------------------------------------------
-					| Complex fields
-					|--------------------------------------------------------------------
-					*/
-					// Get scores data
-					$home_scores_json = json_decode( get_post_meta( $game->ID, '_sl_scores_home', true ) );
-					$away_scores_json = json_decode( get_post_meta( $game->ID, '_sl_scores_away', true ) );
-
-					// Validate
-					$home_scores = empty( $home_scores_json ) ? (object) [] : $home_scores_json;
-					$away_scores = empty( $away_scores_json ) ? (object) [] : $away_scores_json;
-
-					// Fetch data
-					$data['home_scores'] = isset( $home_scores->final ) ? sanitize_text_field( $home_scores->final ) : '';
-					$data['away_scores'] = isset( $away_scores->final ) ? sanitize_text_field( $away_scores->final ) : '';
-
-					$data['home_outcome'] = empty( $home_scores->outcome ) ? '' : sanitize_key( $home_scores->outcome );
-					$data['away_outcome'] = empty( $away_scores->outcome ) ? '' : sanitize_key( $away_scores->outcome );
-
-					$data['home_pts'] = empty( $home_scores->pts ) ? 0 : intval( $home_scores->pts );
-					$data['away_pts'] = empty( $away_scores->pts ) ? 0 : intval( $away_scores->pts );
-
-					$data['home_bpts'] = empty( $home_scores->bpts ) ? 0 : intval( $home_scores->bpts );
-					$data['away_bpts'] = empty( $away_scores->bpts ) ? 0 : intval( $away_scores->bpts );
-
-					$rows_affected += (int) $this->plugin->game->save_game_statistics( $data );
-				}
+			foreach ( $game_ids as $game_id ) {
+				$rows_affected += (int) $this->plugin->game->sync_game_row( (int) $game_id );
 			}
 
 			$wpdb->query( 'COMMIT;' );
 			$wpdb->query( 'SET autocommit = 1;' );
 		} elseif ( $option < 0 ) {
 
-			$option = absint( $option );
-
 			$games_ids = get_posts(
 				[
 					'numberposts' => - 1,
 					'post_type'   => 'sl_game',
-					'post_status' => [ 'publish', 'sl-hidden' ],
+					'post_status' => 'publish',
 					'fields'      => 'ids',
+					'meta_key'    => '_sl_fixed', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- admin Toolbox only.
+					'meta_value'  => 'yes', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- admin Toolbox only.
 				]
 			);
 
-			$stats_ids = $wpdb->get_col(
-				"
-				SELECT game_id
-				FROM {$wpdb->prefix}sl_games
-				"
-			);
+			$stats_ids = array_map( 'intval', $wpdb->get_col( "SELECT game_id FROM {$wpdb->prefix}sl_games" ) );
 
-			$stats_ids = array_map( 'intval', $stats_ids );
-
-			$ids = array_diff( $games_ids, $stats_ids );
-			$ids = array_slice( $ids, 0, $option );
-
-			// Get all fixed games
-			$games = get_posts(
-				[
-					'numberposts' => - 1,
-					'post_type'   => 'sl_game',
-					'post_status' => [ 'publish', 'sl-hidden' ],
-					'include'     => $ids,
-				]
-			);
-
-			foreach ( $games as $game ) {
-
-				if ( 'yes' === get_post_meta( $game->ID, '_sl_fixed', true ) ) {
-					try {
-
-						$data = [
-							'game_id'       => $game->ID,
-							'tournament_id' => get_post_meta( $game->ID, '_sl_tournament_id', true ),
-							'stage_id'      => get_post_meta( $game->ID, '_sl_stage_id', true ),
-							'league_id'     => get_post_meta( $game->ID, '_sl_league_id', true ),
-							'season_id'     => get_post_meta( $game->ID, '_sl_season_id', true ),
-							'group_id'      => get_post_meta( $game->ID, '_sl_group_id', true ),
-							'round_id'      => get_post_meta( $game->ID, '_sl_group_id', true ),
-							'team_home'     => get_post_meta( $game->ID, '_sl_team_home', true ),
-							'team_away'     => get_post_meta( $game->ID, '_sl_team_away', true ),
-							'datetime'      => get_post_meta( $game->ID, '_sl_datetime', true ) ?: '0000-00-00 00:00:00',
-							'venue_id'      => get_post_meta( $game->ID, '_sl_venue_id', true ),
-							'gameday'       => get_post_meta( $game->ID, '_sl_gameday', true ),
-							'priority'      => get_post_meta( $game->ID, '_sl_game_priority', true ),
-							'status'        => get_post_meta( $game->ID, '_sl_status', true ),
-
-						];
-
-						$data['stage_status'] = intval( $data['stage_id'] ) ? get_post_meta( $data['stage_id'], '_sl_stage_status', true ) : '';
-
-						/*
-						|--------------------------------------------------------------------
-						| Complex fields
-						|--------------------------------------------------------------------
-						*/
-						// Get scores data
-						$home_scores_json = json_decode( get_post_meta( $game->ID, '_sl_scores_home', true ) );
-						$away_scores_json = json_decode( get_post_meta( $game->ID, '_sl_scores_away', true ) );
-
-						// Validate
-						$home_scores = empty( $home_scores_json ) ? (object) [] : $home_scores_json;
-						$away_scores = empty( $away_scores_json ) ? (object) [] : $away_scores_json;
-
-						// Fetch data
-						$data['home_scores'] = isset( $home_scores->final ) ? sanitize_text_field( $home_scores->final ) : '';
-						$data['away_scores'] = isset( $away_scores->final ) ? sanitize_text_field( $away_scores->final ) : '';
-
-						$data['home_outcome'] = empty( $home_scores->outcome ) ? '' : sanitize_key( $home_scores->outcome );
-						$data['away_outcome'] = empty( $away_scores->outcome ) ? '' : sanitize_key( $away_scores->outcome );
-
-						$data['home_pts'] = empty( $home_scores->pts ) ? 0 : intval( $home_scores->pts );
-						$data['away_pts'] = empty( $away_scores->pts ) ? 0 : intval( $away_scores->pts );
-
-						$data['home_bpts'] = empty( $home_scores->bpts ) ? 0 : intval( $home_scores->bpts );
-						$data['away_bpts'] = empty( $away_scores->bpts ) ? 0 : intval( $away_scores->bpts );
-
-						$rows_affected += (int) $this->plugin->game->save_game_statistics( $data );
-
-					} catch ( RuntimeException $e ) {
-						continue;
-					}
-				}
+			// Missing rows only, N per request
+			foreach ( array_slice( array_diff( array_map( 'intval', $games_ids ), $stats_ids ), 0, absint( $option ) ) as $game_id ) {
+				$rows_affected += (int) $this->plugin->game->sync_game_row( (int) $game_id );
 			}
 		}
 
-		return $rows_affected;
+		// Tools > Database refreshes its Game index card from the new counts.
+		return array_merge( [ 'rows' => $rows_affected ], $this->get_game_index_counts() );
+	}
+
+	/**
+	 * Game index counts for Tools > Database: finished (published, fixed) games, rows in
+	 * the sl_games index, and finished games without a row.
+	 *
+	 * @since 0.15.0
+	 *
+	 * @return array [ games, index, missing ].
+	 */
+	public function get_game_index_counts(): array {
+		global $wpdb;
+
+		$finished = "
+			FROM {$wpdb->posts} p
+			INNER JOIN {$wpdb->postmeta} pm ON ( pm.post_id = p.ID AND pm.meta_key = '_sl_fixed' AND pm.meta_value = 'yes' )
+			WHERE p.post_type = 'sl_game' AND p.post_status = 'publish'
+		";
+
+		// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- static SQL built from $wpdb table names.
+		$games   = (int) $wpdb->get_var( 'SELECT COUNT( DISTINCT p.ID ) ' . $finished );
+		$index   = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->prefix}sl_games" );
+		$missing = (int) $wpdb->get_var( "SELECT COUNT( DISTINCT p.ID ) {$finished} AND NOT EXISTS ( SELECT 1 FROM {$wpdb->prefix}sl_games g WHERE g.game_id = p.ID )" );
+		// phpcs:enable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+
+		return [
+			'games'   => $games,
+			'index'   => $index,
+			'missing' => $missing,
+		];
 	}
 
 	/**
@@ -2131,7 +2135,7 @@ class Sports_Leagues_Helper {
 		];
 
 		foreach ( $results as $player ) {
-			$country_code = maybe_unserialize( get_post_meta( $player->ID, '_sl_nationality', true ) )[0] ?? '';
+			$country_code = ( (array) get_post_meta( $player->ID, '_sl_nationality', true ) )[0] ?? '';
 
 			$team_id       = (int) get_post_meta( $player->ID, '_sl_current_team', true );
 			$teams_options = $this->plugin->team->get_team_options();
@@ -2172,7 +2176,8 @@ class Sports_Leagues_Helper {
 			$args['date_from'] = sanitize_text_field( $search_data['date'] );
 		}
 
-		$games = sports_leagues()->game->get_games_extended( $args, 'stats' );
+		// Admin game selector: a password-protected game stays selectable
+		$games = sports_leagues()->game->get_games_extended( $args + [ 'include_protected' => true ], 'stats' );
 
 		$output = [
 			'columns' => [
@@ -2220,7 +2225,8 @@ class Sports_Leagues_Helper {
 			'sort_by_date' => 'asc',
 		];
 
-		$games = sports_leagues()->game->get_games_extended( $args, 'stats' );
+		// Admin game selector: a password-protected game stays selectable
+		$games = sports_leagues()->game->get_games_extended( $args + [ 'include_protected' => true ], 'stats' );
 
 		if ( empty( $games ) || ! is_array( $games ) ) {
 			return [];
@@ -2858,93 +2864,6 @@ class Sports_Leagues_Helper {
 	}
 
 	/**
-	 * Create metabox navigation items
-	 *
-	 * @param array $nav_items
-	 *
-	 * @return string
-	 * @since 0.10.0
-	 */
-	public function create_metabox_navigation( $nav_items ) {
-
-		ob_start();
-
-		$item_count = 0;
-
-		foreach ( $nav_items as $nav_item ) :
-
-			$nav_item = wp_parse_args(
-				$nav_item,
-				[
-					'type'         => 'link',
-					'icon'         => '',
-					'icon_classes' => 'anwp-icon--octi',
-					'classes'      => '',
-					'label'        => '',
-					'slug'         => '',
-				]
-			);
-
-			// Handle separator type (group header)
-			if ( 'separator' === $nav_item['type'] ) :
-				?>
-				<li class="anwp-sl-metabox-page-nav__separator d-block m-0 anwp-bg-gray-100 anwp-border anwp-border-gray-500 <?php echo $item_count ? 'anwp-border-top-0 mt-2' : ''; ?>">
-					<span class="d-block anwp-text-xs anwp-text-gray-600 anwp-font-semibold py-1 px-3 anwp-uppercase">
-						<?php echo esc_html( $nav_item['label'] ); ?>
-					</span>
-				</li>
-				<?php
-				$item_count++;
-				continue;
-			endif;
-			?>
-			<li class="anwp-sl-metabox-page-nav__item d-block m-0 anwp-border anwp-border-gray-500 <?php echo $item_count ? 'anwp-border-top-0' : ''; ?>">
-				<a class="anwp-sl-smooth-scroll d-flex align-items-center text-decoration-none anwp-link-without-effects anwp-text-gray-800 py-2 px-1 <?php echo esc_attr( $nav_item['classes'] ); ?>" href="#<?php echo esc_attr( $nav_item['slug'] ); ?>">
-					<svg class="anwp-icon anwp-icon--s16 d-inline-block mx-2 anwp-flex-none anwp-fill-current <?php echo esc_attr( $nav_item['icon_classes'] ); ?>">
-						<use xlink:href="#icon-<?php echo esc_attr( $nav_item['icon'] ); ?>"></use>
-					</svg>
-					<span class="ml-1"><?php echo esc_html( $nav_item['label'] ); ?></span>
-				</a>
-			</li>
-			<?php
-
-			$item_count++;
-
-		endforeach; ?>
-		<li class="anwp-sl-metabox-page-nav__item d-block m-0 anwp-border anwp-border-gray-500 anwp-border-top-0">
-			<a class="d-flex align-items-center text-decoration-none anwp-link-without-effects anwp-text-gray-800 py-2 px-1 anwp-sl-collapse-menu" href="#">
-				<svg class="anwp-icon anwp-icon--s16 anwp-icon--feather d-inline-block mx-2 anwp-flex-none">
-					<use xlink:href="#icon-arrow-left-circle"></use>
-				</svg>
-				<span class="ml-1"><?php echo esc_html__( 'Collapse menu' ); ?></span>
-			</a>
-		</li>
-		<?php
-
-		return ob_get_clean();
-	}
-
-	/**
-	 * Modify CMB2 Default Form Output
-	 * Remove form tag and submit button
-	 *
-	 * @param string $form_format Form output format
-	 * @param string $object_id   In the case of an options page, this will be the option key
-	 * @param object $cmb         CMB2 object. Can use $cmb->cmb_id to retrieve the metabox ID
-	 *
-	 * @return string               Possibly modified form output
-	 * @since 0.10.0
-	 */
-	public function modify_cmb2_metabox_form_format( $form_format, $object_id, $cmb ) {
-
-		if ( in_array( $cmb->cmb_id, [ 'sl_team_metabox', 'sl_game_cmb2_metabox' ], true ) ) {
-			$form_format = '<input type="hidden" name="object_id" value="%2$s">';
-		}
-
-		return $form_format;
-	}
-
-	/**
 	 * Create metabox header
 	 *
 	 * @param array $data
@@ -2979,183 +2898,6 @@ class Sports_Leagues_Helper {
 		echo '<div class="bg-white p-3">';
 
 		return ob_get_clean();
-	}
-
-	/**
-	 * Download CSV files.
-	 *
-	 * @since 0.10.2
-	 */
-	public function download_csv() {
-
-		if ( ! current_user_can( 'manage_options' ) ) {
-			return;
-		}
-
-		// phpcs:ignore WordPress.Security.NonceVerification -- presence gate only; nonce verified via check_admin_referer() below.
-		if ( empty( $_GET['sl_export'] ) ) {
-			return;
-		}
-
-		// Check if we are in WP-Admin
-		if ( ! is_admin() ) {
-			return;
-		}
-
-		check_admin_referer( 'sl_export', 'sl_nonce' );
-
-		$export_type = sanitize_key( wp_unslash( $_GET['sl_export'] ) );
-
-		switch ( $export_type ) {
-			case 'players':
-				$this->download_csv_players();
-				break;
-		}
-	}
-
-	/**
-	 * Download CSV files - Players.
-	 *
-	 * @since 0.10.2
-	 */
-	private function download_csv_players() {
-
-		/*
-		|--------------------------------------------------------------------
-		| Mapping Data
-		|--------------------------------------------------------------------
-		*/
-		$map_clubs     = sports_leagues()->team->get_team_options();
-		$map_countries = sports_leagues()->data->get_countries();
-
-		$custom_fields = sports_leagues()->get_option_value( 'player_custom_fields' );
-
-		$header_row = [
-			'Player Name',
-			'Short Name',
-			'Full Name',
-			'Weight',
-			'Height',
-			'Position',
-			'National Team',
-			'Current Team',
-			'Place of Birth',
-			'Country of Birth',
-			'Date of Birth',
-			'Date of Death',
-			'Bio',
-			'Nationality #1',
-			'Nationality #2',
-			'Player ID',
-			'Player External ID',
-		];
-
-		if ( ! empty( $custom_fields ) && is_array( $custom_fields ) ) {
-			$header_row = array_merge( $header_row, $custom_fields );
-		}
-
-		$data_rows = [];
-
-		$posts = get_posts(
-			[
-				'numberposts' => - 1,
-				'post_type'   => 'sl_player',
-				'post_status' => [ 'publish', 'sl-hidden' ],
-			]
-		);
-
-		/** @var  $p WP_Post */
-		foreach ( $posts as $p ) {
-
-			/*
-			|--------------------------------------------------------------------
-			| Prepare Nationality data
-			|--------------------------------------------------------------------
-			*/
-			$player_nationality   = maybe_unserialize( get_post_meta( $p->ID, '_sl_nationality', true ) );
-			$player_nationality_1 = '';
-			$player_nationality_2 = '';
-
-			if ( is_array( $player_nationality ) ) {
-				if ( ! empty( $player_nationality[0] ) && ! empty( $map_countries[ $player_nationality[0] ] ) ) {
-					$player_nationality_1 = $map_countries[ $player_nationality[0] ];
-				}
-				if ( ! empty( $player_nationality[1] ) && ! empty( $map_countries[ $player_nationality[1] ] ) ) {
-					$player_nationality_2 = $map_countries[ $player_nationality[1] ];
-				}
-			}
-
-			$country_of_birth = get_post_meta( $p->ID, '_sl_country_of_birth', true ) ?: '';
-
-			if ( ! empty( $country_of_birth ) ) {
-				$country_of_birth = isset( $map_countries[ $country_of_birth ] ) ? $map_countries[ $country_of_birth ] : '';
-			}
-
-			$single_row_data = [
-				$p->post_title,
-				get_post_meta( $p->ID, '_sl_short_name', true ),
-				get_post_meta( $p->ID, '_sl_full_name', true ),
-				get_post_meta( $p->ID, '_sl_weight', true ),
-				get_post_meta( $p->ID, '_sl_height', true ),
-				get_post_meta( $p->ID, '_sl_position', true ),
-				isset( $map_clubs[ get_post_meta( $p->ID, '_sl_national_team', true ) ] ) ? $map_clubs[ get_post_meta( $p->ID, '_sl_national_team', true ) ] : '',
-				isset( $map_clubs[ get_post_meta( $p->ID, '_sl_current_team', true ) ] ) ? $map_clubs[ get_post_meta( $p->ID, '_sl_current_team', true ) ] : '',
-				get_post_meta( $p->ID, '_sl_place_of_birth', true ),
-				$country_of_birth,
-				get_post_meta( $p->ID, '_sl_date_of_birth', true ),
-				get_post_meta( $p->ID, '_sl_date_of_death', true ),
-				get_post_meta( $p->ID, '_sl_bio', true ),
-				$player_nationality_1,
-				$player_nationality_2,
-				$p->ID,
-				get_post_meta( $p->ID, '_sl_player_external_id', true ),
-			];
-
-			/*
-			|--------------------------------------------------------------------
-			| Custom fields
-			|--------------------------------------------------------------------
-			*/
-			if ( ! empty( $custom_fields ) && is_array( $custom_fields ) ) {
-				$custom_fields_data = get_post_meta( $p->ID, '_sl_custom_fields', true );
-
-				foreach ( $custom_fields as $custom_field ) {
-					if ( ! empty( $custom_fields_data ) && is_array( $custom_fields_data ) && ! empty( $custom_fields_data[ $custom_field ] ) ) {
-						$single_row_data[] = $custom_fields_data[ $custom_field ];
-					} else {
-						$single_row_data[] = '';
-					}
-				}
-			}
-
-			$data_rows[] = $single_row_data;
-		}
-
-		ob_start();
-
-		$fh = @fopen( 'php://output', 'w' ); // phpcs:ignore
-
-		fprintf( $fh, chr( 0xEF ) . chr( 0xBB ) . chr( 0xBF ) );
-		header( 'Cache-Control: must-revalidate, post-check=0, pre-check=0' );
-		header( 'Content-Description: File Transfer' );
-		header( 'Content-type: text/csv' );
-		header( 'Content-Disposition: attachment; filename=players.csv' );
-		header( 'Expires: 0' );
-		header( 'Pragma: public' );
-
-		$safe_header = array_map( [ $this, 'csv_sanitize_cell' ], $header_row );
-		fputcsv( $fh, $safe_header );
-
-		foreach ( $data_rows as $data_row ) {
-			$safe_row = array_map( [ $this, 'csv_sanitize_cell' ], $data_row );
-			fputcsv( $fh, $safe_row );
-		}
-
-		fclose( $fh ); // phpcs:ignore
-
-		ob_end_flush();
-
-		die();
 	}
 
 	/**
@@ -3271,38 +3013,20 @@ class Sports_Leagues_Helper {
 			return false;
 		}
 
-		return 'publish' === $post->post_status && '' === $post->post_password;
-	}
-
-	/**
-	 * Neutralize spreadsheet formula injection in CSV cells.
-	 * If a value begins (after optional whitespace) with =, +, -, or @,
-	 * prefix it with a single quote to force literal interpretation.
-	 *
-	 * @param mixed $value
-	 *
-	 * @return string
-	 */
-	private function csv_sanitize_cell( $value ): string {
-		// Normalize to string
-		if ( is_null( $value ) ) {
-			$value = '';
-		} elseif ( is_bool( $value ) ) {
-			$value = $value ? '1' : '0';
-		} elseif ( is_array( $value ) || is_object( $value ) ) {
-			$value = (string) wp_json_encode( $value );
-		} else {
-			$value = (string) $value;
+		if ( 'publish' !== $post->post_status || '' !== $post->post_password ) {
+			return false;
 		}
 
-		// Remove any NUL bytes
-		$value = str_replace( "\0", '', $value );
+		// A child post ( a tournament stage ) is public only while every parent is ( FL-BUG-438's twin ).
+		// The depth cap stops a parent loop; a chain deeper than that isn't public.
+		for ( $depth = 0; $post->post_parent && $depth < 5; $depth++ ) {
+			$post = get_post( $post->post_parent );
 
-		// If the value starts with optional whitespace followed by a formula-triggering character, neutralize it
-		if ( preg_match( '/^\s*[=\+\-@]/u', $value ) ) {
-			$value = "'" . $value;
+			if ( ! $post instanceof WP_Post || 'publish' !== $post->post_status || '' !== $post->post_password ) {
+				return false;
+			}
 		}
 
-		return $value;
+		return ! $post->post_parent;
 	}
 }

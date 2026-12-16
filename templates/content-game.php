@@ -9,7 +9,7 @@
  * @package       Sports-Leagues/Templates
  * @since         0.1.0
  *
- * @version       0.9.1
+ * @version       0.15.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -25,8 +25,13 @@ if ( 'yes' !== $game_post->_sl_fixed ) {
 	return '';
 }
 
+// A hidden game ( the `sl-hidden` status Premium registers ) prints nothing.
+if ( 'sl-hidden' === $game_post->post_status ) {
+	return;
+}
+
 // Prepare Game data
-$game_data = sports_leagues()->game->get_game_data( $game_post->ID );
+$game_data = sports_leagues()->game->get_game_render_data( $game_post->ID );
 
 /**
  * Hook: sports-leagues/tmpl-game/before_wrapper
@@ -37,7 +42,7 @@ $game_data = sports_leagues()->game->get_game_data( $game_post->ID );
  */
 do_action( 'sports-leagues/tmpl-game/before_wrapper', $game_post );
 ?>
-<div class="anwp-b-wrap game game__page game-<?php echo (int) $game_post->ID; ?>" data-sl-game-id="<?php echo (int) $game_post->ID; ?>">
+<div class="anwp-b-wrap game game__page game-<?php echo (int) $game_post->ID; ?> game--status-<?php echo absint( $game_data->finished ); ?>" data-sl-game-id="<?php echo (int) $game_post->ID; ?>">
 	<?php
 
 	// Get game data to render

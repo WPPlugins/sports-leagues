@@ -53,7 +53,7 @@ class Sports_Leagues_Widget_Teams extends Sports_Leagues_Widget {
 			[
 				'id'   => 'docs',
 				'type' => 'docs',
-				'url'  => 'https://anwppro.userecho.com/knowledge-bases/6/articles/93-teams-widget',
+				'url'  => Sports_Leagues_Docs::url( 'widget-teams' ),
 			],
 			[
 				'id'      => 'title',

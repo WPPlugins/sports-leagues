@@ -10,7 +10,7 @@
  * @package       Sports_Leagues
  * @since         0.5.5
  *
- * @version       0.12.0
+ * @version       0.15.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -97,14 +97,15 @@ if ( ! in_array( $args->header_style, [ 'header', 'subheader' ], true ) ) {
 }
 
 if ( 'tournament' === $args->group_by ) {
-	$games = sports_leagues()->league->sort_games_by_league_priority( $args->group_by );
+	$games = sports_leagues()->league->sort_games_by_league_priority( $games );
 }
 ?>
 <div class="anwp-b-wrap game-list game-list--<?php echo esc_attr( $args->context ); ?> <?php echo esc_attr( $args->class ); ?>">
-	<div class="list-group">
+	<div class="list-group anwp-sl-lb__sched anwp-sl-lb__sched--list">
 
 		<?php
 		$group_current = '';
+		$prev_day      = '';
 
 		foreach ( $games as $ii => $game ) :
 			if ( '' !== $args->group_by ) {
@@ -122,25 +123,8 @@ if ( 'tournament' === $args->group_by ) {
 					| Round >> Stage
 					|--------------------------------------------------------------------
 					*/
-					$tournament_obj = sports_leagues()->tournament->get_tournament( $game->tournament_id );
-					$group_current  = $game->round_id . '_' . $game->stage_id;
-					$group_text_arr = [];
-
-					$stage_obj = array_values( wp_list_filter( $tournament_obj->stages, [ 'id' => $game->stage_id ] ) )[0];
-
-					if ( $stage_obj ) {
-						$group_text_arr[] = $stage_obj->title;
-
-						$rounds_obj = array_values( wp_list_filter( $stage_obj->rounds, [ 'id' => $game->round_id ] ) )[0];
-
-						if ( 'group' !== $stage_obj->type && $rounds_obj && $rounds_obj->title && __( 'Round Title', 'sports-leagues' ) !== $rounds_obj->title && $rounds_obj->title !== $stage_obj->title ) {
-							array_unshift( $group_text_arr, $rounds_obj->title );
-						}
-					}
-
-					if ( ! empty( $group_text_arr ) ) {
-						$group_text = implode( ' - ', $group_text_arr );
-					}
+					$group_current = $game->round_id . '_' . $game->stage_id;
+					$group_text    = Sports_Leagues_Game::get_round_stage_label( $game );
 				} elseif ( 'stage' === $args->group_by && $group_current !== $game->stage_id && intval( $game->stage_id ) ) {
 					/*
 					|--------------------------------------------------------------------
@@ -187,19 +171,20 @@ if ( 'tournament' === $args->group_by ) {
 					}
 				}
 
+				// Group labels are LB2 day labels in the list ( board 20c ); header_style no longer picks the look. A round /
+				// stage label reads one level under the section header ( board 23: sentence case, ink ).
 				if ( $group_text ) {
-					sports_leagues()->load_partial(
-						[
-							'text'  => $group_text,
-							'class' => $args->header_class,
-						],
-						'general/' . sanitize_key( $args->header_style )
-					);
+					echo '<div class="anwp-sl-lb__day ' . ( 'round_stage' === $args->group_by ? 'anwp-sl-lb__list-group ' : '' ) . esc_attr( $args->header_class ) . '">' . esc_html( $group_text ) . '</div>';
 				}
 			}
 
 			// Get game data to render
 			$game_data = sports_leagues()->game->prepare_tmpl_game_data( $game, $args );
+
+			// A run of same-day rows prints its date once ( board 20c ): later rows show the time only.
+			$game_day            = Sports_Leagues_Game::get_kickoff_day( $game );
+			$game_data->same_day = '' !== $game_day && $game_day === $prev_day;
+			$prev_day            = $game_day;
 
 			sports_leagues()->load_partial( $game_data, 'game/game', $args->game_layout ?: 'slim' );
 
@@ -208,16 +193,16 @@ if ( 'tournament' === $args->group_by ) {
 	</div>
 
 	<?php if ( $show_load_more ) : ?>
-		<div class="anwp-sl-btn-wrapper d-flex justify-content-center mt-3">
-			<div class="anwp-sl-btn anwp-cursor-pointer anwp-sl-btn__load-more d-flex align-items-center"
+		<div class="anwp-sl-btn-wrapper anwp-sl-lb__sched-more">
+			<button type="button" class="anwp-sl-lb__more-btn anwp-sl-btn__load-more"
 				data-sl-loaded-qty="<?php echo absint( count( $games ) ); ?>"
 				data-sl-group="<?php echo esc_attr( $group_current ); ?>"
 				data-sl-games-per-load="<?php echo absint( $args->load_more_per_load ); ?>"
 				data-sl-load-more="<?php echo esc_attr( sports_leagues()->game->get_serialized_load_more_data( $args ) ); ?>"
 			>
 				<?php echo esc_html( Sports_Leagues_Text::get_value( 'general__load_more', __( 'Load More', 'sports-leagues' ) ) ); ?>
-				<img class="ml-2 my-n2 anwp-sl-spinner" src="<?php echo esc_url( admin_url( '/images/spinner.gif' ) ); ?>" alt="spinner">
-			</div>
+				<img class="anwp-sl-spinner" src="<?php echo esc_url( admin_url( '/images/spinner.gif' ) ); ?>" alt="" width="16" height="16">
+			</button>
 		</div>
 	<?php endif; ?>
 </div>

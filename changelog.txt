@@ -1,5 +1,28 @@
 == Changelog ==
 
+= 0.15.0 - 2026-12-16 =
+* Add - New public design for game, team, player, tournament and venue pages, standings, lists, shortcodes, blocks and widgets, with a Dark mode setting
+* Add - Setup wizard: pick a sport, name the league and paste team names to get a tournament with a round-robin schedule in about 5 minutes
+* Add - 12 more ready sports, including volleyball, baseball, cricket, lacrosse and esports. Each sport setup now sets its game format and standing points
+* Add - Import from SportsPress: moves teams, players, games, results, standings and box scores, and checks your data before creating anything
+* Add - Import & Export page: paste rows from Excel or Google Sheets with a result for each, and export teams, players, staff, officials, venues and games to CSV
+* Update - Rebuilt editors for games, teams, players, staff, venues, tournaments and standings, plus one Settings page. CMB2 isn't needed any more
+* Update - Venue maps use OpenStreetMap instead of Google Maps, with no API key. Search for an address or paste coordinates
+* Update - Rebuilt Dashboard, Sport Setup and Tools screens, with health checks and your own game event icons
+* Add - Games list: a "Waiting for a result" view, adding a result without opening the game, Cancelled and Abandoned statuses, and friendly games that stay out of standings
+* Update - Customizer options moved to Settings. Old layout options are gone: every site gets one game header, box score, roster and standings design
+* Update - Theme template overrides: many game, team, player and tournament templates changed, and some old copies no longer load. Check your copies after updating
+* Update - Using Sports Leagues Premium? Update it to 0.15.0 too. An older Premium stays off, with a notice, until it's updated
+* Update - Developers: save_game_statistics() is deprecated (use save_game()). The CMB2 tab hooks and 14 sports-leagues/tmpl-tournament/* template hooks no longer fire
+* Security - Password-protected plugin pages now show the password form, and protected games are left out of lists and calendars
+* Security - Hardening of links, shortcode values, temporary players, game events, role rules and database queries
+* Fix - Draft, scheduled and hidden games no longer show in game lists or count in standings. The update recalculates the affected standings
+* Fix - Saving a team no longer removes draft players or hidden staff from its rosters, and a failed editor load no longer wipes them
+* Fix - Data Import: "National Team = no", changing one nationality and badly formatted dates are now handled correctly
+* Fix - Block editor on WordPress 7.1: previews are styled, sliders and icons work again, and the editor no longer runs in quirks mode
+* Fix - Pages no longer redirect to the home page after a plugin update until you save Permalinks
+* Fix - Various minor fixes and improvements
+
 = 0.14.3 - 2026-11-03 =
 * Fix - Security hardening (author privacy in embeds, feeds, sitemaps and the REST API; "load more" game requests are capped, and game tooltips no longer show draft or password-protected games)
 * Update - Dashboard now recommends Sports API Hub for automatic data import (the api-sports.io import in Premium is no longer supported)

@@ -2,6 +2,13 @@
 /**
  * The Template for displaying Game >> Players List section.
  *
+ * Layout Builder 2's look ( board 20 ): each team's lineup as rows - number, position badge, short name,
+ * the player's game events and minutes - under the player group names ( Starters / Bench ).
+ * Data from Sports_Leagues_Game_Sections::get_lineups().
+ *
+ * Premium prints its player photo and rating through the `lineup_show_photo` and `lineup_player_extra` filters.
+ * A substitution naming both players marks each of them: arrow in / out + time ( step 7.11c-2c ).
+ *
  * This template can be overridden by copying it to yourtheme/sports-leagues/game/game-players.php.
  *
  * @var object $data - Object with args.
@@ -10,7 +17,7 @@
  * @package       Sports-Leagues/Templates
  * @since         0.5.3
  *
- * @version       0.13.5
+ * @version       0.15.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -20,42 +27,88 @@ if ( ! defined( 'ABSPATH' ) ) {
 $data = (object) wp_parse_args(
 	$data,
 	[
-		'game_id'        => '',
-		'home_team'      => '',
-		'away_team'      => '',
-		'home_logo'      => '',
-		'away_logo'      => '',
-		'home_title'     => '',
-		'away_title'     => '',
-		'home_link'      => '',
-		'away_link'      => '',
-		'season_id'      => '',
-		'players_home'   => '',
-		'players_away'   => '',
-		'custom_numbers' => (object) [],
-		'header'         => true,
+		'game_id'   => '',
+		'home_team' => '',
+		'away_team' => '',
+		'season_id' => '',
+		'header'    => true,
 	]
 );
 
-if ( empty( array_filter( array_map( 'absint', explode( ',', $data->players_home ) ) ) ) && empty( array_filter( array_map( 'absint', explode( ',', $data->players_away ) ) ) ) ) {
+$sl_teams = Sports_Leagues_Game_Sections::get_lineups(
+	absint( $data->game_id ),
+	[
+		'home_team' => absint( $data->home_team ),
+		'away_team' => absint( $data->away_team ),
+		'season_id' => absint( $data->season_id ),
+	],
+	[
+		'all_rows'    => true,
+		'label_first' => true,
+		'links'       => 'no' !== Sports_Leagues_Customizer::get_value( 'game', 'link_player_profile' ),
+	]
+);
+
+if ( empty( $sl_teams ) ) {
 	return;
 }
 
-$show_player_position = 'no' !== Sports_Leagues_Customizer::get_value( 'game', 'show_player_position' );
-$link_player_profile  = 'no' !== Sports_Leagues_Customizer::get_value( 'game', 'link_player_profile' );
+$sl_show_position = 'no' !== Sports_Leagues_Customizer::get_value( 'game', 'show_player_position' );
+$sl_events        = sports_leagues()->event->get_game_events_to_render( $data->game_id, 'players' );
 
-// Get players events
-$players_events = sports_leagues()->event->get_game_events_to_render( $data->game_id, 'players' );
-$temp_players   = sports_leagues()->game->get_temp_players( $data->game_id );
+// Substitutions naming both players: arrow in / out + time on each of them, in place of the event's own icon.
+$sl_subs = sports_leagues()->event->get_lineup_substitution_marks( absint( $data->game_id ) );
 
-// Prepare squad
-$home_squad = sports_leagues()->team->tmpl_prepare_team_roster( $data->home_team, $data->season_id );
-$away_squad = sports_leagues()->team->tmpl_prepare_team_roster( $data->away_team, $data->season_id );
+foreach ( $sl_subs['event_ids'] ? $sl_events : [] as $sl_key => $sl_player_events ) {
+	$sl_events[ $sl_key ] = array_filter( $sl_player_events, static fn( $sl_event ) => ! in_array( absint( $sl_event->id ), $sl_subs['event_ids'], true ) );
+}
 
-if ( $data->players_home || $data->players_away ) :
+/**
+ * Filter: sports-leagues/tmpl-game/lineup_show_photo - a player photo in each lineup row ( Premium ).
+ *
+ * @since 0.15.0
+ *
+ * @param bool   $show_photo Default false.
+ * @param object $data       Game data.
+ */
+$sl_show_photo = (bool) apply_filters( 'sports-leagues/tmpl-game/lineup_show_photo', false, $data );
 
-	$player_links = $link_player_profile ? sports_leagues()->player->get_permalinks_by_ids( array_merge( wp_parse_id_list( $data->players_home ), wp_parse_id_list( $data->players_away ) ) ) : [];
+// A column of placeholder silhouettes says nothing: no photo on any listed player = no photo column.
+if ( $sl_show_photo ) {
+	$sl_show_photo = false;
 
+	foreach ( $sl_teams as $sl_team ) {
+		foreach ( array_merge( ...array_column( $sl_team['parts'], 'people' ) ) as $sl_person ) {
+			$sl_player_obj = $sl_person['id'] ? sports_leagues()->player->get_player( $sl_person['id'] ) : null;
+
+			if ( ! empty( $sl_player_obj->photo ) ) {
+				$sl_show_photo = true;
+				break 2;
+			}
+		}
+	}
+}
+
+$sl_default_photo = $sl_show_photo ? sports_leagues()->helper->get_default_player_photo() : '';
+
+/**
+ * Trigger on before rendering game players.
+ *
+ * @param object $data Game data
+ *
+ * @since 0.5.3
+ */
+do_action( 'sports-leagues/tmpl-game/players_before', $data );
+?>
+<div class="anwp-section anwp-sl-lb__block anwp-sl-lb__block--game_lineups game__players-list">
+
+	<?php if ( Sports_Leagues::string_to_bool( $data->header ) ) : ?>
+		<div class="anwp-sl-lb__header">
+			<span class="anwp-sl-lb__header-text"><?php echo esc_html( Sports_Leagues_Text::get_value( 'game__players__players', __( 'Players', 'sports-leagues' ) ) ); ?></span>
+		</div>
+	<?php endif; ?>
+
+	<?php
 	/**
 	 * Trigger on before rendering game players.
 	 *
@@ -63,251 +116,88 @@ if ( $data->players_home || $data->players_away ) :
 	 *
 	 * @since 0.5.3
 	 */
-	do_action( 'sports-leagues/tmpl-game/players_before', $data );
+	do_action( 'sports-leagues/tmpl-game/players_after_header', $data );
 	?>
-	<div class="anwp-section game__players-list">
 
-		<?php if ( Sports_Leagues::string_to_bool( $data->header ) ) : ?>
-			<div class="anwp-block-header mb-0">
-				<?php echo esc_html( Sports_Leagues_Text::get_value( 'game__players__players', __( 'Players', 'sports-leagues' ) ) ); ?>
-			</div>
-		<?php endif; ?>
-
-		<?php
-		/**
-		* Trigger on before rendering game players.
-		*
-		* @param object $data Game data
-		*
-		* @since 0.5.3
-		*/
-		do_action( 'sports-leagues/tmpl-game/players_after_header', $data );
-		?>
-
-		<div class="pb-3 game__players-list-inner">
-			<div class="anwp-row">
-				<div class="anwp-col-md d-flex flex-column pr-3 mb-3 mb-md-0">
-					<?php
-					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-					echo sports_leagues()->helper->render_team_header( $data->home_logo, $data->home_title, $data->home_team, true );
-
-					/*
-					|--------------------------------------------------------------------------
-					| Home Team List
-					|--------------------------------------------------------------------------
-					*/
-					$home_players = $data->players_home ? explode( ',', $data->players_home ) : [];
-
-					if ( ! empty( $home_players ) && is_array( $home_players ) ) :
-						foreach ( $home_players as $player_id ) :
-
-							if ( '_' === mb_substr( $player_id, 0, 1 ) ) {
-								echo '<div class="game-player-group">' . esc_html( sports_leagues()->config->get_name_by_id( 'game_player_groups', mb_substr( $player_id, 1 ) ) ) . '</div>';
-								continue;
-							}
-
-							if ( mb_strpos( $player_id, 'temp__' ) !== false ) {
-								if ( empty( $temp_players[ $player_id ] ) ) {
-									continue;
-								}
-
-								$player = [
-									'number'      => '',
-									'name'        => $temp_players[ $player_id ]->title,
-									'nationality' => $temp_players[ $player_id ]->country,
-									'role'        => $temp_players[ $player_id ]->position,
-								];
-							} elseif ( empty( $home_squad[ $player_id ] ) ) {
-								$player_obj = sports_leagues()->player->get_player( $player_id );
-
-								if ( empty( $player_obj->id ) ) {
-									continue;
-								}
-
-								$player = [
-									'number'      => '',
-									'name'        => $player_obj->name_short,
-									'nationality' => $player_obj->nationality,
-									'role'        => $player_obj->position_id,
-								];
-							} else {
-								$player = $home_squad[ $player_id ];
-							}
-							?>
-							<div class="game-player d-flex py-1 align-items-center">
-								<div class="game-player__number mr-2">
-									<?php
-									$player_number = '';
-
-									if ( isset( $data->custom_numbers->{$player_id} ) ) {
-										$player_number = $data->custom_numbers->{$player_id};
-									} elseif ( isset( $player['number'] ) ) {
-										$player_number = $player['number'];
-									}
-
-									echo esc_html( $player_number );
-									?>
-								</div>
-								<div class="game-player__meta flex-grow-1">
-									<div class="d-flex align-items-center">
-										<div class="game-player__name">
-											<?php if ( ! empty( $player_links[ $player_id ] ) ) : ?>
-												<a class="anwp-link-without-effects game__player-name-link" href="<?php echo esc_url( $player_links[ $player_id ] ); ?>">
-													<?php echo esc_html( $player['name'] ); ?>
-												</a>
-											<?php else : ?>
-												<?php echo esc_html( $player['name'] ); ?>
-											<?php endif; ?>
-										</div>
-										<div class="game-player__flag mr-2 d-flex">
-											<?php
-											if ( ! empty( $player['nationality'] ) && is_array( $player['nationality'] ) ) :
-												foreach ( $player['nationality'] as $country_code ) :
-													sports_leagues()->load_partial(
-														[
-															'class'         => 'options__flag',
-															'wrapper_class' => 'mr-1',
-															'size'          => 16,
-															'country_code'  => $country_code,
-														],
-														'general/flag'
-													);
-												endforeach;
-											endif;
-											?>
-										</div>
-										<div class="game-player__events ml-auto d-flex flex-wrap">
-											<?php
-											if ( ! empty( $players_events[ $player_id ] ) && is_array( $players_events[ $player_id ] ) ) :
-												foreach ( $players_events[ $player_id ] as $player_event ) :
-													sports_leagues()->event->render_event( 'players', $player_event );
-												endforeach;
-											endif;
-											?>
-										</div>
-									</div>
-									<?php if ( $show_player_position ) : ?>
-										<div class="game-player__role"><?php echo esc_html( sports_leagues()->config->get_name_by_id( 'position', $player['role'] ) ); ?></div>
-									<?php endif; ?>
-								</div>
-							</div>
-							<?php
-						endforeach;
-					endif;
-					?>
+	<div class="anwp-sl-lb__lineups<?php echo $sl_show_photo ? ' has-photo' : ''; ?>">
+		<?php foreach ( $sl_teams as $sl_team ) : ?>
+			<div class="anwp-sl-lb__lineup anwp-sl-lb__lineup--<?php echo esc_attr( $sl_team['side'] ); ?><?php echo empty( $sl_team['numbers'] ) ? ' no-numbers' : ''; ?>">
+				<div class="anwp-sl-lb__team">
+					<?php if ( ! empty( $sl_team['logo'] ) ) : ?>
+						<img class="anwp-sl-lb__crest-sm" src="<?php echo esc_url( $sl_team['logo'] ); ?>" alt="" width="24" height="24" loading="lazy">
+					<?php endif; ?>
+					<span><?php echo esc_html( $sl_team['title'] ); ?></span>
 				</div>
-				<div class="anwp-col-md d-flex flex-column pr-3">
-					<?php
-					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-					echo sports_leagues()->helper->render_team_header( $data->away_logo, $data->away_title, $data->away_team, false );
 
-					/*
-					|--------------------------------------------------------------------------
-					| Away Team List
-					|--------------------------------------------------------------------------
-					*/
-					$away_players = $data->players_away ? explode( ',', $data->players_away ) : [];
+				<?php foreach ( $sl_team['parts'] as $sl_part ) : ?>
+					<?php if ( '' !== (string) $sl_part['label'] ) : ?>
+						<div class="anwp-sl-lb__lu-sec"><?php echo esc_html( $sl_part['label'] ); ?></div>
+					<?php endif; ?>
 
-					if ( ! empty( $away_players ) && is_array( $away_players ) ) :
-						foreach ( $away_players as $player_id ) :
+					<?php foreach ( $sl_part['people'] as $sl_person ) : ?>
+						<?php
+						/**
+						 * Filter: sports-leagues/tmpl-game/lineup_player_extra - HTML at the end of a lineup row
+						 * ( Premium: the player rating ). Escape it before returning.
+						 *
+						 * @since 0.15.0
+						 *
+						 * @param string $html    Default ''.
+						 * @param array  $person  Row data ( key, id, no, pos, role, name, link, min ).
+						 * @param int    $team_id Team ID.
+						 * @param object $data    Game data.
+						 */
+						$sl_extra = (string) apply_filters( 'sports-leagues/tmpl-game/lineup_player_extra', '', $sl_person, $sl_team['id'], $data );
+						$sl_photo = '';
 
-							if ( '_' === mb_substr( $player_id, 0, 1 ) ) {
-								echo '<div class="game-player-group">' . esc_html( sports_leagues()->config->get_name_by_id( 'game_player_groups', mb_substr( $player_id, 1 ) ) ) . '</div>';
-								continue;
-							}
-
-							if ( mb_strpos( $player_id, 'temp__' ) !== false ) {
-								if ( empty( $temp_players[ $player_id ] ) ) {
-									continue;
+						if ( $sl_show_photo ) {
+							$sl_player_obj = $sl_person['id'] ? sports_leagues()->player->get_player( $sl_person['id'] ) : null;
+							$sl_photo      = empty( $sl_player_obj->photo ) ? $sl_default_photo : $sl_player_obj->photo;
+						}
+						?>
+						<div class="anwp-sl-lb__lu-row">
+							<?php if ( ! empty( $sl_team['numbers'] ) && '' !== trim( $sl_person['no'] ) ) : ?>
+								<span class="anwp-sl-lb__lu-no"><?php echo esc_html( $sl_person['no'] ); ?></span>
+							<?php elseif ( ! empty( $sl_team['numbers'] ) ) : ?>
+								<span class="anwp-sl-lb__lu-no" aria-hidden="true">&ndash;</span>
+							<?php endif; ?>
+							<?php if ( $sl_show_position && '' !== $sl_person['pos'] ) : ?>
+								<span class="anwp-sl-lb__pos"><?php echo esc_html( $sl_person['pos'] ); ?></span>
+							<?php else : ?>
+								<span></span>
+							<?php endif; ?>
+							<?php if ( $sl_show_photo ) : ?>
+								<img class="anwp-sl-lb__lu-photo" src="<?php echo esc_url( $sl_photo ); ?>" alt="" width="32" height="32" loading="lazy">
+							<?php endif; ?>
+							<?php if ( '' !== $sl_person['link'] ) : ?>
+								<a class="anwp-sl-lb__lu-name" href="<?php echo esc_url( $sl_person['link'] ); ?>"><?php echo esc_html( $sl_person['name'] ); ?></a>
+							<?php else : ?>
+								<span class="anwp-sl-lb__lu-name"><?php echo esc_html( $sl_person['name'] ); ?></span>
+							<?php endif; ?>
+							<div class="anwp-sl-lb__lu-extra">
+								<?php
+								foreach ( (array) ( $sl_events[ $sl_person['key'] ] ?? [] ) as $sl_event ) {
+									sports_leagues()->event->render_event( 'players', $sl_event );
 								}
-
-								$player = [
-									'number'      => '',
-									'name'        => $temp_players[ $player_id ]->title,
-									'nationality' => $temp_players[ $player_id ]->country,
-									'role'        => $temp_players[ $player_id ]->position,
-								];
-							} elseif ( empty( $away_squad[ $player_id ] ) ) {
-								$player_obj = sports_leagues()->player->get_player( $player_id );
-
-								if ( empty( $player_obj->id ) ) {
-									continue;
-								}
-
-								$player = [
-									'number'      => '',
-									'name'        => $player_obj->name_short,
-									'nationality' => $player_obj->nationality,
-									'role'        => $player_obj->position_id,
-								];
-							} else {
-								$player = $away_squad[ $player_id ];
-							}
-							?>
-							<div class="game-player d-flex py-1 align-items-center">
-								<div class="game-player__number mr-2">
-									<?php
-									$player_number = '';
-
-									if ( isset( $data->custom_numbers->{$player_id} ) ) {
-										$player_number = $data->custom_numbers->{$player_id};
-									} elseif ( isset( $player['number'] ) ) {
-										$player_number = $player['number'];
-									}
-
-									echo esc_html( $player_number );
-									?>
-								</div>
-								<div class="game-player__meta flex-grow-1">
-									<div class="d-flex align-items-center">
-										<div class="game-player__name">
-											<?php if ( ! empty( $player_links[ $player_id ] ) ) : ?>
-												<a class="anwp-link-without-effects game__player-name-link" href="<?php echo esc_url( $player_links[ $player_id ] ); ?>">
-													<?php echo esc_html( $player['name'] ); ?>
-												</a>
-											<?php else : ?>
-												<?php echo esc_html( $player['name'] ); ?>
-											<?php endif; ?>
-										</div>
-										<div class="game-player__flag mr-2 d-flex">
-											<?php
-											if ( ! empty( $player['nationality'] ) && is_array( $player['nationality'] ) ) :
-												foreach ( $player['nationality'] as $country_code ) :
-													sports_leagues()->load_partial(
-														[
-															'class'         => 'options__flag',
-															'wrapper_class' => 'mr-1',
-															'size'          => 16,
-															'country_code'  => $country_code,
-														],
-														'general/flag'
-													);
-												endforeach;
-											endif;
-											?>
-										</div>
-										<div class="game-player__events ml-auto d-flex flex-wrap">
-											<?php
-											if ( ! empty( $players_events[ $player_id ] ) && is_array( $players_events[ $player_id ] ) ) :
-												foreach ( $players_events[ $player_id ] as $player_event ) :
-													sports_leagues()->event->render_event( 'players', $player_event );
-												endforeach;
-											endif;
-											?>
-										</div>
+								?>
+								<?php foreach ( $sl_subs['marks'][ $sl_person['key'] ] ?? [] as $sl_mark ) : ?>
+									<div class="ml-2 text-nowrap d-flex align-items-center game-player__sub game-player__sub--<?php echo esc_attr( $sl_mark['dir'] ); ?>" data-toggle="anwp-sl-tooltip" data-tippy-content="<?php echo esc_attr( $sl_mark['title'] ); ?>">
+										<span class="d-inline-block game-player__event" aria-hidden="true"><?php echo $sl_mark['icon']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built and escaped in get_event_icon_svg(). ?></span>
+										<span class="anwp-sr-only"><?php echo esc_html( $sl_mark['title'] ); ?></span>
+										<?php if ( '' !== $sl_mark['time'] ) : ?>
+											<span class="d-inline-block game-player__event-time ml-1"><?php echo esc_html( $sl_mark['time'] ); ?></span>
+										<?php endif; ?>
 									</div>
-									<?php if ( $show_player_position ) : ?>
-										<div class="game-player__role"><?php echo esc_html( sports_leagues()->config->get_name_by_id( 'position', $player['role'] ) ); ?></div>
-									<?php endif; ?>
-								</div>
+								<?php endforeach; ?>
+								<?php if ( '' !== $sl_person['min'] ) : ?>
+									<span><?php echo esc_html( $sl_person['min'] ); ?></span>
+								<?php endif; ?>
+								<?php echo $sl_extra; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by the filter callback. ?>
 							</div>
-							<?php
-						endforeach;
-					endif;
-					?>
-				</div>
+						</div>
+					<?php endforeach; ?>
+				<?php endforeach; ?>
 			</div>
-		</div>
+		<?php endforeach; ?>
 	</div>
-	<?php
-endif;
+</div>

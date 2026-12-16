@@ -5,6 +5,7 @@
  * @link       https://anwp.pro
  * @since      0.11.0
  * @since      0.14.1 Redesigned as Dashboard with stats and changelog.
+ * @since      0.15.0 Rebuilt to board 4: Setup checklist, Games, Active tournaments, Your data, Sport line.
  *
  * @package    Sports_Leagues
  * @subpackage Sports_Leagues/admin/views
@@ -18,698 +19,701 @@ if ( ! current_user_can( 'manage_options' ) ) {
 	wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'sports-leagues' ) );
 }
 
-/*
-|--------------------------------------------------------------------------
-| Debug Mode - Show Banners for Testing
-|--------------------------------------------------------------------------
-|
-| Uncomment ONE of the lines below to force-show banners for visual testing.
-|
-| Options:
-|   true           - Show ALL banners at once
-|   'welcome'      - Welcome Banner (normally: new users with 0 games)
-|   'api_import'   - Sports API Hub Banner (normally: premium + no api-sports key + Sports API Hub not active)
-|   'premium_promo'- Premium Promotion Banner (normally: free users only)
-|   'support'      - Premium Support Ticket button (normally: premium only)
-|
-| Examples:
-|   define( 'ANWPSL_DEBUG_BANNERS', true );           // All banners
-|   define( 'ANWPSL_DEBUG_BANNERS', 'welcome' );      // Only welcome
-|   define( 'ANWPSL_DEBUG_BANNERS', 'premium_promo' );// Only premium promo
-|
-| IMPORTANT: Re-comment after testing!
-|
-*/
-// define( 'ANWPSL_DEBUG_BANNERS', true );
+$sl_data  = sports_leagues()->dashboard->get_data();
+$sl_setup = $sl_data['setup'];
+$sl_samp  = $sl_data['samples'];
+$sl_gap   = $sl_data['preset_gap'];
+$sl_games = $sl_data['games'];
+$sl_tours = $sl_data['tournaments'];
+$sl_tiles = $sl_data['tiles'];
+$sl_sport = $sl_data['sport'];
+$sl_news  = $sl_data['news'];
 
-$debug_banners = defined( 'ANWPSL_DEBUG_BANNERS' ) ? ANWPSL_DEBUG_BANNERS : false;
-$debug_all     = true === $debug_banners;
-$debug_banner  = function( $name ) use ( $debug_banners, $debug_all ) {
-	return $debug_all || $debug_banners === $name;
-};
+$sl_show_games = ! empty( $sl_games['live'] ) || ! empty( $sl_games['today'] ) || ! empty( $sl_games['waiting'] ) || ! empty( $sl_games['next'] );
 
-$data    = sports_leagues()->get_dashboard_data();
-$counts  = $data['counts'];
-$can_add = $data['can_add'];
+// Add New ▾ order (board 4): the things added most first.
+$sl_add_order = [ 'teams', 'games', 'tournaments', 'standings', 'players', 'staff', 'officials', 'venues', 'leagues', 'seasons' ];
 
-// Sport configuration data.
-$sports_available = Sports_Leagues_Config::get_sports_available();
-$current_sport    = '';
+// What's new stays closed until the user opens it; postbox.js stores the closed list per user.
+$sl_closed_boxes = get_user_option( 'closedpostboxes_toplevel_page_sports-leagues' );
+$sl_news_closed  = is_array( $sl_closed_boxes ) ? in_array( 'sl-dash-news', $sl_closed_boxes, true ) : true;
 
-if ( $data['has_sport_config'] && ! empty( $data['current_sport'] ) ) {
-	foreach ( $sports_available as $sport ) {
-		if ( $sport['slug'] === $data['current_sport'] ) {
-			$current_sport = $sport;
-			break;
-		}
-	}
-}
+$sl_new_tab = '<span class="screen-reader-text">' . esc_html__( '(opens in a new tab)', 'sports-leagues' ) . '</span>';
 
-// Player Statistics data.
-$player_stats_raw = get_option( 'sl_columns_game', '[]' );
-$player_stats     = json_decode( $player_stats_raw, true ) ?: [];
-$stats_names      = array_slice( array_column( $player_stats, 'name' ), 0, 4 );
-
-// Game Events data.
-$events_data = Sports_Leagues_Event::get_value( 'all' );
-$event_names = [];
-if ( ! empty( $events_data['events'] ) ) {
-	$event_names = array_slice( array_column( $events_data['events'], 'name' ), 0, 4 );
-}
-
-// Sport Config summary data.
-$sport_config_all   = Sports_Leagues_Config::get_value( 'all' );
-$config_summary     = [];
-$config_has_more    = false;
-$config_items_shown = 0;
-
-if ( ! empty( $sport_config_all ) && is_array( $sport_config_all ) ) {
-	// Player Positions
-	if ( ! empty( $sport_config_all['position'] ) && is_array( $sport_config_all['position'] ) ) {
-		$position_names         = array_column( $sport_config_all['position'], 'name' );
-		$config_summary[]       = [
-			'label' => __( 'Player Position', 'sports-leagues' ),
-			'value' => implode( ', ', array_slice( $position_names, 0, 5 ) ) . ( count( $position_names ) > 5 ? '...' : '' ),
-		];
-		$config_items_shown++;
-	}
-
-	// Roster Status
-	if ( ! empty( $sport_config_all['roster_status'] ) && is_array( $sport_config_all['roster_status'] ) && $config_items_shown < 3 ) {
-		$config_summary[]       = [
-			'label' => __( 'Player Roster Status', 'sports-leagues' ),
-			'value' => implode( ', ', $sport_config_all['roster_status'] ),
-		];
-		$config_items_shown++;
-	}
-
-	// Game Player Groups
-	if ( ! empty( $sport_config_all['game_player_groups'] ) && is_array( $sport_config_all['game_player_groups'] ) && $config_items_shown < 3 ) {
-		$group_names            = array_column( $sport_config_all['game_player_groups'], 'name' );
-		$config_summary[]       = [
-			'label' => __( 'Player Game Groups', 'sports-leagues' ),
-			'value' => implode( ', ', $group_names ),
-		];
-		$config_items_shown++;
-	}
-
-	// Check if there's more config data
-	$config_keys = [ 'roster_groups', 'game_team_stats', 'num_of_periods', 'points_ft_win' ];
-	foreach ( $config_keys as $key ) {
-		if ( ! empty( $sport_config_all[ $key ] ) ) {
-			$config_has_more = true;
-			break;
-		}
-	}
-}
-
-// Entity definitions for Stats Grid
-$entities = [
-	'leagues'     => [
-		'label' => __( 'Leagues', 'sports-leagues' ),
-		'icon'  => 'dashicons-networking',
-		'url'   => 'edit-tags.php?taxonomy=sl_league&post_type=sl_tournament',
-	],
-	'seasons'     => [
-		'label' => __( 'Seasons', 'sports-leagues' ),
-		'icon'  => 'dashicons-calendar-alt',
-		'url'   => 'edit-tags.php?taxonomy=sl_season&post_type=sl_tournament',
-	],
-	'teams'       => [
-		'label' => __( 'Teams', 'sports-leagues' ),
-		'icon'  => 'dashicons-shield',
-		'url'   => 'post-new.php?post_type=sl_team',
-	],
-	'players'     => [
-		'label' => __( 'Players', 'sports-leagues' ),
-		'icon'  => 'dashicons-groups',
-		'url'   => 'post-new.php?post_type=sl_player',
-	],
-	'tournaments' => [
-		'label'   => __( 'Tournaments', 'sports-leagues' ),
-		'icon'    => 'dashicons-awards',
-		'url'     => 'post-new.php?post_type=sl_tournament',
-		'tooltip' => __( 'Create League and Season first', 'sports-leagues' ),
-	],
-	'games'       => [
-		'label'   => __( 'Games', 'sports-leagues' ),
-		'icon'    => 'dashicons-tickets',
-		'url'     => 'post-new.php?post_type=sl_game',
-		'tooltip' => __( 'Create Tournament and at least 2 Teams first', 'sports-leagues' ),
-	],
-	'standings'   => [
-		'label'   => __( 'Standings', 'sports-leagues' ),
-		'icon'    => 'dashicons-editor-ol',
-		'url'     => 'post-new.php?post_type=sl_standing',
-		'tooltip' => __( 'Create Tournament first', 'sports-leagues' ),
-	],
-	'venues'      => [
-		'label' => __( 'Venues', 'sports-leagues' ),
-		'icon'  => 'dashicons-location',
-		'url'   => 'post-new.php?post_type=sl_venue',
-	],
-	'staff'       => [
-		'label' => __( 'Staff', 'sports-leagues' ),
-		'icon'  => 'dashicons-businessman',
-		'url'   => 'post-new.php?post_type=sl_staff',
-	],
-	'officials'   => [
-		'label' => __( 'Officials', 'sports-leagues' ),
-		'icon'  => 'dashicons-id',
-		'url'   => 'post-new.php?post_type=sl_official',
-	],
-];
-
-// Parse changelogs
-$core_changelog = sports_leagues()->parse_changelog( sports_leagues()->path . 'changelog.txt', 3 );
-
-$premium_changelog = [];
-if ( function_exists( 'sports_leagues_premium' ) ) {
-	$premium_changelog = sports_leagues()->parse_changelog( sports_leagues_premium()->path . 'changelog.txt', 3 );
-}
-
-// Tutorials & Articles with badges: 'pro', 'core', 'new', 'updated'
-$tutorials = [
-	[
-		'title'  => __( 'AI Writer', 'sports-leagues' ),
-		'url'    => 'https://anwp.pro/docs/sports-leagues/6-premium-features/ai-writer/',
-		'badges' => [ 'pro', 'updated' ],
-	],
-	[
-		'title'  => __( 'Entity Links', 'sports-leagues' ),
-		'url'    => 'https://anwp.pro/docs/sports-leagues/6-premium-features/entity-links/',
-		'badges' => [ 'pro', 'new' ],
-	],
-	[
-		'title'  => __( 'Shortcode Builder', 'sports-leagues' ),
-		'url'    => 'https://anwp.pro/docs/sports-leagues/3-display-shortcodes/shortcode-builder/',
-		'badges' => [ 'core', 'new' ],
-	],
-	[
-		'title'  => __( 'Automatic Data Import (Sports API Hub)', 'sports-leagues' ),
-		'url'    => 'https://anwp.pro/sports-api-hub/',
-		'badges' => [ 'new' ],
-	],
-];
-?>
-<style>
-.anwp-sl-premium-features a {
-	text-decoration: none;
-}
-.anwp-sl-premium-features a:hover {
-	text-decoration: underline;
-}
-</style>
-<div class="anwp-b-wrap">
-	<div class="anwp-p-4 anwp-w-max-1200">
-
-		<!-- Header -->
-		<h1 class="anwp-mb-4">
-			<?php echo esc_html__( 'Sports Leagues', 'sports-leagues' ); ?> :: <?php echo esc_html__( 'Dashboard', 'sports-leagues' ); ?>
-			<span class="anwp-text-sm anwp-text-gray-500 anwp-ml-2">v<?php echo esc_html( Sports_Leagues::VERSION ); ?></span>
-		</h1>
-
-		<!-- Resources -->
-		<div class="anwp-mb-4 anwp-p-3 anwp-bg-white anwp-border anwp-border-gray-300 anwp-rounded">
-			<div class="anwp-d-flex anwp-flex-wrap anwp-gap-2">
-				<a href="https://anwp.pro/docs/sports-leagues/" class="button" target="_blank">📖 <?php echo esc_html__( 'Documentation', 'sports-leagues' ); ?></a>
-				<a href="https://support.anwp.pro/communities/4-sports-leagues" class="button" target="_blank">📖 <?php echo esc_html__( 'Documentation (old)', 'sports-leagues' ); ?></a>
-				<a href="https://anwp.pro/docs/sports-leagues/1-getting-started/" class="button" target="_blank">🚀 <?php echo esc_html__( 'Start Guide', 'sports-leagues' ); ?></a>
-				<a href="https://support.anwp.pro/communities/4-sports-leagues" class="button" target="_blank">💬 <?php echo esc_html__( 'Community & Support Forum', 'sports-leagues' ); ?></a>
-				<?php if ( function_exists( 'sports_leagues_premium' ) || $debug_banner( 'support' ) ) : ?>
-				<a href="<?php echo esc_url( admin_url( 'admin.php?page=support' ) ); ?>" class="button button-primary">⭐ <?php echo esc_html__( 'Premium Support Ticket', 'sports-leagues' ); ?></a>
-				<?php endif; ?>
-			</div>
-		</div>
-
-		<!-- Welcome Banner (new users only) -->
-		<?php if ( $data['is_new_user'] || $debug_banner( 'welcome' ) ) : ?>
-		<div class="anwp-mb-4 anwp-p-4 anwp-bg-blue-50 anwp-border anwp-border-blue-500 anwp-rounded" style="border-left: 4px solid #2271b1;">
-			<h3 class="anwp-mt-0 anwp-mb-2 anwp-font-semibold">
-				👋 <?php echo esc_html__( 'Welcome to Sports Leagues!', 'sports-leagues' ); ?>
-			</h3>
-			<p class="anwp-mb-2"><?php echo esc_html__( 'Get started by creating your first League, Season, and Tournament.', 'sports-leagues' ); ?></p>
-			<a href="https://anwp.pro/docs/sports-leagues/1-getting-started/" target="_blank" class="button button-primary">
-				<?php echo esc_html__( 'Read the Start Guide', 'sports-leagues' ); ?> →
-			</a>
-		</div>
-		<?php endif; ?>
-
-		<!-- Sport Configuration Section -->
-		<?php if ( $data['has_sport_config'] && ! empty( $current_sport ) ) : ?>
-		<!-- Configured state: compact info bar -->
-		<div class="anwp-mb-4 anwp-p-3 anwp-bg-white anwp-border anwp-border-gray-300 anwp-rounded">
-			<div class="anwp-d-flex anwp-items-center anwp-justify-between anwp-flex-wrap anwp-gap-2">
-				<div class="anwp-d-flex anwp-items-center anwp-gap-2">
-					<span class="anwp-text-xl"><?php echo esc_html( $current_sport['icon'] ); ?></span>
-					<span class="anwp-font-semibold">
-						<?php
-						/* translators: %s: sport name */
-						printf( esc_html__( 'Sport: %s', 'sports-leagues' ), esc_html( $current_sport['title'] ) );
-						?>
-					</span>
-				</div>
-				<a href="<?php echo esc_url( admin_url( 'admin.php?page=sl-configurator' ) ); ?>" class="button">
-					<?php echo esc_html__( 'Sport Configurator', 'sports-leagues' ); ?>
-				</a>
-			</div>
-		</div>
+/**
+ * One game row of the Games card.
+ *
+ * @param array  $game Row from Sports_Leagues_Dashboard::get_games().
+ * @param string $kind live (chip, running score, Live Desk), today (kickoff time, Report Live),
+ *                     waiting (Add result) or next.
+ */
+$sl_game_row = static function ( array $game, string $kind ) {
+	$sl_live = 'live' === $kind ? $game['live'] : [];
+	$sl_desk = $sl_live ? $sl_live['desk_url'] : '';
+	?>
+	<div class="sl-dash-game">
+		<?php if ( $sl_live ) : ?>
+			<span class="sl-dash-game__date"><?php echo Sports_Leagues_Admin_UI::live_chip( $sl_live ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in live_chip() ?></span>
 		<?php else : ?>
-		<!-- Unconfigured state: sport selector -->
-		<div class="anwp-mb-4 anwp-p-4 anwp-bg-white anwp-border anwp-border-gray-300 anwp-rounded" style="border-left: 4px solid #9333ea;">
-			<h3 class="anwp-mt-0 anwp-mb-3 anwp-font-semibold">
-				<?php echo esc_html__( 'Select Your Sport', 'sports-leagues' ); ?>
-			</h3>
-			<p class="anwp-mb-3 anwp-text-sm anwp-text-gray-600">
-				<?php echo esc_html__( 'Choose a sport to load recommended settings for positions, roster groups, standings columns, and more.', 'sports-leagues' ); ?>
-			</p>
-			<div class="anwp-d-grid anwp-grid-auto-fill anwp-grid-min-140 anwp-gap-3 anwp-mb-4" id="anwpsl-sport-selector">
-				<?php foreach ( $sports_available as $sport ) : ?>
-				<label class="anwp-p-3 anwp-border anwp-border-gray-300 anwp-rounded anwp-cursor-pointer anwp-text-center anwp-bg-gray-50 anwpsl-sport-card" style="transition: all 0.15s ease;">
-					<input type="radio" name="anwpsl_sport" value="<?php echo esc_attr( $sport['slug'] ); ?>" class="anwp-d-none anwpsl-sport-radio">
-					<span class="anwp-d-block anwp-text-2xl anwp-mb-1"><?php echo esc_html( $sport['icon'] ); ?></span>
-					<span class="anwp-d-block anwp-text-sm anwp-font-semibold"><?php echo esc_html( $sport['title'] ); ?></span>
-				</label>
-				<?php endforeach; ?>
-			</div>
-			<div class="anwp-d-flex anwp-items-center anwp-gap-3 anwp-flex-wrap">
-				<button type="button" id="anwpsl-load-config-btn" class="button button-primary" disabled>
-					<?php echo esc_html__( 'Load Default Configuration', 'sports-leagues' ); ?>
-				</button>
-				<span class="anwp-text-sm anwp-text-gray-500">
-					<?php
-					printf(
-						/* translators: %s: link to configurator page */
-						esc_html__( 'or %sconfigure manually%s', 'sports-leagues' ),
-						'<a href="' . esc_url( admin_url( 'admin.php?page=sl-configurator' ) ) . '">',
-						'</a>'
-					);
-					?>
-				</span>
-			</div>
-		</div>
-		<script>
-		(function() {
-			var cards = document.querySelectorAll('.anwpsl-sport-card');
-			var radios = document.querySelectorAll('.anwpsl-sport-radio');
-			var loadBtn = document.getElementById('anwpsl-load-config-btn');
-			var selectedSport = null;
-
-			cards.forEach(function(card) {
-				card.addEventListener('click', function() {
-					// Remove selection from all cards
-					cards.forEach(function(c) {
-						c.style.borderColor = '#d1d5db';
-						c.style.backgroundColor = '#f9fafb';
-						c.style.boxShadow = 'none';
-					});
-					// Highlight selected card
-					card.style.borderColor = '#9333ea';
-					card.style.backgroundColor = '#faf5ff';
-					card.style.boxShadow = '0 0 0 2px rgba(147, 51, 234, 0.2)';
-
-					// Get selected sport
-					var radio = card.querySelector('.anwpsl-sport-radio');
-					if (radio) {
-						radio.checked = true;
-						selectedSport = radio.value;
-						loadBtn.disabled = false;
-					}
-				});
-			});
-
-			loadBtn.addEventListener('click', function() {
-				if (!selectedSport) return;
-
-				loadBtn.disabled = true;
-				loadBtn.textContent = '<?php echo esc_js( __( 'Loading...', 'sports-leagues' ) ); ?>';
-
-				// Fetch recommended config and save
-				fetch('<?php echo esc_url( rest_url( 'sports-leagues/v1/settings/save_sport_config' ) ); ?>', {
-					method: 'POST',
-					headers: {
-						'Content-Type': 'application/json',
-						'X-WP-Nonce': '<?php echo esc_js( wp_create_nonce( 'wp_rest' ) ); ?>'
-					},
-					body: JSON.stringify({
-						sport_config: window._slRecommendedConfigs[selectedSport]
-					})
-				})
-				.then(function(response) { return response.json(); })
-				.then(function(data) {
-					if (data.result) {
-						window.location.reload();
-					} else {
-						loadBtn.disabled = false;
-						loadBtn.textContent = '<?php echo esc_js( __( 'Load Default Configuration', 'sports-leagues' ) ); ?>';
-						alert('<?php echo esc_js( __( 'Error saving configuration. Please try again.', 'sports-leagues' ) ); ?>');
-					}
-				})
-				.catch(function() {
-					loadBtn.disabled = false;
-					loadBtn.textContent = '<?php echo esc_js( __( 'Load Default Configuration', 'sports-leagues' ) ); ?>';
-					alert('<?php echo esc_js( __( 'Error saving configuration. Please try again.', 'sports-leagues' ) ); ?>');
-				});
-			});
-
-			// Store recommended configs for AJAX call
-			window._slRecommendedConfigs = <?php echo wp_json_encode( Sports_Leagues_Config::get_recommended_configs() ); ?>;
-		})();
-		</script>
+			<span class="sl-dash-game__date"><?php echo esc_html( 'today' === $kind ? $game['time'] : $game['date'] ); ?></span>
 		<?php endif; ?>
-
-		<!-- Premium API Import Banner (dismissable) -->
-		<?php if ( $data['is_premium_new'] || $debug_banner( 'api_import' ) ) : ?>
-		<div id="anwpsl-api-import-banner" class="anwp-mb-4 anwp-p-4 anwp-bg-green-50 anwp-border anwp-border-green-500 anwp-rounded" style="border-left: 4px solid #00a32a; display: none;">
-			<div class="anwp-d-flex anwp-justify-between anwp-items-start">
-				<div>
-					<h3 class="anwp-mt-0 anwp-mb-2 anwp-font-semibold">
-						🚀 <?php echo esc_html__( 'Set up automatic data import', 'sports-leagues' ); ?>
-					</h3>
-					<p class="anwp-mb-2"><?php echo esc_html__( 'Sports API Hub imports games, box scores, standings, and player stats automatically from live sports APIs.', 'sports-leagues' ); ?></p>
-					<div class="anwp-d-flex anwp-flex-wrap anwp-gap-2">
-						<a href="https://anwp.pro/sports-api-hub/" target="_blank" class="button button-primary">
-							<?php echo esc_html__( 'Learn about Sports API Hub', 'sports-leagues' ); ?> →
-						</a>
-						<a href="https://livescoreapi.com" target="_blank" class="button">
-							<?php echo esc_html__( 'Live Demo', 'sports-leagues' ); ?>
-						</a>
-					</div>
-				</div>
-				<button type="button" id="anwpsl-api-import-dismiss" class="anwp-bg-transparent anwp-border-0 anwp-cursor-pointer anwp-p-1" title="<?php echo esc_attr__( 'Dismiss', 'sports-leagues' ); ?>">
-					<span class="dashicons dashicons-no-alt anwp-dashicons-20 anwp-text-gray-500"></span>
-				</button>
-			</div>
-		</div>
-		<script>
-		(function() {
-			var banner = document.getElementById('anwpsl-api-import-banner');
-			var dismissBtn = document.getElementById('anwpsl-api-import-dismiss');
-			var storageKey = 'anwpsl_api_hub_banner_dismissed';
-
-			if (banner && !localStorage.getItem(storageKey)) {
-				banner.style.display = 'block';
-			}
-
-			if (dismissBtn) {
-				dismissBtn.addEventListener('click', function() {
-					localStorage.setItem(storageKey, '1');
-					banner.style.display = 'none';
-				});
-			}
-		})();
-		</script>
+		<a class="sl-dash-game__match" href="<?php echo esc_url( $sl_desk ? $sl_desk : $game['edit_url'] ); ?>">
+			<?php foreach ( [ 'home', 'away' ] as $sl_side ) : ?>
+				<?php if ( 'away' === $sl_side && $sl_live ) : ?>
+					<span class="sl-dash-game__sc"><?php echo esc_html( $sl_live['home'] . ' : ' . $sl_live['away'] ); ?></span>
+				<?php elseif ( 'away' === $sl_side ) : ?>
+					<span class="sl-dash-game__v"><?php echo esc_html_x( 'v', 'between the two teams of a game', 'sports-leagues' ); ?></span>
+				<?php endif; ?>
+				<?php if ( $game[ $sl_side ]['logo'] ) : ?>
+					<img src="<?php echo esc_url( $game[ $sl_side ]['logo'] ); ?>" alt="" width="24" height="24" loading="lazy">
+				<?php else : ?>
+					<span class="sl-dash-game__nologo"><?php echo Sports_Leagues_Admin_UI::icon( 'team', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in icon() ?></span>
+				<?php endif; ?>
+				<b><?php echo esc_html( $game[ $sl_side ]['title'] ); ?></b>
+			<?php endforeach; ?>
+		</a>
+		<?php if ( $sl_live && '' !== $sl_live['reporter'] ) : ?>
+			<?php /* translators: %s: name of the user reporting the game live */ ?>
+			<span class="sl-dash-game__where"><?php echo esc_html( sprintf( __( 'Reported by %s', 'sports-leagues' ), $sl_live['reporter'] ) ); ?></span>
+		<?php else : ?>
+			<span class="sl-dash-game__where"><?php echo esc_html( $game['where'] ); ?></span>
 		<?php endif; ?>
-
-		<!-- Premium Promotion Banner (free users only) -->
-		<?php if ( ! function_exists( 'sports_leagues_premium' ) || $debug_banner( 'premium_promo' ) ) : ?>
-		<div class="anwp-mb-4 anwp-p-4 anwp-bg-orange-50 anwp-border anwp-border-orange-400 anwp-rounded" style="border-left: 4px solid #ea580c;">
-			<div class="anwp-d-flex anwp-flex-wrap anwp-items-start anwp-gap-4">
-				<div class="anwp-grow" style="min-width: 280px;">
-					<h3 class="anwp-mt-0 anwp-mb-2 anwp-text-base anwp-font-semibold anwp-d-flex anwp-items-center">
-						<span class="dashicons dashicons-star-filled anwp-dashicons-18 anwp-text-orange-600 anwp-mr-2"></span>
-						<?php echo esc_html__( 'Unlock Premium Features', 'sports-leagues' ); ?>
-					</h3>
-					<div class="anwp-d-grid anwp-grid-auto-fill anwp-grid-min-200 anwp-gap-2 anwp-mb-3 anwp-sl-premium-features">
-						<div class="anwp-d-flex anwp-items-center anwp-text-sm">
-							<span class="dashicons dashicons-yes anwp-dashicons-16 anwp-text-orange-600 anwp-mr-1"></span>
-							<?php echo esc_html__( 'Layout Builder', 'sports-leagues' ); ?>
-						</div>
-						<div class="anwp-d-flex anwp-items-center anwp-text-sm">
-							<span class="dashicons dashicons-yes anwp-dashicons-16 anwp-text-orange-600 anwp-mr-1"></span>
-							<?php echo esc_html__( 'Tournament Brackets', 'sports-leagues' ); ?>
-						</div>
-						<div class="anwp-d-flex anwp-items-center anwp-text-sm">
-							<span class="dashicons dashicons-yes anwp-dashicons-16 anwp-text-orange-600 anwp-mr-1"></span>
-							<a href="https://anwp.pro/docs/sports-leagues/6-premium-features/premium-shortcodes/" target="_blank" class="anwp-text-gray-900"><?php echo esc_html__( 'Premium Shortcodes', 'sports-leagues' ); ?></a>
-						</div>
-						<div class="anwp-d-flex anwp-items-center anwp-text-sm">
-							<span class="dashicons dashicons-yes anwp-dashicons-16 anwp-text-orange-600 anwp-mr-1"></span>
-							<a href="https://anwp.pro/docs/sports-leagues/6-premium-features/ai-writer/" target="_blank" class="anwp-text-gray-900"><?php echo esc_html__( 'AI Writer', 'sports-leagues' ); ?></a>
-						</div>
-						<div class="anwp-d-flex anwp-items-center anwp-text-sm">
-							<span class="dashicons dashicons-yes anwp-dashicons-16 anwp-text-orange-600 anwp-mr-1"></span>
-							<a href="https://anwp.pro/docs/sports-leagues/6-premium-features/entity-links/" target="_blank" class="anwp-text-gray-900"><?php echo esc_html__( 'Entity Links', 'sports-leagues' ); ?></a>
-						</div>
-						<div class="anwp-d-flex anwp-items-center anwp-text-sm">
-							<span class="dashicons dashicons-yes anwp-dashicons-16 anwp-text-orange-600 anwp-mr-1"></span>
-							<a href="https://anwp.pro/docs/sports-leagues/6-premium-features/premium-shortcodes/search-shortcode/" target="_blank" class="anwp-text-gray-900"><?php echo esc_html__( 'Live Search', 'sports-leagues' ); ?></a>
-						</div>
-						<div class="anwp-d-flex anwp-items-center anwp-text-sm">
-							<span class="dashicons dashicons-yes anwp-dashicons-16 anwp-text-orange-600 anwp-mr-1"></span>
-							<a href="https://anwp.pro/docs/sports-leagues/6-premium-features/results-matrix/" target="_blank" class="anwp-text-gray-900"><?php echo esc_html__( 'Results Matrix', 'sports-leagues' ); ?></a>
-						</div>
-						<div class="anwp-d-flex anwp-items-center anwp-text-sm">
-							<span class="dashicons dashicons-yes anwp-dashicons-16 anwp-text-orange-600 anwp-mr-1"></span>
-							<a href="https://support.anwp.pro/knowledge-bases/6/articles/224-bracket-layout" target="_blank" class="anwp-text-gray-900"><?php echo esc_html__( 'Bracket Layout', 'sports-leagues' ); ?></a>
-						</div>
-						<div class="anwp-d-flex anwp-items-center anwp-text-sm">
-							<span class="dashicons dashicons-yes anwp-dashicons-16 anwp-text-orange-600 anwp-mr-1"></span>
-							<a href="https://support.anwp.pro/knowledge-bases/6/articles/217-commentary-play-by-play-block" target="_blank" class="anwp-text-gray-900"><?php echo esc_html__( 'Commentary / Play-by-Play', 'sports-leagues' ); ?></a>
-						</div>
-						<div class="anwp-d-flex anwp-items-center anwp-text-sm">
-							<span class="dashicons dashicons-yes anwp-dashicons-16 anwp-text-orange-600 anwp-mr-1"></span>
-							<a href="https://support.anwp.pro/knowledge-bases/6/articles/211-team-trophies" target="_blank" class="anwp-text-gray-900"><?php echo esc_html__( 'Team Trophies', 'sports-leagues' ); ?></a>
-						</div>
-						<div class="anwp-d-flex anwp-items-center anwp-text-sm">
-							<span class="dashicons dashicons-yes anwp-dashicons-16 anwp-text-orange-600 anwp-mr-1"></span>
-							<a href="https://support.anwp.pro/knowledge-bases/6/articles/207-teams-formation" target="_blank" class="anwp-text-gray-900"><?php echo esc_html__( 'Teams Formation', 'sports-leagues' ); ?></a>
-						</div>
-						<div class="anwp-d-flex anwp-items-center anwp-text-sm">
-							<span class="dashicons dashicons-yes anwp-dashicons-16 anwp-text-orange-600 anwp-mr-1"></span>
-							<a href="https://support.anwp.pro/knowledge-bases/6/articles/227-advanced-standing-columns-builder" target="_blank" class="anwp-text-gray-900"><?php echo esc_html__( 'Advanced Standing Columns', 'sports-leagues' ); ?></a>
-						</div>
-						<div class="anwp-d-flex anwp-items-center anwp-text-sm">
-							<span class="dashicons dashicons-yes anwp-dashicons-16 anwp-text-orange-600 anwp-mr-1"></span>
-							<a href="https://support.anwp.pro/knowledge-bases/6/articles/225-conference-and-division-support" target="_blank" class="anwp-text-gray-900"><?php echo esc_html__( 'Conference / Division Support', 'sports-leagues' ); ?></a>
-						</div>
-						<div class="anwp-d-flex anwp-items-center anwp-text-sm">
-							<span class="dashicons dashicons-yes anwp-dashicons-16 anwp-text-orange-600 anwp-mr-1"></span>
-							<a href="https://support.anwp.pro/knowledge-bases/6/articles/3700-advanced-buttons" target="_blank" class="anwp-text-gray-900"><?php echo esc_html__( 'Advanced Buttons', 'sports-leagues' ); ?></a>
-						</div>
-						<div class="anwp-d-flex anwp-items-center anwp-text-sm">
-							<span class="dashicons dashicons-yes anwp-dashicons-16 anwp-text-orange-600 anwp-mr-1"></span>
-							<a href="https://support.anwp.pro/knowledge-bases/6/articles/2999-premium-layouts" target="_blank" class="anwp-text-gray-900"><?php echo esc_html__( 'Premium Layouts', 'sports-leagues' ); ?></a>
-						</div>
-						<div class="anwp-d-flex anwp-items-center anwp-text-sm">
-							<span class="dashicons dashicons-yes anwp-dashicons-16 anwp-text-orange-600 anwp-mr-1"></span>
-							<a href="https://anwp.pro/user-roles-game-edit-rights-can-be-assigned-to-any-registered-user-in-sports-leagues/" target="_blank" class="anwp-text-gray-900"><?php echo esc_html__( 'User Roles & Game Edit Rights', 'sports-leagues' ); ?></a>
-						</div>
-						<div class="anwp-d-flex anwp-items-center anwp-text-sm">
-							<span class="dashicons dashicons-yes anwp-dashicons-16 anwp-text-orange-600 anwp-mr-1"></span>
-							<a href="https://anwp.pro/seo-options-in-layout-builder-title-and-description/" target="_blank" class="anwp-text-gray-900"><?php echo esc_html__( 'SEO Options in Layout Builder', 'sports-leagues' ); ?></a>
-						</div>
-						<div class="anwp-d-flex anwp-items-center anwp-text-sm">
-							<span class="dashicons dashicons-yes anwp-dashicons-16 anwp-text-orange-600 anwp-mr-1"></span>
-							<a href="https://anwp.pro/docs/sports-leagues/6-premium-features/automatic-user-timezone/" target="_blank" class="anwp-text-gray-900"><?php echo esc_html__( 'Automatic User Timezone', 'sports-leagues' ); ?></a>
-						</div>
-						<div class="anwp-d-flex anwp-items-center anwp-text-sm">
-							<span class="dashicons dashicons-yes anwp-dashicons-16 anwp-text-orange-600 anwp-mr-1"></span>
-							<?php echo esc_html__( 'Priority Support', 'sports-leagues' ); ?>
-						</div>
-					</div>
-					<p class="anwp-mt-0 anwp-mb-0 anwp-text-xs anwp-text-gray-600">
-						<?php echo esc_html__( 'Need automatic data import from live sports APIs? It is a separate plugin:', 'sports-leagues' ); ?>
-						<a href="https://anwp.pro/sports-api-hub/" target="_blank" class="anwp-text-gray-700"><?php echo esc_html__( 'Sports API Hub', 'sports-leagues' ); ?></a>.
-					</p>
-				</div>
-				<div class="anwp-shrink-0">
-					<a href="https://anwp.pro/sports-leagues-premium/" target="_blank" class="button button-primary anwp-btn-icon">
-						<span class="dashicons dashicons-cart"></span>
-						<span><?php echo esc_html__( 'Get Premium', 'sports-leagues' ); ?></span>
-					</a>
-				</div>
-			</div>
-		</div>
+		<?php if ( $sl_desk ) : ?>
+			<a class="sl-dash-game__result" href="<?php echo esc_url( $sl_desk ); ?>"><?php echo esc_html__( 'Live Desk', 'sports-leagues' ); ?></a>
+		<?php elseif ( 'today' === $kind ) : ?>
+			<a class="sl-dash-game__result" href="<?php echo esc_url( $game['report_url'] ); ?>"><?php echo esc_html__( 'Report Live', 'sports-leagues' ); ?></a>
+		<?php elseif ( 'waiting' === $kind ) : ?>
+			<a class="sl-dash-game__result" href="<?php echo esc_url( $game['result_url'] ); ?>"><?php echo esc_html__( 'Add result', 'sports-leagues' ); ?></a>
+		<?php else : ?>
+			<span></span>
 		<?php endif; ?>
+	</div>
+	<?php
+};
+?>
+<div class="wrap sl-dash">
 
-		<!-- Stats Grid -->
-		<div class="anwp-mb-4 anwp-p-4 anwp-bg-white anwp-border anwp-border-gray-300 anwp-rounded">
-			<h2 class="anwp-mt-0 anwp-mb-3 anwp-text-base anwp-font-semibold"><?php echo esc_html__( 'Your Data', 'sports-leagues' ); ?></h2>
-			<div class="anwp-d-flex anwp-flex-wrap anwp-gap-3">
-				<?php foreach ( $entities as $key => $entity ) :
-					$disabled = isset( $can_add[ $key ] ) && ! $can_add[ $key ];
-					$count    = $counts[ $key ] ?? 0;
+	<?php
+	Sports_Leagues_Admin_UI::page_header(
+		[
+			'title'   => __( 'Dashboard', 'sports-leagues' ),
+			'docs'    => Sports_Leagues_Docs::url( 'root' ),
+			'version' => true,
+		]
+	);
+
+	// "Remove the sample results" reloads here with the count (read-only, display only).
+	$sl_removed = isset( $_GET['sl_samples_removed'] ) ? absint( $_GET['sl_samples_removed'] ) : null; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	?>
+
+	<?php if ( null !== $sl_removed ) : ?>
+		<div class="notice notice-success inline sl-dash-notice" role="status">
+			<p>
+				<?php
+				/* translators: %d: number of sample games removed */
+				echo esc_html( sprintf( _n( 'Sample results removed: %d game.', 'Sample results removed: %d games.', $sl_removed, 'sports-leagues' ), $sl_removed ) );
 				?>
-				<div class="anwp-p-2 anwp-bg-gray-50 anwp-border anwp-border-gray-300 anwp-rounded anwp-text-center" style="min-width: 90px; flex: 1 1 90px; max-width: 110px;">
-					<span class="dashicons <?php echo esc_attr( $entity['icon'] ); ?> anwp-text-gray-500" style="font-size: 20px; width: 20px; height: 20px;"></span>
-					<div class="anwp-text-base anwp-font-bold anwp-text-gray-900"><?php echo esc_html( $count ); ?></div>
-					<div class="anwp-text-xs anwp-text-gray-600 anwp-mb-1"><?php echo esc_html( $entity['label'] ); ?></div>
-					<?php if ( $disabled ) : ?>
-						<span class="button button-small disabled" style="pointer-events: none; opacity: 0.6;" title="<?php echo esc_attr( $entity['tooltip'] ?? '' ); ?>">+ <?php echo esc_html__( 'Add', 'sports-leagues' ); ?></span>
-					<?php else : ?>
-						<a href="<?php echo esc_url( admin_url( $entity['url'] ) ); ?>" class="button button-small">+ <?php echo esc_html__( 'Add', 'sports-leagues' ); ?></a>
-					<?php endif; ?>
-				</div>
-				<?php endforeach; ?>
-			</div>
+			</p>
+		</div>
+	<?php endif; ?>
+
+	<?php if ( $sl_samp ) : ?>
+		<div class="notice notice-warning inline sl-dash-notice">
+			<p>
+				<strong><?php echo esc_html__( 'Sample results are on your public pages.', 'sports-leagues' ); ?></strong>
+				<?php
+				echo esc_html(
+					$sl_samp['tournament']
+						/* translators: 1: number of sample games, 2: tournament name */
+						? sprintf( _n( 'The %1$d game in %2$s has a made-up score. It shows on the game, team and tournament pages, and the standing is calculated from it. Remove it before you enter real results.', 'The %1$d games in %2$s have made-up scores. They show on the game, team and tournament pages, and the standing is calculated from them. Remove them before you enter real results.', $sl_samp['games'], 'sports-leagues' ), $sl_samp['games'], $sl_samp['tournament'] )
+						/* translators: %d: number of sample games */
+						: sprintf( _n( 'The %d sample game has a made-up score. It shows on the game, team and tournament pages, and the standing is calculated from it. Remove it before you enter real results.', 'The %d sample games have made-up scores. They show on the game, team and tournament pages, and the standing is calculated from them. Remove them before you enter real results.', $sl_samp['games'], 'sports-leagues' ), $sl_samp['games'] )
+				);
+				?>
+			</p>
+			<button type="button" class="button button-compact sl-dash-rm-open"><?php echo esc_html__( 'Remove the sample results', 'sports-leagues' ); ?></button>
 		</div>
 
-		<!-- Configuration & Statistics Section -->
-		<div class="anwp-mb-4">
-			<h2 class="anwp-mt-0 anwp-mb-3 anwp-text-base anwp-font-semibold">
-				<?php echo esc_html__( 'Configuration & Statistics', 'sports-leagues' ); ?>
-			</h2>
-			<div class="anwp-d-grid anwp-grid-auto-fill anwp-grid-min-300 anwp-gap-4">
-
-				<!-- Sport Configurator Card -->
-				<div class="anwp-border anwp-border-gray-300 anwp-rounded anwp-bg-white anwp-d-flex anwp-flex-col">
-					<div class="anwp-border-bottom anwp-border-gray-300 anwp-px-3 anwp-py-2 anwp-d-flex anwp-items-center">
-						<span class="dashicons dashicons-admin-generic anwp-text-gray-600"></span>
-						<span class="anwp-ml-2 anwp-font-semibold"><?php echo esc_html__( 'Sport Configurator', 'sports-leagues' ); ?></span>
-					</div>
-					<div class="anwp-p-3 anwp-grow">
-						<?php if ( ! empty( $config_summary ) ) : ?>
-							<?php foreach ( $config_summary as $config_item ) : ?>
-								<div class="anwp-text-sm anwp-mb-1">
-									<span class="anwp-font-semibold"><?php echo esc_html( $config_item['label'] ); ?>:</span>
-									<?php echo esc_html( $config_item['value'] ); ?>
-								</div>
-							<?php endforeach; ?>
-							<?php if ( $config_has_more ) : ?>
-								<div class="anwp-text-sm anwp-text-gray-500">.....</div>
-							<?php endif; ?>
-						<?php else : ?>
-							<div class="anwp-text-sm anwp-text-gray-500 anwp-italic"><?php echo esc_html__( 'No sport configured yet', 'sports-leagues' ); ?></div>
-						<?php endif; ?>
-					</div>
-					<div class="anwp-border-top anwp-border-gray-300 anwp-px-3 anwp-py-2 anwp-text-right">
-						<a href="<?php echo esc_url( admin_url( 'admin.php?page=sl-configurator' ) ); ?>" class="button button-small">
-							<?php echo esc_html__( 'Open Sport Configurator', 'sports-leagues' ); ?>
-						</a>
-					</div>
-				</div>
-
-				<!-- Player Statistics Card -->
-				<div class="anwp-border anwp-border-gray-300 anwp-rounded anwp-bg-white anwp-d-flex anwp-flex-col">
-					<div class="anwp-border-bottom anwp-border-gray-300 anwp-px-3 anwp-py-2 anwp-d-flex anwp-items-center">
-						<span class="dashicons dashicons-chart-bar anwp-text-gray-600"></span>
-						<span class="anwp-ml-2 anwp-font-semibold"><?php echo esc_html__( 'Player Statistics Setup', 'sports-leagues' ); ?></span>
-					</div>
-					<div class="anwp-p-3 anwp-grow">
-						<?php if ( ! empty( $stats_names ) ) : ?>
-							<?php foreach ( $stats_names as $stat_name ) : ?>
-								<div class="anwp-text-sm"><?php echo esc_html( $stat_name ); ?></div>
-							<?php endforeach; ?>
-							<?php if ( count( $player_stats ) > 4 ) : ?>
-								<div class="anwp-text-sm anwp-text-gray-500">.....</div>
-							<?php endif; ?>
-						<?php else : ?>
-							<div class="anwp-text-sm anwp-text-gray-500 anwp-italic"><?php echo esc_html__( 'No statistics configured yet', 'sports-leagues' ); ?></div>
-						<?php endif; ?>
-					</div>
-					<div class="anwp-border-top anwp-border-gray-300 anwp-px-3 anwp-py-2 anwp-text-right">
-						<a href="<?php echo esc_url( admin_url( 'admin.php?page=sl-player-stats' ) ); ?>" class="button button-small">
-							<?php echo esc_html__( 'Open Player Statistics Setup', 'sports-leagues' ); ?>
-						</a>
-					</div>
-				</div>
-
-				<!-- Game Events Card -->
-				<div class="anwp-border anwp-border-gray-300 anwp-rounded anwp-bg-white anwp-d-flex anwp-flex-col">
-					<div class="anwp-border-bottom anwp-border-gray-300 anwp-px-3 anwp-py-2 anwp-d-flex anwp-items-center">
-						<span class="dashicons dashicons-randomize anwp-text-gray-600"></span>
-						<span class="anwp-ml-2 anwp-font-semibold"><?php echo esc_html__( 'Game Events', 'sports-leagues' ); ?></span>
-					</div>
-					<div class="anwp-p-3 anwp-grow">
-						<?php if ( ! empty( $event_names ) ) : ?>
-							<?php foreach ( $event_names as $event_name ) : ?>
-								<div class="anwp-text-sm"><?php echo esc_html( $event_name ); ?></div>
-							<?php endforeach; ?>
-							<?php if ( ! empty( $events_data['events'] ) && count( $events_data['events'] ) > 4 ) : ?>
-								<div class="anwp-text-sm anwp-text-gray-500">.....</div>
-							<?php endif; ?>
-						<?php else : ?>
-							<div class="anwp-text-sm anwp-text-gray-500 anwp-italic"><?php echo esc_html__( 'No events configured yet', 'sports-leagues' ); ?></div>
-						<?php endif; ?>
-					</div>
-					<div class="anwp-border-top anwp-border-gray-300 anwp-px-3 anwp-py-2 anwp-text-right">
-						<a href="<?php echo esc_url( admin_url( 'admin.php?page=sports_leagues_event' ) ); ?>" class="button button-small">
-							<?php echo esc_html__( 'Open Game Events Setup', 'sports-leagues' ); ?>
-						</a>
-					</div>
-				</div>
-
+		<?php // Board 4b confirm. ?>
+		<dialog class="sl-ss-dialog" id="sl-dash-rm" aria-labelledby="sl-dash-rm-t" data-url="<?php echo esc_url( rest_url( 'sports-leagues/v1/setup/samples' ) ); ?>" data-nonce="<?php echo esc_attr( wp_create_nonce( 'wp_rest' ) ); ?>" data-done="<?php echo esc_url( admin_url( 'admin.php?page=sports-leagues' ) ); ?>">
+			<h2 class="sl-ss-dialog__title" id="sl-dash-rm-t"><?php echo esc_html__( 'Remove the sample results?', 'sports-leagues' ); ?></h2>
+			<p class="sl-ss-dialog__text">
+				<?php
+				/* translators: %d: number of sample games */
+				echo esc_html( sprintf( _n( 'This deletes the %d sample game. The standing stays and is empty until you enter real results. Your teams, league, season and tournament stay too.', 'This deletes the %d sample games. The standing stays and is empty until you enter real results. Your teams, league, season and tournament stay too.', $sl_samp['games'], 'sports-leagues' ), $sl_samp['games'] ) );
+				?>
+			</p>
+			<p class="sl-ss-dialog__text sl-dash-dialog__more"><?php echo esc_html__( 'Games you added yourself are kept. A sample game you edited is still a sample game and is removed too.', 'sports-leagues' ); ?></p>
+			<p class="sl-dash-dialog__error" role="alert" hidden><?php echo esc_html__( 'Couldn\'t remove the sample results. Reload the page and try again.', 'sports-leagues' ); ?></p>
+			<div class="sl-ss-dialog__actions">
+				<button type="button" class="button sl-dash-dialog-cancel"><?php echo esc_html__( 'Cancel', 'sports-leagues' ); ?></button>
+				<button type="button" class="button button-primary sl-dash-rm-yes"><?php echo esc_html__( 'Remove sample results', 'sports-leagues' ); ?></button>
 			</div>
-		</div>
+		</dialog>
+	<?php endif; ?>
 
-		<!-- Changelog Section -->
-		<div class="anwp-mb-4 anwp-p-4 anwp-bg-white anwp-border anwp-border-gray-300 anwp-rounded">
-			<h2 class="anwp-mt-0 anwp-mb-3 anwp-text-base anwp-font-semibold"><?php echo esc_html__( "What's New", 'sports-leagues' ); ?></h2>
-			<div class="anwp-d-grid anwp-grid-auto-fill anwp-grid-min-350 anwp-gap-4">
+	<div class="sl-dash__grid">
+		<div class="sl-dash__col">
 
-				<!-- Core Changelog -->
-				<div>
-					<h3 class="anwp-mt-0 anwp-mb-2 anwp-text-sm anwp-font-semibold anwp-text-gray-700"><?php echo esc_html__( 'Core Plugin', 'sports-leagues' ); ?></h3>
-					<?php foreach ( $core_changelog as $version ) : ?>
-						<div class="anwp-mb-3">
-							<strong class="anwp-text-sm"><?php echo esc_html( $version['version'] ); ?></strong>
-							<span class="anwp-text-gray-500 anwp-text-xs"><?php echo esc_html( $version['date'] ); ?></span>
-							<ul class="anwp-mt-1 anwp-mb-0 anwp-pl-4" style="list-style: none;">
-								<?php foreach ( $version['changes'] as $change ) : ?>
-									<li class="anwp-text-xs anwp-mb-1"><?php echo esc_html( $change ); ?></li>
-								<?php endforeach; ?>
-							</ul>
+			<?php if ( ! $sl_setup['hidden'] ) : ?>
+				<div class="postbox sl-dash-setup" id="sl-dash-setup">
+					<div class="postbox-header">
+						<h2 class="sl-dash-h">
+							<?php echo esc_html__( 'Setup', 'sports-leagues' ); ?>
+							<span class="sl-dash-count">
+								<?php
+								/* translators: %d: number of setup steps done, out of 5 */
+								echo esc_html( sprintf( __( '%d of 5 done', 'sports-leagues' ), $sl_setup['done'] ) );
+								?>
+							</span>
+						</h2>
+						<div class="sl-dash-hact">
+							<?php if ( $sl_setup['all_done'] ) : ?>
+								<span class="sl-dash-hide-error" role="alert" hidden><?php echo esc_html__( 'Couldn\'t hide the list. Reload the page and try again.', 'sports-leagues' ); ?></span>
+								<button type="button" class="button-link sl-dash-hide" data-url="<?php echo esc_url( rest_url( 'sports-leagues/v1/dashboard/setup' ) ); ?>" data-nonce="<?php echo esc_attr( wp_create_nonce( 'wp_rest' ) ); ?>">
+									<?php echo esc_html__( 'Hide this list', 'sports-leagues' ); ?>
+								</button>
+							<?php else : ?>
+								<a class="button button-compact button-primary" href="<?php echo esc_url( $sl_setup['next_url'] ); ?>">
+									<?php echo 0 === $sl_setup['done'] ? esc_html__( 'Start setup', 'sports-leagues' ) : esc_html__( 'Continue setup', 'sports-leagues' ); ?>
+								</a>
+							<?php endif; ?>
 						</div>
-					<?php endforeach; ?>
-					<a href="https://support.anwp.pro/knowledge-bases/12-sl-changelog/categories/72-basic-version/articles" target="_blank" class="anwp-text-sm"><?php echo esc_html__( 'Full Changelog', 'sports-leagues' ); ?> →</a>
-				</div>
-
-				<!-- Premium Changelog -->
-				<div>
-					<h3 class="anwp-mt-0 anwp-mb-2 anwp-text-sm anwp-font-semibold anwp-text-gray-700 anwp-d-flex anwp-items-center">
-						<?php echo esc_html__( 'Premium', 'sports-leagues' ); ?>
-						<?php if ( ! function_exists( 'sports_leagues_premium' ) ) : ?>
-							<span class="anwp-ml-2 anwp-px-1 anwp-py-0 anwp-bg-orange-600 anwp-text-white anwp-text-xxs anwp-rounded anwp-font-semibold">PRO</span>
+					</div>
+					<div class="inside">
+						<?php if ( $sl_setup['all_done'] ) : ?>
+							<div class="sl-dash-steps">
+								<div class="sl-dash-step is-done">
+									<span class="sl-dash-step__icon"><?php echo Sports_Leagues_Admin_UI::icon( 'check' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in icon() ?></span>
+									<span class="sl-dash-step__text"><span class="sl-dash-step__label"><?php echo esc_html__( 'Setup done. Your league is ready.', 'sports-leagues' ); ?></span></span>
+									<?php if ( $sl_setup['done_url'] ) : ?>
+										<a class="sl-dash-step__link" href="<?php echo esc_url( $sl_setup['done_url'] ); ?>"><?php echo esc_html__( 'See the tournament page', 'sports-leagues' ); ?></a>
+									<?php endif; ?>
+								</div>
+							</div>
+						<?php else : ?>
+							<div class="sl-dash-progress" role="progressbar" aria-label="<?php echo esc_attr__( 'Setup progress', 'sports-leagues' ); ?>" aria-valuemin="0" aria-valuemax="5" aria-valuenow="<?php echo absint( $sl_setup['done'] ); ?>">
+								<i style="width: <?php echo absint( $sl_setup['done'] * 20 ); ?>%"></i>
+							</div>
+							<div class="sl-dash-steps">
+								<?php foreach ( $sl_setup['steps'] as $sl_step ) : ?>
+									<div class="sl-dash-step <?php echo $sl_step['done'] ? 'is-done' : ''; ?>">
+										<span class="sl-dash-step__icon">
+											<?php echo Sports_Leagues_Admin_UI::icon( $sl_step['done'] ? 'check' : 'todo' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in icon() ?>
+											<span class="screen-reader-text"><?php echo $sl_step['done'] ? esc_html__( 'Done:', 'sports-leagues' ) : esc_html__( 'To do:', 'sports-leagues' ); ?></span>
+										</span>
+										<span class="sl-dash-step__text">
+											<span class="sl-dash-step__label"><?php echo esc_html( $sl_step['label'] ); ?></span>
+											<span class="sl-dash-step__desc"><?php echo esc_html( $sl_step['desc'] ); ?></span>
+										</span>
+										<a class="sl-dash-step__link" href="<?php echo esc_url( $sl_step['url'] ); ?>"><?php echo esc_html( $sl_step['link_label'] ); ?></a>
+									</div>
+								<?php endforeach; ?>
+							</div>
 						<?php endif; ?>
-					</h3>
-					<?php if ( ! empty( $premium_changelog ) ) : ?>
-						<?php foreach ( $premium_changelog as $version ) : ?>
-							<div class="anwp-mb-3">
-								<strong class="anwp-text-sm"><?php echo esc_html( $version['version'] ); ?></strong>
-								<span class="anwp-text-gray-500 anwp-text-xs"><?php echo esc_html( $version['date'] ); ?></span>
-								<ul class="anwp-mt-1 anwp-mb-0 anwp-pl-4" style="list-style: none;">
-									<?php foreach ( $version['changes'] as $change ) : ?>
-										<li class="anwp-text-xs anwp-mb-1"><?php echo esc_html( $change ); ?></li>
-									<?php endforeach; ?>
-								</ul>
+
+						<?php if ( $sl_gap ) : ?>
+							<?php // Premium came after the sport was loaded: its part of the preset (standing columns + ranking) was never loaded. ?>
+							<div class="sl-dash-gap" data-url="<?php echo esc_url( rest_url( 'sports-leagues/v1/sport-setup/pro-part' ) ); ?>" data-nonce="<?php echo esc_attr( wp_create_nonce( 'wp_rest' ) ); ?>">
+								<span class="sl-dash-step__icon"><?php echo Sports_Leagues_Admin_UI::icon( 'gem' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in icon() ?></span>
+								<span class="sl-dash-step__text">
+									<span class="sl-dash-step__label sl-dash-gap__desc">
+										<?php
+										/* translators: %s: sport name */
+										echo esc_html( sprintf( __( 'Premium has extra setup for %s', 'sports-leagues' ), $sl_gap['label'] ?? '' ) );
+										?>
+									</span>
+									<span class="sl-dash-step__label sl-dash-gap__done" hidden>
+										<?php
+										/* translators: %s: sport name */
+										echo esc_html( sprintf( __( 'Premium setup for %s is loaded', 'sports-leagues' ), $sl_gap['label'] ?? '' ) );
+										?>
+									</span>
+									<?php // What the part adds (Premium's columns + ranking, by abbreviation), else a general line. ?>
+									<span class="sl-dash-step__desc sl-dash-gap__desc"><?php echo esc_html( ( $sl_gap['desc'] ?? '' ) ? $sl_gap['desc'] : __( 'Standing columns and ranking rules made for this sport.', 'sports-leagues' ) ); ?></span>
+									<span class="sl-dash-step__desc sl-dash-gap__done" hidden><a href="<?php echo esc_url( admin_url( 'admin.php?page=sl-standing-settings' ) ); ?>"><?php echo esc_html__( 'See them in Sport Setup › Standing Rules', 'sports-leagues' ); ?></a></span>
+									<span class="sl-dash-gap__error" role="alert" hidden><?php echo esc_html__( 'Couldn\'t load the Premium setup. Reload the page and try again.', 'sports-leagues' ); ?></span>
+								</span>
+								<button type="button" class="button button-compact sl-dash-gap-btn"><?php echo esc_html__( 'Load it', 'sports-leagues' ); ?></button>
+							</div>
+							<dialog class="sl-ss-dialog" id="sl-dash-gap-ask" aria-labelledby="sl-dash-gap-t">
+								<h2 class="sl-ss-dialog__title" id="sl-dash-gap-t"><?php echo esc_html__( 'Replace your standing columns?', 'sports-leagues' ); ?></h2>
+								<p class="sl-ss-dialog__text"><?php echo esc_html__( 'The site already has its own Premium standing columns or ranking. Loading the Premium setup replaces both. Your sport, stats and games stay as they are.', 'sports-leagues' ); ?></p>
+								<div class="sl-ss-dialog__actions">
+									<button type="button" class="button sl-dash-dialog-cancel"><?php echo esc_html__( 'Cancel', 'sports-leagues' ); ?></button>
+									<button type="button" class="button button-primary sl-dash-gap-yes"><?php echo esc_html__( 'Replace them', 'sports-leagues' ); ?></button>
+								</div>
+							</dialog>
+						<?php endif; ?>
+					</div>
+				</div>
+			<?php endif; ?>
+
+			<?php if ( $sl_show_games ) : ?>
+				<div class="postbox sl-dash-games">
+					<div class="postbox-header">
+						<h2 class="sl-dash-h">
+							<span class="sl-dash-h__icon"><?php echo Sports_Leagues_Admin_UI::icon( 'game', 20 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in icon() ?></span>
+							<?php echo esc_html__( 'Games', 'sports-leagues' ); ?>
+						</h2>
+						<?php if ( $sl_tiles['items']['games']['can_add'] ) : ?>
+							<div class="sl-dash-hact">
+								<a class="button button-compact anwp-btn-icon" href="<?php echo esc_url( $sl_tiles['items']['games']['add_url'] ); ?>">
+									<span class="dashicons dashicons-plus-alt2" aria-hidden="true"></span>
+									<?php echo esc_html__( 'Add Game', 'sports-leagues' ); ?>
+								</a>
+							</div>
+						<?php endif; ?>
+					</div>
+					<div class="inside sl-dash-flush">
+						<?php if ( ! empty( $sl_games['live'] ) ) : ?>
+							<div class="sl-dash-gsec">
+								<h3 class="sl-dash-gsec__h">
+									<span class="sl-dash-gsec__dot is-live" aria-hidden="true"></span>
+									<?php echo esc_html__( 'Live now', 'sports-leagues' ); ?>
+									<a class="sl-dash-count" href="<?php echo esc_url( $sl_games['live_url'] ); ?>"><?php echo esc_html( number_format_i18n( $sl_games['live_count'] ) ); ?><span class="screen-reader-text"> <?php echo esc_html__( 'games: open the Live list', 'sports-leagues' ); ?></span></a>
+								</h3>
+								<?php
+								foreach ( $sl_games['live'] as $sl_game ) {
+									$sl_game_row( $sl_game, 'live' );
+								}
+								?>
+							</div>
+						<?php endif; ?>
+						<?php if ( ! empty( $sl_games['today'] ) ) : ?>
+							<div class="sl-dash-gsec">
+								<h3 class="sl-dash-gsec__h">
+									<span class="sl-dash-gsec__dot is-today" aria-hidden="true"></span>
+									<?php echo esc_html__( 'Today', 'sports-leagues' ); ?>
+									<a class="sl-dash-count" href="<?php echo esc_url( $sl_games['today_url'] ); ?>"><?php echo esc_html( number_format_i18n( $sl_games['today_count'] ) ); ?><span class="screen-reader-text"> <?php echo esc_html__( 'games: open today\'s games in the list', 'sports-leagues' ); ?></span></a>
+								</h3>
+								<?php
+								foreach ( $sl_games['today'] as $sl_game ) {
+									$sl_game_row( $sl_game, 'today' );
+								}
+								?>
+							</div>
+						<?php endif; ?>
+						<?php if ( ! empty( $sl_games['waiting'] ) ) : ?>
+							<div class="sl-dash-gsec">
+								<h3 class="sl-dash-gsec__h">
+									<span class="sl-dash-gsec__dot" aria-hidden="true"></span>
+									<?php echo esc_html__( 'Waiting for a result', 'sports-leagues' ); ?>
+									<a class="sl-dash-count" href="<?php echo esc_url( $sl_games['waiting_url'] ); ?>"><?php echo esc_html( number_format_i18n( $sl_games['waiting_count'] ) ); ?><span class="screen-reader-text"> <?php echo esc_html__( 'games: open the Waiting for a result list', 'sports-leagues' ); ?></span></a>
+								</h3>
+								<?php
+								foreach ( $sl_games['waiting'] as $sl_game ) {
+									$sl_game_row( $sl_game, 'waiting' );
+								}
+								?>
+							</div>
+						<?php endif; ?>
+						<?php if ( ! empty( $sl_games['next'] ) ) : ?>
+							<div class="sl-dash-gsec">
+								<h3 class="sl-dash-gsec__h"><?php echo esc_html__( 'Next games', 'sports-leagues' ); ?></h3>
+								<?php
+								foreach ( $sl_games['next'] as $sl_game ) {
+									$sl_game_row( $sl_game, 'next' );
+								}
+								?>
+							</div>
+						<?php endif; ?>
+						<p class="sl-dash-foot">
+							<?php if ( ! empty( $sl_games['live'] ) ) : ?>
+								<?php echo esc_html__( 'Live now: games open in the Live Desk.', 'sports-leagues' ); ?>
+							<?php endif; ?>
+							<?php if ( ! empty( $sl_games['today'] ) ) : ?>
+								<?php echo esc_html__( 'Today: kickoff is today and the game hasn\'t started.', 'sports-leagues' ); ?>
+							<?php endif; ?>
+							<?php if ( ! empty( $sl_games['waiting'] ) && ( ! empty( $sl_games['live'] ) || ! empty( $sl_games['today'] ) ) ) : ?>
+								<?php echo esc_html__( 'Waiting for a result: the kickoff has passed and the game still has no score.', 'sports-leagues' ); ?>
+							<?php elseif ( ! empty( $sl_games['waiting'] ) ) : ?>
+								<?php echo esc_html__( 'Waiting for a result: the kickoff has passed and the game still has no score. Newest first, up to 5. Click a game to open it.', 'sports-leagues' ); ?>
+							<?php endif; ?>
+							<a href="<?php echo esc_url( $sl_tiles['items']['games']['list_url'] ); ?>"><?php echo esc_html__( 'All games', 'sports-leagues' ); ?></a>
+						</p>
+					</div>
+				</div>
+			<?php endif; ?>
+
+			<?php if ( ! empty( $sl_tours['items'] ) ) : ?>
+				<div class="postbox sl-dash-tours">
+					<div class="postbox-header">
+						<h2 class="sl-dash-h">
+							<span class="sl-dash-h__icon"><?php echo Sports_Leagues_Admin_UI::icon( 'tournament', 20 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in icon() ?></span>
+							<?php echo esc_html__( 'Active tournaments', 'sports-leagues' ); ?>
+							<span class="sl-dash-count"><?php echo esc_html( number_format_i18n( $sl_tours['count'] ) ); ?></span>
+						</h2>
+						<div class="sl-dash-hact">
+							<a class="button button-compact" href="<?php echo esc_url( $sl_tiles['items']['tournaments']['list_url'] ); ?>"><?php echo esc_html__( 'All Tournaments', 'sports-leagues' ); ?></a>
+						</div>
+					</div>
+					<div class="inside sl-dash-flush">
+						<?php foreach ( $sl_tours['items'] as $sl_tour ) : ?>
+							<?php $sl_pct = $sl_tour['total'] ? round( $sl_tour['played'] / $sl_tour['total'] * 100 ) : 0; ?>
+							<div class="sl-dash-tour">
+								<?php if ( $sl_tour['logo'] ) : ?>
+									<img class="sl-dash-tour__logo" src="<?php echo esc_url( $sl_tour['logo'] ); ?>" alt="" width="40" height="40" loading="lazy">
+								<?php else : ?>
+									<span class="sl-dash-tile"><?php echo Sports_Leagues_Admin_UI::icon( 'tournament' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in icon() ?></span>
+								<?php endif; ?>
+								<span class="sl-dash-tour__name">
+									<a href="<?php echo esc_url( $sl_tour['edit_url'] ); ?>"><?php echo esc_html( $sl_tour['title'] ); ?></a>
+									<span class="sl-dash-tour__stage"><?php echo esc_html( $sl_tour['stage'] ); ?></span>
+									<?php if ( $sl_tour['starts'] ) : ?>
+										<span class="sl-tools-badge sl-dash-tour__soon">
+											<span class="sl-tools-badge__ring" aria-hidden="true"></span>
+											<?php
+											/* translators: %s: tournament start date */
+											echo esc_html( sprintf( __( 'Upcoming · starts %s', 'sports-leagues' ), date_i18n( _x( 'M j', 'upcoming tournament start date', 'sports-leagues' ), strtotime( $sl_tour['starts'] ) ) ) );
+											?>
+										</span>
+									<?php endif; ?>
+								</span>
+								<span class="sl-dash-tour__prog">
+									<?php if ( $sl_tour['played'] ) : ?>
+										<?php
+										/* translators: %s: tournament name */
+										$sl_prog_label = sprintf( __( '%s: games played', 'sports-leagues' ), $sl_tour['title'] );
+										?>
+										<span class="sl-dash-bar" role="progressbar" aria-label="<?php echo esc_attr( $sl_prog_label ); ?>" aria-valuemin="0" aria-valuemax="<?php echo absint( $sl_tour['total'] ); ?>" aria-valuenow="<?php echo absint( $sl_tour['played'] ); ?>"><i style="width: <?php echo absint( $sl_pct ); ?>%"></i></span>
+										<span class="sl-dash-tour__line">
+											<?php
+											echo esc_html(
+												sprintf(
+													$sl_tour['sample']
+														/* translators: 1: games played, 2: all games of the tournament - the wizard's made-up results */
+														? _n( '%1$s of %2$s game played (sample results)', '%1$s of %2$s games played (sample results)', $sl_tour['total'], 'sports-leagues' )
+														/* translators: 1: games played, 2: all games of the tournament */
+														: _n( '%1$s of %2$s game played', '%1$s of %2$s games played', $sl_tour['total'], 'sports-leagues' ),
+													number_format_i18n( $sl_tour['played'] ),
+													number_format_i18n( $sl_tour['total'] )
+												)
+											);
+											?>
+										</span>
+									<?php else : ?>
+										<span class="sl-dash-tour__line">
+											<?php
+											echo esc_html(
+												sprintf(
+													/* translators: %s: number of games in a tournament that has no results yet */
+													_n( 'No results yet · %s game', 'No results yet · %s games', $sl_tour['total'], 'sports-leagues' ),
+													number_format_i18n( $sl_tour['total'] )
+												)
+											);
+											?>
+										</span>
+									<?php endif; ?>
+								</span>
+								<span class="sl-dash-tour__act">
+									<a href="<?php echo esc_url( $sl_tour['standings_url'] ); ?>"><?php echo esc_html__( 'Standings', 'sports-leagues' ); ?></a>
+									<a href="<?php echo esc_url( $sl_tour['games_url'] ); ?>"><?php echo esc_html__( 'Games', 'sports-leagues' ); ?></a>
+								</span>
 							</div>
 						<?php endforeach; ?>
-						<a href="https://support.anwp.pro/knowledge-bases/12-sl-changelog/categories/84-premium-addon/articles" target="_blank" class="anwp-text-sm"><?php echo esc_html__( 'Full Changelog', 'sports-leagues' ); ?> →</a>
-					<?php else : ?>
-						<p class="anwp-mt-0 anwp-mb-3 anwp-text-sm anwp-text-gray-600">
-							<?php echo esc_html__( 'Discover new features and improvements in the Premium version.', 'sports-leagues' ); ?>
+					</div>
+				</div>
+			<?php endif; ?>
+
+			<div class="postbox sl-dash-data">
+				<div class="postbox-header">
+					<h2 class="sl-dash-h"><?php echo esc_html__( 'Your data', 'sports-leagues' ); ?></h2>
+					<div class="sl-dash-hact">
+						<button type="button" class="button button-compact anwp-btn-icon sl-dash-add-btn" popovertarget="sl-dash-add">
+							<span class="dashicons dashicons-plus-alt2" aria-hidden="true"></span>
+							<?php echo esc_html__( 'Add New', 'sports-leagues' ); ?>
+							<span class="dashicons dashicons-arrow-down-alt2 sl-dash-add-btn__caret" aria-hidden="true"></span>
+						</button>
+						<div class="sl-dash-add" id="sl-dash-add" popover role="group" aria-label="<?php echo esc_attr__( 'Add new', 'sports-leagues' ); ?>">
+							<?php
+							foreach ( $sl_add_order as $sl_key ) :
+								$sl_item = $sl_tiles['items'][ $sl_key ];
+								$sl_icon = Sports_Leagues_Admin_UI::icon( $sl_item['icon'], 16 );
+								?>
+								<?php if ( $sl_item['can_add'] ) : ?>
+									<a class="sl-dash-add__item" href="<?php echo esc_url( $sl_item['add_url'] ); ?>">
+										<span class="sl-dash-add__icon"><?php echo $sl_icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in icon() ?></span>
+										<?php echo esc_html( $sl_item['add_label'] ); ?>
+									</a>
+								<?php else : ?>
+									<span class="sl-dash-add__item is-off" aria-disabled="true">
+										<span class="sl-dash-add__icon"><?php echo $sl_icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in icon() ?></span>
+										<?php echo esc_html( $sl_item['add_label'] ); ?>
+										<small><?php echo esc_html( $sl_item['need'] ); ?></small>
+									</span>
+								<?php endif; ?>
+							<?php endforeach; ?>
+						</div>
+					</div>
+				</div>
+				<div class="inside">
+					<div class="sl-dash-strip">
+						<?php foreach ( $sl_tiles['items'] as $sl_item ) : ?>
+							<a class="sl-dash-strip__item <?php echo $sl_item['count'] ? '' : 'is-zero'; ?>" href="<?php echo esc_url( $sl_item['list_url'] ); ?>">
+								<span class="sl-dash-strip__icon"><?php echo Sports_Leagues_Admin_UI::icon( $sl_item['icon'], 16 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in icon() ?></span>
+								<b><?php echo esc_html( number_format_i18n( $sl_item['count'] ) ); ?></b>
+								<span class="sl-dash-strip__label"><?php echo esc_html( $sl_item['label'] ); ?></span>
+							</a>
+						<?php endforeach; ?>
+					</div>
+					<?php if ( $sl_tiles['blocked'] ) : ?>
+						<p class="sl-dash-need">
+							<?php echo esc_html( $sl_tiles['blocked'] ); ?>
+							<a href="<?php echo esc_url( $sl_tiles['blocked_url'] ); ?>"><?php echo esc_html( $sl_tiles['blocked_link_label'] ); ?></a>
 						</p>
-						<a href="https://support.anwp.pro/knowledge-bases/12-sl-changelog/categories/84-premium-addon/articles" target="_blank" class="anwp-text-sm"><?php echo esc_html__( 'View Premium Changelog', 'sports-leagues' ); ?> →</a>
 					<?php endif; ?>
 				</div>
-
-				<!-- Tutorials & Articles -->
-				<div>
-					<h3 class="anwp-mt-0 anwp-mb-2 anwp-text-sm anwp-font-semibold anwp-text-gray-700"><?php echo esc_html__( 'Latest Tutorials', 'sports-leagues' ); ?></h3>
-					<ul class="anwp-mb-0 anwp-pl-0" style="list-style: none;">
-						<?php foreach ( $tutorials as $tutorial ) : ?>
-							<li class="anwp-mb-2 anwp-d-flex anwp-items-center anwp-flex-wrap anwp-gap-1">
-								<a href="<?php echo esc_url( $tutorial['url'] ); ?>" target="_blank" class="anwp-text-sm">
-									<?php echo esc_html( $tutorial['title'] ); ?>
-								</a>
-								<?php foreach ( $tutorial['badges'] as $badge ) : ?>
-									<?php if ( 'pro' === $badge ) : ?>
-										<span class="anwp-px-1 anwp-py-0 anwp-bg-orange-600 anwp-text-white anwp-text-xxs anwp-rounded anwp-font-semibold">PRO</span>
-									<?php elseif ( 'new' === $badge ) : ?>
-										<span class="anwp-px-1 anwp-py-0 anwp-bg-green-600 anwp-text-white anwp-text-xxs anwp-rounded anwp-font-semibold">NEW</span>
-									<?php elseif ( 'updated' === $badge ) : ?>
-										<span class="anwp-px-1 anwp-py-0 anwp-bg-blue-600 anwp-text-white anwp-text-xxs anwp-rounded anwp-font-semibold">UPD</span>
-									<?php endif; ?>
-								<?php endforeach; ?>
-							</li>
-						<?php endforeach; ?>
-					</ul>
-					<a href="https://anwp.pro/docs/sports-leagues/" target="_blank" class="anwp-text-sm anwp-mt-2 anwp-d-inline-block"><?php echo esc_html__( 'All Documentation', 'sports-leagues' ); ?> →</a>
-				</div>
-
 			</div>
+
 		</div>
 
+		<div class="sl-dash__col">
+
+			<div class="postbox sl-dash-sport">
+				<div class="inside">
+					<span class="sl-dash-tile"><?php echo Sports_Leagues_Admin_UI::icon( $sl_sport['slug'] ?: 'sliders' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in icon() ?></span>
+					<span class="sl-dash-sport__text">
+						<b><?php echo esc_html( $sl_sport['title'] ); ?></b>
+						<span class="sl-dash-sport__line <?php echo $sl_sport['set_up'] ? '' : 'is-off'; ?>"><?php echo esc_html( $sl_sport['line'] ); ?></span>
+					</span>
+					<a class="button button-compact" href="<?php echo esc_url( $sl_sport['url'] ); ?>"><?php echo esc_html( $sl_sport['link_label'] ); ?></a>
+				</div>
+			</div>
+
+			<?php if ( 'premium' === $sl_data['promo'] ) : ?>
+				<div class="postbox">
+					<div class="postbox-header">
+						<h2 class="sl-dash-h"><?php echo esc_html__( 'Sports Leagues Premium', 'sports-leagues' ); ?> <span class="sl-dash-badge is-info"><?php echo esc_html_x( 'PRO', 'premium badge', 'sports-leagues' ); ?></span></h2>
+					</div>
+					<div class="inside">
+						<ul class="sl-dash-list">
+							<li><?php echo esc_html__( 'Layout Builder for team, player, game and tournament pages', 'sports-leagues' ); ?></li>
+							<li><?php echo esc_html__( 'Tournament brackets', 'sports-leagues' ); ?></li>
+							<li><?php echo esc_html__( 'Live game updates', 'sports-leagues' ); ?></li>
+							<li><?php echo esc_html__( 'AI Writer for game previews and reports', 'sports-leagues' ); ?></li>
+							<li><?php echo esc_html__( 'User roles and game edit rights', 'sports-leagues' ); ?></li>
+						</ul>
+						<a class="button button-primary" href="https://anwp.pro/sports-leagues-premium-addon/?utm_source=plugin-admin&amp;utm_medium=referral&amp;utm_campaign=sl-premium&amp;utm_content=dashboard" target="_blank" rel="noopener"><?php echo esc_html__( 'Get Premium', 'sports-leagues' ); ?><?php echo $sl_new_tab; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above ?></a>
+						<p class="sl-dash-small">
+							<?php echo esc_html__( 'Automatic data import from live sports APIs is a separate plugin:', 'sports-leagues' ); ?>
+							<a href="https://anwp.pro/sports-api-hub/" target="_blank" rel="noopener"><?php echo esc_html__( 'Sports API Hub', 'sports-leagues' ); ?><?php echo $sl_new_tab; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above ?></a>.
+						</p>
+					</div>
+				</div>
+			<?php elseif ( 'hub' === $sl_data['promo'] ) : ?>
+				<div class="postbox">
+					<div class="postbox-header">
+						<h2 class="sl-dash-h"><?php echo esc_html__( 'Import games automatically', 'sports-leagues' ); ?></h2>
+					</div>
+					<div class="inside">
+						<p class="sl-dash-text"><?php echo esc_html__( 'Sports API Hub imports games, box scores, standings and player stats from live sports APIs. It\'s a separate plugin.', 'sports-leagues' ); ?></p>
+						<a class="button" href="https://anwp.pro/sports-api-hub/" target="_blank" rel="noopener"><?php echo esc_html__( 'Learn about Sports API Hub', 'sports-leagues' ); ?><?php echo $sl_new_tab; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above ?></a>
+					</div>
+				</div>
+			<?php endif; ?>
+
+			<div class="postbox">
+				<div class="postbox-header">
+					<h2 class="sl-dash-h"><?php echo esc_html__( 'Support', 'sports-leagues' ); ?></h2>
+				</div>
+				<div class="inside">
+					<?php if ( $sl_data['premium'] ) : ?>
+						<p class="sl-dash-text"><?php echo esc_html__( 'Your licence includes ticket support.', 'sports-leagues' ); ?></p>
+						<a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=support' ) ); ?>"><?php echo esc_html__( 'Open a support ticket', 'sports-leagues' ); ?></a>
+					<?php else : ?>
+						<p class="sl-dash-text"><?php echo esc_html__( 'Ask in the community forum. Premium includes ticket support.', 'sports-leagues' ); ?></p>
+						<a class="button" href="https://support.anwp.pro/communities/4-sports-leagues" target="_blank" rel="noopener"><?php echo esc_html__( 'Community forum', 'sports-leagues' ); ?><?php echo $sl_new_tab; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above ?></a>
+					<?php endif; ?>
+				</div>
+			</div>
+
+			<?php if ( ! empty( $sl_news ) ) : ?>
+				<div class="postbox sl-dash-news <?php echo $sl_news_closed ? 'closed' : ''; ?>" id="sl-dash-news">
+					<div class="postbox-header">
+						<h2 class="hndle is-non-sortable sl-dash-h">
+							<?php
+							/* translators: %s: plugin version number */
+							echo esc_html( sprintf( __( 'What\'s new in %s', 'sports-leagues' ), $sl_news['version'] ) );
+							?>
+						</h2>
+						<div class="handle-actions hide-if-no-js">
+							<button type="button" class="handlediv" aria-expanded="<?php echo $sl_news_closed ? 'false' : 'true'; ?>">
+								<span class="screen-reader-text"><?php echo esc_html__( 'Toggle panel: What\'s new', 'sports-leagues' ); ?></span>
+								<span class="toggle-indicator" aria-hidden="true"></span>
+							</button>
+						</div>
+					</div>
+					<div class="inside">
+						<ul class="sl-dash-news__list">
+							<?php foreach ( $sl_news['items'] as $sl_news_item ) : ?>
+								<li>
+									<span class="sl-dash-badge is-<?php echo esc_attr( $sl_news_item['type'] ); ?>"><?php echo esc_html( $sl_news_item['label'] ); ?></span>
+									<span><?php echo esc_html( $sl_news_item['text'] ); ?></span>
+								</li>
+							<?php endforeach; ?>
+						</ul>
+						<a href="<?php echo esc_url( $sl_news['url'] ); ?>" target="_blank" rel="noopener"><?php echo esc_html__( 'Full changelog', 'sports-leagues' ); ?><?php echo $sl_new_tab; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above ?></a>
+					</div>
+				</div>
+				<?php wp_nonce_field( 'closedpostboxes', 'closedpostboxesnonce', false ); ?>
+			<?php endif; ?>
+		</div>
 	</div>
 </div>
+<script>
+	document.addEventListener( 'DOMContentLoaded', function() {
+		// What's new open / closed, saved per user.
+		if ( window.postboxes && window.pagenow ) {
+			window.postboxes.add_postbox_toggles( window.pagenow );
+		}
+
+		// Hide the finished Setup list.
+		var hideBtn = document.querySelector( '.sl-dash-hide' );
+
+		if ( hideBtn ) {
+			hideBtn.addEventListener( 'click', function() {
+				var errorEl = document.querySelector( '.sl-dash-hide-error' );
+
+				hideBtn.disabled = true;
+				errorEl.hidden = true;
+
+				fetch( hideBtn.dataset.url, {
+					method: 'POST',
+					headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': hideBtn.dataset.nonce },
+					body: JSON.stringify( { hidden: true } )
+				} ).then( function( response ) {
+					if ( ! response.ok ) {
+						throw new Error( response.status );
+					}
+
+					document.getElementById( 'sl-dash-setup' ).remove();
+				} ).catch( function() {
+					hideBtn.disabled = false;
+					errorEl.hidden = false;
+				} );
+			} );
+		}
+
+		// A dialog's Cancel closes it.
+		document.querySelectorAll( '.sl-dash-dialog-cancel' ).forEach( function( cancelBtn ) {
+			cancelBtn.addEventListener( 'click', function() {
+				cancelBtn.closest( 'dialog' ).close();
+			} );
+		} );
+
+		// Remove the sample results (board 4b): confirm, delete, reload with the count.
+		var rmDialog = document.getElementById( 'sl-dash-rm' );
+		var rmOpen = document.querySelector( '.sl-dash-rm-open' );
+
+		if ( rmDialog && rmOpen && rmDialog.showModal ) {
+			rmOpen.addEventListener( 'click', function() {
+				rmDialog.showModal();
+			} );
+
+			rmDialog.querySelector( '.sl-dash-rm-yes' ).addEventListener( 'click', function( event ) {
+				var yesBtn = event.currentTarget;
+				var errorEl = rmDialog.querySelector( '.sl-dash-dialog__error' );
+
+				yesBtn.disabled = true;
+				errorEl.hidden = true;
+
+				fetch( rmDialog.dataset.url, {
+					method: 'DELETE',
+					headers: { 'X-WP-Nonce': rmDialog.dataset.nonce }
+				} ).then( function( response ) {
+					if ( ! response.ok ) {
+						throw new Error( response.status );
+					}
+
+					return response.json();
+				} ).then( function( data ) {
+					var doneUrl = new URL( rmDialog.dataset.done, window.location.href );
+
+					doneUrl.searchParams.set( 'sl_samples_removed', String( parseInt( data && data.games, 10 ) || 0 ) );
+					window.location.assign( doneUrl.toString() );
+				} ).catch( function() {
+					yesBtn.disabled = false;
+					errorEl.hidden = false;
+				} );
+			} );
+		}
+
+		// Premium's part of the sport preset: load it; a site with its own standing columns (409) is asked first.
+		var gapRow = document.querySelector( '.sl-dash-gap' );
+		var gapAsk = document.getElementById( 'sl-dash-gap-ask' );
+
+		if ( gapRow && gapAsk && gapAsk.showModal ) {
+			var gapBtn = gapRow.querySelector( '.sl-dash-gap-btn' );
+			var gapError = gapRow.querySelector( '.sl-dash-gap__error' );
+
+			var loadGap = function( replace ) {
+				gapBtn.disabled = true;
+				gapError.hidden = true;
+
+				fetch( gapRow.dataset.url, {
+					method: 'POST',
+					headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': gapRow.dataset.nonce },
+					body: JSON.stringify( { replace: replace } )
+				} ).then( function( response ) {
+					if ( 409 === response.status && ! replace ) {
+						gapBtn.disabled = false;
+						gapAsk.showModal();
+
+						return;
+					}
+
+					if ( ! response.ok ) {
+						throw new Error( response.status );
+					}
+
+					gapBtn.remove();
+					gapRow.classList.add( 'is-done' );
+					gapRow.querySelectorAll( '.sl-dash-gap__desc' ).forEach( function( el ) { el.hidden = true; } );
+					gapRow.querySelectorAll( '.sl-dash-gap__done' ).forEach( function( el ) { el.hidden = false; } );
+				} ).catch( function() {
+					gapBtn.disabled = false;
+					gapError.hidden = false;
+				} );
+			};
+
+			gapBtn.addEventListener( 'click', function() {
+				loadGap( false );
+			} );
+
+			gapAsk.querySelector( '.sl-dash-gap-yes' ).addEventListener( 'click', function() {
+				gapAsk.close();
+				loadGap( true );
+			} );
+		}
+
+		// Add New ▾: the popover sits under its button, right edges aligned, and follows it on scroll.
+		var addMenu = document.getElementById( 'sl-dash-add' );
+		var addBtn = document.querySelector( '.sl-dash-add-btn' );
+
+		if ( addMenu && addBtn && addMenu.showPopover ) {
+			var placeMenu = function() {
+				var rect = addBtn.getBoundingClientRect();
+				var width = 260;
+
+				addMenu.style.top = ( rect.bottom + 4 ) + 'px';
+				addMenu.style.left = Math.max( 8, Math.min( rect.right - width, window.innerWidth - width - 8 ) ) + 'px';
+			};
+
+			var placeIfOpen = function() {
+				if ( addMenu.matches( ':popover-open' ) ) {
+					placeMenu();
+				}
+			};
+
+			addMenu.addEventListener( 'beforetoggle', function( event ) {
+				if ( 'open' === event.newState ) {
+					placeMenu();
+				}
+			} );
+
+			window.addEventListener( 'scroll', placeIfOpen, { passive: true } );
+			window.addEventListener( 'resize', placeIfOpen );
+		}
+	} );
+</script>

@@ -12,6 +12,15 @@
  */
 class Sports_Leagues_Assets {
 
+	/**
+	 * Handle of the Layout Builder 2 look stylesheet ( public/css/lb.css ). Premium's public
+	 * stylesheet lists it as a dependency, so it prints first: Premium builds on its rules and
+	 * overrides some, and Premium's own stylesheet prints ahead of core's styles.css.
+	 *
+	 * @since 0.15.0
+	 */
+	const LB_STYLE = 'sl_lb';
+
 	protected ?Sports_Leagues $plugin = null;
 
 	/**
@@ -37,9 +46,16 @@ class Sports_Leagues_Assets {
 		add_action( 'admin_enqueue_scripts', [ $this, 'admin_enqueue_scripts' ], 8 );
 
 		/**
-		 * Enqueue public scripts & styles
+		 * Enqueue public styles - front end, and both block editor documents ( see editor_enqueue_styles() ).
+		 */
+		add_action( 'wp_enqueue_scripts', [ $this, 'public_enqueue_styles' ] );
+		add_action( 'enqueue_block_assets', [ $this, 'editor_enqueue_styles' ] );
+
+		/**
+		 * Enqueue public scripts - front end, and both block editor documents ( see editor_enqueue_scripts() ).
 		 */
 		add_action( 'wp_enqueue_scripts', [ $this, 'public_enqueue_scripts' ] );
+		add_action( 'enqueue_block_assets', [ $this, 'editor_enqueue_scripts' ] );
 
 		/**
 		 * Add svg icons to the footer
@@ -50,6 +66,45 @@ class Sports_Leagues_Assets {
 		 * Add svg icons to the public side
 		 */
 		add_action( 'wp_footer', [ $this, 'include_public_svg_icons' ], 99 );
+
+		/**
+		 * Add the public svg sprite to the WP 7.1 iframed editor canvas.
+		 */
+		add_action( 'enqueue_block_assets', [ $this, 'editor_canvas_svg_icons' ] );
+
+		/**
+		 * Script translations: name core's JSON by the path below core's own folder, bundled or not (SL-BUG-153).
+		 */
+		add_filter( 'load_script_textdomain_relative_path', [ __CLASS__, 'script_translations_relative_path' ], 10, 2 );
+	}
+
+	/**
+	 * A core script's path relative to core's own folder, for its translation file name.
+	 *
+	 * WordPress names a script's JSON by md5 of its path below the plugin folder the URL sits in.
+	 * In bundled mode core lives in Premium's core/ folder, so WordPress hashes
+	 * `core/admin/js/admin-core.js` while every JSON (Premium's and the wp.org pack's) is named for
+	 * `admin/js/admin-core.js`, and the screen stays English. Mapping every script under
+	 * Sports_Leagues::url() covers the block editor scripts too. Standalone, the answer is the one
+	 * WordPress computed already. Paths are compared, not URLs - WordPress matches by path as well.
+	 * WordPress strips `.min` after this filter.
+	 *
+	 * @since 0.15.0
+	 *
+	 * @param string|false $relative What WordPress computed, false when it gave up.
+	 * @param string       $src      The script's full URL.
+	 *
+	 * @return string|false
+	 */
+	public static function script_translations_relative_path( $relative, $src ) {
+		$base = (string) wp_parse_url( Sports_Leagues::url(), PHP_URL_PATH );
+		$path = (string) wp_parse_url( (string) $src, PHP_URL_PATH );
+
+		if ( '' === $base || ! str_starts_with( $path, $base ) ) {
+			return $relative;
+		}
+
+		return substr( $path, strlen( $base ) );
 	}
 
 	/**
@@ -81,6 +136,93 @@ class Sports_Leagues_Assets {
 	}
 
 	/**
+	 * Add the public SVG sprite to the WP 7.1 iframed editor canvas.
+	 *
+	 * SL templates draw their icons as SAME-document fragment references - <use xlink:href="#icon-*">
+	 * - so the sprite has to sit in the same document as the markup that points at it. The front end
+	 * gets it on "wp_footer", but _wp_get_iframed_editor_assets() builds the canvas document out of
+	 * wp_print_styles() + wp_print_head_scripts() + wp_print_footer_scripts() and fires no footer
+	 * action ( wp-includes/block-editor.php ), so every icon in a block preview renders blank.
+	 *
+	 * The collected assets are concatenated into the canvas <head>, and the editor drops the whole
+	 * initial <body>, so the sprite cannot travel as plain markup. It ships as an inline script on a
+	 * src-less handle instead - see get_svg_sprite_inline_js(). Same approach as FL 0.18.5.
+	 *
+	 * @since 0.15.0
+	 */
+	public function editor_canvas_svg_icons() {
+
+		if ( ! self::is_iframed_editor_canvas() ) {
+			return;
+		}
+
+		$inline_js = self::get_svg_sprite_inline_js( Sports_Leagues::dir( 'public/img/svg-icons.svg' ), 'sl-canvas-icons' );
+
+		if ( '' === $inline_js ) {
+			return;
+		}
+
+		wp_register_script( 'sl-canvas-icons', false, [], Sports_Leagues::VERSION, true );
+		wp_enqueue_script( 'sl-canvas-icons' );
+		wp_add_inline_script( 'sl-canvas-icons', $inline_js );
+	}
+
+	/**
+	 * Whether the current "enqueue_block_assets" pass is collecting assets for the iframed editor
+	 * canvas ( as opposed to the front end or the parent editor document ).
+	 *
+	 * _wp_get_iframed_editor_assets() forces "should_load_block_editor_scripts_and_styles" to false for
+	 * the duration of its own do_action( 'enqueue_block_assets' ). In wp-admin that hook otherwise only
+	 * fires from wp_common_block_scripts_and_styles(), which early-returns when the same flag is false -
+	 * so inside an "enqueue_block_assets" callback the pair below is an exact test, not a heuristic.
+	 *
+	 * Only call from an "enqueue_block_assets" callback.
+	 *
+	 * @since 0.15.0
+	 *
+	 * @return bool
+	 */
+	public static function is_iframed_editor_canvas(): bool {
+
+		return is_admin() && ! wp_should_load_block_editor_scripts_and_styles();
+	}
+
+	/**
+	 * Build the inline JS that injects an SVG sprite into the current document.
+	 *
+	 * Shared by core and premium - both ship their own public sprite and both have to reach the canvas.
+	 * The script runs while the canvas <head> is still parsing, so it appends to documentElement when
+	 * there is no body yet; <use href="#id"> resolves by document-wide id lookup, so the position in the
+	 * tree does not matter.
+	 *
+	 * @since 0.15.0
+	 *
+	 * @param string $sprite_file Absolute path to the SVG sprite file.
+	 * @param string $marker_id   Id stamped on the injected <svg>, also used as the re-run guard.
+	 *
+	 * @return string Inline JS, or an empty string when the sprite is missing or unreadable.
+	 */
+	public static function get_svg_sprite_inline_js( string $sprite_file, string $marker_id ): string {
+
+		if ( ! file_exists( $sprite_file ) ) {
+			return '';
+		}
+
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local plugin asset, not a remote request.
+		$sprite = trim( (string) file_get_contents( $sprite_file ) );
+
+		if ( '' === $sprite ) {
+			return '';
+		}
+
+		return sprintf(
+			'(function(){if(document.getElementById(%1$s)){return;}var h=document.createElement("div");h.innerHTML=%2$s;var s=h.firstElementChild;if(s){s.id=%1$s;(document.body||document.documentElement).appendChild(s);}})();',
+			wp_json_encode( $marker_id ),
+			wp_json_encode( $sprite, JSON_HEX_TAG | JSON_HEX_AMP )
+		);
+	}
+
+	/**
 	 * Load admin scripts and styles
 	 */
 	public function admin_enqueue_scripts() {
@@ -92,16 +234,6 @@ class Sports_Leagues_Assets {
 		} else {
 			wp_enqueue_style( 'sl_styles_global', Sports_Leagues::url( 'admin/css/global.css' ), [], Sports_Leagues::VERSION );
 		}
-
-		/*
-		|--------------------------------------------------------------------------
-		| Modaal
-		|
-		| @license  MIT
-		| @link     https://github.com/humaan/Modaal
-		|--------------------------------------------------------------------------
-		*/
-		wp_enqueue_script( 'modaal', Sports_Leagues::url( 'vendor/modaal/modaal.min.js' ), [ 'jquery', 'underscore' ], Sports_Leagues::VERSION, false );
 
 		/*
 		|--------------------------------------------------------------------------
@@ -147,68 +279,43 @@ class Sports_Leagues_Assets {
 		// Load styles and scripts (limit to plugin pages)
 		$current_screen = get_current_screen();
 
-		$page_prefix              = sanitize_title( _x( 'Sports Leagues', 'admin menu title', 'sports-leagues' ) );
-		$page_settings_prefix     = sanitize_title( _x( 'Settings & Tools', 'admin menu title', 'sports-leagues' ) );
-		$page_translations_prefix = sanitize_title( esc_html__( 'Translations', 'sports-leagues' ) );
+		$game_events_screen = Sports_Leagues_Admin_UI::screen_id( 'sports_leagues_event' );
 
-		$plugin_pages = [
-			'sl_player',
-			'sl_team',
-			'sl_venue',
-			'sl_tournament',
-			'sl_standing',
-			'sl_game',
-			'sl_official',
-			'sl_staff',
-			'toplevel_page_sports-leagues',
+		$plugin_pages = array_merge(
+			[
+				'sl_player',
+				'sl_team',
+				'sl_venue',
+				'sl_tournament',
+				'sl_standing',
+				'sl_game',
+				'sl_official',
+				'sl_staff',
+				'toplevel_page_sports-leagues',
 
-			// Support
-			'sports-leagues_page_support',
-			$page_prefix . '_page_support',
+				// Game Admin List
+				'edit-sl_game',
 
-			// Settings
-			'toplevel_page_sports_leagues_settings',
-			'tournaments_page_sl-standing-settings',
+				// Tournament Admin List
+				'edit-sl_tournament',
 
-			'sports-settings_page_sports_leagues_config',
-			$page_settings_prefix . '_page_sports_leagues_config',
-
-			// toolbox
-			'sports-leagues_page_sl-toolbox',
-			$page_prefix . '_page_sl-toolbox',
-
-			// Text Options (under Translations menu)
-			'translations_page_sports_leagues_text',
-			$page_translations_prefix . '_page_sports_leagues_text',
-
-			// Game Events
-			'sports-settings_page_sports_leagues_event',
-			$page_settings_prefix . '_page_sports_leagues_event',
-
-			'sports-leagues_page_sl-plugin-customize',
-			$page_prefix . '_page_sl-plugin-customize',
-
-			'sports-leagues_page_sl-import-tool',
-			$page_prefix . '_page_sl-import-tool',
-
-			// Player Stats
-			'sports-settings_page_sl-player-stats',
-			$page_settings_prefix . '_page_sl-player-stats',
-
-			// Shortcodes page
-			'sports-leagues_page_sl-shortcodes',
-			$page_prefix . '_page_sl-shortcodes',
-
-			// Configurator page
-			'sports-settings_page_sl-configurator',
-			$page_settings_prefix . '_page_sl-configurator',
-
-			// Game Admin List
-			'edit-sl_game',
-
-			// Tournament Admin List
-			'edit-sl_tournament',
-		];
+				// Leagues list + Add / Edit League (0.15.0 5d.1)
+				'edit-sl_league',
+			],
+			// Pages under the Sports Leagues menu (screen ids from their registration, 0.15.0).
+			Sports_Leagues_Admin_UI::screen_ids(
+				[
+					'support',
+					'sl-standing-settings',
+					'sl-toolbox',
+					'sports_leagues_event',
+					'sl-import-tool',
+					'sl-player-stats',
+					'sl-shortcodes',
+					'sl-configurator',
+				]
+			)
+		);
 
 		/**
 		 * Filters plugin pages.
@@ -219,7 +326,7 @@ class Sports_Leagues_Assets {
 		 */
 		$plugin_pages = apply_filters( 'sports-leagues/admin/plugin_pages', $plugin_pages );
 
-		if ( in_array( $current_screen->id, [ 'sports-settings_page_sports_leagues_event', $page_settings_prefix . '_page_sports_leagues_event' ], true ) ) {
+		if ( $game_events_screen === $current_screen->id ) {
 			wp_enqueue_media();
 		}
 
@@ -337,59 +444,109 @@ class Sports_Leagues_Assets {
 			$this->app_scripts_loader( $current_screen->id );
 		}
 
-		// Load Google Maps only for Venue page
+		// Leaflet for the venue editor's map picker only
 		if ( 'sl_venue' === $current_screen->id ) {
-
-			if ( Sports_Leagues_Options::get_value( 'google_maps_api' ) ) {
-				$google_maps_api_key = '?key=' . Sports_Leagues_Options::get_value( 'google_maps_api' );
-
-				wp_enqueue_script( 'google-maps-api-3', '//maps.googleapis.com/maps/api/js' . $google_maps_api_key . '&libraries=places', [], 3, false );
-			}
-		}
-
-		if ( 'edit-sl_game' === $current_screen->id ) {
-			wp_enqueue_script( 'jquery-ui-datepicker' );
+			Sports_Leagues_Venue_Map::enqueue_assets();
 		}
 	}
 
 	public function app_scripts_loader( $current_screen_id ) {
 
-		wp_register_script( 'vuejs-sl-3', Sports_Leagues::url( 'vendor/vuejs/vue.runtime.global.prod.min.js' ), [], '3.3.4', false );
+		wp_register_script( 'vuejs-sl-3', Sports_Leagues::url( 'vendor/vuejs/vue.runtime.global.prod.min.js' ), [], Sports_Leagues::VERSION, false );
 
-		$loader_data     = [];
-		$page_prefix     = sanitize_title( _x( 'Sports Leagues', 'admin menu title', 'sports-leagues' ) );
-		$settings_prefix = sanitize_title( _x( 'Settings & Tools', 'admin menu title', 'sports-leagues' ) );
+		$loader_data = [];
 
-		if ( in_array( $current_screen_id, [ 'sports-settings_page_sl-configurator', $settings_prefix . '_page_sl-configurator' ], true ) ) {
+		if ( in_array( $current_screen_id, Sports_Leagues_Admin_UI::screen_ids( [ 'sl-configurator', 'sl-player-stats', 'sports_leagues_event', 'sl-standing-settings' ] ), true ) ) {
 			/*
 			|--------------------------------------------------------------------------
-			| Configurator
+			| Sport Setup (Sport, Stats, Game Events + Standing Rules tabs)
 			|--------------------------------------------------------------------------
 			*/
-			$loader_data['src']  = Sports_Leagues::url( 'admin/js/app/configurator.min.js' );
-			$loader_data['deps'] = [ 'vuejs-sl-3' ];
+			$loader_data['src']          = Sports_Leagues::url( 'admin/js/app/sport-setup.min.js' );
+			$loader_data['deps']         = [ 'vuejs-sl-3', 'wp-i18n' ];
+			$loader_data['translations'] = true;
 
 		} elseif ( 'sl_team' === $current_screen_id ) {
 			/*
 			|--------------------------------------------------------------------------
-			| Team Edit
+			| Team Edit (0.15.0 5b.1a): the editor, then the roster app it hosts until 5b.1b
 			|--------------------------------------------------------------------------
 			*/
-			$loader_data['src'] = Sports_Leagues::url( 'admin/js/app/roster.min.js' );
-		} elseif ( 'tournaments_page_sl-standing-settings' === $current_screen_id ) {
+			$loader_data['src']          = Sports_Leagues::url( 'admin/js/app/team.min.js' );
+			$loader_data['deps']         = [ 'vuejs-sl-3', 'sl_admin', 'wp-i18n' ];
+			$loader_data['translations'] = true;
+
+			wp_enqueue_editor();
+			wp_enqueue_media();
+		} elseif ( isset( Sports_Leagues_Person_Editor::KINDS[ $current_screen_id ] ) ) {
 			/*
 			|--------------------------------------------------------------------------
-			| Standing Settings
+			| Player / Staff / Official Edit (0.15.0 5b.2a): one editor, `kind` per post type
 			|--------------------------------------------------------------------------
 			*/
-			$loader_data['src'] = Sports_Leagues::url( 'admin/js/app/standing-settings.min.js' );
+			$loader_data['src']          = Sports_Leagues::url( 'admin/js/app/person.min.js' );
+			$loader_data['deps']         = [ 'vuejs-sl-3', 'sl_admin', 'wp-i18n' ];
+			$loader_data['translations'] = true;
+
+			wp_enqueue_editor();
+			wp_enqueue_media();
+		} elseif ( 'sl_venue' === $current_screen_id ) {
+			/*
+			|--------------------------------------------------------------------------
+			| Venue Edit (0.15.0 5d.2): the person editor's layout + the map picker
+			|--------------------------------------------------------------------------
+			*/
+			$loader_data['src']          = Sports_Leagues::url( 'admin/js/app/venue.min.js' );
+			$loader_data['deps']         = [ 'vuejs-sl-3', 'sl_admin', 'wp-i18n', 'anwp-sl-leaflet' ];
+			$loader_data['translations'] = true;
+
+			wp_enqueue_editor();
+			wp_enqueue_media();
+		} elseif ( 'edit-sl_game' === $current_screen_id ) {
+			/*
+			|--------------------------------------------------------------------------
+			| Games list (0.15.0 5b.3b): filter bar, Add result and notice islands
+			|--------------------------------------------------------------------------
+			*/
+			$loader_data['src']          = Sports_Leagues::url( 'admin/js/app/games-list.min.js' );
+			$loader_data['deps']         = [ 'vuejs-sl-3', 'sl_admin', 'wp-i18n' ];
+			$loader_data['translations'] = true;
+		} elseif ( 'edit-sl_league' === $current_screen_id ) {
+			/*
+			|--------------------------------------------------------------------------
+			| Leagues list + Add / Edit League (0.15.0 5d.1): the Country combobox island
+			|--------------------------------------------------------------------------
+			*/
+			$loader_data['src']          = Sports_Leagues::url( 'admin/js/app/league.min.js' );
+			$loader_data['deps']         = [ 'vuejs-sl-3', 'sl_admin', 'jquery', 'wp-i18n' ];
+			$loader_data['translations'] = true;
 		} elseif ( 'sl_tournament' === $current_screen_id ) {
 			/*
 			|--------------------------------------------------------------------------
-			| Game Edit
+			| Tournament Edit (0.15.0 5b.4b): one editor for free + premium
 			|--------------------------------------------------------------------------
 			*/
-			$loader_data['src'] = Sports_Leagues::url( 'admin/js/app/tournament.min.js' );
+			$loader_data['src']          = Sports_Leagues::url( 'admin/js/app/tournament.min.js' );
+			$loader_data['deps']         = [ 'vuejs-sl-3', 'sl_admin', 'wp-i18n' ];
+			$loader_data['translations'] = true;
+
+			wp_enqueue_editor();
+			wp_enqueue_media();
+		} elseif ( 'sl_game' === $current_screen_id && in_array( sports_leagues()->game->get_current_game_screen()['screen'] ?? '', [ 'editor', 'setup', 'structure' ], true ) ) {
+			/*
+			|--------------------------------------------------------------------------
+			| Game Edit (0.15.0 5b.5b) + the setup card for a new game / Change Structure (5b.5e-3)
+			|--------------------------------------------------------------------------
+			*/
+			$loader_data['src']          = Sports_Leagues::url( 'admin/js/app/game.min.js' );
+			$loader_data['deps']         = [ 'vuejs-sl-3', 'sl_admin', 'wp-i18n' ];
+			$loader_data['translations'] = true;
+
+			// Text and Media (5b.5e-1): CMB2's wp_editor() used to bring these.
+			if ( sports_leagues()->game->get_editor_post() ) {
+				wp_enqueue_editor();
+				wp_enqueue_media();
+			}
 		} elseif ( 'sl_standing' === $current_screen_id ) {
 			/*
 			|--------------------------------------------------------------------------
@@ -400,8 +557,15 @@ class Sports_Leagues_Assets {
 				$loader_data['src'] = Sports_Leagues::url( 'admin/js/app/standing-setup.min.js' );
 			} else {
 				$loader_data['src']  = Sports_Leagues::url( 'admin/js/app/standing.min.js' );
-				$loader_data['deps'] = [ 'vuejs-sl-3', 'sl_admin', 'wp-color-picker' ];
+				$loader_data['deps'] = [ 'vuejs-sl-3', 'sl_admin', 'wp-color-picker', 'wp-i18n' ];
+
+				// Ranking and Columns (5d.3r r.3) reuses the Standing Rules tab's rows + column dialog, whose strings are wp.i18n.
+				$loader_data['translations'] = true;
 				wp_enqueue_style( 'wp-color-picker' );
+
+				// Table notes editor (5d.3): CMB2's wp_editor() used to bring these.
+				wp_enqueue_editor();
+				wp_enqueue_media();
 			}
 		}
 
@@ -431,6 +595,11 @@ class Sports_Leagues_Assets {
 			);
 
 			wp_enqueue_script( 'sl-admin-vue', $script_data['src'], $script_data['deps'], Sports_Leagues::VERSION, $script_data['in_footer'] );
+
+			// wp.i18n strings: WP looks the JSON up by the md5 of the unminified path (admin/js/app/{name}.js).
+			if ( ! empty( $script_data['translations'] ) ) {
+				wp_set_script_translations( 'sl-admin-vue', 'sports-leagues', Sports_Leagues::dir( 'languages' ) );
+			}
 		}
 
 		/*
@@ -438,21 +607,20 @@ class Sports_Leagues_Assets {
 		| Admin App
 		|--------------------------------------------------------------------------
 		*/
-		$admin_app_pages = [
-			$page_prefix . '_page_sl-import-tool',
-			'sports-leagues_page_sl-import-tool',
-			$page_prefix . '_page_sl-toolbox',
-			'sports-leagues_page_sl-toolbox',
-			'toplevel_page_sports-leagues',
-			'sports-settings_page_sports_leagues_event',
-			$settings_prefix . '_page_sports_leagues_event',
-			'sl_game',
-			'sports-settings_page_sl-player-stats',
-			$settings_prefix . '_page_sl-player-stats',
-		];
+		$admin_app_pages   = Sports_Leagues_Admin_UI::screen_ids( [ 'sl-import-tool', 'sl-toolbox' ] );
+		$admin_app_pages[] = 'sl_game';
+
+		// Dashboard (board 4): What's new folds with WP's postbox.js, which keeps the state per user.
+		if ( 'toplevel_page_sports-leagues' === $current_screen_id ) {
+			wp_enqueue_script( 'postbox' );
+		}
 
 		if ( in_array( $current_screen_id, $admin_app_pages, true ) ) {
-			wp_enqueue_script( 'sl-admin-core-app', Sports_Leagues::url( 'admin/js/admin-core.min.js' ), [], Sports_Leagues::VERSION, true );
+			wp_enqueue_script( 'sl-admin-core-app', Sports_Leagues::url( 'admin/js/admin-core.min.js' ), [ 'wp-i18n' ], Sports_Leagues::VERSION, true );
+
+			// Data Import grid strings (wp.i18n). WP looks the JSON up as "sports-leagues-{locale}-{md5 of admin/js/admin-core.js}.json":
+			// in bundled mode script_translations_relative_path() keeps that name (SL-BUG-153).
+			wp_set_script_translations( 'sl-admin-core-app', 'sports-leagues', Sports_Leagues::dir( 'languages' ) );
 		}
 	}
 
@@ -651,11 +819,31 @@ class Sports_Leagues_Assets {
 
 
 	/**
-	 * Load admin scripts and styles
+	 * Public styles in the block editor - the parent document and the WP 7.1 iframed canvas.
 	 *
-	 * @since 0.1.0
+	 * "enqueue_block_assets" is the only hook that reaches the canvas. WP fires it once per editor
+	 * document, each time against its own WP_Styles, so each gets one copy of the inline CSS - no
+	 * "run once" guard ( the canvas pass runs first and would starve the parent ).
+	 * The front end keeps "wp_enqueue_scripts": there "enqueue_block_assets" fires from
+	 * wp_common_block_scripts_and_styles(), ahead of the theme's sheets, and would change the cascade.
+	 *
+	 * @since 0.15.0
 	 */
-	public function public_enqueue_scripts() {
+	public function editor_enqueue_styles() {
+
+		if ( ! is_admin() ) {
+			return;
+		}
+
+		$this->public_enqueue_styles();
+	}
+
+	/**
+	 * Load public styles.
+	 *
+	 * @since 0.15.0
+	 */
+	public function public_enqueue_styles() {
 
 		/*
 		|--------------------------------------------------------------------------
@@ -664,18 +852,26 @@ class Sports_Leagues_Assets {
 		*/
 		$dynamic_css = $this->plugin->customizer->get_customizer_css();
 
+		// Layout Builder 2 look ( tokens + the blocks the classic pages share with Premium ).
+		wp_enqueue_style( self::LB_STYLE, Sports_Leagues::url( is_rtl() ? 'public/css/lb-rtl.min.css' : 'public/css/lb.min.css' ), [], Sports_Leagues::VERSION );
+		Sports_Leagues_Look::add_inline_css( self::LB_STYLE );
+
 		if ( is_rtl() ) {
 			wp_enqueue_style( 'sl_styles_rtl', Sports_Leagues::url( 'public/css/styles-rtl.min.css' ), [], Sports_Leagues::VERSION );
 
 			if ( $dynamic_css ) {
 				wp_add_inline_style( 'sl_styles_rtl', wp_strip_all_tags( $dynamic_css ) );
 			}
+
+			Sports_Leagues_Dark_Mode::add_inline_css( 'sl_styles_rtl' );
 		} else {
 			wp_enqueue_style( 'sl_styles', Sports_Leagues::url( 'public/css/styles.min.css' ), [], Sports_Leagues::VERSION );
 
 			if ( $dynamic_css ) {
 				wp_add_inline_style( 'sl_styles', wp_strip_all_tags( $dynamic_css ) );
 			}
+
+			Sports_Leagues_Dark_Mode::add_inline_css( 'sl_styles' );
 		}
 
 		/*
@@ -694,6 +890,67 @@ class Sports_Leagues_Assets {
 			wp_enqueue_style( 'sl_flags', Sports_Leagues::url( 'vendor/world-flags-sprite/stylesheets/flags32.css' ), [], Sports_Leagues::VERSION );
 			wp_enqueue_style( 'sl_flags_16', Sports_Leagues::url( 'vendor/world-flags-sprite/stylesheets/flags16.css' ), [], Sports_Leagues::VERSION );
 		}
+
+		/*
+		|--------------------------------------------------------------------------
+		| Additional Inline CSS
+		|--------------------------------------------------------------------------
+		*/
+		$inline_css = [
+			'[sl-x-cloak] { display: none !important; }', // AlpineJS support
+			'body:not(.editor-styles-wrapper) .sl-not-ready {opacity: 0; transition: opacity 0.5s ease; visibility: hidden;}', // Hide some content before DOM loaded (never in the iframed editor canvas - it doesn't get .sl-ready)
+			'body.sl-ready .sl-not-ready {opacity: 1; visibility: visible;}',
+		];
+
+		wp_add_inline_style( is_rtl() ? 'sl_styles_rtl' : 'sl_styles', implode( ' ', $inline_css ) );
+	}
+
+	/**
+	 * Public scripts in the block editor - the parent document and the WP 7.1 iframed canvas.
+	 *
+	 * Same shape as editor_enqueue_styles(): the bundle runs inside the canvas, where the block
+	 * previews live ( listeners bound in the parent never see the canvas DOM ). One copy of the
+	 * inline "window.AnWPSL" per editor document, no "run once" guard. The front end keeps
+	 * "wp_enqueue_scripts": "enqueue_block_assets" fires there ahead of the theme's scripts.
+	 *
+	 * @since 0.15.0
+	 */
+	public function editor_enqueue_scripts() {
+
+		if ( ! is_admin() ) {
+			return;
+		}
+
+		$this->public_enqueue_scripts();
+	}
+
+	/**
+	 * Data for the public "window.AnWPSL" object - shared by the core and premium bundles.
+	 *
+	 * @since 0.15.0
+	 * @return array
+	 */
+	public function get_public_js_data(): array {
+		return [
+			'ajax_url'     => admin_url( 'admin-ajax.php' ),
+			'spinner_url'  => admin_url( '/images/spinner.gif' ),
+			'loader'       => includes_url( 'js/tinymce/skins/lightgray/img/loader.gif' ),
+			'public_nonce' => wp_create_nonce( 'sl-public-nonce' ),
+			'rest_root'    => esc_url_raw( rest_url() ),
+			'native_yt'    => in_array( Sports_Leagues_Options::get_value( 'preferred_video_player' ), [ 'youtube', 'mixed' ], true ) ? 'yes' : '',
+			// Plyr's icon sprite and blank video ship in core ( Plyr's defaults load them from cdn.plyr.io ).
+			'plyr_url'     => Sports_Leagues::url( 'vendor/plyr/' ),
+		];
+	}
+
+	/**
+	 * Load public scripts.
+	 *
+	 * Styles are in public_enqueue_styles().
+	 *
+	 * @since 0.1.0
+	 */
+	public function public_enqueue_scripts() {
 
 		/*
 		|--------------------------------------------------------------------------
@@ -735,31 +992,9 @@ class Sports_Leagues_Assets {
 		// sl_l10n
 		wp_add_inline_script(
 			'anwp-sl-public',
-			'window.AnWPSL = ' . wp_json_encode(
-				[
-					'ajax_url'     => admin_url( 'admin-ajax.php' ),
-					'spinner_url'  => admin_url( '/images/spinner.gif' ),
-					'loader'       => includes_url( 'js/tinymce/skins/lightgray/img/loader.gif' ),
-					'public_nonce' => wp_create_nonce( 'sl-public-nonce' ),
-					'rest_root'    => esc_url_raw( rest_url() ),
-					'native_yt'    => in_array( Sports_Leagues_Options::get_value( 'preferred_video_player' ), [ 'youtube', 'mixed' ], true ) ? 'yes' : '',
-				]
-			),
+			'window.AnWPSL = ' . wp_json_encode( $this->get_public_js_data() ),
 			'before'
 		);
-
-		/*
-		|--------------------------------------------------------------------------
-		| Additional Inline CSS
-		|--------------------------------------------------------------------------
-		*/
-		$inline_css = [
-			'[sl-x-cloak] { display: none !important; }', // AlpineJS support
-			'body:not(.editor-styles-wrapper) .sl-not-ready {opacity: 0; transition: opacity 0.5s ease; visibility: hidden;}', // Hide some content before DOM loaded (never in the iframed editor canvas - it doesn't get .sl-ready)
-			'body.sl-ready .sl-not-ready {opacity: 1; visibility: visible;}',
-		];
-
-		wp_add_inline_style( is_rtl() ? 'sl_styles_rtl' : 'sl_styles', implode( ' ', $inline_css ) );
 	}
 
 	/**
@@ -787,7 +1022,7 @@ class Sports_Leagues_Assets {
 
 		if ( $load_legacy_bootstrap ) {
 			if ( is_rtl() ) {
-				wp_enqueue_style( 'sl_legacy_bootstrap_rtl', Sports_Leagues::url( 'public/css/styles-legacy-bootstrap-rtl.min.css' ), [ 'sl_styles' ], Sports_Leagues::VERSION );
+				wp_enqueue_style( 'sl_legacy_bootstrap_rtl', Sports_Leagues::url( 'public/css/styles-legacy-bootstrap-rtl.min.css' ), [ 'sl_styles_rtl' ], Sports_Leagues::VERSION );
 			} else {
 				wp_enqueue_style( 'sl_legacy_bootstrap', Sports_Leagues::url( 'public/css/styles-legacy-bootstrap.min.css' ), [ 'sl_styles' ], Sports_Leagues::VERSION );
 			}
@@ -818,7 +1053,7 @@ class Sports_Leagues_Assets {
 
 		if ( $load_legacy_grid ) {
 			if ( is_rtl() ) {
-				wp_enqueue_style( 'sl_legacy_grid_rtl', Sports_Leagues::url( 'public/css/styles-legacy-grid-rtl.min.css' ), [ 'sl_styles' ], Sports_Leagues::VERSION );
+				wp_enqueue_style( 'sl_legacy_grid_rtl', Sports_Leagues::url( 'public/css/styles-legacy-grid-rtl.min.css' ), [ 'sl_styles_rtl' ], Sports_Leagues::VERSION );
 			} else {
 				wp_enqueue_style( 'sl_legacy_grid', Sports_Leagues::url( 'public/css/styles-legacy-grid.min.css' ), [ 'sl_styles' ], Sports_Leagues::VERSION );
 			}

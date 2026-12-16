@@ -10,7 +10,7 @@
  * @package       Sports-Leagues/Templates
  * @since         0.5.13
  *
- * @version       0.13.5
+ * @version       0.15.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -32,7 +32,7 @@ $official                 = (object) [];
 $official->photo_id       = get_post_meta( $data->official_id, '_thumbnail_id', true );
 $official->group          = get_post_meta( $data->official_id, '_sl_group', true );
 $official->place_of_birth = get_post_meta( $data->official_id, '_sl_place_of_birth', true );
-$official->nationality    = maybe_unserialize( get_post_meta( $data->official_id, '_sl_nationality', true ) );
+$official->nationality    = get_post_meta( $data->official_id, '_sl_nationality', true );
 $official->birth_date     = get_post_meta( $data->official_id, '_sl_date_of_birth', true );
 
 /**

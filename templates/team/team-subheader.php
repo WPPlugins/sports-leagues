@@ -2,6 +2,9 @@
 /**
  * The Template for displaying Team >> SubHeader Section.
  *
+ * The team bar above a team's part of a game section or player statistics, in Layout Builder 2's look
+ * ( board 20 ): the small crest and the team name, no team colour.
+ *
  * This template can be overridden by copying it to yourtheme/sports-leagues/team/team-subheader.php.
  *
  * @var object $data - Object with args.
@@ -10,7 +13,7 @@
  * @package       Sports-Leagues/Templates
  * @since         0.1.0
  *
- * @version       0.12.6
+ * @version       0.15.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -21,27 +24,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 $data = (object) wp_parse_args(
 	$data,
 	[
-		'is_home'         => '',
-		'bg_color'        => '',
-		'team_color'      => '',
-		'colorize_header' => '',
-		'team_logo'       => '',
-		'team_title'      => '',
+		'is_home'    => '',
+		'team_logo'  => '',
+		'team_title' => '',
 	]
 );
-
-$wrapper_classes = [];
-
-if ( ! $data->is_home ) {
-	$wrapper_classes[] = 'flex-row-reverse';
-}
-
-if ( ! $data->colorize_header ) {
-	$wrapper_classes[] = 'anwp-bg-light';
-}
 ?>
-<div class="p-2 my-2 d-flex align-items-center team_header <?php echo esc_attr( implode( ' ', $wrapper_classes ) ); ?>"
-	style="<?php echo $data->colorize_header ? esc_html( 'background-color: ' . $data->bg_color ) : ''; ?>">
-	<img class="team-logo anwp-object-contain anwp-w-40 anwp-h-40 my-0 mb-0 p-0" src="<?php echo esc_attr( $data->team_logo ); ?>" alt="<?php echo esc_html( $data->team_title ); ?>">
-	<div class="mx-3 d-inline-block"><?php echo esc_html( $data->team_title ); ?></div>
+<div class="anwp-sl-lb__team team_header team_header--<?php echo $data->is_home ? 'home' : 'away'; ?>">
+	<?php if ( $data->team_logo ) : ?>
+		<img class="anwp-sl-lb__crest-sm" src="<?php echo esc_url( $data->team_logo ); ?>" alt="" width="24" height="24" loading="lazy">
+	<?php endif; ?>
+	<span><?php echo esc_html( $data->team_title ); ?></span>
 </div>

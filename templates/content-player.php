@@ -9,7 +9,7 @@
  * @package       Sports-Leagues/Templates
  * @since         0.1.0
  *
- * @version       0.10.2
+ * @version       0.15.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -55,9 +55,8 @@ do_action( 'sports-leagues/tmpl-player/before_wrapper', $player_id );
 	$player_sections = [
 		'header',
 		'description',
-		'total-stats',
-		'stats',
-		'games',
+		'total-stats', // Season Statistics ( board 22 ).
+		'stats',       // Game Log: also lists the games the old "games" section ( Played Games ) listed.
 		'missed',
 		'gallery',
 	];

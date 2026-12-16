@@ -54,7 +54,7 @@ class Sports_Leagues_Widget_Standing extends Sports_Leagues_Widget {
 			[
 				'id'   => 'docs',
 				'type' => 'docs',
-				'url'  => 'https://anwppro.userecho.com/knowledge-bases/6/articles/91-standing-table-widget',
+				'url'  => Sports_Leagues_Docs::url( 'widget-standing' ),
 			],
 			[
 				'id'      => 'title',

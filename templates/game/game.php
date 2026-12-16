@@ -1,6 +1,13 @@
 <?php
 /**
- * The Template for displaying Game.
+ * The Template for displaying the Game header.
+ *
+ * One header for free and Premium in Layout Builder 2's look ( board 20 / 20b ): the dark band with the
+ * meta line, both teams, the score or kickoff, the period grid, the scoring events and the info line.
+ * Data from Sports_Leagues_Game_Header::get_data().
+ *
+ * Live hooks: the `data-sl-live*` attributes are the slots of Premium's live scoring read path
+ * ( `data-sl-live-kickoff` = the kickoff an unfinished game opens its poll window from ).
  *
  * This template can be overridden by copying it to yourtheme/sports-leagues/game/game.php.
  *
@@ -10,278 +17,201 @@
  * @package       Sports-Leagues/Templates
  * @since         0.1.0
  *
- * @version       0.13.7
+ * @version       0.15.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$data = (object) wp_parse_args(
-	$data,
-	[
-		'aggtext'            => '',
-		'attendance'         => '',
-		'away_link'          => '',
-		'away_logo'          => '',
-		'away_scores'        => '',
-		'away_team'          => '',
-		'away_title'         => '',
-		'context'            => 'shortcode',
-		'finished'           => '',
-		'game_date'          => '',
-		'game_day'           => '',
-		'game_id'            => '',
-		'game_time'          => '',
-		'home_link'          => '',
-		'home_logo'          => '',
-		'home_scores'        => '',
-		'home_team'          => '',
-		'home_title'         => '',
-		'kickoff'            => '',
-		'permalink'          => '',
-		'show_game_datetime' => true,
-		'special_status'     => '',
-		'stage_id'           => '',
-		'tournament_id'      => '',
-		'venue_id'           => '',
-	]
-);
+$sl_header = Sports_Leagues_Game_Header::get_data( $data );
 
-$finished = Sports_Leagues::string_to_bool( $data->finished );
+if ( empty( $sl_header ) ) {
+	return;
+}
 
-// Get header events
-$header_events = sports_leagues()->event->get_game_events_to_render( $data->game_id, 'header' );
-$temp_players  = sports_leagues()->game->get_temp_players( $data->game_id );
+$sl_scored     = 'finished' === $sl_header['state'];
+$sl_live       = 'live' === $sl_header['state'] ? (array) ( $sl_header['live'] ?? [] ) : [];
+$sl_home_score = (string) $sl_header['scores']['home'];
+$sl_away_score = (string) $sl_header['scores']['away'];
+$sl_numeric    = is_numeric( $sl_home_score ) && is_numeric( $sl_away_score );
+$sl_home_lose  = $sl_scored && $sl_numeric && $sl_home_score + 0 < $sl_away_score + 0;
+$sl_away_lose  = $sl_scored && $sl_numeric && $sl_away_score + 0 < $sl_home_score + 0;
+$sl_under      = (array) $sl_header['under'];
+$sl_bg_type    = (string) ( $sl_header['background']['type'] ?? '' );
+$sl_bg_url     = (string) ( $sl_header['background']['url'] ?? '' );
+
+$sl_gh_classes = [
+	'anwp-sl-lb__gh',
+	'anwp-sl-lb__gh--' . sanitize_html_class( $sl_header['state'] ),
+	$sl_header['compact'] ? 'anwp-sl-lb__gh--compact' : '',
+	$sl_header['countdown'] ? 'has-cd' : '',
+	'photo' === $sl_bg_type && $sl_bg_url ? 'is-photo' : '',
+];
+
+$sl_render_side = static function ( array $team, string $side ) use ( $sl_header ) {
+	?>
+	<div class="anwp-sl-lb__gh-team anwp-sl-lb__gh-team--<?php echo esc_attr( $side ); ?><?php echo empty( $team['form'] ) ? '' : ' has-form'; ?>">
+		<?php if ( ! empty( $team['logo'] ) ) : ?>
+			<img class="anwp-sl-lb__gh-logo" src="<?php echo esc_url( $team['logo'] ); ?>" alt="" width="76" height="76" loading="lazy">
+		<?php endif; ?>
+		<?php
+		// A long name gets its abbreviation as a phone-width fallback ( the CSS swaps them; screen readers keep the full name ).
+		$sl_nick = esc_html( $team['title'] ?? '' );
+
+		if ( ! empty( $team['short'] ) ) {
+			$sl_nick = '<span class="anwp-sl-lb__gh-full">' . $sl_nick . '</span><span class="anwp-sl-lb__gh-short" aria-hidden="true">' . esc_html( $team['short'] ) . '</span>';
+		}
+		?>
+		<div class="anwp-sl-lb__gh-nick<?php echo empty( $team['short'] ) ? '' : ' has-short'; ?>">
+			<?php if ( ! empty( $team['link'] ) ) : ?>
+				<a href="<?php echo esc_url( $team['link'] ); ?>"><?php echo $sl_nick; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?></a>
+			<?php else : ?>
+				<?php echo $sl_nick; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>
+			<?php endif; ?>
+		</div>
+		<?php if ( ! empty( $team['form'] ) ) : ?>
+			<div class="anwp-sl-lb__form" role="list" aria-label="<?php echo esc_attr( $sl_header['labels']['form'] ); ?>">
+				<?php foreach ( $team['form'] as $sl_chip ) : ?>
+					<span role="listitem" class="anwp-sl-lb__res anwp-sl-lb__res--<?php echo esc_attr( $sl_chip['result'] ); ?>" title="<?php echo esc_attr( $sl_chip['title'] ); ?>"><?php echo esc_html( $sl_chip['label'] ); ?></span>
+				<?php endforeach; ?>
+			</div>
+		<?php endif; ?>
+	</div>
+	<?php
+};
 ?>
+<div class="anwp-sl-lb__block anwp-sl-lb__block--game_header game-header game-status__<?php echo absint( $sl_header['finished'] ); ?> anwp-section"
+	data-sl-game-datetime="<?php echo esc_attr( $sl_header['kickoff_c'] ); ?>">
+	<div class="<?php echo esc_attr( implode( ' ', array_filter( $sl_gh_classes ) ) ); ?>" data-sl-live-game="<?php echo absint( $sl_header['game_id'] ); ?>"<?php echo $sl_live ? ' data-sl-live-state="' . esc_attr( $sl_live['state'] ?? 'live' ) . '"' : ''; ?><?php echo ! $sl_live && ! empty( $sl_header['poll_from'] ) ? ' data-sl-live-kickoff="' . absint( $sl_header['poll_from'] ) . '"' : ''; ?>>
 
-<div class="game-header game-status__<?php echo esc_attr( $data->finished ); ?> anwp-section anwp-bg-light anwp-border anwp-border-light"
-	data-sl-game-datetime="<?php echo esc_attr( $data->kickoff_c ); ?>">
-
-	<?php
-	/*
-	|--------------------------------------------------------------------
-	| Header Top - Breadcrumbs (Tournament, Stage, GameDay)
-	|--------------------------------------------------------------------
-	*/
-	?>
-	<div class="game-header__top px-3 py-1 anwp-text-center">
-		<a class="anwp-link-without-effects" href="<?php echo esc_url( get_permalink( $data->tournament_id ) ); ?>"><?php echo esc_html( get_the_title( (int) $data->tournament_id ) ); ?></a>
-		<span class="game-header__top-separator">></span>
-		<a class="text-nowrap anwp-link-without-effects" href="<?php echo esc_url( get_permalink( $data->stage_id ) ); ?>"><?php echo esc_html( get_the_title( (int) $data->stage_id ) ); ?></a>
-
-		<?php if ( $data->game_day ) : ?>
-			<span class="game-header__top-separator">></span>
-			<span class="text-nowrap"><?php echo esc_html( Sports_Leagues_Text::get_value( 'game__header__game_day', __( 'Game Day', 'sports-leagues' ) ) ) . ': ' . esc_html( $data->game_day ); ?></span>
+		<?php // Background layer ( Premium › Header background, board 26 ): the sport's court lines, or the photo under the header colour. ?>
+		<?php if ( 'lines' === $sl_bg_type && $sl_bg_url ) : ?>
+			<span class="anwp-sl-lb__gh-lines" aria-hidden="true" style="<?php echo esc_attr( 'background-image: url("' . esc_url_raw( $sl_bg_url ) . '")' ); ?>"></span>
+		<?php elseif ( 'photo' === $sl_bg_type && $sl_bg_url ) : ?>
+			<img class="anwp-sl-lb__gh-photo" src="<?php echo esc_url( $sl_bg_url ); ?>" alt="" loading="lazy">
 		<?php endif; ?>
-	</div>
 
-	<?php
-	/*
-	|--------------------------------------------------------------------
-	| Date and Time
-	|--------------------------------------------------------------------
-	*/
-	?>
-	<div class="py-2 game-header__kickoff anwp-text-center d-flex align-items-center justify-content-center">
-		<?php if ( $data->show_game_datetime ) : ?>
-			<?php if ( $data->game_date ) : ?>
-				<div class="mx-2 d-flex align-items-center">
-					<svg class="anwp-icon mr-1">
-						<use xlink:href="#icon-calendar"></use>
-					</svg>
-					<span class="game__date-formatted"><?php echo esc_html( $data->game_date ); ?></span>
-				</div>
-			<?php endif; ?>
-			<?php if ( $data->game_time && 'TBD' !== $data->special_status ) : ?>
-				<div class="mx-2 d-flex align-items-center">
-					<svg class="game-header__clock-icon anwp-icon anwp-icon--feather mr-1">
-						<use xlink:href="#icon-clock-alt"></use>
-					</svg>
-					<span class="anwp-leading-1 game__time-formatted"><?php echo esc_html( $data->game_time ); ?></span>
-				</div>
-			<?php endif; ?>
-		<?php endif; ?>
-	</div>
-
-	<?php
-	/*
-	|--------------------------------------------------------------------
-	| Scores Block
-	|--------------------------------------------------------------------
-	*/
-	?>
-	<div class="game-header__main d-sm-flex">
-		<div class="game-header__team-wrapper game-header__team-home anwp-flex-1 d-flex flex-sm-column align-items-center position-relative mb-3 mb-sm-0">
-			<?php if ( $data->home_logo ) : ?>
-				<a class="anwp-link-without-effects anwp-cursor-pointer" href="<?php echo esc_url( $data->home_link ); ?>">
-					<img loading="lazy" width="80" height="80" class="anwp-object-contain game-header__team-logo anwp-flex-none mb-0 mx-3 anwp-w-80 anwp-h-80"
-						src="<?php echo esc_url( $data->home_logo ); ?>" alt="<?php echo esc_attr( $data->home_title ); ?>">
-				</a>
-			<?php endif; ?>
-
-			<div class="game-header__team-title anwp-leading-1 text-truncate anwp-text-sm-center pt-1 pb-2 anwp-break-word">
-				<?php echo esc_html( $data->home_title ); ?>
-			</div>
-
-			<?php if ( 'hide' !== Sports_Leagues_Customizer::get_value( 'game', 'team_series_game_header' ) ) : ?>
-				<div class="d-none d-sm-flex justify-content-center">
-					<?php
-					sports_leagues()->helper->get_team_form(
-						[
-							'team_id'        => $data->home_team,
-							'kickoff_before' => $data->kickoff,
-							'echo'           => true,
-						]
-					);
-					?>
-				</div>
-			<?php endif; ?>
-
-			<?php if ( $finished ) : ?>
-				<div class="game-header__scores-wrapper anwp-font-semibold d-inline-block d-sm-none ml-auto px-3">
-					<span class="game-header__scores-number"><?php echo esc_html( $data->home_scores ); ?></span>
-				</div>
-			<?php endif; ?>
-		</div>
-
-		<?php if ( $finished ) : ?>
-			<div class="game-header__scores-wrapper d-sm-flex align-items-center mx-2 mx-sm-4 anwp-font-semibold d-none">
-				<span class="game-header__scores-number mx-1"><?php echo esc_html( $data->home_scores ); ?></span>
-				<span class="game-header__scores-number mx-1"><?php echo esc_html( $data->away_scores ); ?></span>
-			</div>
-		<?php else : ?>
-			<div class="d-sm-flex align-items-center mx-2 mx-sm-4 d-none">
-				<span class="mx-1 game-header__scores-vs">vs</span>
+		<?php if ( $sl_header['meta'] ) : ?>
+			<div class="anwp-sl-lb__gh-meta">
+				<?php foreach ( $sl_header['meta'] as $sl_item ) : ?>
+					<?php if ( $sl_item['url'] ) : ?>
+						<a href="<?php echo esc_url( $sl_item['url'] ); ?>"><?php echo esc_html( $sl_item['text'] ); ?></a>
+					<?php else : ?>
+						<span><?php echo esc_html( $sl_item['text'] ); ?></span>
+					<?php endif; ?>
+				<?php endforeach; ?>
 			</div>
 		<?php endif; ?>
 
-		<div class="game-header__team-wrapper game-header__team-away anwp-flex-1 d-flex flex-sm-column align-items-center position-relative">
-			<?php if ( $data->away_logo ) : ?>
-				<a class="anwp-link-without-effects anwp-cursor-pointer" href="<?php echo esc_url( $data->away_link ); ?>">
-					<img loading="lazy" width="80" height="80" class="anwp-object-contain game-header__team-logo anwp-flex-none mb-0 mx-3 anwp-w-80 anwp-h-80"
-						src="<?php echo esc_url( $data->away_logo ); ?>" alt="<?php echo esc_attr( $data->away_title ); ?>">
-				</a>
-			<?php endif; ?>
+		<div class="anwp-sl-lb__gh-main">
+			<?php $sl_render_side( (array) $sl_header['home'], 'home' ); ?>
 
-			<div class="game-header__team-title anwp-leading-1 text-truncate anwp-text-sm-center pt-1 pb-2 anwp-break-word">
-				<?php echo esc_html( $data->away_title ); ?>
+			<div class="anwp-sl-lb__gh-mid">
+				<?php // Before the result the score stays hidden ( a live script fills it and shows it ), "vs" stands in; a live game shows it. ?>
+				<div class="anwp-sl-lb__gh-score"<?php echo $sl_scored || $sl_live ? '' : ' hidden'; ?>>
+					<span class="game--home-score<?php echo $sl_home_lose ? ' is-lose' : ''; ?>" data-sl-live="home"><?php echo esc_html( $sl_home_score ); ?></span>
+					<span class="anwp-sl-lb__gh-sep" aria-hidden="true">:</span>
+					<span class="game--away-score<?php echo $sl_away_lose ? ' is-lose' : ''; ?>" data-sl-live="away"><?php echo esc_html( $sl_away_score ); ?></span>
+				</div>
+				<?php if ( ! $sl_scored && ! $sl_live ) : ?>
+					<span class="anwp-sl-lb__gh-vs" aria-hidden="true"><?php echo esc_html( $sl_header['labels']['vs'] ); ?></span>
+				<?php endif; ?>
+
+				<?php // No whitespace inside: an empty chip hides ( :empty ) until the live script writes the clock. ?>
+				<?php if ( $sl_live ) : ?>
+					<span class="anwp-sl-lb__gh-status game-header__live-status is-live<?php echo 'break' === ( $sl_live['status']['chip'] ?? '' ) ? ' is-break' : ''; ?>" data-sl-live="status"><?php echo Sports_Leagues_Game_Header::get_live_status_html( $sl_live ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in get_live_status_html(). ?></span>
+					<?php if ( '' !== (string) ( $sl_live['status']['note'] ?? '' ) ) : ?>
+						<span class="anwp-sl-lb__gh-note"><?php echo esc_html( $sl_live['status']['note'] ); ?></span>
+					<?php endif; ?>
+				<?php else : ?>
+					<span class="anwp-sl-lb__gh-status game-header__live-status" data-sl-live="status"><?php echo esc_html( $sl_header['status'] ); ?></span>
+				<?php endif; ?>
+
+				<?php if ( $sl_header['time'] ) : ?>
+					<span class="anwp-sl-lb__gh-time"><?php echo esc_html( $sl_header['time'] ); ?></span>
+				<?php endif; ?>
+
+				<?php if ( $sl_header['countdown'] ) : ?>
+					<div class="anwp-sl-lb__cd" role="timer" aria-label="<?php echo esc_attr( $sl_header['labels']['countdown'] ); ?>"
+						data-sl-lb-countdown="<?php echo esc_attr( $sl_header['countdown']['datetime'] ); ?>"
+						data-sl-lb-countdown-done="<?php echo esc_attr( $sl_header['countdown']['waiting'] ); ?>">
+						<?php foreach ( $sl_header['countdown']['units'] as $sl_unit ) : ?>
+							<div><span class="anwp-sl-lb__cd-n" data-sl-lb-cd="<?php echo esc_attr( $sl_unit['u'] ); ?>"><?php echo esc_html( $sl_unit['n'] ); ?></span><span class="anwp-sl-lb__cd-l"><?php echo esc_html( $sl_unit['l'] ); ?></span></div>
+						<?php endforeach; ?>
+					</div>
+				<?php endif; ?>
+
+				<?php if ( $sl_header['waiting'] ) : ?>
+					<span class="anwp-sl-lb__gh-waiting"><?php echo esc_html( $sl_header['waiting'] ); ?></span>
+				<?php endif; ?>
 			</div>
 
-			<?php if ( 'hide' !== Sports_Leagues_Customizer::get_value( 'game', 'team_series_game_header' ) ) : ?>
-				<div class="d-none d-sm-flex justify-content-center">
-					<?php
-					sports_leagues()->helper->get_team_form(
-						[
-							'team_id'        => $data->away_team,
-							'kickoff_before' => $data->kickoff,
-							'echo'           => true,
-						]
-					);
-					?>
-				</div>
-			<?php endif; ?>
+			<?php $sl_render_side( (array) $sl_header['away'], 'away' ); ?>
 
-			<?php if ( $finished ) : ?>
-				<div class="game-header__scores-wrapper anwp-font-semibold d-inline-block d-sm-none ml-auto px-3">
-					<span class="game-header__scores-number"><?php echo esc_html( $data->away_scores ); ?></span>
-				</div>
+			<?php if ( ! empty( $sl_header['periods']['rows'] ) ) : ?>
+				<?php
+				sports_leagues()->load_partial(
+					[
+						'periods' => $sl_header['periods'],
+						'label'   => $sl_header['labels']['periods'],
+					],
+					'game/game-periods'
+				);
+				?>
+			<?php elseif ( ! $sl_scored ) : ?>
+				<?php // A live game's grid before any period has a score ( the live script swaps it in ) and the API live script's grid; empty = hidden. ?>
+				<div class="anwp-sl-lb__gh-live-periods game-header__countdown" data-sl-live="periods"></div>
 			<?php endif; ?>
 		</div>
-	</div>
 
-	<?php
-	/*
-	|--------------------------------------------------------------------
-	| Header Events
-	|--------------------------------------------------------------------
-	*/
-	?>
-	<div class="d-flex px-sm-3 px-2 mb-4">
-		<div class="anwp-flex-1 game-header__events">
-			<?php
-			if ( ! empty( $header_events[ $data->home_team ] ) && is_array( $header_events[ $data->home_team ] ) ) :
-				foreach ( $header_events[ $data->home_team ] as $header_event ) :
-					sports_leagues()->event->render_event( 'header', $header_event, 'home', $temp_players );
-				endforeach;
-			endif;
-			?>
-		</div>
-		<div class="anwp-flex-1 game-header__events">
-			<?php
-			if ( ! empty( $header_events[ $data->away_team ] ) && is_array( $header_events[ $data->away_team ] ) ) :
-				foreach ( $header_events[ $data->away_team ] as $header_event ) :
-					sports_leagues()->event->render_event( 'header', $header_event, 'away', $temp_players );
-				endforeach;
-			endif;
-			?>
-		</div>
-	</div>
-
-	<?php
-	/*
-	|--------------------------------------------------------------------
-	| Outcome Label
-	|--------------------------------------------------------------------
-	*/
-	if ( Sports_Leagues::string_to_bool( $data->finished ) ) :
-
-		// Render Period Scores
-		echo sports_leagues()->game->render_period_scores( $data ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-
-		// Render Finished label
-		?>
-		<div class="game-header__finished-label anwp-text-center py-3">
-			<span class="px-2 py-1">
-				<?php echo esc_html( Sports_Leagues_Text::get_value( 'game__header__full_time', __( 'Full Time', 'sports-leagues' ) ) ); ?>
-			</span>
-		</div>
 		<?php
-	else :
-		if ( 'PST' === $data->special_status ) :
-			?>
-			<div class="game-header__finished-label anwp-text-center py-3">
-				<span class="px-2 py-1"><?php echo esc_html( Sports_Leagues_Text::get_value( 'game__game__game_postponed', __( 'Game Postponed', 'sports-leagues' ) ) ); ?></span>
-			</div>
-			<?php
-		elseif ( '0000-00-00 00:00:00' !== $data->kickoff && $data->kickoff ) :
-			sports_leagues()->load_partial( $data, 'game/game-countdown', 'modern' );
-		endif;
-	endif;
+		sports_leagues()->load_partial(
+			[
+				'under' => $sl_under,
+			],
+			'game/game-header-events'
+		);
+		?>
 
+		<?php if ( $sl_header['info'] ) : ?>
+			<div class="anwp-sl-lb__gh-foot">
+				<span class="anwp-sl-lb__gh-info">
+					<?php foreach ( $sl_header['info'] as $sl_item ) : ?>
+						<?php if ( isset( $sl_item['people'] ) ) : ?>
+							<span class="anwp-sl-lb__gh-off">
+								<?php if ( '' !== $sl_item['label'] ) : ?>
+									<span class="anwp-sl-lb__gh-off-label"><?php echo esc_html( $sl_item['label'] ); ?>:</span>
+								<?php endif; ?>
+								<?php
+								// One string: template whitespace between the names would print "A , B".
+								$sl_people = [];
+
+								foreach ( $sl_item['people'] as $sl_person ) {
+									$sl_people[] = $sl_person['url']
+										? '<a href="' . esc_url( $sl_person['url'] ) . '">' . esc_html( $sl_person['text'] ) . '</a>'
+										: '<span>' . esc_html( $sl_person['text'] ) . '</span>';
+								}
+
+								echo implode( ', ', $sl_people ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+								?>
+							</span>
+						<?php elseif ( $sl_item['url'] ) : ?>
+							<a href="<?php echo esc_url( $sl_item['url'] ); ?>"><?php echo esc_html( $sl_item['text'] ); ?></a>
+						<?php else : ?>
+							<span><?php echo esc_html( $sl_item['text'] ); ?></span>
+						<?php endif; ?>
+					<?php endforeach; ?>
+				</span>
+			</div>
+		<?php endif; ?>
+	</div>
+	<?php
+	/**
+	 * Game actions ( Premium Advanced Buttons ) - under the band, on the page ground.
+	 *
+	 * @since 0.1.0
+	 */
 	do_action( 'sports-leagues/game-actions', (array) $data, 'game-header' );
-
-	/*
-	|--------------------------------------------------------------------
-	| Footer
-	|--------------------------------------------------------------------
-	*/
 	?>
-	<div class="game-header__footer py-1 px-2 mt-2 anwp-text-center">
-		<?php
-		// Game venue
-		$venue = intval( $data->venue_id ) ? get_post( $data->venue_id ) : null;
-
-		if ( $venue && 'publish' === $venue->post_status ) {
-			echo '<svg class="anwp-icon mr-1 anwp-icon--s14"><use xlink:href="#icon-location"></use></svg>';
-			echo '<a class="anwp-link anwp-link-without-effects" href="' . esc_url( get_permalink( $venue ) ) . '">' . esc_html( $venue->post_title ) . '</a>';
-		}
-
-		if ( (int) $data->attendance ) {
-			echo '<span class="anwp-words-separator mx-2">|</span>';
-			echo esc_html( Sports_Leagues_Text::get_value( 'game__header__attendance', __( 'Attendance', 'sports-leagues' ) ) ) . ': ';
-			echo esc_html( number_format_i18n( (int) $data->attendance ) );
-		}
-
-		if ( $data->aggtext ) {
-			echo '<span class="anwp-words-separator mx-2">|</span>';
-			echo esc_html( $data->aggtext );
-		}
-
-		// Officials
-		echo '<div>';
-		sports_leagues()->official->render_game_officials( $data->game_id );
-		echo '</div>';
-		?>
-	</div>
 </div>

@@ -9,7 +9,7 @@
  * @package       Sports-Leagues/Templates
  * @since         0.1.0
  *
- * @version       0.7.0
+ * @version       0.15.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -17,7 +17,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Prepare tmpl data
-$team   = get_post();
+$team = get_post();
+
+// A hidden team ( Premium registers the `sl-hidden` status ) has no public page.
+if ( 'sl-hidden' === $team->post_status ) {
+	return;
+}
+
 $prefix = '_sl_';
 $data   = [];
 
@@ -92,8 +98,52 @@ do_action( 'sports-leagues/tmpl-team/before_wrapper', $team );
 	 */
 	$team_sections = apply_filters( 'sports-leagues/tmpl-team/sections', $team_sections, $data );
 
+	// The game lists ( Upcoming + Finished ) get a side column when something prints into it ( Premium: the
+	// Game calendar, 0.15.0 step 7.7a ); shown from a 1000px wide page column ( lb2/_team-header.scss ).
+	$games_sections = [ 'upcoming', 'finished' ];
+	$games_aside    = '';
+
+	if ( array_intersect( $games_sections, $team_sections ) ) {
+		ob_start();
+
+		/**
+		 * Fires to fill the side column of the team page's game lists ( Upcoming + Finished ).
+		 *
+		 * @since 0.15.0
+		 *
+		 * @param array $data Team data ( team_id, season_id, ... ).
+		 */
+		do_action( 'sports-leagues/tmpl-team/games_aside', $data );
+
+		$games_aside = trim( (string) ob_get_clean() );
+	}
+
+	$games_open  = false;
+	$close_games = static function ( string $aside ) {
+		echo '</div><aside class="anwp-sl-lb anwp-sl-lb__team-games-aside">' . $aside . '</aside></div></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- hook output, escaped by its callbacks.
+	};
+
 	foreach ( $team_sections as $section ) {
+		$is_games = in_array( $section, $games_sections, true );
+
+		if ( $games_open && ! $is_games ) {
+			$close_games( $games_aside );
+
+			$games_open  = false;
+			$games_aside = '';
+		}
+
+		if ( $is_games && '' !== $games_aside && ! $games_open ) {
+			echo '<div class="anwp-section anwp-sl-lb__team-games-wrap"><div class="anwp-sl-lb__team-games"><div class="anwp-sl-lb__team-games-main">';
+
+			$games_open = true;
+		}
+
 		sports_leagues()->load_partial( $data, 'team/team-' . sanitize_key( $section ) );
+	}
+
+	if ( $games_open ) {
+		$close_games( $games_aside );
 	}
 	?>
 </div>

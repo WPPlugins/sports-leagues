@@ -85,7 +85,7 @@ if ( ! empty( $database_tables ) && is_array( $database_tables ) ) {
 				<p class="anwp-mt-0 anwp-mb-3 anwp-text-sm anwp-text-blue-700">
 					<?php echo esc_html_x( 'If you find a bug, need help, or would like to request a feature, please visit our support forum.', 'support page', 'sports-leagues' ); ?>
 				</p>
-				<a href="https://anwppro.userecho.com/communities/4-sports-leagues"
+				<a href="https://support.anwp.pro/communities/4-sports-leagues"
 				   target="_blank"
 				   class="button button-primary anwp-d-inline-flex anwp-items-center anwp-justify-center">
 					<span class="dashicons dashicons-external anwp-dashicons-18"></span>
@@ -232,6 +232,30 @@ if ( ! empty( $database_tables ) && is_array( $database_tables ) ) {
 		<?php endif; ?>
 	</div>
 
+	<!-- Setup history -->
+	<?php $sl_setup_history = sports_leagues()->config_history->get_text(); ?>
+	<div class="anwp-p-4 anwp-mb-4 anwp-bg-gray-50 anwp-border anwp-border-gray-400 anwp-rounded">
+		<h3 class="anwp-mt-0 anwp-mb-2 anwp-text-base anwp-font-semibold anwp-d-flex anwp-items-center">
+			<span class="dashicons dashicons-backup anwp-dashicons-18 anwp-text-gray-600 anwp-mr-2"></span>
+			<?php esc_html_e( 'Setup history', 'sports-leagues' ); ?>
+		</h3>
+		<p class="anwp-text-sm anwp-text-gray-600 anwp-mt-0 anwp-mb-3">
+			<?php
+			/* translators: %d: number of changes kept. */
+			echo esc_html( sprintf( __( 'Every change to Sport Setup, newest first (the last %d are kept). Copy it when a setup change may have caused an issue.', 'sports-leagues' ), Sports_Leagues_Config_History::MAX_ENTRIES ) );
+			?>
+		</p>
+		<?php if ( '' === $sl_setup_history ) : ?>
+			<p class="anwp-text-gray-500 anwp-text-sm anwp-m-0"><?php esc_html_e( 'No Sport Setup changes recorded yet.', 'sports-leagues' ); ?></p>
+		<?php else : ?>
+			<textarea id="anwp-setup-history" readonly class="large-text code" rows="10" style="font-family: monospace; font-size: 12px;"><?php echo esc_textarea( $sl_setup_history ); ?></textarea>
+			<button type="button" class="button anwp-mt-2 anwp-d-inline-flex anwp-items-center anwp-justify-center" onclick="document.getElementById('anwp-setup-history').select(); document.execCommand('copy'); this.querySelector('.anwp-copy-text').textContent = '<?php esc_attr_e( 'Copied!', 'sports-leagues' ); ?>'; setTimeout(() => this.querySelector('.anwp-copy-text').textContent = '<?php esc_attr_e( 'Copy to Clipboard', 'sports-leagues' ); ?>', 2000);">
+				<span class="dashicons dashicons-admin-page anwp-dashicons-18"></span>
+				<span class="anwp-ml-2 anwp-copy-text"><?php esc_html_e( 'Copy to Clipboard', 'sports-leagues' ); ?></span>
+			</button>
+		<?php endif; ?>
+	</div>
+
 	<!-- Copy System Info -->
 	<div class="anwp-p-4 anwp-bg-gray-50 anwp-border anwp-border-gray-400 anwp-rounded">
 		<h3 class="anwp-mt-0 anwp-mb-2 anwp-text-base anwp-font-semibold anwp-d-flex anwp-items-center">
@@ -247,12 +271,14 @@ if ( ! empty( $database_tables ) && is_array( $database_tables ) ) {
 			echo "WordPress Version: " . esc_html( $wp_version ) . "\n";
 			echo "PHP Version: " . esc_html( phpversion() ) . "\n";
 			echo "DB Version: " . esc_html( get_option( 'sl_db_version' ) ) . "\n";
+			echo get_option( 'sl_db_upgrade_error' ) ? "Upgrade Error: " . esc_html( get_option( 'sl_db_upgrade_error' ) ) . "\n" : '';
 			echo "Games: " . (int) $games_qty . "\n";
 			echo "Stats Records: " . (int) $stats_qty . "\n";
 			echo "Server Timezone: " . esc_html( date_default_timezone_get() ) . "\n";
 			echo "WP Timezone: " . esc_html( get_option( 'timezone_string' ) ?: 'Not set' ) . "\n";
 			echo "Site Locale: " . esc_html( get_locale() ) . "\n";
 			echo "Active Plugins: " . esc_html( implode( ', ', $active_plugins_list ) ) . "\n";
+			echo '' === $sl_setup_history ? '' : "\n=== Setup history (last 10) ===\n" . esc_textarea( sports_leagues()->config_history->get_text( 10 ) ) . "\n";
 			?></textarea>
 		<button type="button" class="button anwp-mt-2 anwp-d-inline-flex anwp-items-center anwp-justify-center" onclick="document.getElementById('anwp-system-info').select(); document.execCommand('copy'); this.querySelector('.anwp-copy-text').textContent = '<?php esc_attr_e( 'Copied!', 'sports-leagues' ); ?>'; setTimeout(() => this.querySelector('.anwp-copy-text').textContent = '<?php esc_attr_e( 'Copy to Clipboard', 'sports-leagues' ); ?>', 2000);">
 			<span class="dashicons dashicons-admin-page anwp-dashicons-18"></span>

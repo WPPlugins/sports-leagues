@@ -2,6 +2,8 @@
 /**
  * The Template for displaying Standing Table Shortcode.
  *
+ * LB2's standings grid with column auto-fit ( the grid itself: standing/standing-grid.php ).
+ *
  * This template can be overridden by copying it to yourtheme/sports-leagues/shortcode-standing.php.
  *
  * @var object $data - Object with shortcode data.
@@ -10,7 +12,7 @@
  * @package       Sports-Leagues/Templates
  * @since         0.1.0
  *
- * @version       0.14.1
+ * @version       0.15.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -21,6 +23,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 if ( empty( $data->id ) || 'sl_standing' !== get_post_type( $data->id ) ) {
 	return;
 }
+
+// Merge with default params ( before the layout filter, so an alternative layout gets them too - SL-BUG-058 )
+$data = (object) wp_parse_args(
+	$data,
+	[
+		'title'           => '',
+		'context'         => 'shortcode',
+		'partial'         => '',
+		'subheader_text'  => '',
+		'subheader_class' => '',
+		'bottom_link'     => '',
+		'link_text'       => '',
+		'exclude_ids'     => '',
+	]
+);
 
 /**
  * Disable loading default standing layout.
@@ -43,210 +60,77 @@ if ( apply_filters( 'sports-leagues/tmpl-standing/disable_default_layout', false
 	return;
 }
 
-// Prepare data
 $standing_id = (int) $data->id;
-
-$table        = json_decode( get_post_meta( $standing_id, '_sl_table_main', true ) );
-$table_colors = json_decode( get_post_meta( $standing_id, '_sl_table_colors', true ) );
-$table_notes  = get_post_meta( $standing_id, '_sl_table_notes', true );
+$table       = Sports_Leagues_Standing_Table::prepare( $standing_id, '', $data );
 
 // Check data is valid
 if ( null === $table ) {
-	// something went wrong
 	return;
 }
 
-// Check table colors
-if ( is_object( $table_colors ) ) {
-	$table_colors = (array) $table_colors;
-}
+$show_full_screen = 'no' !== Sports_Leagues_Customizer::get_value( 'standing', 'show_standing_full_screen_link' );
+$wrapper_id       = Sports_Leagues_Standing_Table::get_wrapper_id( $standing_id, '' );
 
-// Merge with default params
-$data = (object) wp_parse_args(
-	$data,
-	[
-		'title'           => '',
-		'context'         => 'shortcode',
-		'partial'         => '',
-		'subheader_text'  => '',
-		'subheader_class' => '',
-		'bottom_link'     => '',
-		'link_text'       => '',
-	]
-);
+ob_start();
 
 /**
- * Filter: sports-leagues/tmpl-standing/columns_order
+ * Fires in the standing's top row, between the group label and the full-screen link
+ * ( Premium prints its conference / division switcher here ).
  *
- * @since 0.1.0
+ * @param object $data        Template args.
+ * @param int    $standing_id Standing ID.
+ * @param string $layout      '' ( full ) or 'mini' ( the mini has no top row: there it fires right above the grid ).
  *
- * @param array
- * @param object  $standing_id
- * @param string  $layout
+ * @since 0.15.0
  */
-$columns_order = apply_filters(
-	'sports-leagues/tmpl-standing/columns_order',
-	[ 'played', 'all_win', 'draw', 'all_loss', 'pts' ],
-	$standing_id,
-	''
-);
+do_action( 'sports-leagues/tmpl-standing/before_grid', $data, $standing_id, '' );
 
-// Prepare data
-$columns_config = sports_leagues()->config->get_standing_config();
-
-$exclude_ids = [];
-if ( ! empty( $data->exclude_ids ) ) {
-	$exclude_ids = array_map( 'absint', explode( ',', $data->exclude_ids ) );
-}
-
-$wrapper_id = 'anwp-modaal-standing-' . absint( $standing_id );
-
-// Get teams form (series)
-$team_ids   = wp_list_pluck( $table, 'team_id' );
-$teams_form = sports_leagues()->helper->get_teams_form( $team_ids, $standing_id );
-
-// Slice table if partial option is set
-if ( $data->partial ) {
-	$table = sports_leagues()->standing->get_standing_partial_data( $table, $data->partial );
-}
+$top_extra = trim( ob_get_clean() );
 ?>
-<div class="anwp-b-wrap ppp standing standing--shortcode standing__inner standing-<?php echo (int) $standing_id; ?> context--<?php echo esc_attr( $data->context ); ?>">
+<div class="anwp-sl-lb anwp-sl-lb--standing standing standing--shortcode standing__inner standing-<?php echo (int) $standing_id; ?> context--<?php echo esc_attr( $data->context ); ?>">
 	<?php if ( $data->title ) : ?>
-		<h4 class="standing__title"><?php echo esc_html( $data->title ); ?></h4>
+		<div class="anwp-sl-lb__header"><span class="anwp-sl-lb__header-text standing__title"><?php echo esc_html( $data->title ); ?></span></div>
 	<?php endif; ?>
 
-	<?php if ( $data->subheader_text ) : ?>
-		<div class="anwp-block-subheader anwp-bg-light p-1 d-flex align-items-center flex-wrap <?php echo esc_attr( $data->subheader_class ); ?>">
-			<div><?php echo esc_html( $data->subheader_text ); ?></div>
+	<?php if ( $data->subheader_text || $show_full_screen || $top_extra ) : ?>
+		<div class="anwp-sl-lb__st-top <?php echo esc_attr( $data->subheader_class ); ?>">
+			<?php if ( $data->subheader_text ) : ?>
+				<div class="anwp-sl-lb__st-group"><?php echo esc_html( $data->subheader_text ); ?></div>
+			<?php endif; ?>
 
-			<?php if ( 'no' !== Sports_Leagues_Customizer::get_value( 'standing', 'show_standing_full_screen_link' ) ) : ?>
-				<a class="ml-auto text-muted small anwp-sl-modal-full-open d-none d-sm-block text-right" href="#" data-target="#<?php echo esc_attr( $wrapper_id ); ?>">
+			<?php echo $top_extra; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- action output, escaped by its callbacks ?>
+
+			<?php if ( $show_full_screen ) : ?>
+				<a class="anwp-sl-lb__st-full-screen anwp-sl-modal-full-open" href="#" data-target="#<?php echo esc_attr( $wrapper_id ); ?>">
+					<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
 					<?php echo esc_html( Sports_Leagues_Text::get_value( 'shortcode__standing__show_in_full_screen', __( 'show in full screen', 'sports-leagues' ) ) ); ?>
 				</a>
 			<?php endif; ?>
 		</div>
 	<?php endif; ?>
 
-	<?php if ( 'no' !== Sports_Leagues_Customizer::get_value( 'standing', 'show_standing_full_screen_link' ) && ! $data->subheader_text ) : ?>
-		<a class="text-muted small anwp-sl-modal-full-open mt-n3 d-none d-sm-block text-right" href="#" data-target="#<?php echo esc_attr( $wrapper_id ); ?>">
-			<?php echo esc_html( Sports_Leagues_Text::get_value( 'shortcode__standing__show_in_full_screen', __( 'show in full screen', 'sports-leagues' ) ) ); ?>
-		</a>
-	<?php endif; ?>
+	<?php
+	sports_leagues()->load_partial(
+		[
+			'table'      => $table,
+			'wrapper_id' => $wrapper_id,
+			'label'      => $data->subheader_text ? $data->subheader_text : ( $data->title ? $data->title : get_the_title( $standing_id ) ),
+		],
+		'standing/standing-grid'
+	);
+	?>
 
-	<div class="table-responsive mb-2" id="<?php echo esc_attr( $wrapper_id ); ?>">
-		<table class="table table-bordered standing-table anwp-text-center mb-1 table-sm w-100">
-			<thead>
-			<tr class="standing-table__header-row anwp-bg-light">
-				<th class="standing-table__cell" style="width: 5%;">#</th>
-				<th class="standing-table__cell text-left"><?php echo esc_html( Sports_Leagues_Text::get_value( 'shortcode__standing__team', __( 'Team', 'sports-leagues' ) ) ); ?></th>
+	<?php
+	if ( 'tournament' === $data->bottom_link ) :
+		$stage_post = get_post( absint( get_post_meta( $standing_id, '_sl_stage_id', true ) ) );
 
-				<?php foreach ( $columns_order as $col ) : ?>
-					<th class="standing-table__cell" data-toggle="anwp-sl-tooltip"
-						data-tippy-content="<?php echo esc_html( empty( $columns_config[ $col ]['name'] ) ? '' : $columns_config[ $col ]['name'] ); ?>">
-						<?php echo esc_html( empty( $columns_config[ $col ]['abbr'] ) ? $col : $columns_config[ $col ]['abbr'] ); ?>
-					</th>
-				<?php endforeach; ?>
-			</tr>
-			</thead>
-
-			<tbody>
+		if ( $stage_post && $stage_post->post_parent ) :
+			?>
+			<div class="anwp-sl-lb__st-link">
+				<a href="<?php echo esc_url( get_permalink( $stage_post->post_parent ) ); ?>"><?php echo esc_html( $data->link_text ? $data->link_text : get_the_title( $stage_post->post_parent ) ); ?></a>
+			</div>
 			<?php
-			foreach ( $table as $row ) :
-
-				if ( in_array( (int) $row->team_id, $exclude_ids, true ) ) {
-					continue;
-				}
-
-				// Prepare Color Class
-				$color_class = '';
-				$color_style = '';
-
-				if ( ! empty( $table_colors[ 'p' . $row->place ] ) ) {
-					if ( '#' === mb_substr( $table_colors[ 'p' . $row->place ], 0, 1 ) ) {
-						$color_style = 'background-color: ' . esc_attr( $table_colors[ 'p' . $row->place ] );
-					} else {
-						$color_class = 'anwp-bg-' . $table_colors[ 'p' . $row->place ] . '-light';
-					}
-				}
-
-				if ( ! empty( $table_colors[ 't' . $row->team_id ] ) ) {
-					if ( '#' === mb_substr( $table_colors[ 't' . $row->team_id ], 0, 1 ) ) {
-						$color_style = 'background-color: ' . esc_attr( $table_colors[ 't' . $row->team_id ] );
-					} else {
-						$color_class = 'anwp-bg-' . $table_colors[ 't' . $row->team_id ] . '-light';
-					}
-				}
-
-				$team = sports_leagues()->team->get_team_by_id( $row->team_id );
-
-				// Skip row if team not found
-				if ( ! $team ) {
-					continue;
-				}
-				?>
-				<tr class="standing-table__row team-<?php echo (int) $row->team_id; ?> place-<?php echo (int) $row->place; ?>">
-
-					<td class="standing-table__cell <?php echo esc_attr( $color_class ); ?>" style="<?php echo esc_attr( $color_style ); ?>">
-						<span><?php echo esc_html( $row->place ); ?></span>
-					</td>
-
-					<td class="standing-table__cell text-left">
-						<div class="p-0 m-0 d-flex align-items-center">
-							<?php if ( $team->logo ) : ?>
-								<div class="team-logo__cover team-logo__cover--small mr-2" style="background-image: url('<?php echo esc_url( $team->logo ); ?>')"></div>
-							<?php endif; ?>
-							<a class="team__link anwp-link anwp-link-without-effects text-nowrap mr-2 position-relative" href="<?php echo esc_url( $team->link ); ?>">
-								<?php echo esc_html( $team->title ); ?>
-								<?php if ( 'no' !== Sports_Leagues_Customizer::get_value( 'standing', 'show_team_series' ) ) : ?>
-									<div class="standing-table__mini-cell-form d-lg-none d-flex text-nowrap position-absolute">
-										<?php
-										if ( ! empty( $teams_form[ $row->team_id ] ) ) {
-											echo $teams_form[ $row->team_id ]; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-										}
-										?>
-									</div>
-								<?php endif; ?>
-							</a>
-							<?php if ( 'no' !== Sports_Leagues_Customizer::get_value( 'standing', 'show_team_series' ) ) : ?>
-								<div class="standing-table__cell-form d-none d-lg-flex ml-auto text-nowrap">
-									<?php
-									if ( ! empty( $teams_form[ $row->team_id ] ) ) {
-										echo $teams_form[ $row->team_id ]; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-									}
-									?>
-								</div>
-							<?php endif; ?>
-						</div>
-					</td>
-
-					<?php foreach ( $columns_order as $col ) : ?>
-						<td class="standing-table__cell">
-							<?php echo esc_html( $row->{$col} ); ?>
-						</td>
-					<?php endforeach; ?>
-				</tr>
-			<?php endforeach; ?>
-			</tbody>
-
-		</table>
-	</div>
-
-	<?php if ( $table_notes ) : ?>
-		<div class="standing-table__notes mt-2 mb-3">
-			<?php echo wp_kses_post( sports_leagues()->standing->prepare_table_notes( $table_notes ) ); ?>
-		</div>
-	<?php endif; ?>
-
-	<?php if ( ! empty( $data->bottom_link ) ) : ?>
-		<div class="standing-table__tournament-link mt-2">
-			<?php
-			if ( 'tournament' === $data->bottom_link ) :
-				$stage_id         = absint( get_post_meta( $standing_id, '_sl_stage_id', true ) );
-				$stage_post       = get_post( $stage_id );
-				$tournament_title = $stage_post->post_parent ? get_the_title( $stage_post->post_parent ) : '';
-				?>
-				<a href="<?php echo esc_url( get_permalink( $stage_post->post_parent ) ); ?>"><?php echo esc_html( $data->link_text ? $data->link_text : $tournament_title ); ?></a>
-			<?php endif; ?>
-		</div>
-	<?php endif; ?>
+		endif;
+	endif;
+	?>
 </div>

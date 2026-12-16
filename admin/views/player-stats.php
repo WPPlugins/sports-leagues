@@ -1,6 +1,6 @@
 <?php
 /**
- * Player Stats Configurator For Sports Leagues
+ * Sport Setup > Stats tab (boards 5f / 5g, rebuilt in 0.15.0 Phase 5.4b).
  *
  * @link       https://anwp.pro
  * @since      0.5.18
@@ -18,158 +18,51 @@ if ( ! current_user_can( 'manage_options' ) ) {
 	wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'sports-leagues' ) );
 }
 
-/*
-|--------------------------------------------------------------------
-| Game Player Stats Options
-|--------------------------------------------------------------------
-*/
-$column_options = [
-	[
-		'type'       => 'simple',
-		'name'       => 'Simple',
-		'abbr'       => '',
-		'visibility' => '',
-		'groups'     => [],
-		'postfix'    => '',
-		'prefix'     => '',
-		'digits'     => '',
-	],
-	[
-		'type'       => 'time',
-		'name'       => 'Time',
-		'abbr'       => '',
-		'visibility' => '',
-		'groups'     => [],
-	],
-	[
-		'type'       => 'composed',
-		'name'       => 'Composed',
-		'abbr'       => '',
-		'visibility' => '',
-		'groups'     => [],
-		'separator'  => '',
-		'field_1'    => '',
-		'field_2'    => '',
-		'field_3'    => '',
-	],
-	[
-		'type'       => 'calculated',
-		'name'       => 'Calculated',
-		'abbr'       => '',
-		'visibility' => '',
-		'groups'     => [],
-		'field_1'    => '',
-		'field_2'    => '',
-		'calc'       => '',
-		'digits'     => '',
-		'postfix'    => '',
-		'prefix'     => '',
-	],
-];
+$sl_stat_options = sports_leagues()->player_stats->get_stat_options();
 
-$column_season_options = [
-	[
-		'type'          => 'simple',
-		'name'          => 'Player Game Stat',
-		'abbr'          => '',
-		'visibility'    => '',
-		'groups'        => [],
-		'game_field_id' => '',
-		'result'        => '',
-		'postfix'       => '',
-		'prefix'        => '',
-		'digits'        => '',
-	],
-	[
-		'type'          => 'time',
-		'name'          => 'Player Game Time Stat',
-		'abbr'          => '',
-		'visibility'    => '',
-		'groups'        => [],
-		'game_field_id' => '',
-		'result'        => '',
-	],
-	[
-		'type'       => 'played',
-		'name'       => 'Games Played',
-		'abbr'       => 'GP',
-		'visibility' => '',
-		'groups'     => [],
-	],
-	[
-		'type'       => 'composed',
-		'name'       => 'Composed',
-		'abbr'       => '',
-		'visibility' => '',
-		'groups'     => [],
-		'separator'  => '',
-		'field_1'    => '',
-		'field_2'    => '',
-		'field_3'    => '',
-	],
-	[
-		'type'       => 'calculated',
-		'name'       => 'Calculated',
-		'abbr'       => '',
-		'visibility' => '',
-		'groups'     => [],
-		'field_1'    => '',
-		'field_2'    => '',
-		'calc'       => '',
-		'digits'     => '',
-	],
-];
+// Entered game stats whose column holds game data: they can be hidden, not deleted (the lock count).
+$sl_entered_ids = [];
 
-/*
-|--------------------------------------------------------------------
-| Localization
-|--------------------------------------------------------------------
-*/
-$config_l10n = [
-	'are_you_sure'   => esc_html__( 'Are you sure?', 'anwp-football-leagues' ),
-	'confirm_delete' => esc_html__( 'Confirm Delete', 'anwp-football-leagues' ),
-];
+foreach ( $sl_stat_options['columns_game'] as $sl_column ) {
+	if ( in_array( $sl_column['type'] ?? '', [ 'simple', 'time' ], true ) ) {
+		$sl_entered_ids[] = absint( $sl_column['id'] ?? 0 );
+	}
+}
 
-/*
-|--------------------------------------------------------------------
-| Meta Data
-|--------------------------------------------------------------------
-*/
-$data = [
-	'columnOptions'       => $column_options,
-	'columnSeasonOptions' => $column_season_options,
-	'columnsGame'         => get_option( 'sl_columns_game' ),
-	'columnsGameLastId'   => absint( get_option( 'sl_columns_game_last_id' ) ),
-	'columnsSeason'       => get_option( 'sl_columns_season' ),
-	'statGroups'          => get_option( 'sl_stat_groups' ),
-	'columnsSeasonLastId' => get_option( 'sl_columns_season_last_id' ),
-	'roster_groups'       => sports_leagues()->config->get_options( 'roster_groups' ),
-	'player_roles'        => sports_leagues()->config->get_options( 'position' ),
-	'l10n'                => $config_l10n,
-	'dbStatIds'           => sports_leagues()->player_stats->get_player_db_stat_ids() ?: [],
-	'spinnerUrl'          => admin_url( 'images/spinner.gif' ),
-	'rest_root'           => esc_url_raw( rest_url() ),
-	'rest_nonce'          => wp_create_nonce( 'wp_rest' ),
-];
+// Preset team stats per sport, for the Team stats card ("Use preset" + suggested items).
+$sl_presets = [];
 
-do_action( 'sports-leagues/stats/before_app' );
+foreach ( Sports_Leagues_Config::get_recommended_configs() as $sl_sport_slug => $sl_preset ) {
+	$sl_presets[ $sl_sport_slug ] = [ 'game_team_stats' => $sl_preset['game_team_stats'] ?? [] ];
+}
+
+$sl_app_data = [
+	'tab'           => 'stats',
+	'rest_root'     => esc_url_raw( rest_url() ),
+	'rest_nonce'    => wp_create_nonce( 'wp_rest' ),
+	'config'        => array_merge( Sports_Leagues_Config::get_tab_config( 'stats' ), [ 'sport' => Sports_Leagues_Config::get_value( 'sport', '' ) ] ),
+	'stats'         => $sl_stat_options,
+	'with_data'     => sports_leagues()->player_stats->get_stat_ids_with_data( $sl_entered_ids ),
+	'positions'     => array_values( sports_leagues()->config->get_options( 'position' ) ),
+	'roster_groups' => array_values( sports_leagues()->config->get_options( 'roster_groups' ) ),
+	'sports'        => array_map(
+		function ( $sport ) {
+			return [
+				'slug'  => $sport['slug'],
+				'title' => $sport['title'],
+			];
+		},
+		Sports_Leagues_Config::get_sports_available()
+	),
+	'presets'       => $sl_presets,
+	'premium'       => class_exists( 'Sports_Leagues_Premium' ),
+	'premium_url'   => 'https://anwp.pro/sports-leagues-premium-addon/?utm_source=plugin-admin&utm_medium=referral&utm_campaign=sl-premium&utm_content=sport-setup',
+];
 ?>
 <script type="text/javascript">
-	var _slPlayerStats = <?php echo wp_json_encode( $data ); ?>;
+	var _slSportSetup = <?php echo wp_json_encode( $sl_app_data ); ?>;
 </script>
-<div class="wrap anwp-b-wrap">
-	<div class="mb-4 pb-1">
-		<h1 class="mb-0">Player Stats Configurator</h1>
-	</div>
-	<div class="anwp-admin-docs-link d-flex align-items-center table-info border p-2 border-info my-2">
-		<svg class="anwp-icon">
-			<use xlink:href="#icon-book"></use>
-		</svg>
-		<b class="mx-2"><?php echo esc_html__( 'Documentation', 'sports-leagues' ); ?>:</b>
-		<a target="_blank" href="https://anwppro.userecho.com/knowledge-bases/6/articles/288-player-stats-game"><?php echo esc_html__( 'Player Stats - Game', 'sports-leagues' ); ?></a>
-		<span class="mx-2 anwp-small">|</span>
-		<a target="_blank" href="https://anwppro.userecho.com/knowledge-bases/6/articles/289-player-stats-season"><?php echo esc_html__( 'Player Stats - Season', 'sports-leagues' ); ?></a>
-	</div>
-
-	<div id="sl-app-player-stats"></div>
+<div class="wrap">
+	<?php Sports_Leagues_Admin_UI::group_header( 'sport-setup', 'stats' ); ?>
+	<div id="sl-app-sport-setup"></div>
 </div>

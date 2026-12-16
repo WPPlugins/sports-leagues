@@ -9,6 +9,22 @@
 class Sports_Leagues_League {
 
 	/**
+	 * Nonce action of the Country + Priority term fields.
+	 *
+	 * @since 0.15.0
+	 */
+	const FIELDS_NONCE = 'sl_league_term_fields';
+
+	/**
+	 * Lowest and highest league priority (empty counts as 10).
+	 *
+	 * @since 0.15.0
+	 */
+	const PRIORITY_MIN = 1;
+	const PRIORITY_MAX     = 20;
+	const PRIORITY_DEFAULT = 10;
+
+	/**
 	 * Parent plugin class.
 	 *
 	 * @var    Sports_Leagues
@@ -84,86 +100,175 @@ class Sports_Leagues_League {
 
 		add_filter( 'manage_sl_league_custom_column', [ $this, 'columns_display' ], 10, 3 );
 		add_filter( 'manage_edit-sl_league_columns', [ $this, 'columns' ], 10, 1 );
+		add_filter( 'default_hidden_columns', [ $this, 'default_hidden_columns' ], 10, 2 );
 
-		add_action( 'cmb2_admin_init', [ $this, 'init_cmb2_metaboxes' ] );
+		// Country + Priority on WordPress' own term forms (boards 16 / 16b, 0.15.0 5d.1; was a CMB2 box)
+		add_action( 'sl_league_add_form_fields', [ $this, 'render_add_form_fields' ] );
+		add_action( 'sl_league_edit_form_fields', [ $this, 'render_edit_form_fields' ] );
+		add_action( 'created_sl_league', [ $this, 'save_term_fields' ] );
+		add_action( 'edited_sl_league', [ $this, 'save_term_fields' ] );
 	}
 
 	/**
-	 * Create CMB2 metabox
+	 * Country select: regions + countries by name, then the home nations (England, Scotland, ...).
+	 * A plain select that works without JS; the term screen's Vue island turns it into a combobox with flags.
 	 *
-	 * @since 0.1.0
+	 * @param string $current Saved country code.
+	 *
+	 * @since 0.15.0
 	 */
-	public function init_cmb2_metaboxes() {
+	private function render_country_select( string $current ) {
 
-		// Start with an underscore to hide fields from custom fields list
-		$prefix = '_sl_';
+		$main      = [];
+		$nations   = [];
+		$countries = (array) $this->plugin->data->get_countries();
 
-		/**
-		 * Initiate the metabox
-		 */
-		$cmb = new_cmb2_box(
-			[
-				'id'           => 'sl_league_metabox',
-				'title'        => esc_html__( 'League Info', 'sports-leagues' ),
-				'object_types' => [ 'term' ],
-				'context'      => 'normal',
-				'priority'     => 'high',
-				'classes'      => 'anwp-b-wrap',
-				'show_names'   => true,
-				'taxonomies'   => [ 'sl_league' ],
-			]
-		);
+		foreach ( $countries as $code => $name ) {
+			$code = (string) $code;
 
-		$cmb->add_field(
-			[
-				'name'             => esc_html__( 'Country', 'sports-leagues' ),
-				'id'               => $prefix . 'country',
-				'type'             => 'select',
-				'show_option_none' => '- ' . esc_html__( 'select country', 'sports-leagues' ) . ' -',
-				'default'          => '',
-				'options_cb'       => [ $this->plugin->data, 'get_countries' ],
-				'column'           => [
-					'position' => 4,
-				],
-				'display_cb'       => [ $this, 'render_league_country_column' ],
-			]
-		);
+			// "_England" etc. - one underscore (two = a region like "__Europe")
+			if ( str_starts_with( $code, '_' ) && ! str_starts_with( $code, '__' ) ) {
+				$nations[ $code ] = $name;
+			} else {
+				$main[ $code ] = $name;
+			}
+		}
 
-		$cmb->add_field(
-			[
-				'name'        => esc_html__( 'Priority', 'sports-leagues' ),
-				'id'          => $prefix . 'priority',
-				'type'        => 'text_small',
-				'default'     => '',
-				'description' => 'from 1 to 20, default: 10',
-				'column'      => [
-					'position' => 5,
-				],
-				'attributes'  => [
-					'type' => 'number',
-					'min'  => '1',
-					'max'  => '20',
-				],
-			]
-		);
+		// A code no longer in the list (a filter removed it) stays selected, so a save keeps it
+		if ( '' !== $current && ! isset( $countries[ $current ] ) ) {
+			$main = [ $current => $current ] + $main;
+		}
+
+		echo '<select name="_sl_country" id="sl-league-country" class="sl-league-country-select">';
+		echo '<option value="">' . esc_html__( 'No country', 'sports-leagues' ) . '</option>';
+
+		foreach ( $main as $code => $name ) {
+			echo '<option value="' . esc_attr( $code ) . '"' . selected( $current, $code, false ) . '>' . esc_html( $name ) . '</option>';
+		}
+
+		if ( $nations ) {
+			echo '<optgroup label="' . esc_attr__( 'Home nations', 'sports-leagues' ) . '">';
+
+			foreach ( $nations as $code => $name ) {
+				echo '<option value="' . esc_attr( $code ) . '"' . selected( $current, $code, false ) . '>' . esc_html( $name ) . '</option>';
+			}
+
+			echo '</optgroup>';
+		}
+
+		echo '</select>';
 	}
 
 	/**
-	 * Rendering Country Column content.
+	 * Hint texts of the two fields.
 	 *
-	 * @param            $field_args
-	 * @param CMB2_Field $field
-	 *
-	 * @since 0.1.0
+	 * @return array
+	 * @since 0.15.0
 	 */
-	public function render_league_country_column( $field_args, $field ) {
+	private function get_field_hints(): array {
+		return [
+			'country'  => __( 'Type to search. Shows as a flag next to the league in game lists and tournament headers.', 'sports-leagues' ),
+			/* translators: 1: lowest priority (1), 2: highest priority (20), 3: priority used when empty (10) */
+			'priority' => sprintf( __( '%1$d to %2$d. Lower comes first when game lists are grouped by tournament. Empty counts as %3$d.', 'sports-leagues' ), self::PRIORITY_MIN, self::PRIORITY_MAX, self::PRIORITY_DEFAULT ),
+		];
+	}
 
-		$options = $field->options();
+	/**
+	 * Country + Priority on the Add New League form.
+	 *
+	 * @since 0.15.0
+	 */
+	public function render_add_form_fields() {
 
-		if ( isset( $options[ $field->value ] ) ) {
-			echo esc_html( $options[ $field->value ] );
-		} else {
-			echo esc_attr( $field->value );
+		$hints = $this->get_field_hints();
+
+		wp_nonce_field( self::FIELDS_NONCE, '_sl_league_nonce' );
+		?>
+		<div class="form-field term-sl-country-wrap">
+			<label for="sl-league-country" id="sl-league-country-label"><?php esc_html_e( 'Country', 'sports-leagues' ); ?></label>
+			<?php $this->render_country_select( '' ); ?>
+			<p id="sl-league-country-hint"><?php echo esc_html( $hints['country'] ); ?></p>
+		</div>
+		<div class="form-field term-sl-priority-wrap">
+			<label for="sl-league-priority"><?php esc_html_e( 'Priority', 'sports-leagues' ); ?></label>
+			<input name="_sl_priority" id="sl-league-priority" class="sl-league-priority" type="number" min="<?php echo (int) self::PRIORITY_MIN; ?>" max="<?php echo (int) self::PRIORITY_MAX; ?>" step="1" value="" aria-describedby="sl-league-priority-hint">
+			<p id="sl-league-priority-hint"><?php echo esc_html( $hints['priority'] ); ?></p>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Country + Priority on the Edit League form.
+	 *
+	 * @param WP_Term $term Term being edited.
+	 *
+	 * @since 0.15.0
+	 */
+	public function render_edit_form_fields( $term ) {
+
+		$hints    = $this->get_field_hints();
+		$country  = (string) get_term_meta( $term->term_id, '_sl_country', true );
+		$priority = (string) get_term_meta( $term->term_id, '_sl_priority', true );
+		?>
+		<tr class="form-field term-sl-country-wrap">
+			<th scope="row"><label for="sl-league-country" id="sl-league-country-label"><?php esc_html_e( 'Country', 'sports-leagues' ); ?></label></th>
+			<td>
+				<?php
+				wp_nonce_field( self::FIELDS_NONCE, '_sl_league_nonce' );
+				$this->render_country_select( $country );
+				?>
+				<p class="description" id="sl-league-country-hint"><?php echo esc_html( $hints['country'] ); ?></p>
+			</td>
+		</tr>
+		<tr class="form-field term-sl-priority-wrap">
+			<th scope="row"><label for="sl-league-priority"><?php esc_html_e( 'Priority', 'sports-leagues' ); ?></label></th>
+			<td>
+				<input name="_sl_priority" id="sl-league-priority" class="sl-league-priority" type="number" min="<?php echo (int) self::PRIORITY_MIN; ?>" max="<?php echo (int) self::PRIORITY_MAX; ?>" step="1" value="<?php echo esc_attr( $priority ); ?>" aria-describedby="sl-league-priority-hint">
+				<p class="description" id="sl-league-priority-hint"><?php echo esc_html( $hints['priority'] ); ?></p>
+			</td>
+		</tr>
+		<?php
+	}
+
+	/**
+	 * Saves Country + Priority from the add / edit forms (same keys and shapes as the CMB2 box: strings, empty = no row).
+	 *
+	 * Runs only with the forms' own nonce, so Quick Edit and wp_insert_term() / wp_update_term() calls from code leave both untouched.
+	 *
+	 * @param int $term_id Term ID.
+	 *
+	 * @since 0.15.0
+	 */
+	public function save_term_fields( $term_id ) {
+
+		if ( ! isset( $_POST['_sl_league_nonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['_sl_league_nonce'] ) ), self::FIELDS_NONCE ) ) {
+			return;
+		}
+
+		if ( ! current_user_can( 'edit_term', $term_id ) ) {
+			return;
+		}
+
+		if ( isset( $_POST['_sl_country'] ) ) {
+			$country = sanitize_text_field( wp_unslash( $_POST['_sl_country'] ) );
+			$current = (string) get_term_meta( $term_id, '_sl_country', true );
+
+			// An unchanged code is left alone, so one a filter removed from the list survives a save
+			if ( '' === $country ) {
+				delete_term_meta( $term_id, '_sl_country' );
+			} elseif ( $country !== $current && array_key_exists( $country, (array) $this->plugin->data->get_countries() ) ) {
+				update_term_meta( $term_id, '_sl_country', $country );
+			}
+		}
+
+		if ( isset( $_POST['_sl_priority'] ) ) {
+			$priority = trim( sanitize_text_field( wp_unslash( $_POST['_sl_priority'] ) ) );
+
+			if ( '' === $priority || ! is_numeric( $priority ) ) {
+				delete_term_meta( $term_id, '_sl_priority' );
+			} else {
+				update_term_meta( $term_id, '_sl_priority', (string) min( self::PRIORITY_MAX, max( self::PRIORITY_MIN, (int) $priority ) ) );
+			}
 		}
 	}
 
@@ -177,12 +282,48 @@ class Sports_Leagues_League {
 	 */
 	public function columns( $columns ) {
 
+		// Country + Priority after Slug, before Count (where the CMB2 box put them)
+		$output = [];
+
+		foreach ( $columns as $key => $label ) {
+			if ( 'posts' === $key ) {
+				$output['sl_league_country']  = esc_html__( 'Country', 'sports-leagues' );
+				$output['sl_league_priority'] = esc_html__( 'Priority', 'sports-leagues' );
+			}
+
+			$output[ $key ] = $label;
+		}
+
+		if ( ! isset( $output['sl_league_country'] ) ) {
+			$output['sl_league_country']  = esc_html__( 'Country', 'sports-leagues' );
+			$output['sl_league_priority'] = esc_html__( 'Priority', 'sports-leagues' );
+		}
+
 		// Add new columns
 		$new_columns = [
 			'sl_league_id' => esc_html__( 'ID', 'sports-leagues' ),
 		];
 
-		return array_merge( $columns, $new_columns );
+		return array_merge( $output, $new_columns );
+	}
+
+	/**
+	 * Description hidden by default on the Leagues list (board 16: Name, Slug, Country, Priority, Count, ID).
+	 * Screen Options brings it back; a saved choice wins over this default.
+	 *
+	 * @param array     $hidden Hidden columns.
+	 * @param WP_Screen $screen Current screen.
+	 *
+	 * @return array
+	 * @since 0.15.0
+	 */
+	public function default_hidden_columns( $hidden, $screen ) {
+
+		if ( 'edit-sl_league' === $screen->id ) {
+			$hidden[] = 'description';
+		}
+
+		return $hidden;
 	}
 
 	/**
@@ -198,6 +339,33 @@ class Sports_Leagues_League {
 		switch ( $column_name ) {
 			case 'sl_league_id':
 				echo (int) $term_id;
+				break;
+
+			case 'sl_league_country':
+				$code = (string) get_term_meta( $term_id, '_sl_country', true );
+
+				if ( '' === $code ) {
+					echo '<span class="sl-league-dim" aria-hidden="true">&mdash;</span><span class="screen-reader-text">' . esc_html__( 'No country', 'sports-leagues' ) . '</span>';
+					break;
+				}
+
+				$name = $this->plugin->data->get_country_by_code( $code );
+
+				echo '<span class="sl-league-cntry">';
+				echo '<svg class="sl-league-flag" width="18" height="18" aria-hidden="true"><use href="' . esc_url( $this->plugin->helper->get_flags_sprite_url() . '#sl-flag--' . $this->plugin->helper->get_flag_symbol( $code ) ) . '"></use></svg>';
+				echo esc_html( $name ? $name : $code );
+				echo '</span>';
+				break;
+
+			case 'sl_league_priority':
+				$priority = (string) get_term_meta( $term_id, '_sl_priority', true );
+
+				if ( '' === $priority ) {
+					/* translators: %d: priority used when none is set (10) */
+					echo '<span class="sl-league-dim" title="' . esc_attr( sprintf( __( 'Not set, counts as %d', 'sports-leagues' ), self::PRIORITY_DEFAULT ) ) . '">' . (int) self::PRIORITY_DEFAULT . '</span>';
+				} else {
+					echo esc_html( $priority );
+				}
 				break;
 		}
 	}
@@ -291,13 +459,16 @@ class Sports_Leagues_League {
 		if ( null === $output_data ) {
 			global $wpdb;
 
+			// An array even when no league has a country, so the query runs once per request
+			$output_data = [];
+
 			$codes = $wpdb->get_results(
 				"
 				SELECT term_id, meta_value
 				FROM $wpdb->termmeta
 				WHERE meta_key = '_sl_country' AND meta_value != ''
 				"
-			);
+			) ? : [];
 
 			foreach ( $codes as $code ) {
 				$output_data[ $code->term_id ] = $code->meta_value;
@@ -321,7 +492,7 @@ class Sports_Leagues_League {
 	}
 
 	/**
-	 * @return array|null
+	 * @return array [ <league_id> => <priority> ], empty when no league has one
 	 */
 	private function get_all_league_priority() {
 
@@ -329,6 +500,9 @@ class Sports_Leagues_League {
 
 		if ( null === $output_data ) {
 			global $wpdb;
+
+			// An array even when no league has a priority, so the query runs once per request
+			$output_data = [];
 
 			$codes = $wpdb->get_results(
 				"

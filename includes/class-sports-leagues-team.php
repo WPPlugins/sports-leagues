@@ -103,12 +103,10 @@ class Sports_Leagues_Team {
 	 */
 	public function hooks() {
 
-		// Create CMB2 Metabox
-		add_action( 'cmb2_admin_init', [ $this, 'init_cmb2_metaboxes' ] );
-
-		// Create & save Roaster metabox
-		add_action( 'load-post.php', [ $this, 'init_metaboxes' ] );
-		add_action( 'load-post-new.php', [ $this, 'init_metaboxes' ] );
+		// Team editor (0.15.0 5b.1a): one Vue page under the title, saved with the post form.
+		add_action( 'edit_form_after_title', [ $this, 'render_editor' ] );
+		add_filter( 'get_user_option_screen_layout_sl_team', [ $this, 'editor_screen_layout' ] );
+		add_filter( 'admin_body_class', [ $this, 'editor_body_class' ] );
 		add_action( 'save_post', [ $this, 'save_metabox' ], 10, 2 );
 
 		add_action( 'admin_enqueue_scripts', [ $this, 'load_data_to_script' ] );
@@ -167,196 +165,393 @@ class Sports_Leagues_Team {
 
 			$post_id = get_the_ID();
 
-			wp_localize_script(
-				'sl_admin',
-				'slRoster',
-				[
-					'roster'              => get_post_meta( $post_id, '_sl_roster', true ),
-					'staff'               => get_post_meta( $post_id, '_sl_staff', true ),
-					'team'                => $post_id,
-					'players'             => $this->plugin->player->get_players_list(),
-					'teams_map'           => $this->get_team_options(),
-					'optionsPositionMap'  => $this->plugin->config->get_player_positions(),
-					'staffs'              => $this->plugin->staff->get_staff_list(),
-					'loader'              => includes_url( 'js/tinymce/skins/lightgray/img/loader.gif' ),
-					'roster_groups'       => sports_leagues()->config->get_options( 'roster_groups' ),
-					'roster_status'       => sports_leagues()->config->get_options( 'roster_status' ),
-					'roster_staff_groups' => sports_leagues()->config->get_options( 'staff_roster_groups' ),
-					'seasons_list'        => sports_leagues()->season->get_seasons_list(),
-					'positions'           => sports_leagues()->config->get_options( 'position' ),
-					'default_photo'       => sports_leagues()->helper->get_default_player_photo(),
-				]
-			);
+			// Team editor (0.15.0 5b.1a). JSON, not wp_localize_script(): it keeps booleans and numbers.
+			wp_add_inline_script( 'sl_admin', 'window._slTeam = ' . wp_json_encode( $this->get_editor_payload( get_post( $post_id ) ) ) . ';', 'before' );
 		}
 	}
 
 	/**
-	 * Meta box initialization.
+	 * Team editor screen: one column, so the editor spans the page (0.15.0 5b.1a).
 	 *
-	 * @since  0.1.0
+	 * Side metaboxes of other plugins render below the editor.
+	 *
+	 * @since 0.15.0
+	 * @return int
 	 */
-	public function init_metaboxes() {
-		add_action(
-			'add_meta_boxes',
-			function ( $post_type ) {
-
-				if ( 'sl_team' === $post_type ) {
-					add_meta_box(
-						'sl_team_roster',
-						esc_html__( 'Team Roster', 'sports-leagues' ),
-						[ $this, 'render_metabox' ],
-						$post_type,
-						'normal',
-						'high'
-					);
-				}
-			}
-		);
+	public function editor_screen_layout() {
+		return 1;
 	}
 
 	/**
-	 * Render Meta Box content for Competition Stages.
+	 * Team editor screen: hide WP's own boxes from the first paint, not only once the editor mounted.
 	 *
-	 * @param WP_Post $post The post object.
+	 * @param string $classes Space-separated admin body classes.
 	 *
-	 * @since  0.1.0
+	 * @since 0.15.0
+	 * @return string
 	 */
-	public function render_metabox( $post ) {
+	public function editor_body_class( $classes ) {
 
-		// Check Season exists
-		$seasons_qty = (int) get_terms(
+		$screen = get_current_screen();
+
+		if ( $screen && 'post' === $screen->base && 'sl_team' === $screen->post_type ) {
+			$classes .= ' sl-te-pending';
+		}
+
+		return $classes;
+	}
+
+	/**
+	 * Whether the site has a season. Roster and staff are kept per season.
+	 *
+	 * @since 0.15.0
+	 * @return bool
+	 */
+	private function has_seasons(): bool {
+		return (bool) (int) get_terms(
 			[
 				'taxonomy'   => 'sl_season',
 				'hide_empty' => false,
 				'fields'     => 'count',
 			]
 		);
+	}
 
-		if ( $seasons_qty ) :
+	/**
+	 * Render the team editor under the title: the Vue app root and the slots it moves into place.
+	 *
+	 * The nonce always renders, so the team saves on a site with no season yet.
+	 *
+	 * @param WP_Post $post The post object.
+	 *
+	 * @since 0.15.0
+	 */
+	public function render_editor( $post ) {
 
-			$is_menu_collapsed = 'yes' === get_user_setting( 'anwp-sl-collapsed-menu' );
+		if ( 'sl_team' !== $post->post_type ) {
+			return;
+		}
 
-			// Add nonce for security and authentication.
-			wp_nonce_field( 'anwp_save_metabox_' . $post->ID, 'anwp_metabox_nonce' );
-			?>
-			<div class="anwp-b-wrap sl-roster-metabox-wrapper">
-				<div class="d-flex mt-2" id="anwp-sl-metabox-page-nav">
-
-					<div class="anwp-sl-menu-wrapper mr-3 d-none d-md-block anwp-sticky align-self-start anwp-flex-none <?php echo esc_attr( $is_menu_collapsed ? 'anwp-sl-collapsed-menu' : '' ); ?>" style="top: 50px;">
-
-						<button id="anwp-sl-publish-click-proxy" class="w-100 button button-primary py-2 mb-4 d-flex align-items-center justify-content-center" type="submit">
-							<svg class="anwp-icon anwp-icon--feather anwp-icon--s16"><use xlink:href="#icon-save"></use></svg>
-							<span class="ml-2"><?php echo esc_html__( 'Save', 'sports-leagues' ); ?></span>
-							<span class="spinner m-0"></span>
-						</button>
-
-						<ul class="m-0 p-0 list-unstyled">
-
-							<?php
-							$nav_items = [
-								[
-									'icon'  => 'gear',
-									'label' => __( 'General', 'sports-leagues' ),
-									'slug'  => 'anwp-sl-general-metabox',
-								],
-								[
-									'icon'  => 'note',
-									'label' => __( 'Description', 'sports-leagues' ),
-									'slug'  => 'anwp-sl-desc-metabox',
-								],
-								[
-									'icon'  => 'repo-forked',
-									'label' => __( 'Social', 'sports-leagues' ),
-									'slug'  => 'anwp-sl-social-metabox',
-								],
-								[
-									'icon'  => 'database',
-									'label' => __( 'Subteams', 'sports-leagues' ),
-									'slug'  => 'anwp-sl-subteams-metabox',
-								],
-								[
-									'icon'  => 'device-camera',
-									'label' => __( 'Gallery', 'sports-leagues' ),
-									'slug'  => 'anwp-sl-media-metabox',
-								],
-								[
-									'icon'  => 'server',
-									'label' => __( 'Custom Fields', 'sports-leagues' ),
-									'slug'  => 'anwp-sl-custom_fields-metabox',
-								],
-								[
-									'icon'  => 'repo-push',
-									'label' => __( 'Bottom Content', 'sports-leagues' ),
-									'slug'  => 'anwp-sl-bottom_content-metabox',
-								],
-								[
-									'icon'  => 'jersey',
-									'label' => __( 'Roster', 'sports-leagues' ),
-									'slug'  => 'anwp-sl-roster-metabox',
-								],
-								[
-									'icon'  => 'organization',
-									'label' => __( 'Staff', 'sports-leagues' ),
-									'slug'  => 'anwp-sl-staff-metabox',
-								],
-							];
-
-							/**
-							 * Modify metabox nav items
-							 *
-							 * @since 0.10.0
-							 */
-							$nav_items = apply_filters( 'sports-leagues/team/metabox_nav_items', $nav_items );
-
-							// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-							echo sports_leagues()->helper->create_metabox_navigation( $nav_items );
-
-							/**
-							 * Fires at the bottom of Metabox Nav.
-							 *
-							 * @since 0.10.0
-							 */
-							do_action( 'sports-leagues/team/metabox_nav_bottom' );
-							?>
-						</ul>
-					</div>
-
-					<div class="flex-grow-1 anwp-min-width-0 mb-4">
-
-						<?php cmb2_metabox_form( 'sl_team_metabox' ); ?>
-
-						<div id="sl-app-roster"></div>
-
-						<?php
-						/**
-						 * Fires at the bottom of Metabox.
-						 *
-						 * @since 0.10.0
-						 */
-						do_action( 'sports-leagues/team/metabox_bottom' );
-						?>
-					</div>
-				</div>
+		wp_nonce_field( 'anwp_save_metabox_' . $post->ID, 'anwp_metabox_nonce' );
+		?>
+		<div id="sl-app-team" class="sl-te-app"><div class="sl-te-loading"><span class="spinner is-active"></span></div></div>
+		<script>
+			// Failsafe (the body class hides WP's boxes before the editor mounts): no editor 3s after load = WP's boxes back.
+			window.addEventListener( 'load', function () {
+				setTimeout( function () {
+					if ( ! document.body.classList.contains( 'sl-te-active' ) ) {
+						document.body.classList.remove( 'sl-te-pending' );
+					}
+				}, 3000 );
+			} );
+		</script>
+		<div id="sl-team-slots" hidden>
+			<div data-sl-team-slot="bottom" class="anwp-b-wrap">
+				<?php
+				/**
+				 * Fires at the bottom of the team editor.
+				 *
+				 * @since 0.10.0
+				 */
+				do_action( 'sports-leagues/team/metabox_bottom' );
+				?>
 			</div>
-		<?php else : ?>
-			<div class="anwp-b-wrap">
-				<div class="anwp-border anwp-border-gray-500">
-					<div class="anwp-border-bottom anwp-border-gray-500 bg-white d-flex align-items-center px-3 py-2 anwp-text-gray-700 anwp-font-semibold">
-						<svg class="anwp-icon anwp-icon--s16 mr-2 anwp-fill-current">
-							<use xlink:href="#icon-jersey"></use>
-						</svg>
-						<?php echo esc_html__( 'Team Roster', 'sports-leagues' ); ?>
-					</div>
+		</div>
+		<?php
+	}
 
-					<div class="bg-white p-3">
-						<div class="anwp-bg-orange-200 my-0 py-3 px-3 anwp-border anwp-border-orange-400" role="alert">
-							<a href="<?php echo esc_url( admin_url( 'edit-tags.php?taxonomy=sl_season&post_type=sl_tournament' ) ); ?>" target="_blank"><?php echo esc_html__( 'Please, create a season first.', 'sports-leagues' ); ?></a>
-						</div>
-					</div>
-				</div>
-			</div>
-			<?php
-		endif;
+	/**
+	 * Section nav entries other plugins add through `sports-leagues/team/metabox_nav_items`.
+	 *
+	 * The filter gets the pre-0.15 list, so existing callbacks can still find their insert point.
+	 * The core entries are dropped from the result: the editor draws its own.
+	 *
+	 * @since 0.15.0
+	 * @return array List of [ 'label', 'slug', 'icon' ].
+	 */
+	private function get_extra_nav_items(): array {
+
+		$core_slugs = [
+			'anwp-sl-general-metabox',
+			'anwp-sl-desc-metabox',
+			'anwp-sl-social-metabox',
+			'anwp-sl-subteams-metabox',
+			'anwp-sl-media-metabox',
+			'anwp-sl-custom_fields-metabox',
+			'anwp-sl-bottom_content-metabox',
+			'anwp-sl-roster-metabox',
+			'anwp-sl-staff-metabox',
+		];
+
+		$nav_items = array_map(
+			function ( $slug ) {
+				return [
+					'icon'  => '',
+					'label' => '',
+					'slug'  => $slug,
+				];
+			},
+			$core_slugs
+		);
+
+		/**
+		 * Modify the team editor section nav.
+		 *
+		 * Items: [ 'label', 'slug' (the id of the element to scroll to), 'icon' ].
+		 *
+		 * @since 0.10.0
+		 */
+		$nav_items = apply_filters( 'sports-leagues/team/metabox_nav_items', $nav_items );
+
+		$extra = [];
+
+		foreach ( (array) $nav_items as $item ) {
+			if ( ! is_array( $item ) || empty( $item['slug'] ) || in_array( $item['slug'], $core_slugs, true ) ) {
+				continue;
+			}
+
+			$extra[] = [
+				'label' => wp_strip_all_tags( $item['label'] ?? '' ),
+				'slug'  => sanitize_html_class( $item['slug'] ),
+				'icon'  => sanitize_key( $item['icon'] ?? '' ),
+			];
+		}
+
+		return $extra;
+	}
+
+	/**
+	 * Team custom field labels from Settings (`team_custom_fields`).
+	 *
+	 * @since 0.15.0
+	 * @return string[]
+	 */
+	private function get_custom_field_labels(): array {
+
+		$labels = Sports_Leagues_Options::get_value( 'team_custom_fields' );
+
+		return is_array( $labels ) ? array_values( array_filter( array_map( 'strval', $labels ) ) ) : [];
+	}
+
+	/**
+	 * Roster + staff data for the team editor (0.15.0 5b.1b).
+	 *
+	 * `_sl_roster` / `_sl_staff` go through as stored (decoded to objects, so `{}` stays `{}`).
+	 * Players and staff that are in a roster but not published come as `unpublished`, so the
+	 * editor can show them muted instead of dropping them from view.
+	 *
+	 * @param WP_Post $post Team post.
+	 *
+	 * @since 0.15.0
+	 * @return array
+	 */
+	private function get_roster_payload( WP_Post $post ): array {
+
+		$roster = json_decode( (string) get_post_meta( $post->ID, '_sl_roster', true ) );
+		$staff  = json_decode( (string) get_post_meta( $post->ID, '_sl_staff', true ) );
+		$roster = is_object( $roster ) ? $roster : new stdClass();
+		$staff  = is_object( $staff ) ? $staff : new stdClass();
+
+		$players = $this->plugin->player->get_team_editor_players();
+
+		$staff_list = [];
+
+		foreach ( (array) $this->plugin->staff->get_staff_list() as $member ) {
+			$staff_list[] = [
+				'id'     => absint( $member->id ),
+				'name'   => (string) $member->title,
+				'teamId' => absint( $member->team_id ),
+				'job'    => (string) $member->job,
+				'nat'    => (string) $member->country,
+				'photo'  => (string) $member->photo,
+			];
+		}
+
+		// Ids the rosters hold, by type, that aren't in the published lists above.
+		$known   = [
+			'player' => array_column( $players, 'id' ),
+			'staff'  => array_column( $staff_list, 'id' ),
+		];
+		$missing = [];
+
+		foreach ( [ $roster, $staff ] as $by_season ) {
+			foreach ( (array) $by_season as $items ) {
+				foreach ( is_array( $items ) ? $items : [] as $item ) {
+					$type = $item->type ?? '';
+					$id   = absint( $item->id ?? 0 );
+
+					if ( $id && isset( $known[ $type ] ) && ! in_array( $id, $known[ $type ], true ) ) {
+						$missing[ $id ] = $id;
+					}
+				}
+			}
+		}
+
+		$unpublished = [];
+
+		if ( $missing ) {
+			$drafts = get_posts(
+				[
+					'post_type'              => [ 'sl_player', 'sl_staff' ],
+					'post_status'            => [ 'draft', 'pending', 'private', 'future' ],
+					'post__in'               => array_values( $missing ),
+					'numberposts'            => -1,
+					'orderby'                => 'post__in',
+					'update_post_term_cache' => false,
+				]
+			);
+
+			foreach ( $drafts as $draft ) {
+				$unpublished[] = [
+					'id'      => $draft->ID,
+					'type'    => 'sl_player' === $draft->post_type ? 'player' : 'staff',
+					'name'    => $draft->post_title,
+					'editUrl' => (string) get_edit_post_link( $draft->ID, 'raw' ),
+				];
+			}
+		}
+
+		$team_map = [];
+
+		foreach ( $this->get_team_objects() as $team ) {
+			$team_map[] = [
+				'id'   => absint( $team->id ),
+				'name' => (string) $team->title,
+				'abbr' => (string) $team->abbr,
+				'logo' => (string) ( $team->logo_small ? $team->logo_small : $team->logo ),
+			];
+		}
+
+		$seasons = [];
+
+		foreach ( $this->plugin->season->get_seasons_list() as $season ) {
+			$seasons[] = [
+				'id'    => absint( $season->id ),
+				'title' => (string) $season->title,
+			];
+		}
+
+		$sport   = (string) Sports_Leagues_Config::get_value( 'sport' );
+		$configs = Sports_Leagues_Config::get_recommended_configs();
+
+		return [
+			'roster'       => $roster,
+			'staff'        => $staff,
+			'players'      => $players,
+			'staffList'    => $staff_list,
+			'unpublished'  => $unpublished,
+			'teams'        => $team_map,
+			'seasons'      => $seasons,
+			'activeSeason' => $this->plugin->get_active_season(),
+			'positions'    => array_values( $this->plugin->config->get_options( 'position' ) ),
+			'groups'       => array_values( $this->plugin->config->get_options( 'roster_groups' ) ),
+			'statuses'     => array_values( array_map( 'strval', $this->plugin->config->get_options( 'roster_status' ) ) ),
+			'staffGroups'  => array_values( $this->plugin->config->get_options( 'staff_roster_groups' ) ),
+			'sport'        => (string) ( $configs[ $sport ]['title'] ?? '' ),
+			'defaultPhoto' => (string) $this->plugin->helper->get_default_player_photo(),
+		];
+	}
+
+	/**
+	 * Data the team editor starts from.
+	 *
+	 * @param WP_Post $post Team post.
+	 *
+	 * @since 0.15.0
+	 * @return array
+	 */
+	public function get_editor_payload( WP_Post $post ): array {
+
+		$meta = [];
+
+		foreach ( array_keys( $this->get_meta_fields() ) as $meta_key ) {
+			$meta[ $meta_key ] = get_post_meta( $post->ID, $meta_key, true );
+		}
+
+		// The editor holds the gallery as a list: a JSON object with numeric keys loses the order in JS.
+		$gallery = [];
+
+		foreach ( is_array( $meta['_sl_gallery'] ) ? $meta['_sl_gallery'] : [] as $attachment_id => $url ) {
+			$gallery[] = [
+				'id'  => absint( $attachment_id ),
+				'url' => (string) $url,
+			];
+		}
+
+		$meta['_sl_gallery'] = $gallery;
+
+		// Custom fields as a JSON object: field names "0", "1", ... would otherwise encode as a list,
+		// which the editor reads as empty and a Save deletes (SL-BUG-155).
+		$meta['_sl_custom_fields'] = (object) ( is_array( $meta['_sl_custom_fields'] ) ? $meta['_sl_custom_fields'] : [] );
+
+		$countries = [];
+
+		foreach ( (array) $this->plugin->data->get_countries() as $code => $name ) {
+			$countries[] = [
+				'code' => (string) $code,
+				'name' => (string) $name,
+			];
+		}
+
+		$to_list = function ( $options ) use ( $post ) {
+			$list = [];
+
+			foreach ( (array) $options as $id => $title ) {
+				if ( absint( $id ) && absint( $id ) !== $post->ID ) {
+					$list[] = [
+						'id'    => (string) absint( $id ),
+						'title' => (string) $title,
+					];
+				}
+			}
+
+			return $list;
+		};
+
+		$logo_id = (int) get_post_thumbnail_id( $post );
+
+		$payload = [
+			'post'         => [
+				'id'        => $post->ID,
+				'status'    => $post->post_status,
+				'isNew'     => 'auto-draft' === $post->post_status,
+				'viewUrl'   => 'publish' === $post->post_status ? get_permalink( $post ) : '',
+				'hasHidden' => Sports_Leagues::can_hide_posts(),
+			],
+			'title'        => $post->post_title,
+			'logo'         => [
+				'id'  => $logo_id,
+				'url' => $logo_id ? (string) wp_get_attachment_image_url( $logo_id, 'medium' ) : '',
+			],
+			'meta'         => $meta,
+			'countries'    => $countries,
+			'venues'       => $to_list( $this->plugin->venue->get_venue_options() ),
+			'rootTeams'    => $to_list( $this->get_root_team_options() ),
+			'teams'        => $to_list( $this->get_team_options() ),
+			'customFields' => $this->get_custom_field_labels(),
+			'hasSeasons'   => $this->has_seasons(),
+			'roster'       => $this->get_roster_payload( $post ),
+			'isPremium'    => class_exists( 'Sports_Leagues_Premium' ),
+			'navExtra'     => $this->get_extra_nav_items(),
+			'urls'         => [
+				'settings'   => Sports_Leagues_Settings_Page::get_url( 'fields' ),
+				'seasons'    => admin_url( 'edit-tags.php?taxonomy=sl_season&post_type=sl_tournament' ),
+				'sportSetup' => admin_url( 'admin.php?page=sl-configurator' ),
+			],
+		];
+
+		/**
+		 * Filters the data the team editor starts from.
+		 *
+		 * Premium adds its cards' data as `pro` (Game page, Trophies, Advanced); the editor draws
+		 * those cards only when `pro` is there.
+		 *
+		 * @param array   $payload Editor data.
+		 * @param WP_Post $post    Team post.
+		 *
+		 * @since 0.15.0
+		 */
+		return apply_filters( 'sports-leagues/team/editor_payload', $payload, $post );
 	}
 
 	/**
@@ -409,20 +604,22 @@ class Sports_Leagues_Team {
 
 		/* OK, it's safe for us to save the data now. */
 
+		Sports_Leagues_Meta_Writer::save( $post_id, $this->get_meta_fields() );
+
 		/** ---------------------------------------
 		 * Save Roster Data
 		 * ---------------------------------------*/
 
-		// Prepare data + Encode with some WP sanitization
-		$roster = wp_json_encode( json_decode( wp_unslash( $_POST['_sl_roster'] ) ) );
-		$staff  = wp_json_encode( json_decode( wp_unslash( $_POST['_sl_staff'] ) ) );
+		// Write only what the app posted: a missing field means it didn't mount, not "empty" (SL-BUG-035).
+		$roster = json_decode( wp_unslash( $_POST['_sl_roster'] ?? '' ) );
+		$staff  = json_decode( wp_unslash( $_POST['_sl_staff'] ?? '' ) );
 
-		if ( $roster ) {
-			update_post_meta( $post_id, '_sl_roster', wp_slash( $roster ) );
+		if ( is_array( $roster ) || is_object( $roster ) ) {
+			$this->save_roster( $post_id, 'player', $this->normalize_roster( $roster, 'player' ) );
 		}
 
-		if ( $staff ) {
-			update_post_meta( $post_id, '_sl_staff', wp_slash( $staff ) );
+		if ( is_array( $staff ) || is_object( $staff ) ) {
+			$this->save_roster( $post_id, 'staff', $this->normalize_roster( $staff, 'staff' ) );
 		}
 
 		/**
@@ -439,524 +636,332 @@ class Sports_Leagues_Team {
 	}
 
 	/**
-	 * Create CMB2 metaboxes
+	 * Row fields per roster kind: row type => kept fields. `player` = `_sl_roster`, `staff` = `_sl_staff`.
 	 *
-	 * @since 0.1.0
+	 * @param string $kind 'player' | 'staff'.
+	 *
+	 * @since 0.15.0
+	 * @return array
 	 */
-	public function init_cmb2_metaboxes() {
+	private function get_roster_row_fields( string $kind ): array {
+		return [
+			'group' => [ 'id', 'title', 'type' ],
+			$kind   => 'staff' === $kind ? [ 'id', 'job', 'title', 'type' ] : [ 'id', 'role', 'title', 'number', 'status', 'type' ],
+		];
+	}
 
-		// Start with an underscore to hide fields from custom fields list
-		$prefix = '_sl_';
+	/**
+	 * Normalize a roster (`_sl_roster` or `_sl_staff`) into the stored shape.
+	 *
+	 * Keys `s:{season id}` => list of rows. Group rows `{ id: 'group_X', title: X, type: 'group' }`
+	 * are separators: a person belongs to the group row above them. Kept: rows of a deleted person
+	 * or of a group no longer in Sport Setup (SL-BUG-034). Dropped: other keys, rows that aren't
+	 * objects, rows of another type, person rows without a positive id, a repeated person or group
+	 * in one season (the first one stays), unknown fields. Text is plain text; integers stay integers.
+	 *
+	 * @param mixed  $roster Decoded roster (object or array).
+	 * @param string $kind   'player' | 'staff'.
+	 *
+	 * @since 0.15.0
+	 * @return array Season key => rows. Encode as an object: `(object) $roster`.
+	 */
+	public function normalize_roster( $roster, string $kind ): array {
 
-		$cmb_side = new_cmb2_box(
-			[
-				'id'              => 'sl_team_side_metabox',
-				'title'           => esc_html__( 'Small Logo', 'sports-leagues' ),
-				'object_types'    => [ 'sl_team' ],
-				'context'         => 'side',
-				'priority'        => 'low',
-				'classes'         => 'anwp-b-wrap',
-				'show_names'      => false,
-				'remove_box_wrap' => true,
-			]
-		);
+		$fields = $this->get_roster_row_fields( $kind );
+		$output = [];
 
-		$cmb_side->add_field(
-			[
-				'name'         => esc_html__( 'Small Logo', 'sports-leagues' ),
-				'id'           => $prefix . 'logo_small',
-				'type'         => 'file',
-				'query_args'   => [
-					'type' => 'image',
-				],
-				'options'      => [
-					'url' => false,
-				],
-				'preview_size' => 'large',
-			]
-		);
+		foreach ( ( is_array( $roster ) || is_object( $roster ) ) ? (array) $roster : [] as $season_key => $rows ) {
 
-		/**
-		 * Initiate the metabox
-		 */
-		$cmb = new_cmb2_box(
-			[
-				'id'              => 'sl_team_metabox',
-				'object_types'    => [ 'sl_team' ],
-				'context'         => 'advanced',
-				'priority'        => 'high',
-				'classes'         => 'anwp-b-wrap',
-				'save_button'     => '',
-				'show_names'      => true,
-				'remove_box_wrap' => true,
-			]
-		);
+			if ( ! preg_match( '/^s:[1-9]\d*$/', (string) $season_key ) || ! ( is_array( $rows ) || is_object( $rows ) ) ) {
+				continue;
+			}
 
-		// Abbreviation
-		$cmb->add_field(
-			[
-				'name'       => esc_html__( 'Abbreviation/Short Name', 'sports-leagues' ),
-				'id'         => $prefix . 'abbr',
-				'type'       => 'text',
-				'before_row' => sports_leagues()->helper->create_metabox_header(
-					[
-						'icon'  => 'gear',
-						'label' => __( 'General', 'sports-leagues' ),
-						'slug'  => 'anwp-sl-general-metabox',
-					]
-				),
-			]
-		);
+			$clean_rows = [];
+			$seen       = [];
 
-		// Code
-		$cmb->add_field(
-			[
-				'name' => esc_html__( 'Team Code (2-4 letters)', 'sports-leagues' ),
-				'id'   => $prefix . 'code',
-				'type' => 'text_small',
-			]
-		);
+			foreach ( (array) $rows as $row ) {
+				$row  = ( is_array( $row ) || is_object( $row ) ) ? (array) $row : [];
+				$type = isset( $row['type'] ) && is_string( $row['type'] ) ? $row['type'] : '';
 
-		// Full Name
-		$cmb->add_field(
-			[
-				'name' => esc_html__( 'Full Name', 'sports-leagues' ),
-				'id'   => $prefix . 'full_name',
-				'type' => 'text',
-			]
-		);
+				if ( ! isset( $fields[ $type ] ) ) {
+					continue;
+				}
 
-		$cmb->add_field(
-			[
-				'name' => esc_html__( 'City', 'sports-leagues' ),
-				'id'   => $prefix . 'city',
-				'type' => 'text',
-			]
-		);
+				$clean = [];
 
-		// Country
-		$cmb->add_field(
-			[
-				'name'       => esc_html__( 'Country', 'sports-leagues' ),
-				'id'         => $prefix . 'nationality',
-				'type'       => 'anwp_sl_select',
-				'options_cb' => [ $this->plugin->data, 'get_countries' ],
-			]
-		);
+				foreach ( $fields[ $type ] as $field ) {
+					$value = $row[ $field ] ?? '';
 
-		// Venue
-		$cmb->add_field(
-			[
-				'name'             => esc_html__( 'Home Venue', 'sports-leagues' ),
-				'id'               => $prefix . 'venue',
-				'type'             => 'select',
-				'show_option_none' => esc_html__( '- not selected -', 'sports-leagues' ),
-				'options_cb'       => [ $this->plugin->venue, 'get_venue_options' ],
-			]
-		);
+					$clean[ $field ] = is_int( $value ) ? $value : ( is_scalar( $value ) ? sanitize_text_field( (string) $value ) : '' );
+				}
 
-		// Address
-		$cmb->add_field(
-			[
-				'name' => esc_html__( 'Address', 'sports-leagues' ),
-				'id'   => $prefix . 'address',
-				'type' => 'text',
-			]
-		);
+				if ( 'group' === $type ) {
+					$clean['id'] = '' === $clean['id'] ? 'group_' . $clean['title'] : $clean['id'];
+				} else {
+					$clean['id'] = is_numeric( $clean['id'] ) && (int) $clean['id'] > 0 ? (int) $clean['id'] : 0;
+				}
 
-		// Website
-		$cmb->add_field(
-			[
-				'name' => esc_html__( 'Website', 'sports-leagues' ),
-				'id'   => $prefix . 'website',
-				'type' => 'text',
-			]
-		);
+				$seen_key = $type . ':' . $clean['id'];
 
-		$cmb->add_field(
-			[
-				'name' => esc_html__( 'Founded', 'sports-leagues' ),
-				'id'   => $prefix . 'founded',
-				'type' => 'text',
-			]
-		);
+				if ( ! $clean['id'] || 'group_' === $clean['id'] || isset( $seen[ $seen_key ] ) ) {
+					continue;
+				}
 
-		$cmb->add_field(
-			[
-				'name' => esc_html__( 'Conference', 'sports-leagues' ),
-				'id'   => $prefix . 'conference',
-				'type' => 'text',
-			]
-		);
+				$seen[ $seen_key ] = true;
+				$clean_rows[]      = $clean;
+			}
 
-		$cmb->add_field(
-			[
-				'name' => esc_html__( 'Division', 'sports-leagues' ),
-				'id'   => $prefix . 'division',
-				'type' => 'text',
-			]
-		);
+			$output[ $season_key ] = $clean_rows;
+		}
 
-		$cmb->add_field(
-			[
-				'name'    => esc_html__( 'Team Main Color', 'sports-leagues' ),
-				'id'      => $prefix . 'main_color',
-				'type'    => 'colorpicker',
-				'default' => '',
-			]
-		);
+		return $output;
+	}
 
-		$cmb->add_field(
-			[
-				'name'    => esc_html__( 'National Team', 'sports-leagues' ),
-				'id'      => $prefix . 'is_national_team',
-				'type'    => 'select',
-				'default' => '',
-				'options' => [
-					''    => esc_html__( 'no', 'sports-leagues' ),
-					'yes' => esc_html__( 'yes', 'sports-leagues' ),
-				],
-			]
-		);
+	/**
+	 * A team's roster, normalized.
+	 *
+	 * @param int    $team_id Team ID.
+	 * @param string $kind    'player' (`_sl_roster`) | 'staff' (`_sl_staff`).
+	 *
+	 * @since 0.15.0
+	 * @return array Season key => rows.
+	 */
+	public function get_roster( int $team_id, string $kind ): array {
+		return $this->normalize_roster( json_decode( (string) get_post_meta( $team_id, 'staff' === $kind ? '_sl_staff' : '_sl_roster', true ) ), $kind );
+	}
 
-		$cmb->add_field(
-			[
-				'name'        => esc_html__( 'External ID', 'sports-leagues' ),
-				'id'          => $prefix . 'team_external_id',
-				'type'        => 'text',
-				'description' => esc_html__( 'Used on Data Import', 'sports-leagues' ),
-				'after_row'   => '</div></div>',
-			]
-		);
+	/**
+	 * Store a normalized roster.
+	 *
+	 * @param int    $team_id Team ID.
+	 * @param string $kind    'player' | 'staff'.
+	 * @param array  $roster  normalize_roster() result.
+	 *
+	 * @since 0.15.0
+	 */
+	private function save_roster( int $team_id, string $kind, array $roster ) {
+		update_post_meta( $team_id, 'staff' === $kind ? '_sl_staff' : '_sl_roster', wp_slash( wp_json_encode( (object) $roster ) ) );
+	}
 
-		$cmb->add_field(
-			[
-				'name'       => esc_html__( 'Description', 'sports-leagues' ),
-				'id'         => $prefix . 'description',
-				'type'       => 'wysiwyg',
-				'options'    => [
-					'wpautop'       => true,
-					'media_buttons' => true,
-					'textarea_name' => 'sl_team_description_input',
-					'textarea_rows' => 8,
-					'teeny'         => false,
-					'dfw'           => false,
-					'tinymce'       => true,
-					'quicktags'     => true,
-				],
-				'show_names' => false,
-				'before_row' => sports_leagues()->helper->create_metabox_header(
-					[
-						'icon'  => 'note',
-						'label' => __( 'Description', 'sports-leagues' ),
-						'slug'  => 'anwp-sl-desc-metabox',
-					]
-				),
-				'after_row'  => '</div></div>',
-			]
-		);
+	/**
+	 * Add a player to a team's season roster, or update their row (one row per player and season).
+	 *
+	 * @param int    $team_id   Team ID.
+	 * @param int    $season_id Season term ID.
+	 * @param array  $row       { id (sl_player ID, required), role, number, status, title (default: the player's name) }.
+	 *                          On an existing row only the passed fields change.
+	 * @param string $group     Sport Setup roster group (the group row's title). '' = no group.
+	 *
+	 * @since 0.15.0
+	 * @return true|WP_Error
+	 */
+	public function add_roster_row( int $team_id, int $season_id, array $row, string $group = '' ) {
+		return $this->add_person_row( 'player', $team_id, $season_id, $row, $group );
+	}
 
-		/*
-		|--------------------------------------------------------------------
-		| Social Tab
-		|--------------------------------------------------------------------
-		*/
-		$cmb->add_field(
-			[
-				'name'       => esc_html__( 'Twitter', 'sports-leagues' ),
-				'id'         => $prefix . 'twitter',
-				'type'       => 'text_url',
-				'protocols'  => [ 'http', 'https' ],
-				'before_row' => sports_leagues()->helper->create_metabox_header(
-					[
-						'icon'  => 'repo-forked',
-						'label' => __( 'Social', 'sports-leagues' ),
-						'slug'  => 'anwp-sl-social-metabox',
-					]
-				),
-			]
-		);
+	/**
+	 * Add a staff member to a team's season staff list, or update their row.
+	 *
+	 * @param int    $team_id   Team ID.
+	 * @param int    $season_id Season term ID.
+	 * @param array  $row       { id (sl_staff ID, required), job, title (default: the person's name) }.
+	 * @param string $group     Sport Setup staff group (the group row's title). '' = no group.
+	 *
+	 * @since 0.15.0
+	 * @return true|WP_Error
+	 */
+	public function add_staff_row( int $team_id, int $season_id, array $row, string $group = '' ) {
+		return $this->add_person_row( 'staff', $team_id, $season_id, $row, $group );
+	}
 
-		$cmb->add_field(
-			[
-				'name'      => esc_html__( 'Facebook', 'sports-leagues' ),
-				'id'        => $prefix . 'facebook',
-				'type'      => 'text_url',
-				'protocols' => [ 'http', 'https' ],
-			]
-		);
+	/**
+	 * Shared body of add_roster_row() / add_staff_row().
+	 *
+	 * A new row goes at the end of its group's block (the group row is added at the end of the list
+	 * when missing); with no group, at the end of the rows above the first group row. An existing
+	 * row moves only when a different group is passed.
+	 *
+	 * @param string $kind      'player' | 'staff'.
+	 * @param int    $team_id   Team ID.
+	 * @param int    $season_id Season term ID.
+	 * @param array  $row       Row fields.
+	 * @param string $group     Group title, '' = none.
+	 *
+	 * @since 0.15.0
+	 * @return true|WP_Error
+	 */
+	private function add_person_row( string $kind, int $team_id, int $season_id, array $row, string $group ) {
 
-		$cmb->add_field(
-			[
-				'name'      => esc_html__( 'YouTube', 'sports-leagues' ),
-				'id'        => $prefix . 'youtube',
-				'type'      => 'text_url',
-				'protocols' => [ 'http', 'https' ],
-			]
-		);
+		$person_id = isset( $row['id'] ) && is_numeric( $row['id'] ) ? (int) $row['id'] : 0;
+		$person    = $person_id > 0 ? get_post( $person_id ) : null;
 
+		if ( 'sl_team' !== get_post_type( $team_id ) ) {
+			return new WP_Error( 'sl_roster_no_team', 'Not a team: ' . $team_id );
+		}
 
-		$cmb->add_field(
-			[
-				'name'      => esc_html__( 'LinkedIn', 'sports-leagues' ),
-				'id'        => $prefix . 'linkedin',
-				'type'      => 'text_url',
-				'protocols' => [ 'http', 'https' ],
-			]
-		);
+		if ( ! $season_id || ! term_exists( $season_id, 'sl_season' ) ) {
+			return new WP_Error( 'sl_roster_no_season', 'Not a season: ' . $season_id );
+		}
 
-		$cmb->add_field(
-			[
-				'name'      => esc_html__( 'TikTok', 'sports-leagues' ),
-				'id'        => $prefix . 'tiktok',
-				'type'      => 'text_url',
-				'protocols' => [ 'http', 'https' ],
-			]
-		);
+		if ( ! $person instanceof WP_Post || 'sl_' . $kind !== $person->post_type ) {
+			return new WP_Error( 'sl_roster_no_person', 'Not a ' . $kind . ': ' . $person_id );
+		}
 
-		$cmb->add_field(
-			[
-				'name'      => esc_html__( 'VKontakte', 'sports-leagues' ),
-				'id'        => $prefix . 'vk',
-				'type'      => 'text_url',
-				'protocols' => [ 'http', 'https' ],
-			]
-		);
+		$roster     = $this->get_roster( $team_id, $kind );
+		$season_key = 's:' . $season_id;
+		$rows       = $roster[ $season_key ] ?? [];
+		$group      = sanitize_text_field( $group );
+		$fields     = $this->get_roster_row_fields( $kind )[ $kind ];
+		$existing   = null;
 
-		$cmb->add_field(
-			[
-				'name'      => esc_html__( 'Discord', 'sports-leagues' ),
-				'id'        => $prefix . 'discord',
-				'type'      => 'text_url',
-				'protocols' => [ 'http', 'https' ],
-			]
-		);
-
-		$cmb->add_field(
-			[
-				'name'      => esc_html__( 'Twitch', 'sports-leagues' ),
-				'id'        => $prefix . 'twitch',
-				'type'      => 'text_url',
-				'protocols' => [ 'http', 'https' ],
-			]
-		);
-
-		$cmb->add_field(
-			[
-				'name'      => esc_html__( 'Instagram', 'sports-leagues' ),
-				'id'        => $prefix . 'instagram',
-				'type'      => 'text_url',
-				'protocols' => [ 'http', 'https' ],
-				'after_row' => '</div></div>',
-			]
-		);
-
-		/*
-		|--------------------------------------------------------------------
-		| Subteams
-		|--------------------------------------------------------------------
-		*/
-		$cmb->add_field(
-			[
-				'name'       => esc_html__( 'Subteam Status', 'sports-leagues' ),
-				'id'         => $prefix . 'subteams',
-				'before_row' => sports_leagues()->helper->create_metabox_header(
-					[
-						'icon'  => 'repo-forked',
-						'label' => __( 'Subteams', 'sports-leagues' ),
-						'slug'  => 'anwp-sl-subteams-metabox',
-					]
-				),
-				'type'       => 'select',
-				'default'    => '',
-				'attributes' => [
-					'class'     => 'cmb2_select anwp-sl-parent-of-dependent',
-					'data-name' => $prefix . 'subteams',
-				],
-				'options'    => [
-					''        => esc_html__( 'no', 'sports-leagues' ),
-					'root'    => esc_html__( 'root team / summary', 'sports-leagues' ),
-					'subteam' => esc_html__( 'subteam', 'sports-leagues' ),
-				],
-			]
-		);
-
-		$cmb->add_field(
-			[
-				'name'       => esc_html__( 'Root Team', 'sports-leagues' ),
-				'id'         => $prefix . 'root_team',
-				'options_cb' => [ $this->plugin->team, 'get_root_team_options' ],
-				'type'       => 'anwp_sl_select',
-				'before_row' => '<div class="cmb-row"><div class="anwp-sl-dependent-field" data-parent="' . $prefix . 'subteams" data-action="show" data-value="subteam">',
-				'after_row'  => '</div></div>',
-				'attributes' => [
-					'placeholder' => esc_html__( '- not selected -', 'sports-leagues' ),
-				],
-			]
-		);
-
-		$cmb->add_field(
-			[
-				'name'       => esc_html__( 'Root Page Type', 'sports-leagues' ),
-				'id'         => $prefix . 'root_type',
-				'before_row' => '<div class="cmb-row"><div class="anwp-sl-dependent-field" data-parent="' . $prefix . 'subteams" data-action="show" data-value="root">',
-				'after_row'  => '</div></div>',
-				'type'       => 'select',
-				'default'    => 'team',
-				'options'    => [
-					'team'    => esc_html__( 'root team', 'sports-leagues' ),
-					'summary' => esc_html__( 'summary page', 'sports-leagues' ),
-				],
-			]
-		);
-
-		$cmb->add_field(
-			[
-				'name'       => esc_html__( 'Root Team Title', 'sports-leagues' ),
-				'id'         => $prefix . 'root_team_title',
-				'type'       => 'text',
-				'before_row' => '<div class="cmb-row"><div class="anwp-sl-dependent-field" data-parent="' . $prefix . 'subteams" data-action="show" data-value="root">',
-				'after_row'  => '</div></div>',
-			]
-		);
-
-		$group_field_id = $cmb->add_field(
-			[
-				'id'           => $prefix . 'subteam_list',
-				'type'         => 'group',
-				'repeatable'   => true,
-				'before_group' => '<div class="cmb-row"><div class="anwp-sl-dependent-field" data-parent="' . $prefix . 'subteams" data-action="show" data-value="root">',
-				'after_group'  => '</div></div>',
-				'options'      => [
-					'group_title'   => __( 'Subteam {#}', 'sports-leagues' ),
-					'add_button'    => __( 'Add Another Subteam', 'sports-leagues' ),
-					'remove_button' => __( 'Remove Subteam', 'sports-leagues' ),
-					'sortable'      => true,
-
-				],
-			]
-		);
-
-		$cmb->add_group_field(
-			$group_field_id,
-			[
-				'name' => __( 'Subteam Title', 'sports-leagues' ),
-				'id'   => 'title',
-				'type' => 'text',
-			]
-		);
-
-		$cmb->add_group_field(
-			$group_field_id,
-			[
-				'name'       => esc_html__( 'Subteam', 'sports-leagues' ),
-				'id'         => 'subteam',
-				'options_cb' => [ $this->plugin->team, 'get_team_options' ],
-				'type'       => 'anwp_sl_select',
-				'attributes' => [
-					'placeholder' => esc_html__( '- not selected -', 'sports-leagues' ),
-				],
-			]
-		);
-
-		/*
-		|--------------------------------------------------------------------
-		| Gallery Tab
-		|--------------------------------------------------------------------
-		*/
-		$cmb->add_field(
-			[
-				'name'         => esc_html__( 'Gallery', 'sports-leagues' ),
-				'id'           => $prefix . 'gallery',
-				'type'         => 'file_list',
-				'options'      => [
-					'url' => false,
-				],
-				'query_args'   => [
-					'type' => 'image',
-				],
-				'preview_size' => 'medium', // Image size to use when previewing in the admin.
-				'before_row'   => '</div></div>' . sports_leagues()->helper->create_metabox_header(
-					[
-						'icon'  => 'device-camera',
-						'label' => __( 'Gallery', 'sports-leagues' ),
-						'slug'  => 'anwp-sl-media-metabox',
-					]
-				),
-			]
-		);
-
-		// Notes
-		$cmb->add_field(
-			[
-				'name'      => esc_html__( 'Text below gallery', 'sports-leagues' ),
-				'id'        => $prefix . 'gallery_notes',
-				'type'      => 'textarea_small',
-				'after_row' => '</div></div>',
-			]
-		);
-
-		/*
-		|--------------------------------------------------------------------
-		| Custom Fields
-		|--------------------------------------------------------------------
-		*/
-		$cmb->add_field(
-			[
-				'name'        => esc_html__( 'Custom Fields', 'sports-leagues' ),
-				'id'          => $prefix . 'custom_fields',
-				'type'        => 'anwp_custom_fields',
-				'option_slug' => 'team_custom_fields',
-				'after_row'   => '</div></div>',
-				'before_row'  => sports_leagues()->helper->create_metabox_header(
-					[
-						'icon'  => 'server',
-						'label' => __( 'Custom Fields', 'sports-leagues' ),
-						'slug'  => 'anwp-sl-custom_fields-metabox',
-					]
-				),
-			]
-		);
-
-		$cmb->add_field(
-			[
-				'name'       => esc_html__( 'Content', 'sports-leagues' ),
-				'id'         => $prefix . 'bottom_content',
-				'type'       => 'wysiwyg',
-				'options'    => [
-					'wpautop'       => true,
-					'media_buttons' => true,
-					'textarea_name' => 'sl_bottom_post_content',
-					'textarea_rows' => 5,
-					'teeny'         => false,
-					'dfw'           => false,
-					'tinymce'       => true,
-					'quicktags'     => true,
-				],
-				'show_names' => false,
-				'after_row'  => '</div></div>',
-				'before_row' => sports_leagues()->helper->create_metabox_header(
-					[
-						'icon'  => 'repo-push',
-						'label' => __( 'Bottom Content', 'sports-leagues' ),
-						'slug'  => 'anwp-sl-bottom_content-metabox',
-					]
-				),
-			]
-		);
-
-		/**
-		 * Adds extra fields to the metabox.
-		 *
-		 * @since 0.5.13
-		 */
-		$extra_fields = apply_filters( 'sports-leagues/cmb2_tabs_content/team', [] );
-
-		if ( ! empty( $extra_fields ) && is_array( $extra_fields ) ) {
-			foreach ( $extra_fields as $field ) {
-				$cmb->add_field( $field );
+		foreach ( $rows as $index => $stored ) {
+			if ( $kind === $stored['type'] && $person_id === $stored['id'] ) {
+				$existing = $index;
+				break;
 			}
 		}
+
+		if ( null !== $existing ) {
+			$new_row = $rows[ $existing ];
+
+			if ( '' === $group || $group === $this->get_row_group( $rows, $existing ) ) {
+				$group = null; // Stays where it is.
+			} else {
+				array_splice( $rows, $existing, 1 );
+			}
+		} else {
+			$new_row = array_fill_keys( $fields, '' );
+
+			$new_row['title'] = $person->post_title;
+		}
+
+		foreach ( $fields as $field ) {
+			if ( ! in_array( $field, [ 'id', 'type' ], true ) && array_key_exists( $field, $row ) ) {
+				$new_row[ $field ] = $row[ $field ];
+			}
+		}
+
+		$new_row['id']   = $person_id;
+		$new_row['type'] = $kind;
+
+		if ( null === $group ) {
+			$rows[ $existing ] = $new_row;
+		} else {
+			array_splice( $rows, $this->get_group_insert_position( $rows, $group ), 0, [ $new_row ] );
+		}
+
+		$roster[ $season_key ] = $rows;
+
+		// Through the normalizer: the passed fields get the same cleaning as a team save.
+		$this->save_roster( $team_id, $kind, $this->normalize_roster( $roster, $kind ) );
+
+		return true;
+	}
+
+	/**
+	 * The group (row title) a row belongs to: the nearest group row above it.
+	 *
+	 * @param array $rows  Season rows.
+	 * @param int   $index Row index.
+	 *
+	 * @since 0.15.0
+	 * @return string '' = above the first group row.
+	 */
+	private function get_row_group( array $rows, int $index ): string {
+
+		for ( $i = $index - 1; $i >= 0; $i-- ) {
+			if ( 'group' === $rows[ $i ]['type'] ) {
+				return (string) $rows[ $i ]['title'];
+			}
+		}
+
+		return '';
+	}
+
+	/**
+	 * Where a new row of a group goes. Adds the group row (at the end) when the list has none.
+	 *
+	 * @param array  $rows  Season rows, by reference.
+	 * @param string $group Group title, '' = no group (before the first group row).
+	 *
+	 * @since 0.15.0
+	 * @return int Insert index.
+	 */
+	private function get_group_insert_position( array &$rows, string $group ): int {
+
+		$in_group = '' === $group;
+
+		foreach ( $rows as $index => $stored ) {
+			if ( 'group' !== $stored['type'] ) {
+				continue;
+			}
+
+			// The next group row ends the block.
+			if ( $in_group ) {
+				return $index;
+			}
+
+			$in_group = $group === (string) $stored['title'];
+		}
+
+		if ( ! $in_group ) {
+			$rows[] = [
+				'id'    => 'group_' . $group,
+				'title' => $group,
+				'type'  => 'group',
+			];
+		}
+
+		return count( $rows );
+	}
+
+	/**
+	 * Team meta the editor posts: meta key => sanitizer.
+	 *
+	 * Shapes match what the CMB2 team boxes stored (0.15.0 5b.1a). List / map keys
+	 * (`json_*`) arrive as one JSON string each and are stored as PHP arrays.
+	 *
+	 * @since 0.15.0
+	 * @return array
+	 */
+	public function get_meta_fields(): array {
+		return [
+			'_sl_abbr'             => 'text',
+			'_sl_code'             => 'text',
+			'_sl_full_name'        => 'text',
+			'_sl_city'             => 'text',
+			'_sl_address'          => 'text',
+			'_sl_website'          => 'url',
+			'_sl_founded'          => 'text',
+			'_sl_conference'       => 'text',
+			'_sl_division'         => 'text',
+			'_sl_team_external_id' => 'text',
+			'_sl_nationality'      => 'text',
+			'_sl_venue'            => 'id',
+			'_sl_main_color'       => 'color',
+			'_sl_is_national_team' => [ 'yes' ],
+			'_sl_logo_small'       => 'url',
+			'_sl_logo_small_id'    => 'id',
+			'_sl_description'      => 'kses',
+			'_sl_bottom_content'   => 'kses',
+			'_sl_gallery_notes'    => 'kses',
+			'_sl_twitter'          => 'social_url',
+			'_sl_facebook'         => 'social_url',
+			'_sl_youtube'          => 'social_url',
+			'_sl_linkedin'         => 'social_url',
+			'_sl_tiktok'           => 'social_url',
+			'_sl_vk'               => 'social_url',
+			'_sl_discord'          => 'social_url',
+			'_sl_twitch'           => 'social_url',
+			'_sl_instagram'        => 'social_url',
+			'_sl_subteams'         => [ 'root', 'subteam' ],
+			'_sl_root_team'        => 'id',
+			'_sl_root_type'        => [ 'team', 'summary' ],
+			'_sl_root_team_title'  => 'text',
+			'_sl_subteam_list'     => 'json_subteams',
+			'_sl_gallery'          => 'json_gallery',
+			'_sl_custom_fields'    => 'json_custom_fields',
+		];
 	}
 
 	/**
@@ -1306,7 +1311,7 @@ class Sports_Leagues_Team {
 					'age'         => $age,
 					'age2'        => $current_player->_sl_date_of_birth,
 					'link'        => 'publish' === $current_player->post_status ? get_permalink( $current_player ) : '',
-					'nationality' => maybe_unserialize( $current_player->_sl_nationality ),
+					'nationality' => $current_player->_sl_nationality,
 				];
 			}
 		}
@@ -1371,7 +1376,7 @@ class Sports_Leagues_Team {
 
 				$roster[ $player->ID ]['name']        = $player->post_title;
 				$roster[ $player->ID ]['photo']       = get_the_post_thumbnail_url( $player->ID );
-				$roster[ $player->ID ]['nationality'] = maybe_unserialize( $player->_sl_nationality );
+				$roster[ $player->ID ]['nationality'] = $player->_sl_nationality;
 				$roster[ $player->ID ]['age']         = $age;
 				$roster[ $player->ID ]['age2']        = $player->_sl_date_of_birth;
 			}
@@ -1437,7 +1442,7 @@ class Sports_Leagues_Team {
 
 				$roster[ $player->ID ]['name']        = $player->post_title;
 				$roster[ $player->ID ]['photo']       = get_the_post_thumbnail_url( $player->ID );
-				$roster[ $player->ID ]['nationality'] = maybe_unserialize( $player->_sl_nationality );
+				$roster[ $player->ID ]['nationality'] = $player->_sl_nationality;
 				$roster[ $player->ID ]['age']         = $age;
 				$roster[ $player->ID ]['age2']        = $player->_sl_date_of_birth;
 			}

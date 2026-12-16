@@ -278,8 +278,13 @@ class Sports_Leagues_Season {
 	 */
 	public function set_default_season( $term_id ) {
 
-		if ( ! Sports_Leagues_Options::get_value( 'active_season' ) && function_exists( 'cmb2_update_option' ) ) {
-			cmb2_update_option( 'sports_leagues_settings', 'active_season', $term_id );
+		if ( ! Sports_Leagues_Options::get_value( 'active_season' ) ) {
+			$settings = get_option( 'sports_leagues_settings', [] );
+			$settings = is_array( $settings ) ? $settings : [];
+
+			$settings['active_season'] = $term_id;
+
+			update_option( 'sports_leagues_settings', $settings, true );
 		}
 	}
 

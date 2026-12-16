@@ -97,9 +97,6 @@ class Sports_Leagues_Player {
 	 */
 	public function hooks() {
 
-		// Create CMB2 metabox
-		add_action( 'cmb2_admin_init', [ $this, 'init_cmb2_metaboxes' ] );
-
 		// Add custom filters in Admin table
 		add_action( 'restrict_manage_posts', [ $this, 'custom_admin_filters' ] );
 		add_filter( 'pre_get_posts', [ $this, 'handle_custom_filter' ] );
@@ -116,10 +113,6 @@ class Sports_Leagues_Player {
 				}
 			}
 		);
-
-		// Add tabs functionality for metabox
-		add_action( 'cmb2_before_post_form_sl_player_metabox', [ $this, 'cmb2_before_metabox' ] );
-		add_action( 'cmb2_after_post_form_sl_player_metabox', [ $this, 'cmb2_after_metabox' ] );
 
 		// Filters the title field placeholder text.
 		add_filter( 'enter_title_here', [ $this, 'title' ], 10, 2 );
@@ -417,6 +410,97 @@ class Sports_Leagues_Player {
 	}
 
 	/**
+	 * How many players hold each position ID (`_sl_position`), for Sport Setup's usage counts and its
+	 * warning before a used position is removed (0.15.0 5b.5c). Trashed and auto-draft players don't count.
+	 *
+	 * @since 0.15.0
+	 * @return array Position ID => player count.
+	 */
+	public function get_position_counts(): array {
+
+		global $wpdb;
+
+		$rows = $wpdb->get_results(
+			"
+			SELECT pm.meta_value AS position_id, COUNT(*) AS players
+			FROM $wpdb->postmeta pm
+			INNER JOIN $wpdb->posts p ON ( p.ID = pm.post_id )
+			WHERE pm.meta_key = '_sl_position' AND pm.meta_value != ''
+				AND p.post_type = 'sl_player' AND p.post_status NOT IN ( 'trash', 'auto-draft' )
+			GROUP BY pm.meta_value
+			"
+		);
+
+		$counts = [];
+
+		foreach ( (array) $rows as $row ) {
+			$counts[ (string) $row->position_id ] = absint( $row->players );
+		}
+
+		return $counts;
+	}
+
+	/**
+	 * Players for the team editor roster (0.15.0 5b.1b): published and hidden players, compact rows.
+	 *
+	 * Unlike get_players_list() it keeps the birth date raw (the editor shows the age) and adds
+	 * height and full name.
+	 *
+	 * @since 0.15.0
+	 * @return array List of [ id, name, fullName, teamId, pos, nat, dob, height, photo ].
+	 */
+	public function get_team_editor_players(): array {
+
+		$all_players = $this->get_all_players();
+
+		if ( empty( $all_players ) ) {
+			return [];
+		}
+
+		global $wpdb;
+
+		// Height and full name aren't in the cached list query: one narrow read here keeps that cache's shape.
+		$extra_rows = $wpdb->get_results(
+			"
+			SELECT pm.post_id, pm.meta_key, pm.meta_value
+			FROM $wpdb->postmeta pm
+			INNER JOIN $wpdb->posts p ON ( p.ID = pm.post_id )
+			WHERE pm.meta_key IN ( '_sl_height', '_sl_full_name' ) AND pm.meta_value != ''
+				AND p.post_type = 'sl_player' AND p.post_status IN ( 'publish', 'sl-hidden' )
+			"
+		);
+
+		$extra = [];
+
+		foreach ( (array) $extra_rows as $row ) {
+			$extra[ absint( $row->post_id ) ][ $row->meta_key ] = (string) $row->meta_value;
+		}
+
+		$photos = $this->get_player_photo_map();
+		$output = [];
+
+		foreach ( wp_list_sort( array_values( $all_players ), 'pt' ) as $player ) {
+
+			$player_id = absint( $player->id );
+			$dob_time  = $player->dob ? strtotime( $player->dob ) : false;
+
+			$output[] = [
+				'id'       => $player_id,
+				'name'     => (string) $player->pt,
+				'fullName' => $extra[ $player_id ]['_sl_full_name'] ?? '',
+				'teamId'   => absint( $player->t_id ),
+				'pos'      => (string) $player->pos,
+				'nat'      => strtolower( explode( ',', (string) $player->nat )[0] ),
+				'dob'      => $dob_time ? gmdate( 'Y-m-d', $dob_time ) : '',
+				'height'   => $extra[ $player_id ]['_sl_height'] ?? '',
+				'photo'    => $photos[ $player_id ] ?? '',
+			];
+		}
+
+		return $output;
+	}
+
+	/**
 	 * Get player data.
 	 *
 	 * @param $player_id
@@ -547,421 +631,6 @@ class Sports_Leagues_Player {
 					],
 				]
 			);
-		}
-	}
-
-	/**
-	 * Renders tabs for metabox. Helper HTML before.
-	 *
-	 * @since 0.1.0
-	 */
-	public function cmb2_before_metabox() {
-		// @formatter:off
-		ob_start();
-		?>
-		<div class="anwp-b-wrap">
-			<div class="anwp-metabox-tabs d-sm-flex">
-				<div class="anwp-metabox-tabs__controls d-flex flex-sm-column">
-					<div class="p-3 anwp-metabox-tabs__control-item" data-target="#anwp-tabs-general-sl_player_metabox">
-						<svg class="anwp-icon d-inline-block"><use xlink:href="#icon-person"></use></svg>
-						<span class="d-block"><?php echo esc_html__( 'General', 'sports-leagues' ); ?></span>
-					</div>
-					<div class="p-3 anwp-metabox-tabs__control-item" data-target="#anwp-tabs-bio-sl_player_metabox">
-						<svg class="anwp-icon d-inline-block"><use xlink:href="#icon-note"></use></svg>
-						<span class="d-block"><?php echo esc_html__( 'Bio', 'sports-leagues' ); ?></span>
-					</div>
-					<div class="p-3 anwp-metabox-tabs__control-item" data-target="#anwp-tabs-gallery-sl_player_metabox">
-						<svg class="anwp-icon d-inline-block"><use xlink:href="#icon-device-camera"></use></svg>
-						<span class="d-block"><?php echo esc_html__( 'Gallery', 'sports-leagues' ); ?></span>
-					</div>
-					<div class="p-3 anwp-metabox-tabs__control-item" data-target="#anwp-tabs-social-sl_player_metabox">
-						<svg class="anwp-icon d-inline-block"><use xlink:href="#icon-repo-forked"></use></svg>
-						<span class="d-block"><?php echo esc_html__( 'Social', 'sports-leagues' ); ?></span>
-					</div>
-					<div class="p-3 anwp-metabox-tabs__control-item" data-target="#anwp-tabs-custom_fields-sl_player_metabox">
-						<svg class="anwp-icon d-inline-block"><use xlink:href="#icon-server"></use></svg>
-						<span class="d-block"><?php echo esc_html__( 'Custom Fields', 'sports-leagues' ); ?></span>
-					</div>
-					<div class="p-3 anwp-metabox-tabs__control-item" data-target="#anwp-tabs-bottom_content-sl_player_metabox">
-						<svg class="anwp-icon d-inline-block"><use xlink:href="#icon-repo-push"></use></svg>
-						<span class="d-block"><?php echo esc_html__( 'Bottom Content', 'sports-leagues' ); ?></span>
-					</div>
-					<?php
-					/**
-					 * Fires in the bottom of player tabs.
-					 *
-					 * @since 0.1.0
-					 */
-					do_action( 'sports-leagues/cmb2_tabs_control/player' );
-					?>
-				</div>
-				<div class="anwp-metabox-tabs__content pl-4 pb-4">
-		<?php
-		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		echo ob_get_clean();
-		// @formatter:on
-	}
-
-	/**
-	 * Renders tabs for metabox. Helper HTML after.
-	 *
-	 * @since 0.1.0
-	 */
-	public function cmb2_after_metabox() {
-		// @formatter:off
-		ob_start();
-		?>
-				</div>
-			</div>
-		</div>
-		<?php
-		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		echo ob_get_clean();
-		// @formatter:on
-	}
-
-	/**
-	 * Create CMB2 metaboxes
-	 *
-	 * @since 0.1.0
-	 */
-	public function init_cmb2_metaboxes() {
-
-		// Start with an underscore to hide fields from custom fields list
-		$prefix = '_sl_';
-
-		/**
-		 * Initiate the metabox
-		 */
-		$cmb = new_cmb2_box(
-			[
-				'id'           => 'sl_player_metabox',
-				'title'        => esc_html__( 'Player Data', 'sports-leagues' ),
-				'object_types' => [ 'sl_player' ],
-				'context'      => 'normal',
-				'classes'      => [ 'anwp-b-wrap' ],
-				'priority'     => 'high',
-				'show_names'   => true,
-			]
-		);
-
-		// Short Name
-		$cmb->add_field(
-			[
-				'name'       => esc_html__( 'Short Name', 'sports-leagues' ),
-				'id'         => $prefix . 'short_name',
-				'type'       => 'text',
-				'before_row' => '<div id="anwp-tabs-general-sl_player_metabox" class="anwp-metabox-tabs__content-item">',
-			]
-		);
-
-		// Full Name
-		$cmb->add_field(
-			[
-				'name' => esc_html__( 'Full Name', 'sports-leagues' ),
-				'id'   => $prefix . 'full_name',
-				'type' => 'text',
-			]
-		);
-
-		// Weight
-		$cmb->add_field(
-			[
-				'name' => esc_html__( 'Weight', 'sports-leagues' ),
-				'id'   => $prefix . 'weight',
-				'type' => 'text',
-			]
-		);
-
-		// Height
-		$cmb->add_field(
-			[
-				'name' => esc_html__( 'Height', 'sports-leagues' ),
-				'id'   => $prefix . 'height',
-				'type' => 'text',
-			]
-		);
-
-		// Position
-		$cmb->add_field(
-			[
-				'name'             => esc_html__( 'Position', 'sports-leagues' ),
-				'id'               => $prefix . 'position',
-				'type'             => 'select',
-				'show_option_none' => esc_html__( '- not selected -', 'sports-leagues' ),
-				'options_cb'       => [ $this->plugin->config, 'get_player_positions' ],
-			]
-		);
-
-		// Current Team
-		$cmb->add_field(
-			[
-				'name'             => esc_html__( 'Current Team', 'sports-leagues' ),
-				'id'               => $prefix . 'current_team',
-				'type'             => 'select',
-				'show_option_none' => esc_html__( '- not selected -', 'sports-leagues' ),
-				'options_cb'       => [ $this->plugin->team, 'get_team_options' ],
-			]
-		);
-
-		$cmb->add_field(
-			[
-				'name'       => esc_html__( 'National Team', 'sports-leagues' ),
-				'id'         => $prefix . 'national_team',
-				'options_cb' => [ sports_leagues()->team, 'get_national_team_options' ],
-				'type'       => 'anwp_sl_select',
-			]
-		);
-
-		// Place of Birth
-		$cmb->add_field(
-			[
-				'name' => esc_html__( 'Place of Birth', 'sports-leagues' ),
-				'id'   => $prefix . 'place_of_birth',
-				'type' => 'text',
-			]
-		);
-
-		// Place of Birth
-		$cmb->add_field(
-			[
-				'name'       => esc_html__( 'Country of Birth', 'sports-leagues' ),
-				'id'         => $prefix . 'country_of_birth',
-				'type'       => 'anwp_sl_select',
-				'options_cb' => [ $this->plugin->data, 'get_countries' ],
-			]
-		);
-
-		// Nationality
-		$cmb->add_field(
-			[
-				'name'       => esc_html__( 'Nationality', 'sports-leagues' ),
-				'id'         => $prefix . 'nationality',
-				'type'       => 'anwp_sl_multiselect',
-				'options_cb' => [ $this->plugin->data, 'get_countries' ],
-			]
-		);
-
-		// Date of Birth
-		$cmb->add_field(
-			[
-				'name'        => esc_html__( 'Date of Birth', 'sports-leagues' ),
-				'id'          => $prefix . 'date_of_birth',
-				'type'        => 'text_date',
-				'date_format' => 'Y-m-d',
-			]
-		);
-
-		// Date of death
-		$cmb->add_field(
-			[
-				'name'        => esc_html__( 'Date of death', 'sports-leagues' ),
-				'id'          => $prefix . 'date_of_death',
-				'type'        => 'text_date',
-				'date_format' => 'Y-m-d',
-			]
-		);
-
-		$cmb->add_field(
-			[
-				'name'        => esc_html__( 'External ID', 'sports-leagues' ),
-				'id'          => $prefix . 'player_external_id',
-				'type'        => 'text',
-				'description' => esc_html__( 'Used on Data Import', 'sports-leagues' ),
-				'after_row'   => '</div>',
-			]
-		);
-
-		// Player Bio
-		$cmb->add_field(
-			[
-				'name'       => esc_html__( 'Bio', 'sports-leagues' ),
-				'id'         => $prefix . 'bio',
-				'type'       => 'wysiwyg',
-				'options'    => [
-					'wpautop'       => true,
-					'media_buttons' => true,
-					'textarea_name' => 'sl_player_bio_input',
-					'textarea_rows' => 10,
-					'teeny'         => false,
-					'dfw'           => false,
-					'tinymce'       => true,
-					'quicktags'     => true,
-				],
-				'show_names' => false,
-				'after_row'  => '</div>',
-				'before_row' => '<div id="anwp-tabs-bio-sl_player_metabox" class="anwp-metabox-tabs__content-item d-none">',
-			]
-		);
-
-		/*
-		|--------------------------------------------------------------------
-		| Gallery Tab
-		|--------------------------------------------------------------------
-		*/
-		// Photo
-		$cmb->add_field(
-			[
-				'name'         => esc_html__( 'Gallery', 'sports-leagues' ),
-				'id'           => $prefix . 'gallery',
-				'type'         => 'file_list',
-				'options'      => [
-					'url' => false,
-				],
-				'query_args'   => [
-					'type' => 'image',
-				],
-				'preview_size' => 'medium', // Image size to use when previewing in the admin.
-				'before_row'   => '<div id="anwp-tabs-gallery-sl_player_metabox" class="anwp-metabox-tabs__content-item d-none">',
-			]
-		);
-
-		// Notes
-		$cmb->add_field(
-			[
-				'name'      => esc_html__( 'Text below gallery', 'sports-leagues' ),
-				'id'        => $prefix . 'gallery_notes',
-				'type'      => 'textarea_small',
-				'after_row' => '</div>',
-			]
-		);
-
-		/*
-		|--------------------------------------------------------------------
-		| Social Tab
-		|--------------------------------------------------------------------
-		*/
-		$cmb->add_field(
-			[
-				'name'       => esc_html__( 'Twitter', 'sports-leagues' ),
-				'id'         => $prefix . 'twitter',
-				'before_row' => '<div id="anwp-tabs-social-sl_player_metabox" class="anwp-metabox-tabs__content-item d-none">',
-				'type'       => 'text_url',
-				'protocols'  => [ 'http', 'https' ],
-			]
-		);
-
-		$cmb->add_field(
-			[
-				'name'      => esc_html__( 'Facebook', 'sports-leagues' ),
-				'id'        => $prefix . 'facebook',
-				'type'      => 'text_url',
-				'protocols' => [ 'http', 'https' ],
-			]
-		);
-
-		$cmb->add_field(
-			[
-				'name'      => esc_html__( 'YouTube', 'sports-leagues' ),
-				'id'        => $prefix . 'youtube',
-				'type'      => 'text_url',
-				'protocols' => [ 'http', 'https' ],
-			]
-		);
-
-		$cmb->add_field(
-			[
-				'name'      => esc_html__( 'LinkedIn', 'sports-leagues' ),
-				'id'        => $prefix . 'linkedin',
-				'type'      => 'text_url',
-				'protocols' => [ 'http', 'https' ],
-			]
-		);
-
-		$cmb->add_field(
-			[
-				'name'      => esc_html__( 'TikTok', 'sports-leagues' ),
-				'id'        => $prefix . 'tiktok',
-				'type'      => 'text_url',
-				'protocols' => [ 'http', 'https' ],
-			]
-		);
-
-		$cmb->add_field(
-			[
-				'name'      => esc_html__( 'VKontakte', 'sports-leagues' ),
-				'id'        => $prefix . 'vk',
-				'type'      => 'text_url',
-				'protocols' => [ 'http', 'https' ],
-			]
-		);
-
-		$cmb->add_field(
-			[
-				'name'      => esc_html__( 'Discord', 'sports-leagues' ),
-				'id'        => $prefix . 'discord',
-				'type'      => 'text_url',
-				'protocols' => [ 'http', 'https' ],
-			]
-		);
-
-		$cmb->add_field(
-			[
-				'name'      => esc_html__( 'Twitch', 'sports-leagues' ),
-				'id'        => $prefix . 'twitch',
-				'type'      => 'text_url',
-				'protocols' => [ 'http', 'https' ],
-			]
-		);
-
-		$cmb->add_field(
-			[
-				'name'      => esc_html__( 'Instagram', 'sports-leagues' ),
-				'id'        => $prefix . 'instagram',
-				'type'      => 'text_url',
-				'protocols' => [ 'http', 'https' ],
-				'after_row' => '</div>',
-			]
-		);
-
-		/*
-		|--------------------------------------------------------------------
-		| Custom Fields
-		|--------------------------------------------------------------------
-		*/
-		$cmb->add_field(
-			[
-				'name'        => esc_html__( 'Custom Fields', 'sports-leagues' ),
-				'id'          => $prefix . 'custom_fields',
-				'type'        => 'anwp_custom_fields',
-				'option_slug' => 'player_custom_fields',
-				'after_row'   => '</div>',
-				'before_row'  => '<div id="anwp-tabs-custom_fields-sl_player_metabox" class="anwp-metabox-tabs__content-item d-none">',
-			]
-		);
-
-		$cmb->add_field(
-			[
-				'name'       => esc_html__( 'Content', 'sports-leagues' ),
-				'id'         => $prefix . 'bottom_content',
-				'type'       => 'wysiwyg',
-				'options'    => [
-					'wpautop'       => true,
-					'media_buttons' => true,
-					'textarea_name' => 'sl_bottom_post_content',
-					'textarea_rows' => 5,
-					'teeny'         => false,
-					'dfw'           => false,
-					'tinymce'       => true,
-					'quicktags'     => true,
-				],
-				'show_names' => false,
-				'after_row'  => '</div>',
-				'before_row' => '<div id="anwp-tabs-bottom_content-sl_player_metabox" class="anwp-metabox-tabs__content-item d-none">',
-			]
-		);
-
-		/**
-		 * Adds extra fields to the metabox.
-		 *
-		 * @since 0.5.13
-		 */
-		$extra_fields = apply_filters( 'sports-leagues/cmb2_tabs_content/player', [] );
-
-		if ( ! empty( $extra_fields ) && is_array( $extra_fields ) ) {
-			foreach ( $extra_fields as $field ) {
-				$cmb->add_field( $field );
-			}
 		}
 	}
 
@@ -1313,6 +982,47 @@ class Sports_Leagues_Player {
 	}
 
 	/**
+	 * Cache key of the public players stat route: only what the query reads, typed.
+	 *
+	 * The route is open to visitors. Display flags, "games_played" and free text used to be
+	 * hashed as sent, so "show_photo=2", "order=x1" or "stats_id=5a" each stored the same rows
+	 * under a new key.
+	 *
+	 * @param object $data Sanitized route args.
+	 *
+	 * @return string '' = don't cache: a position that isn't in Sport Setup.
+	 * @since 0.15.0
+	 */
+	private function get_stat_players_cache_key( $data ): string {
+
+		$positions = [];
+
+		if ( trim( $data->position ) ) {
+			$positions = array_unique( explode( ',', trim( $data->position ) ) );
+
+			if ( array_diff( $positions, array_keys( sports_leagues()->config->get_player_positions() ) ) ) {
+				return '';
+			}
+
+			sort( $positions );
+		}
+
+		$key_args = [
+			absint( $data->stats_id ),
+			'ASC' === mb_strtoupper( $data->order ) ? 'asc' : 'desc',
+			$positions,
+			Sports_Leagues::string_to_bool( $data->link_to_profile ),
+			absint( $data->offset ),
+		];
+
+		foreach ( [ 'game_id', 'team_id', 'tournament_id', 'stage_id', 'league_id', 'season_id', 'group_id', 'round_id', 'venue_id', 'game_day' ] as $id_key ) {
+			$key_args[] = absint( $data->{$id_key} );
+		}
+
+		return 'SL-SHORTCODE_players-stats__' . md5( wp_json_encode( $key_args ) );
+	}
+
+	/**
 	 * Get Players Stat (Single value)
 	 *
 	 * @since 0.12.4
@@ -1348,17 +1058,28 @@ class Sports_Leagues_Player {
 			'offset'            => empty( $args['loaded'] ) ? 0 : absint( $args['loaded'] ),
 		];
 
-		// Try to get from cache
-		$cache_key = 'SL-SHORTCODE_players-stats__' . md5( maybe_serialize( $data ) );
+		// No stats by the id of a game that isn't public - draft or password-protected (SL-BUG-093)
+		if ( $data->game_id && ! Sports_Leagues_Helper::is_public_entity( $data->game_id, 'sl_game' ) ) {
+			return rest_ensure_response(
+				[
+					'html'   => '',
+					'next'   => false,
+					'offset' => $data->offset,
+				]
+			);
+		}
 
-		if ( sports_leagues()->cache->get( $cache_key, 'sl_game' ) ) {
+		// Try to get from cache ('' = this request isn't cached)
+		$cache_key = $this->get_stat_players_cache_key( $data );
+
+		if ( $cache_key && sports_leagues()->cache->get( $cache_key, 'sl_game' ) ) {
 			$stat_rows = sports_leagues()->cache->get( $cache_key, 'sl_game' );
 		} else {
 			// Load data in default way
 			$stat_rows = sports_leagues()->player_stats->get_players_aggregate_stats( $data );
 
 			// Save transient
-			if ( ! empty( $stat_rows ) ) {
+			if ( $cache_key && ! empty( $stat_rows ) ) {
 				sports_leagues()->cache->set( $cache_key, $stat_rows, 'sl_game' );
 			}
 		}
@@ -1390,11 +1111,8 @@ class Sports_Leagues_Player {
 
 				<?php
 				if ( Sports_Leagues::string_to_bool( $data->show_photo ) ) :
-					$player_photo = $default_photo;
-
-					if ( $player_stat->thumbnail_id ) {
-						$player_photo = isset( $player_photo_map[ $player_stat->ID ] ) ? $player_photo_map[ $player_stat->ID ] : '';
-					}
+					// As the shortcode template: the stat rows carry no thumbnail id, the photo map is the source (SL-BUG-105)
+					$player_photo = isset( $player_photo_map[ $player_stat->ID ] ) ? $player_photo_map[ $player_stat->ID ] : $default_photo;
 					?>
 					<div class="player-list__photo position-relative player-photo__wrapper anwp-text-center mr-1 anwp-flex-none">
 						<img

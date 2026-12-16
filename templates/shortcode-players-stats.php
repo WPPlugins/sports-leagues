@@ -1,16 +1,21 @@
 <?php
 /**
- * The Template for displaying Players Aggregate Statistics.
+ * The Template for displaying Players Stats Shortcode.
+ *
+ * Since 0.15.0 ( step 7.13a ) a ranked list in the Layout Builder 2 look ( a div grid with table roles, no
+ * Bootstrap table ): rank, photo, name + flags over the team(s) and position, games played, the stat. The number
+ * columns keep one width, so the rows line up; in a narrow container ( the widget, a phone ) the photo shrinks and
+ * the position goes. The Players Stats block and widget print it too.
  *
  * This template can be overridden by copying it to yourtheme/sports-leagues/shortcode-players-stats.php.
  *
- * @var object $data - Object with widget data.
+ * @var object $data - Object with shortcode data.
  *
  * @author        Andrei Strekozov <anwp.pro>
- * @package       Sports_Leagues/Templates
+ * @package       Sports-Leagues/Templates
  * @since         0.7.0
  *
- * @version       0.13.5
+ * @version       0.15.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -73,177 +78,113 @@ if ( empty( $players ) ) {
 $stats_column     = sports_leagues()->player_stats->get_stats_player_game_column_by_id( $data->stats_id );
 $default_photo    = sports_leagues()->helper->get_default_player_photo();
 $player_photo_map = sports_leagues()->player->get_player_photo_map();
+
+$sl_show_photo    = Sports_Leagues::string_to_bool( $data->show_photo );
+$sl_show_team     = Sports_Leagues::string_to_bool( $data->show_team );
+$sl_show_position = Sports_Leagues::string_to_bool( $data->show_position );
+$sl_show_flags    = Sports_Leagues::string_to_bool( $data->show_nationality );
+$sl_show_gp       = Sports_Leagues::string_to_bool( $data->show_games_played );
+$sl_link_profile  = Sports_Leagues::string_to_bool( $data->link_to_profile );
+$sl_stat_label    = Sports_Leagues_Player_Stats::column_label( $stats_column );
 ?>
-<div class="anwp-b-wrap players-stats players-stats--context-<?php echo esc_attr( $data->context ); ?>">
-	<table class="table table-sm table-bordered mb-0">
-		<tbody>
-		<tr class="anwp-bg-light">
-			<th class="anwp-text-center"><?php echo esc_html( Sports_Leagues_Text::get_value( 'shortcode__players_stats__rank', __( '#', 'sports-leagues' ) ) ); ?></th>
-			<th class="pl-2 w-100"><?php echo esc_html( Sports_Leagues_Text::get_value( 'shortcode__players_stats__player', __( 'Player', 'sports-leagues' ) ) ); ?></th>
-
-			<?php if ( Sports_Leagues::string_to_bool( $data->show_games_played ) ) : ?>
-				<th class="anwp-text-center"
-					data-toggle="anwp-sl-tooltip"
-					data-tippy-content="<?php echo esc_attr( Sports_Leagues_Text::get_value( 'shortcode__players_stats__games_played', __( 'Games Played', 'sports-leagues' ) ) ); ?>">
+<div class="anwp-sl-lb players-stats players-stats--context-<?php echo esc_attr( $data->context ); ?>">
+	<div class="anwp-sl-lb__pstats<?php echo $sl_show_gp ? ' anwp-sl-lb__pstats--gp' : ''; ?>" role="table" aria-label="<?php echo esc_attr( $stats_column->name ?: $sl_stat_label ); ?>">
+		<div class="anwp-sl-lb__pstats-row is-head" role="row">
+			<span class="anwp-sl-lb__pstats-rank" role="columnheader"><?php echo esc_html( Sports_Leagues_Text::get_value( 'shortcode__players_stats__rank', __( '#', 'sports-leagues' ) ) ); ?></span>
+			<span class="anwp-sl-lb__pstats-player" role="columnheader"><?php echo esc_html( Sports_Leagues_Text::get_value( 'shortcode__players_stats__player', __( 'Player', 'sports-leagues' ) ) ); ?></span>
+			<?php if ( $sl_show_gp ) : ?>
+				<span class="anwp-sl-lb__pstats-num" role="columnheader" title="<?php echo esc_attr( Sports_Leagues_Text::get_value( 'shortcode__players_stats__games_played', __( 'Games Played', 'sports-leagues' ) ) ); ?>">
 					<?php echo esc_html( Sports_Leagues_Text::get_value( 'shortcode__players_stats__gp', __( 'GP', 'sports-leagues' ) ) ); ?>
-				</th>
+				</span>
 			<?php endif; ?>
+			<span class="anwp-sl-lb__pstats-num is-stat" role="columnheader"<?php echo $stats_column->name ? ' title="' . esc_attr( $stats_column->name ) . '"' : ''; ?>><?php echo esc_html( $sl_stat_label ); ?></span>
+		</div>
 
-			<th class="anwp-text-center" data-toggle="<?php echo $stats_column->name ? 'anwp-sl-tooltip' : ''; ?>" data-tippy-content="<?php echo esc_attr( $stats_column->name ); ?>">
-				<?php echo esc_html( $stats_column->abbr ); ?>
-			</th>
-		</tr>
-		</tbody>
-
-		<tbody>
 		<?php foreach ( $players as $index => $player ) : ?>
-			<tr class="anwp-text-center">
-				<td class="player-list__rank text-nowrap px-2">
-					<?php echo intval( $index + 1 ); ?>
-				</td>
-				<td class="text-left text-truncate anwp-max-width-1">
-					<div class="d-flex">
-						<?php
-						/*
-						|--------------------------------------------------------------------
-						| Player Photo
-						|--------------------------------------------------------------------
-						*/
-						if ( Sports_Leagues::string_to_bool( $data->show_photo ) ) :
-							$player_photo = isset( $player_photo_map[ $player->ID ] ) ? $player_photo_map[ $player->ID ] : $default_photo;
-
-							?>
-							<div class="player-list__photo position-relative player-photo__wrapper anwp-text-center mr-1">
-								<img class="player-photo__img" src="<?php echo esc_url( $player_photo ); ?>" alt="<?php echo esc_attr( $player->player_name ); ?>">
-							</div>
-						<?php endif; ?>
-
-						<div class="text-truncate d-flex flex-column">
+			<div class="anwp-sl-lb__pstats-row" role="row">
+				<span class="anwp-sl-lb__pstats-rank" role="cell"><?php echo intval( $index + 1 ); ?></span>
+				<span class="anwp-sl-lb__pstats-player" role="cell">
+					<?php if ( $sl_show_photo ) : ?>
+						<img class="anwp-sl-lb__pstats-photo" src="<?php echo esc_url( $player_photo_map[ $player->ID ] ?? $default_photo ); ?>" alt="" width="32" height="32" loading="lazy">
+					<?php endif; ?>
+					<span class="anwp-sl-lb__pstats-id">
+						<span class="anwp-sl-lb__pstats-name">
+							<?php if ( $sl_link_profile && $player->link ) : ?>
+								<a href="<?php echo esc_url( $player->link ); ?>"><?php echo esc_html( $player->player_name ); ?></a>
+							<?php else : ?>
+								<span><?php echo esc_html( $player->player_name ); ?></span>
+							<?php endif; ?>
 							<?php
-							/*
-							|--------------------------------------------------------------------
-							| Player Name (with link to profile or without)
-							|--------------------------------------------------------------------
-							*/
+							if ( $sl_show_flags && ! empty( $player->player_nationality ) ) :
+								$countries = maybe_unserialize( $player->player_nationality );
+
+								if ( ! empty( $countries ) && is_array( $countries ) ) :
+									foreach ( $countries as $country_code ) :
+										sports_leagues()->load_partial(
+											[
+												'country_code'  => $country_code,
+												'wrapper_class' => 'anwp-sl-lb__pstats-flag',
+												'width'         => 14,
+											],
+											'general/flag'
+										);
+									endforeach;
+								endif;
+							endif;
 							?>
-							<div class="d-flex align-items-center">
-								<?php if ( Sports_Leagues::string_to_bool( $data->link_to_profile ) && $player->link ) : ?>
-									<a class="anwp-link d-block text-truncate mt-1 player-list__link-name" title="<?php echo esc_attr( $player->player_name ); ?>"
-										href="<?php echo esc_url( $player->link ); ?>"><?php echo esc_html( $player->player_name ); ?>
-									</a>
-								<?php else : ?>
-									<span class="player-list__name"><?php echo esc_html( $player->player_name ); ?></span>
-								<?php endif; ?>
+						</span>
+						<?php
+						$sl_position = $sl_show_position && $player->player_position ? (string) sports_leagues()->config->get_name_by_id( 'position', $player->player_position ) : '';
+						$sl_teams    = $sl_show_team ? array_filter( array_map( [ sports_leagues()->team, 'get_team_by_id' ], explode( ',', (string) $player->teams ) ), static fn( $sl_team ) => ! empty( $sl_team->id ) ) : [];
 
+						if ( $sl_teams || '' !== $sl_position ) :
+							?>
+							<span class="anwp-sl-lb__pstats-line<?php echo count( $sl_teams ) > 1 ? ' is-multi' : ''; ?>">
 								<?php
-								/*
-								|--------------------------------------------------------------------
-								| Nationality
-								|--------------------------------------------------------------------
-								*/
-								if ( Sports_Leagues::string_to_bool( $data->show_nationality ) && ! empty( $player->player_nationality ) ) :
-									$countries = maybe_unserialize( $player->player_nationality );
-
-									$extra_class = ( Sports_Leagues::string_to_bool( $data->link_to_profile ) && $player->link ) ? 'mb-n1' : '';
-
-									if ( ! empty( $countries ) && is_array( $countries ) ) :
-										foreach ( $countries as $country_code ) :
-											sports_leagues()->load_partial(
-												[
-													'class'         => 'options__flag',
-													'wrapper_class' => 'mx-2',
-													'size'          => 16,
-													'country_code'  => $country_code,
-												],
-												'general/flag'
-											);
-										endforeach;
-									endif;
+								if ( $sl_teams ) :
+									foreach ( $sl_teams as $team_data ) :
+										?>
+										<span class="anwp-sl-lb__pstats-team">
+											<?php if ( $team_data->logo ) : ?>
+												<img src="<?php echo esc_url( $team_data->logo ); ?>" alt="" title="<?php echo esc_attr( $team_data->title ); ?>" width="16" height="16" loading="lazy">
+											<?php endif; ?>
+											<span><?php echo esc_html( $team_data->title ); ?></span>
+										</span>
+										<?php
+									endforeach;
 								endif;
 								?>
-							</div>
-							<div class="d-flex flex-wrap small align-items-center">
-								<?php
-								/*
-								|--------------------------------------------------------------------
-								| Player Team(s)
-								|--------------------------------------------------------------------
-								*/
-								if ( Sports_Leagues::string_to_bool( $data->show_team ) ) :
-
-									$teams = explode( ',', $player->teams );
-
-									foreach ( $teams as $ii => $team ) :
-										$team_data = sports_leagues()->team->get_team_by_id( $team );
-										if ( $team_data ) :
-											?>
-											<div class="player-list__team d-flex align-items-center mt-1 <?php echo $ii ? 'ml-2' : ''; ?>">
-												<?php if ( $team_data->logo ) : ?>
-													<span class="team-logo__cover team-logo__cover--mini mr-1 align-middle" style="background-image: url('<?php echo esc_url( $team_data->logo ); ?>')"></span>
-												<?php endif; ?>
-												<?php echo esc_html( $team_data->title ); ?>
-											</div>
-										<?php endif; ?>
-									<?php endforeach; ?>
+								<?php if ( '' !== $sl_position ) : ?>
+									<span class="anwp-sl-lb__pstats-pos"><?php echo esc_html( $sl_position ); ?></span>
 								<?php endif; ?>
+							</span>
+						<?php endif; ?>
+					</span>
+				</span>
 
-								<?php
-								/*
-								|--------------------------------------------------------------------
-								| Player Position
-								|--------------------------------------------------------------------
-								*/
-								if ( Sports_Leagues::string_to_bool( $data->show_position ) && $player->player_position ) :
-									if ( Sports_Leagues::string_to_bool( $data->show_team ) ) {
-										echo '<span class="text-muted mx-2 mt-1 anwp-separator">|</span>';
-									}
-									?>
-									<span class="player-list__position text-muted mt-1"><?php echo esc_html( sports_leagues()->config->get_name_by_id( 'position', $player->player_position ) ); ?></span>
-								<?php endif; ?>
-							</div>
-						</div>
-					</div>
-				</td>
-
-				<?php if ( Sports_Leagues::string_to_bool( $data->show_games_played ) ) : ?>
-					<td class="player-list__stat player-list__stat-gp text-nowrap px-2">
-						<?php echo esc_html( $player->gp ); ?>
-					</td>
+				<?php if ( $sl_show_gp ) : ?>
+					<span class="anwp-sl-lb__pstats-num" role="cell"><?php echo esc_html( $player->gp ); ?></span>
 				<?php endif; ?>
 
-				<td class="player-list__stat text-nowrap px-2">
-					<?php if ( 'simple' === $stats_column->type ) : ?>
-						<?php echo esc_html( $player->qty ); ?>
-					<?php elseif ( 'time' === $stats_column->type ) : ?>
-						<div class="d-flex">
-							<span class="player-list__stat-minutes"><?php echo esc_html( absint( $player->qty / 3600 ) ); ?></span>
-							<span class="player-list__stat-seconds"><?php echo esc_html( date( ':s', mktime( 0, 0, $player->qty / 60 ) ) ); ?></span>
-						</div>
-					<?php elseif ( 'calculated' === $stats_column->type ) : ?>
-
-						<?php if ( ! empty( $stats_column->prefix ) ) : ?>
-							<span class="player-list__stat-prefix"><?php echo esc_html( $stats_column->prefix ); ?></span>
-						<?php endif; ?>
-
-						<?php echo esc_html( number_format( $player->qty, absint( $stats_column->digits ), '.', '' ) ); ?>
-
-						<?php if ( ! empty( $stats_column->postfix ) ) : ?>
-							<span class="player-list__stat-prefix"><?php echo esc_html( $stats_column->postfix ); ?></span>
-						<?php endif; ?>
-
-					<?php endif; ?>
-				</td>
-			</tr>
+				<span class="anwp-sl-lb__pstats-num is-stat" role="cell">
+					<?php
+					if ( 'simple' === $stats_column->type ) {
+						echo esc_html( $player->qty );
+					} elseif ( 'time' === $stats_column->type ) {
+						echo esc_html( absint( $player->qty / 3600 ) . date( ':s', mktime( 0, 0, $player->qty / 60 ) ) ); // phpcs:ignore WordPress.DateTime.RestrictedFunctions.date_date -- minutes:seconds of a duration, no timezone.
+					} elseif ( 'calculated' === $stats_column->type ) {
+						echo esc_html( ( $stats_column->prefix ?? '' ) . number_format( $player->qty, absint( $stats_column->digits ), '.', '' ) . ( $stats_column->postfix ?? '' ) );
+					}
+					?>
+				</span>
+			</div>
 		<?php endforeach; ?>
-		</tbody>
-	</table>
+	</div>
 
-	<?php if ( ! empty( $players ) && Sports_Leagues::string_to_bool( $data->show_full ) ) : ?>
-		<div class="anwp-bg-light anwp-border anwp-border-light anwp-border-top-0">
-			<a class="d-flex align-items-center p-2 justify-content-center text-decoration-none anwp-link-without-effects anwp-sl-modal-stat-players-list"
-				href="#" data-anwp-args="<?php echo esc_attr( sports_leagues()->player->get_serialized_stat_players_data( $data ) ); ?>">
-				<?php echo esc_html( Sports_Leagues_Text::get_value( 'players__stats__show_full_list', __( 'Show full list', 'sports-leagues' ) ) ); ?>
-			</a>
-		</div>
+	<?php if ( Sports_Leagues::string_to_bool( $data->show_full ) ) : ?>
+		<a class="anwp-sl-lb__more-btn anwp-sl-lb__pstats-full anwp-sl-modal-stat-players-list" href="#"
+			data-anwp-args="<?php echo esc_attr( sports_leagues()->player->get_serialized_stat_players_data( $data ) ); ?>">
+			<?php echo esc_html( Sports_Leagues_Text::get_value( 'players__stats__show_full_list', __( 'Show full list', 'sports-leagues' ) ) ); ?>
+		</a>
 	<?php endif; ?>
 </div>

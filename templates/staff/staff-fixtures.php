@@ -10,7 +10,7 @@
  * @package       Sports-Leagues/Templates
  * @since         0.10.2
  *
- * @version       0.11.0
+ * @version       0.15.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -96,6 +96,7 @@ if ( empty( $staff_games ) ) {
 			| Assistant Referee Games
 			|--------------------------------------------------------------------
 			*/
+			echo '<div class="anwp-sl-lb__sched anwp-sl-lb__sched--list">';
 			foreach ( $group_games as $group_game ) :
 				$data = sports_leagues()->game->prepare_tmpl_game_data( $group_game );
 
@@ -103,6 +104,7 @@ if ( empty( $staff_games ) ) {
 				sports_leagues()->load_partial( $data, 'game/game', 'slim' );
 
 			endforeach;
+			echo '</div>';
 		}
 
 	endforeach;

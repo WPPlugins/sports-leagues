@@ -2,6 +2,10 @@
 /**
  * The Template for displaying Game >> Team Stats Section.
  *
+ * Layout Builder 2's look ( board 20 ): value, home bar, label, away bar, value; the higher value leads.
+ * Data from Sports_Leagues_Game_Sections::get_team_stats(). Values passed in `team_stats_home` /
+ * `team_stats_away` ( Premium's live API boxes ) are used before the stored ones.
+ *
  * This template can be overridden by copying it to yourtheme/sports-leagues/game/game-team-stats.php.
  *
  * @var object $data - Object with args.
@@ -10,9 +14,8 @@
  * @package       Sports-Leagues/Templates
  * @since         0.5.3
  *
- * @version       0.10.0
+ * @version       0.15.0
  */
-// phpcs:disable WordPress.NamingConventions.ValidVariableName
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -21,88 +24,46 @@ if ( ! defined( 'ABSPATH' ) ) {
 $data = (object) wp_parse_args(
 	$data,
 	[
+		'game_id'         => '',
 		'home_team'       => '',
 		'away_team'       => '',
-		'home_logo'       => '',
-		'away_logo'       => '',
-		'home_title'      => '',
-		'away_title'      => '',
 		'team_stats_home' => '',
 		'team_stats_away' => '',
 		'header'          => true,
-		'prev_layout'     => '',
 	]
 );
 
-if ( empty( (array) $data->team_stats_home ) && empty( (array) $data->team_stats_away ) ) {
+$sl_values = [];
+
+// Passed values ( content-game.php reads the stored ones; Premium's live boxes pass the API's ).
+if ( ! empty( (array) $data->team_stats_home ) || ! empty( (array) $data->team_stats_away ) ) {
+	$sl_values = [
+		'home' => json_decode( wp_json_encode( $data->team_stats_home ), true ),
+		'away' => json_decode( wp_json_encode( $data->team_stats_away ), true ),
+	];
+
+	$sl_values['home'] = is_array( $sl_values['home'] ) ? $sl_values['home'] : [];
+	$sl_values['away'] = is_array( $sl_values['away'] ) ? $sl_values['away'] : [];
+}
+
+$sl_stats = Sports_Leagues_Game_Sections::get_team_stats(
+	absint( $data->game_id ),
+	[
+		'home_team' => absint( $data->home_team ),
+		'away_team' => absint( $data->away_team ),
+	],
+	[ 'values' => $sl_values ]
+);
+
+if ( empty( $sl_stats['rows'] ) ) {
 	return;
 }
 
-/*
-|--------------------------------------------------------------------
-| Try to load custom layout
-|--------------------------------------------------------------------
-*/
-$custom_layout = Sports_Leagues_Customizer::get_value( 'layout', 'game_teams_stats' );
-
-if ( ! empty( $custom_layout ) && $data->prev_layout !== $custom_layout ) {
-	$data->prev_layout = $custom_layout;
-	return sports_leagues()->load_partial( $data, 'game/game-team-stats', $custom_layout );
-}
-
-
-$color_home = sports_leagues()->team->get_team_color( $data->home_team, true );
-$color_away = sports_leagues()->team->get_team_color( $data->away_team, false );
-
-$stats_config = Sports_Leagues_Config::get_value( 'game_team_stats', [] );
-
-ob_start();
-foreach ( $stats_config as $stat_group_data ) {
-
-	$stat_group = $stat_group_data['id'];
-
-	if ( ( ! isset( $data->team_stats_home->{$stat_group} ) || '' === $data->team_stats_home->{$stat_group} ) && ( ! isset( $data->team_stats_away->{$stat_group} ) || '' === $data->team_stats_away->{$stat_group} ) ) {
-		continue;
-	}
-
-	// Values
-	$value_home  = isset( $data->team_stats_home->{$stat_group} ) ? $data->team_stats_home->{$stat_group} : 0;
-	$value_away  = isset( $data->team_stats_away->{$stat_group} ) ? $data->team_stats_away->{$stat_group} : 0;
-	$value_total = intval( $value_home ) + intval( $value_away );
-
-	// Check for empty values
-	$value_home = '' === $value_home ? 0 : $value_home;
-	$value_away = '' === $value_away ? 0 : $value_away;
-
-	// Width
-	$width_home = $value_total ? intval( intval( $value_home ) / $value_total * 100 ) : 0;
-	$width_away = $value_total ? ( 100 - $width_home ) : 0;
-	?>
-	<div class="team-stats">
-		<div class="anwp-text-center team-stats__title mt-3"><?php echo esc_html( $stat_group_data['name'] ); ?></div>
-		<div class="anwp-row anwp-no-gutters mt-0">
-			<div class="anwp-col-auto h5 m-0 team-stats__value"><span class="text-nowrap"><?php echo esc_html( $value_home ); ?></span></div>
-			<div class="anwp-col mx-1 d-flex align-items-center">
-				<?php if ( $width_home ) : ?>
-					<div class="team-stats__bar" style="width: <?php echo intval( $width_home ); ?>%; background-color: <?php echo esc_attr( $color_home ); ?>"></div>
-				<?php endif; ?>
-				<?php if ( $width_away ) : ?>
-					<div class="team-stats__bar" style="width: <?php echo intval( $width_away ); ?>%; background-color: <?php echo esc_attr( $color_away ); ?>"></div>
-				<?php endif; ?>
-				<?php if ( 0 === $value_total ) : ?>
-					<div class="team-stats__bar w-100 team-stats__bar-empty"></div>
-				<?php endif; ?>
-			</div>
-			<div class="anwp-col-auto h5 m-0 team-stats__value text-right"><span class="text-nowrap"><?php echo esc_html( $value_away ); ?></span></div>
-		</div>
-	</div>
-	<?php
-}
-
-$stats_html = ob_get_clean();
-
-if ( empty( $stats_html ) ) {
-	return;
+// Premium's Team statistics layout: Two columns ( `modern` ), else Automatic ( the sport's ).
+if ( 'modern' === Sports_Leagues_Customizer::get_value( 'layout', 'game_teams_stats' ) ) {
+	$sl_two_cols = count( $sl_stats['rows'] ) > 1;
+} else {
+	$sl_two_cols = 2 === Sports_Leagues_Game_Sections::get_team_stats_columns( count( $sl_stats['rows'] ) );
 }
 
 /**
@@ -113,32 +74,51 @@ if ( empty( $stats_html ) ) {
  * @since 0.5.3
  */
 do_action( 'sports-leagues/tmpl-game/team_stats_before', $data );
+
+// The team head: home left, away right. Two columns print it above each column, the copy hidden from
+// screen readers and, under 720px ( one column again ), from view ( _game-stats.scss ).
+$sl_render_head = static function ( string $extra = '' ) use ( $sl_stats ) {
+	?>
+	<div class="anwp-sl-lb__cmp-head<?php echo esc_attr( $extra ); ?>"<?php echo ' is-col-2' === $extra ? ' aria-hidden="true"' : ''; ?>>
+		<?php foreach ( [ 'home', 'away' ] as $sl_side ) : ?>
+			<span class="anwp-sl-lb__team">
+				<?php if ( ! empty( $sl_stats[ $sl_side ]['logo'] ) ) : ?>
+					<img class="anwp-sl-lb__crest-sm" src="<?php echo esc_url( $sl_stats[ $sl_side ]['logo'] ); ?>" alt="" width="24" height="24" loading="lazy">
+				<?php endif; ?>
+				<span><?php echo esc_html( $sl_stats[ $sl_side ]['title'] ?? '' ); ?></span>
+			</span>
+		<?php endforeach; ?>
+	</div>
+	<?php
+};
 ?>
-<div class="anwp-section game__team-stats">
+<div class="anwp-section anwp-sl-lb__block anwp-sl-lb__block--game_stats game__team-stats">
 
 	<?php if ( Sports_Leagues::string_to_bool( $data->header ) ) : ?>
-		<div class="anwp-block-header mb-0">
-			<?php echo esc_html( Sports_Leagues_Text::get_value( 'game__team_stats__team_statistics', __( 'Team Statistics', 'sports-leagues' ) ) ); ?>
+		<div class="anwp-sl-lb__header">
+			<span class="anwp-sl-lb__header-text"><?php echo esc_html( Sports_Leagues_Text::get_value( 'game__team_stats__team_statistics', __( 'Team Statistics', 'sports-leagues' ) ) ); ?></span>
 		</div>
 	<?php endif; ?>
 
-	<div class="anwp-row">
-		<div class="anwp-col-sm">
-			<?php
-			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-			echo sports_leagues()->helper->render_team_header( $data->home_logo, $data->home_title, $data->home_team, true );
-			?>
-		</div>
-		<div class="anwp-col-sm">
-			<?php
-			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-			echo sports_leagues()->helper->render_team_header( $data->away_logo, $data->away_title, $data->away_team, false );
-			?>
-		</div>
-	</div>
+	<?php if ( $sl_two_cols ) : ?>
+		<div class="anwp-sl-lb__cmp-cols" style="--rows: <?php echo absint( ceil( count( $sl_stats['rows'] ) / 2 ) ); ?>">
+			<?php $sl_render_head( ' is-col-1' ); ?>
+			<?php $sl_render_head( ' is-col-2' ); ?>
+	<?php else : ?>
+		<?php $sl_render_head(); ?>
+	<?php endif; ?>
 
-	<?php
-	// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-	echo $stats_html;
-	?>
+	<?php foreach ( $sl_stats['rows'] as $sl_row ) : ?>
+		<div class="anwp-sl-lb__cmp">
+			<span class="anwp-sl-lb__cmp-v<?php echo 'home' === $sl_row['lead'] ? ' anwp-sl-lb__cmp-v--lead' : ''; ?>"><?php echo esc_html( $sl_row['home'] ); ?></span>
+			<span class="anwp-sl-lb__cmp-t anwp-sl-lb__cmp-t--home" aria-hidden="true"><span class="anwp-sl-lb__cmp-b anwp-sl-lb__cmp-b--home" style="width: <?php echo absint( $sl_row['home_w'] ); ?>%"></span></span>
+			<span class="anwp-sl-lb__cmp-l"><?php echo esc_html( $sl_row['label'] ); ?></span>
+			<span class="anwp-sl-lb__cmp-t" aria-hidden="true"><span class="anwp-sl-lb__cmp-b anwp-sl-lb__cmp-b--away" style="width: <?php echo absint( $sl_row['away_w'] ); ?>%"></span></span>
+			<span class="anwp-sl-lb__cmp-v anwp-sl-lb__cmp-v--a<?php echo 'away' === $sl_row['lead'] ? ' anwp-sl-lb__cmp-v--lead' : ''; ?>"><?php echo esc_html( $sl_row['away'] ); ?></span>
+		</div>
+	<?php endforeach; ?>
+
+	<?php if ( $sl_two_cols ) : ?>
+		</div>
+	<?php endif; ?>
 </div>

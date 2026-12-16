@@ -2704,7 +2704,7 @@
   border:0;
 }
 .anwp-b-wrap .table-striped tbody tr:nth-of-type(odd){
-  background-color:#f8f9fa;
+  background-color:var(--sl-bg-light, #f8f9fa);
 }
 .anwp-b-wrap .table-sm th,
 .anwp-b-wrap .table-sm td{
@@ -2726,36 +2726,36 @@
   background-color:#cfe2ff !important;
 }
 .anwp-b-wrap .table-secondary{
-  background-color:#e2e3e5 !important;
+  background-color:var(--sl-bg-secondary-light, #e2e3e5) !important;
 }
 .anwp-b-wrap .table-secondary,
 .anwp-b-wrap .table-secondary > th,
 .anwp-b-wrap .table-secondary > td{
-  background-color:#e2e3e5 !important;
+  background-color:var(--sl-bg-secondary-light, #e2e3e5) !important;
 }
 .anwp-b-wrap .table-success{
-  background-color:#d1e7dd !important;
+  background-color:var(--sl-bg-success-light, #d1e7dd) !important;
 }
 .anwp-b-wrap .table-success,
 .anwp-b-wrap .table-success > th,
 .anwp-b-wrap .table-success > td{
-  background-color:#d1e7dd !important;
+  background-color:var(--sl-bg-success-light, #d1e7dd) !important;
 }
 .anwp-b-wrap .table-danger{
-  background-color:#f8d7da !important;
+  background-color:var(--sl-bg-danger-light, #f8d7da) !important;
 }
 .anwp-b-wrap .table-danger,
 .anwp-b-wrap .table-danger > th,
 .anwp-b-wrap .table-danger > td{
-  background-color:#f8d7da !important;
+  background-color:var(--sl-bg-danger-light, #f8d7da) !important;
 }
 .anwp-b-wrap .table-warning{
-  background-color:#fff3cd !important;
+  background-color:var(--sl-bg-warning-light, #fff3cd) !important;
 }
 .anwp-b-wrap .table-warning,
 .anwp-b-wrap .table-warning > th,
 .anwp-b-wrap .table-warning > td{
-  background-color:#fff3cd !important;
+  background-color:var(--sl-bg-warning-light, #fff3cd) !important;
 }
 .anwp-b-wrap .table-info{
   background-color:#cff4fc !important;
@@ -2766,12 +2766,12 @@
   background-color:#cff4fc !important;
 }
 .anwp-b-wrap .table-light{
-  background-color:#f8f9fa !important;
+  background-color:var(--sl-bg-light, #f8f9fa) !important;
 }
 .anwp-b-wrap .table-light,
 .anwp-b-wrap .table-light > th,
 .anwp-b-wrap .table-light > td{
-  background-color:#f8f9fa !important;
+  background-color:var(--sl-bg-light, #f8f9fa) !important;
 }
 .anwp-b-wrap .table-dark{
   background-color:#212529 !important;
@@ -2796,7 +2796,7 @@
 }
 
 .text-muted{
-  color:#6c757d !important;
+  color:var(--sl-ink-muted, #6c757d) !important;
 }
 
 .text-dark{
@@ -2844,11 +2844,11 @@
 }
 
 .bg-light{
-  background-color:#f8f9fa !important;
+  background-color:var(--sl-bg-light, #f8f9fa) !important;
 }
 
 .bg-white{
-  background-color:#fff !important;
+  background-color:var(--sl-bg-white, #fff) !important;
 }
 
 .bg-secondary{
@@ -2897,7 +2897,7 @@
   position:relative;
   display:block;
   padding:0.75rem 1.25rem;
-  background-color:#fff;
+  background-color:var(--sl-bg-white, #fff);
   border:1px solid rgba(0, 0, 0, 0.125);
 }
 .anwp-b-wrap .list-group-item:first-child{

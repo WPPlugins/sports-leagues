@@ -10,7 +10,7 @@
  * @package       Sports-Leagues/Templates
  * @since         0.5.10
  *
- * @version       0.14.0
+ * @version       0.15.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -38,6 +38,9 @@ $roster = sports_leagues()->team->tmpl_prepare_team_roster( $data->team_id, $dat
 
 // Default photo
 $default_photo = sports_leagues()->helper->get_default_player_photo();
+
+// No badge for the first status in Sport Setup: statuses are stored as label text, so it can be translated or renamed.
+$no_badge_statuses = [ 'in team', sports_leagues()->config->get_options( 'roster_status' )[0] ?? '' ];
 ?>
 <div class="anwp-b-wrap roster roster--shortcode roster-grid <?php echo esc_attr( $data->class ); ?>">
 
@@ -101,7 +104,7 @@ $default_photo = sports_leagues()->helper->get_default_player_photo();
 					</div>
 					<div class="d-flex flex-column position-relative team-roster-grid__player-content">
 
-						<?php if ( 'in team' !== $roster_item['status'] && $roster_item['status'] ) : ?>
+						<?php if ( $roster_item['status'] && ! in_array( $roster_item['status'], $no_badge_statuses, true ) ) : ?>
 							<span class="team-roster-grid__status-badge anwp-bg-info anwp-text-white anwp-leading-1 anwp-text-sm anwp-text-center position-absolute"><?php echo esc_html( $roster_item['status'] ); ?></span>
 						<?php endif; ?>
 

@@ -54,7 +54,7 @@ class Sports_Leagues_Widget_Players_Stats extends Sports_Leagues_Widget {
 			[
 				'id'   => 'docs',
 				'type' => 'docs',
-				'url'  => 'https://anwppro.userecho.com/knowledge-bases/6/articles/608-players-stats-widget',
+				'url'  => Sports_Leagues_Docs::url( 'widget-players-stats' ),
 			],
 			[
 				'id'      => 'title',

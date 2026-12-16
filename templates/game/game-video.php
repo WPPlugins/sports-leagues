@@ -1,6 +1,10 @@
 <?php
 /**
- * The Template for displaying Game >> Video Section.
+ * The Template for displaying Game >> Video section.
+ *
+ * Layout Builder 2's look ( board 20 ): the main video, then the additional ones. YouTube with the
+ * "YouTube" / "Mixed" player setting = a thumbnail that opens core's video modal; other videos play in
+ * Plyr. Data from Sports_Leagues_Game_Sections::get_videos().
  *
  * This template can be overridden by copying it to yourtheme/sports-leagues/game/game-video.php.
  *
@@ -10,7 +14,7 @@
  * @package       Sports-Leagues/Templates
  * @since         0.1.0
  *
- * @version       0.12.0
+ * @version       0.15.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -20,15 +24,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 $data = (object) wp_parse_args(
 	$data,
 	[
-		'video_source'    => '',
-		'game_id'         => '',
-		'video_media_url' => '',
-		'video_id'        => '',
-		'header'          => true,
+		'game_id' => '',
+		'header'  => true,
 	]
 );
 
-if ( ! in_array( $data->video_source, [ 'site', 'youtube', 'vimeo' ], true ) ) {
+$sl_items = Sports_Leagues_Game_Sections::get_videos( absint( $data->game_id ) );
+
+if ( empty( $sl_items ) ) {
 	return;
 }
 
@@ -40,100 +43,48 @@ if ( ! in_array( $data->video_source, [ 'site', 'youtube', 'vimeo' ], true ) ) {
  * @since 0.1.0
  */
 do_action( 'sports-leagues/tmpl-game/video_before', $data );
-
-$video_info        = get_post_meta( $data->game_id, '_sl_video_info', true );
-$additional_videos = get_post_meta( $data->game_id, '_sl_additional_videos', true );
-
-wp_enqueue_script( 'plyr' );
-wp_enqueue_style( 'plyr' );
 ?>
-<div class="anwp-section">
+<div class="anwp-section anwp-sl-lb__block anwp-sl-lb__block--game_video">
 
 	<?php if ( Sports_Leagues::string_to_bool( $data->header ) ) : ?>
-		<div class="anwp-block-header">
-			<?php echo esc_html( Sports_Leagues_Text::get_value( 'game__video__video', __( 'Video', 'sports-leagues' ) ) ); ?>
+		<div class="anwp-sl-lb__header">
+			<span class="anwp-sl-lb__header-text"><?php echo esc_html( Sports_Leagues_Text::get_value( 'game__video__video', __( 'Video', 'sports-leagues' ) ) ); ?></span>
 		</div>
 	<?php endif; ?>
 
-	<div class="game__video mt-2">
-
-		<?php if ( 'youtube' === Sports_Leagues_Options::get_value( 'preferred_video_player' ) || ( 'mixed' === Sports_Leagues_Options::get_value( 'preferred_video_player' ) && 'youtube' === $data->video_source && $data->video_id ) ) : ?>
-			<div class="anwp-sl-v-video__item position-relative anwp-cursor-pointer"
-				data-url="<?php echo esc_attr( sports_leagues()->helper->get_youtube_id( $data->video_id ) ); ?>">
-				<img class="w-100" src="https://i.ytimg.com/vi/<?php echo esc_attr( sports_leagues()->helper->get_youtube_id( $data->video_id ) ); ?>/maxresdefault.jpg" alt="youtube video" />
-				<div class="anwp-sl-v-playbtn"><span class="anwp-sl-v-playbtn__visually-hidden">Play</span></div>
-			</div>
-		<?php else : ?>
-
-			<?php if ( 'site' === $data->video_source && $data->video_media_url ) : ?>
-				<video class="anwp-sl-video-player" playsinline controls>
-					<source src="<?php echo esc_url( $data->video_media_url ); ?>" type="video/mp4">
-				</video>
-			<?php elseif ( 'youtube' === $data->video_source && $data->video_id ) : ?>
-				<div class="anwp-sl-video-player" data-plyr-provider="youtube" data-plyr-embed-id="<?php echo esc_attr( $data->video_id ); ?>"></div>
-			<?php elseif ( 'vimeo' === $data->video_source && $data->video_id ) : ?>
-				<div class="anwp-sl-video-player" data-plyr-provider="vimeo" data-plyr-embed-id="<?php echo esc_attr( $data->video_id ); ?>"></div>
-			<?php endif; ?>
-
-		<?php endif; ?>
-	</div>
-
-	<?php if ( $video_info ) : ?>
-		<div class="game__video-info mt-1"><?php echo esc_html( $video_info ); ?></div>
-	<?php endif; ?>
-
-	<?php
-	/*
-	|--------------------------------------------------------------------
-	| Additional Videos
-	|--------------------------------------------------------------------
-	*/
-	if ( ! empty( $additional_videos ) && is_array( $additional_videos ) ) :
-		?>
-		<div class="anwp-video-grid mt-2 d-flex flex-wrap no-gutters mx-n1">
-			<?php
-			foreach ( $additional_videos as $additional_video ) :
-
-				if ( empty( $additional_video['video_source'] ) ) {
-					continue;
-				}
-
-				$video_info = isset( $additional_video['video_info'] ) ? $additional_video['video_info'] : '';
-				?>
-				<div class="anwp-video-grid__item mt-3 anwp-col-sm-6 anwp-col-xl-4">
-					<div class="anwp-video-grid__item-inner mx-1 mt-1">
-
-						<?php
-						if ( 'youtube' === Sports_Leagues_Options::get_value( 'preferred_video_player' ) || ( 'mixed' === Sports_Leagues_Options::get_value( 'preferred_video_player' ) && 'youtube' === $data->video_source && $data->video_id ) ) :
-							$video_id = sports_leagues()->helper->get_youtube_id( $additional_video['video_id'] );
-							?>
-							<div class="anwp-sl-v-video__item position-relative anwp-cursor-pointer"
-								data-url="<?php echo esc_attr( $video_id ); ?>">
-								<img class="w-100" src="https://i.ytimg.com/vi_webp/<?php echo esc_attr( $video_id ); ?>/mqdefault.webp" alt="youtube video" />
-								<div class="anwp-sl-v-playbtn"><span class="anwp-sl-v-playbtn__visually-hidden">Play</span></div>
-							</div>
-						<?php else : ?>
-
-							<?php if ( 'site' === $additional_video['video_source'] && $additional_video['video_media_url'] ) : ?>
-								<video class="anwp-sl-video-player" playsinline controls>
-									<source src="<?php echo esc_url( $additional_video['video_media_url'] ); ?>" type="video/mp4">
-								</video>
-							<?php elseif ( 'youtube' === $additional_video['video_source'] && $additional_video['video_id'] ) : ?>
-								<div class="anwp-sl-video-player" data-plyr-provider="youtube" data-plyr-embed-id="<?php echo esc_attr( $additional_video['video_id'] ); ?>"></div>
-							<?php elseif ( 'vimeo' === $additional_video['video_source'] && $additional_video['video_id'] ) : ?>
-								<div class="anwp-sl-video-player" data-plyr-provider="vimeo" data-plyr-embed-id="<?php echo esc_attr( $additional_video['video_id'] ); ?>"></div>
-							<?php endif; ?>
-
-							<?php if ( $video_info ) : ?>
-								<div class="anwp-video-grid__item-info mt-1"><?php echo esc_html( $video_info ); ?></div>
-							<?php endif; ?>
-
+	<div class="anwp-sl-lb__videos game__video">
+		<?php foreach ( $sl_items as $sl_item ) : ?>
+			<?php $sl_title = '' !== $sl_item['info'] ? $sl_item['info'] : $sl_item['label']; ?>
+			<div class="anwp-sl-lb__video-item">
+				<?php if ( 'youtube' === $sl_item['kind'] ) : ?>
+					<button type="button" class="anwp-sl-lb__video anwp-sl-v-video__item" data-url="<?php echo esc_attr( $sl_item['id'] ); ?>" aria-label="<?php echo esc_attr( $sl_title ); ?>">
+						<img class="anwp-sl-lb__video-thumb" src="<?php echo esc_url( $sl_item['thumb'] ); ?>" alt="" width="480" height="360" loading="lazy">
+						<span class="anwp-sl-lb__video-play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg></span>
+						<?php if ( '' !== $sl_item['info'] ) : ?>
+							<span class="anwp-sl-lb__video-cap"><?php echo esc_html( $sl_item['info'] ); ?></span>
+						<?php endif; ?>
+					</button>
+				<?php else : ?>
+					<div class="anwp-sl-lb__video-frame">
+						<?php if ( 'plyr' === $sl_item['kind'] && 'site' === $sl_item['provider'] ) : ?>
+							<video class="anwp-sl-video-player" playsinline controls preload="metadata">
+								<source src="<?php echo esc_url( $sl_item['url'] ); ?>" type="video/mp4">
+							</video>
+						<?php elseif ( 'plyr' === $sl_item['kind'] ) : ?>
+							<div class="anwp-sl-video-player" data-plyr-provider="<?php echo esc_attr( $sl_item['provider'] ); ?>" data-plyr-embed-id="<?php echo esc_attr( $sl_item['id'] ); ?>"></div>
+						<?php elseif ( 'native' === $sl_item['kind'] ) : ?>
+							<video playsinline controls preload="metadata">
+								<source src="<?php echo esc_url( $sl_item['url'] ); ?>" type="video/mp4">
+							</video>
+						<?php elseif ( 'vimeo' === $sl_item['kind'] ) : ?>
+							<iframe src="<?php echo esc_url( $sl_item['url'] ); ?>" title="<?php echo esc_attr( $sl_title ); ?>" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
 						<?php endif; ?>
 					</div>
-				</div>
-			<?php endforeach; ?>
-		</div>
-	<?php endif; ?>
+					<?php if ( '' !== $sl_item['info'] ) : ?>
+						<div class="anwp-sl-lb__note"><?php echo esc_html( $sl_item['info'] ); ?></div>
+					<?php endif; ?>
+				<?php endif; ?>
+			</div>
+		<?php endforeach; ?>
+	</div>
 </div>
-
-

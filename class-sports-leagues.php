@@ -38,9 +38,13 @@ spl_autoload_register( 'sports_leagues_autoload_classes' );
  * @property-read Sports_Leagues_Blocks       $blocks
  * @property-read Sports_Leagues_Cache        $cache
  * @property-read Sports_Leagues_Config       $config
+ * @property-read Sports_Leagues_Config_History $config_history
  * @property-read Sports_Leagues_Customizer   $customizer
  * @property-read Sports_Leagues_Data         $data
+ * @property-read Sports_Leagues_Dashboard    $dashboard
+ * @property-read Sports_Leagues_Data_Port    $data_port
  * @property-read Sports_Leagues_Game         $game
+ * @property-read Sports_Leagues_Health       $health
  * @property-read Sports_Leagues_Helper       $helper
  * @property-read Sports_Leagues_Event        $event
  * @property-read Sports_Leagues_League       $league
@@ -48,8 +52,12 @@ spl_autoload_register( 'sports_leagues_autoload_classes' );
  * @property-read Sports_Leagues_Player       $player
  * @property-read Sports_Leagues_Player_Stats $player_stats
  * @property-read Sports_Leagues_Official     $official
+ * @property-read Sports_Leagues_Person_Editor $person_editor
+ * @property-read Sports_Leagues_Games_List   $games_list
  * @property-read Sports_Leagues_Staff        $staff
  * @property-read Sports_Leagues_Season       $season
+ * @property-read Sports_Leagues_Sample_Data  $sample_data
+ * @property-read Sports_Leagues_Setup        $setup
  * @property-read Sports_Leagues_Standing     $standing
  * @property-read Sports_Leagues_Team         $team
  * @property-read Sports_Leagues_Template     $template
@@ -68,7 +76,7 @@ final class Sports_Leagues { // phpcs:ignore
 	 * @var    string
 	 * @since  0.1.0
 	 */
-	const VERSION = '0.14.3';
+	const VERSION = '0.15.0';
 
 	/**
 	 * Current DB structure version.
@@ -76,7 +84,16 @@ final class Sports_Leagues { // phpcs:ignore
 	 * @var    int
 	 * @since  0.1.0
 	 */
-	const DB_VERSION = 10;
+	const DB_VERSION = 13;
+
+	/**
+	 * Oldest Premium this core starts. An older one calls core code 0.15.0 removed
+	 * ( save_game_statistics(), the CMB2 hooks ), see stop_outdated_premium().
+	 *
+	 * @var    string
+	 * @since  0.15.0
+	 */
+	const MIN_PREMIUM_VERSION = '0.15.0';
 
 	/**
 	 * Menu Icon.
@@ -145,6 +162,38 @@ final class Sports_Leagues { // phpcs:ignore
 	protected $game;
 
 	/**
+	 * Instance of Sports_Leagues_Health
+	 *
+	 * @since 0.15.0
+	 * @var Sports_Leagues_Health
+	 */
+	protected $health;
+
+	/**
+	 * Instance of Sports_Leagues_Dashboard
+	 *
+	 * @since 0.15.0
+	 * @var Sports_Leagues_Dashboard
+	 */
+	protected $dashboard;
+
+	/**
+	 * Instance of Sports_Leagues_Sample_Data
+	 *
+	 * @since 0.15.0
+	 * @var Sports_Leagues_Sample_Data
+	 */
+	protected $sample_data;
+
+	/**
+	 * Instance of Sports_Leagues_Setup
+	 *
+	 * @since 0.15.0
+	 * @var Sports_Leagues_Setup
+	 */
+	protected $setup;
+
+	/**
 	 * Instance of Sports_Leagues_Helper
 	 *
 	 * @since 0.1.0
@@ -191,6 +240,14 @@ final class Sports_Leagues { // phpcs:ignore
 	 * @var Sports_Leagues_Config
 	 */
 	protected $config;
+
+	/**
+	 * Instance of Sports_Leagues_Config_History
+	 *
+	 * @since 0.15.0
+	 * @var Sports_Leagues_Config_History
+	 */
+	protected $config_history;
 
 	/**
 	 * Instance of Sports_Leagues_Cache
@@ -249,6 +306,22 @@ final class Sports_Leagues { // phpcs:ignore
 	protected $staff;
 
 	/**
+	 * Instance of Sports_Leagues_Person_Editor
+	 *
+	 * @since 0.15.0
+	 * @var Sports_Leagues_Person_Editor
+	 */
+	protected $person_editor;
+
+	/**
+	 * Instance of Sports_Leagues_Games_List
+	 *
+	 * @since 0.15.0
+	 * @var Sports_Leagues_Games_List
+	 */
+	protected $games_list;
+
+	/**
 	 * Instance of Sports_Leagues_Text
 	 *
 	 * @since 0.5.14
@@ -263,6 +336,14 @@ final class Sports_Leagues { // phpcs:ignore
 	 * @var Sports_Leagues_Data
 	 */
 	protected $data;
+
+	/**
+	 * Instance of Sports_Leagues_Data_Port
+	 *
+	 * @since 0.15.0
+	 * @var Sports_Leagues_Data_Port
+	 */
+	protected $data_port;
 
 	/**
 	 * Instance of Sports_Leagues_Template
@@ -301,6 +382,14 @@ final class Sports_Leagues { // phpcs:ignore
 	protected $plugin_post_types = [];
 
 	/**
+	 * Version of an active Premium too old to start on this core ( stop_outdated_premium() ), else empty.
+	 *
+	 * @since 0.15.0
+	 * @var string
+	 */
+	private $outdated_premium = '';
+
+	/**
 	 * Creates or returns an instance of this class.
 	 *
 	 * @since   0.1.0
@@ -324,6 +413,8 @@ final class Sports_Leagues { // phpcs:ignore
 		$this->basename = plugin_basename( self::dir( 'sports-leagues.php' ) );
 		$this->url      = plugin_dir_url( __FILE__ );
 		$this->path     = plugin_dir_path( __FILE__ );
+
+		Sports_Leagues_DB::register_tables();
 
 		/**
 		 * Set available plugin post types.
@@ -357,6 +448,7 @@ final class Sports_Leagues { // phpcs:ignore
 		// Options
 		$this->options      = new Sports_Leagues_Options( $this );
 		$this->config       = new Sports_Leagues_Config( $this );
+		$this->config_history = new Sports_Leagues_Config_History( $this );
 		$this->event        = new Sports_Leagues_Event( $this );
 		$this->player_stats = new Sports_Leagues_Player_Stats( $this );
 		$this->text         = new Sports_Leagues_Text( $this );
@@ -375,16 +467,30 @@ final class Sports_Leagues { // phpcs:ignore
 		$this->official   = new Sports_Leagues_Official( $this );
 		$this->staff      = new Sports_Leagues_Staff( $this );
 
+		// Editors
+		$this->person_editor = new Sports_Leagues_Person_Editor( $this );
+		$this->games_list    = new Sports_Leagues_Games_List( $this );
+
 		// Others
 		$this->assets     = new Sports_Leagues_Assets( $this );
 		$this->data       = new Sports_Leagues_Data( $this );
+		$this->data_port  = new Sports_Leagues_Data_Port( $this );
 		$this->template   = new Sports_Leagues_Template( $this );
 		$this->helper     = new Sports_Leagues_Helper( $this );
+		$this->health     = new Sports_Leagues_Health( $this );
+		$this->dashboard  = new Sports_Leagues_Dashboard( $this );
 		$this->cache      = new Sports_Leagues_Cache( $this );
 		$this->customizer = new Sports_Leagues_Customizer( $this );
 		$this->blocks     = new Sports_Leagues_Blocks( $this );
+		$this->sample_data = new Sports_Leagues_Sample_Data( $this );
+		$this->setup       = new Sports_Leagues_Setup( $this );
 
 		new Sports_Leagues_Upgrade( $this );
+		new Sports_Leagues_SP_Import_Admin();
+		new Sports_Leagues_SP_Redirect();
+		new Sports_Leagues_REST_Settings();
+		new Sports_Leagues_Venue_Map();
+		new Sports_Leagues_Settings_Page();
 
 		// Load shortcodes.
 		$this->load_shortcodes();
@@ -548,6 +654,9 @@ final class Sports_Leagues { // phpcs:ignore
 		// Initialize plugin
 		add_action( 'init', [ $this, 'init' ], 0 );
 
+		// Hidden status: same priority as Premium's own registration, which is added later and replaces this one.
+		add_action( 'init', [ $this, 'register_hidden_post_status' ], 5 );
+
 		// Initialize widgets
 		add_action( 'widgets_init', [ $this, 'register_widgets' ], 0 );
 
@@ -559,6 +668,7 @@ final class Sports_Leagues { // phpcs:ignore
 		add_action( 'admin_menu', [ $this, 'register_menus' ], 5 );
 		add_action( 'admin_menu', [ $this, 'register_entity_menus' ], 5 );
 		add_action( 'admin_menu', [ $this, 'register_alt_menus' ], 11 );
+		add_action( 'admin_menu', [ $this, 'redirect_legacy_admin_pages' ], 1 );
 
 		// Fix submenu highlighting for custom parent menus.
 		add_filter( 'submenu_file', [ $this, 'fix_submenu_highlight' ] );
@@ -577,13 +687,6 @@ final class Sports_Leagues { // phpcs:ignore
 		 * @since 0.1.0
 		 */
 		add_filter( 'get_the_excerpt', [ $this, 'get_the_excerpt' ], 5, 2 );
-
-		/**
-		 * Renders notice if CMB2 not installed.
-		 *
-		 * @since 0.1.0
-		 */
-		add_action( 'admin_notices', [ $this, 'notice_cmb_not_installed' ] );
 
 		add_action( 'admin_notices', [ $this, 'notice_data_migration_required' ] );
 
@@ -660,14 +763,16 @@ final class Sports_Leagues { // phpcs:ignore
 
 			$games = sports_leagues()->game->get_games_extended(
 				[
-					'tournament_id' => $post->ID,
+					'tournament_id'     => $post->ID,
+					'include_protected' => true,
 				],
 				'ids'
 			);
 
 			$stage_games = sports_leagues()->game->get_games_extended(
 				[
-					'stage_id' => $post->ID,
+					'stage_id'          => $post->ID,
+					'include_protected' => true,
 				],
 				'ids'
 			);
@@ -730,6 +835,17 @@ final class Sports_Leagues { // phpcs:ignore
 			</div>
 			<?php
 			delete_transient( 'anwp-admin-pre-remove-warning' );
+		endif;
+
+		$stage_type_info = get_transient( 'anwp-admin-stage-type-info' );
+
+		if ( $stage_type_info ) :
+			?>
+			<div class="notice notice-info is-dismissible notice-alt anwp-visible-after-header">
+				<p><?php echo esc_html( $stage_type_info ); ?></p>
+			</div>
+			<?php
+			delete_transient( 'anwp-admin-stage-type-info' );
 		endif;
 	}
 
@@ -954,54 +1070,6 @@ final class Sports_Leagues { // phpcs:ignore
 	}
 
 	/**
-	 * Renders notice if CMB2 not installed.
-	 *
-	 * @since 0.1.0
-	 */
-	public function notice_cmb_not_installed() {
-
-		if ( defined( 'CMB2_LOADED' ) ) {
-			return;
-		}
-
-		if ( ! current_user_can( 'install_plugins' ) ) {
-			return;
-		}
-
-		// phpcs:ignore WordPress.Security.NonceVerification
-		if ( isset( $_GET['action'] ) && 'install-plugin' === $_GET['action'] ) {
-			return;
-		}
-
-		// Check CMB2 installed
-		if ( ! function_exists( 'get_plugins' ) ) {
-			require_once ABSPATH . 'wp-admin/includes/plugin.php';
-		}
-
-		$all_plugins      = get_plugins();
-		$plugin_installed = isset( $all_plugins['cmb2/init.php'] );
-		?>
-		<div class="notice anwp-sl-cmb2-notice">
-			<img src="<?php echo esc_url( self::url( 'admin/img/sl-icon.png' ) ); ?>" alt="">
-			<img src="<?php echo esc_url( self::url( 'admin/img/cmb2-icon.png' ) ); ?>" alt="">
-			<h3>Please install and activate CMB2 plugin</h3>
-			<p>CMB2 is required for proper work of AnWP Sports Leagues, and is used for building metaboxes and custom fields.</p>
-			<p>
-
-				<?php if ( $plugin_installed && current_user_can( 'activate_plugins' ) ) : ?>
-					<a href="<?php echo esc_url( wp_nonce_url( 'plugins.php?action=activate&plugin=' . rawurlencode( 'cmb2/init.php' ), 'activate-plugin_cmb2/init.php' ) ); ?>" class="button button-primary"><?php echo esc_html__( 'Activate plugin', 'sports-leagues' ); ?></a>
-				<?php elseif ( current_user_can( 'install_plugins' ) ) : ?>
-					<a href="<?php echo esc_url( wp_nonce_url( self_admin_url( 'update.php?action=install-plugin&plugin=cmb2' ), 'install-plugin_cmb2' ) ); ?>" class="button button-primary"><?php echo esc_html__( 'Install plugin', 'sports-leagues' ); ?></a>
-				<?php endif; ?>
-
-				<a class="button" href="https://wordpress.org/plugins/cmb2/" target="_blank"><?php echo esc_html__( 'Plugin page at wp.org', 'sports-leagues' ); ?></a>
-			</p>
-			<p class="anwp-notice-clear-both"></p>
-		</div>
-		<?php
-	}
-
-	/**
 	 * Filters the retrieved excerpt.
 	 *
 	 * @param string  $post_excerpt The post excerpt.
@@ -1034,9 +1102,9 @@ final class Sports_Leagues { // phpcs:ignore
 
 		if ( false !== strpos( $file, $this->basename ) ) {
 			$new_links = [
-				'doc'       => '<a href="https://anwppro.userecho.com/communities/4-sports-leagues" target="_blank">' . esc_html__( 'Documentation', 'sports-leagues' ) . '</a>',
-				'changelog' => '<a href="https://anwppro.userecho.com/knowledge-bases/12-sl-changelog/categories/72-basic-version/articles" target="_blank">' . esc_html__( 'Changelog', 'sports-leagues' ) . '</a>',
-				'premium'   => '<a href="https://anwp.pro/sports-leagues-premium-addon/" target="_blank">' . esc_html__( 'Go Premium', 'sports-leagues' ) . '</a>',
+				'doc'       => '<a href="' . esc_url( Sports_Leagues_Docs::url( 'root' ) ) . '" target="_blank">' . esc_html__( 'Documentation', 'sports-leagues' ) . '</a>',
+				'changelog' => '<a href="https://support.anwp.pro/knowledge-bases/12-sl-changelog/categories/72-basic-version/articles" target="_blank">' . esc_html__( 'Changelog', 'sports-leagues' ) . '</a>',
+				'premium'   => '<a href="https://anwp.pro/sports-leagues-premium-addon/?utm_source=plugin-admin&amp;utm_medium=referral&amp;utm_campaign=sl-premium&amp;utm_content=plugins-list" target="_blank">' . esc_html__( 'Go Premium', 'sports-leagues' ) . '</a>',
 			];
 
 			$links = array_merge( $links, $new_links );
@@ -1086,8 +1154,8 @@ final class Sports_Leagues { // phpcs:ignore
 			],
 			'toolbox'      => [
 				'parent_slug' => 'sports-leagues',
-				'page_title'  => esc_html__( 'Toolbox', 'sports-leagues' ),
-				'menu_title'  => esc_html__( 'Toolbox', 'sports-leagues' ),
+				'page_title'  => esc_html__( 'Tools', 'sports-leagues' ),
+				'menu_title'  => esc_html__( 'Tools', 'sports-leagues' ),
 				'capability'  => 'manage_options',
 				'menu_slug'   => 'sl-toolbox',
 				'output_func' => [ $this, 'render_toolbox_page' ],
@@ -1108,18 +1176,10 @@ final class Sports_Leagues { // phpcs:ignore
 				'menu_slug'   => 'redirect_sl_premium',
 				'output_func' => [ $this, 'docs_page_redirect' ],
 			],
-			'customize'    => [
-				'parent_slug' => 'sports-leagues',
-				'page_title'  => esc_html__( 'Customize', 'sports-leagues' ),
-				'menu_title'  => esc_html__( 'Customize', 'sports-leagues' ),
-				'capability'  => 'manage_options',
-				'menu_slug'   => 'sl-plugin-customize',
-				'output_func' => [ $this, 'render_customize_page' ],
-			],
 			'sl-tools'     => [
 				'parent_slug' => 'sports-leagues',
-				'page_title'  => esc_html__( 'Import Data', 'sports-leagues' ),
-				'menu_title'  => esc_html__( 'Import Data Tool', 'sports-leagues' ),
+				'page_title'  => esc_html__( 'Import & Export', 'sports-leagues' ),
+				'menu_title'  => esc_html__( 'Import & Export', 'sports-leagues' ),
 				'capability'  => 'manage_options',
 				'menu_slug'   => 'sl-import-tool',
 				'output_func' => [ $this, 'render_import_tool_page' ],
@@ -1138,21 +1198,6 @@ final class Sports_Leagues { // phpcs:ignore
 		foreach ( $submenu_pages as $m ) {
 			add_submenu_page( $m['parent_slug'], $m['page_title'], $m['menu_title'], $m['capability'], $m['menu_slug'], $m['output_func'] );
 		}
-	}
-
-	/**
-	 * Rendering Customize Page
-	 *
-	 * @since 0.11.0
-	 */
-	public function render_customize_page() {
-
-		//must check that the user has the required capability
-		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'sports-leagues' ) );
-		}
-
-		self::include_file( 'admin/views/customize' );
 	}
 
 	/**
@@ -1181,15 +1226,15 @@ final class Sports_Leagues { // phpcs:ignore
 		*/
 		$submenu_settings_pages = [
 			'sl-configurator' => [
-				'parent_slug' => 'sports_leagues_settings',
-				'page_title'  => esc_html__( 'Sport Configurator', 'sports-leagues' ),
-				'menu_title'  => esc_html__( 'Sport Configurator', 'sports-leagues' ),
+				'parent_slug' => 'sports-leagues',
+				'page_title'  => esc_html__( 'Sport Setup', 'sports-leagues' ),
+				'menu_title'  => esc_html__( 'Sport Setup', 'sports-leagues' ),
 				'capability'  => 'manage_options',
 				'menu_slug'   => 'sl-configurator',
 				'output_func' => [ $this, 'render_configurator_page' ],
 			],
 			'stats'           => [
-				'parent_slug' => 'sports_leagues_settings',
+				'parent_slug' => 'sports-leagues',
 				'page_title'  => esc_html__( 'Player Stats', 'sports-leagues' ),
 				'menu_title'  => esc_html__( 'Player Stats', 'sports-leagues' ),
 				'capability'  => 'manage_options',
@@ -1197,7 +1242,7 @@ final class Sports_Leagues { // phpcs:ignore
 				'output_func' => [ $this, 'render_player_stats_page' ],
 			],
 			'sl-events'       => [
-				'parent_slug' => 'sports_leagues_settings',
+				'parent_slug' => 'sports-leagues',
 				'page_title'  => esc_html__( 'Game Events', 'sports-leagues' ),
 				'menu_title'  => esc_html__( 'Game Events', 'sports-leagues' ),
 				'capability'  => 'manage_options',
@@ -1224,15 +1269,14 @@ final class Sports_Leagues { // phpcs:ignore
 	 * Register entity group menus.
 	 *
 	 * Creates parent menus for CPT grouping:
-	 * - Teams & People (Players, Officials, Staff, Teams, Venues)
-	 * - Tournaments (Tournaments, Leagues, Seasons, Games, Standings)
-	 * - Translations (Text Strings)
+	 * - Teams & People (Teams, Players, Staff, Officials, Venues)
+	 * - Tournaments (Tournaments, Games, Standings, Leagues, Seasons)
 	 *
 	 * @since 0.15.0
 	 */
 	public function register_entity_menus() {
 
-		// Teams & People (position 40) - links to All Players.
+		// Teams & People (position 41, after Tournaments) - the link opens the first item, Teams.
 		add_menu_page(
 			esc_html__( 'Teams & People', 'sports-leagues' ),
 			esc_html__( 'Teams & People', 'sports-leagues' ),
@@ -1240,10 +1284,10 @@ final class Sports_Leagues { // phpcs:ignore
 			'edit.php?post_type=sl_player',
 			'',
 			self::SVG_VS,
-			40
+			41
 		);
 
-		// Tournaments (position 41) - links to All Tournaments.
+		// Tournaments (position 40) - links to All Tournaments.
 		add_menu_page(
 			esc_html__( 'Tournaments', 'sports-leagues' ),
 			esc_html__( 'Tournaments', 'sports-leagues' ),
@@ -1251,7 +1295,7 @@ final class Sports_Leagues { // phpcs:ignore
 			'edit.php?post_type=sl_tournament',
 			'',
 			self::SVG_CUP,
-			41
+			40
 		);
 
 		// Add Leagues taxonomy to Tournaments menu.
@@ -1272,124 +1316,143 @@ final class Sports_Leagues { // phpcs:ignore
 			'edit-tags.php?taxonomy=sl_season&post_type=sl_tournament'
 		);
 
-		// Translations (position 38) - links to Text Options CMB2 page.
-		add_menu_page(
-			esc_html__( 'Translations', 'sports-leagues' ),
-			esc_html__( 'Translations', 'sports-leagues' ),
-			'manage_options',
-			'anwp_sl_text',
-			'',
-			'dashicons-translation',
-			38
-		);
-
-		// Add deduplication at the end of admin_menu.
-		add_action( 'admin_menu', [ $this, 'remove_duplicate_submenus' ], 999 );
+		// Order the submenus once every page is registered.
+		add_action( 'admin_menu', [ $this, 'order_admin_menus' ], 999 );
 	}
 
 	/**
-	 * Remove duplicate submenus and reorder.
+	 * Open the new place of a page whose old URL no longer resolves (0.15.0 Phase 5.2).
 	 *
-	 * When CPTs are grouped under parent menus, WordPress creates duplicate entries.
-	 * This method cleans up and ensures proper ordering.
+	 * Runs on `admin_menu`, before WordPress checks access to the requested page.
 	 *
 	 * @since 0.15.0
 	 */
-	public function remove_duplicate_submenus() {
+	public function redirect_legacy_admin_pages() {
+		global $pagenow;
+
+		// phpcs:ignore WordPress.Security.NonceVerification
+		$page   = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
+		$target = '';
+
+		// `sl-plugin-customize` opens Settings › Appearance: Sports_Leagues_Settings_Page::get_legacy_redirect_target().
+		if ( 'sl-standing-settings' === $page && 'admin.php' !== $pagenow ) {
+			// Was under Tournaments (edit.php?post_type=sl_tournament&page=...), now under Sports Leagues.
+			$target = admin_url( 'admin.php?page=sl-standing-settings' );
+		}
+
+		if ( $target ) {
+			wp_safe_redirect( $target );
+			exit;
+		}
+	}
+
+	/**
+	 * Order the plugin submenus and hide the pages behind a merged item (0.15.0 Phase 5.2).
+	 *
+	 * Runs late on `admin_menu`, once core, Premium and add-ons have registered their pages.
+	 * Items are matched by slug, never by their translated titles.
+	 *
+	 * @since 0.15.0
+	 */
+	public function order_admin_menus() {
 		global $submenu;
 
-		// Teams & People menu: ensure "Players" is first.
-		$teams_slug = 'edit.php?post_type=sl_player';
+		$this->order_submenu(
+			'edit.php?post_type=sl_player',
+			[
+				'edit.php?post_type=sl_team',
+				'edit.php?post_type=sl_player',
+				'edit.php?post_type=sl_staff',
+				'edit.php?post_type=sl_official',
+				'edit.php?post_type=sl_venue',
+			]
+		);
 
-		if ( isset( $submenu[ $teams_slug ] ) ) {
-			$player_title = esc_html__( 'Players', 'sports-leagues' );
-			$player_item  = null;
-			$others       = [];
+		$this->order_submenu(
+			'edit.php?post_type=sl_tournament',
+			[
+				'edit.php?post_type=sl_tournament',
+				'edit.php?post_type=sl_game',
+				'edit.php?post_type=sl_standing',
+				'edit-tags.php?taxonomy=sl_league&post_type=sl_tournament',
+				'edit-tags.php?taxonomy=sl_season&post_type=sl_tournament',
+			]
+		);
 
-			foreach ( $submenu[ $teams_slug ] as $item ) {
-				// Match "All Players" or "Players".
-				if ( isset( $item[0] ) && ( $item[0] === $player_title || false !== strpos( $item[0], $player_title ) ) ) {
-					$player_item = $item;
-				} else {
-					$others[] = $item;
-				}
+		/**
+		 * Filters the order of the Sports Leagues submenu (menu slugs). Pages not listed sit
+		 * between "head" and "tail" in the order they were registered.
+		 *
+		 * @since 0.15.0
+		 *
+		 * @param array $order {
+		 *     @type array $head Slugs at the top.
+		 *     @type array $tail Slugs at the bottom.
+		 * }
+		 */
+		$order = apply_filters(
+			'sports-leagues/admin/menu_order',
+			[
+				'head' => [ 'sports-leagues', 'sl-configurator', 'sl-settings', 'sl-shortcodes', 'sl-import-tool', 'sl-toolbox', 'support' ],
+				'tail' => [ 'redirect_sl_premium' ],
+			]
+		);
+
+		$this->order_submenu( 'sports-leagues', $order['head'] ?? [], $order['tail'] ?? [] );
+
+		if ( empty( $submenu['sports-leagues'] ) ) {
+			return;
+		}
+
+		// The pages behind a merged item stay registered (old slugs keep working), hidden in the menu.
+		$hidden = array_merge( ...array_values( Sports_Leagues_Admin_UI::MENU_GROUPS ) );
+
+		foreach ( $submenu['sports-leagues'] as $index => $item ) {
+			if ( in_array( $item[2] ?? '', $hidden, true ) ) {
+				$submenu['sports-leagues'][ $index ][4] = trim( ( $item[4] ?? '' ) . ' hidden' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride
 			}
+		}
+	}
 
-			$new_order = $player_item ? array_merge( [ $player_item ], $others ) : $others;
+	/**
+	 * Order the items of one submenu by slug.
+	 *
+	 * @since 0.15.0
+	 *
+	 * @param string $parent_slug Parent menu slug.
+	 * @param array  $head        Slugs at the top, in this order.
+	 * @param array  $tail        Slugs at the bottom, in this order.
+	 */
+	private function order_submenu( string $parent_slug, array $head, array $tail = [] ) {
+		global $submenu;
 
-			$submenu[ $teams_slug ] = [];
-			$pos                    = 5;
+		if ( empty( $submenu[ $parent_slug ] ) || ! is_array( $submenu[ $parent_slug ] ) ) {
+			return;
+		}
 
-			foreach ( $new_order as $item ) {
-				$submenu[ $teams_slug ][ $pos ] = $item;
-				$pos                           += 5;
+		$head_items = [];
+		$tail_items = [];
+		$rest       = [];
+
+		foreach ( $submenu[ $parent_slug ] as $item ) {
+			$slug     = $item[2] ?? '';
+			$head_pos = array_search( $slug, $head, true );
+			$tail_pos = array_search( $slug, $tail, true );
+
+			if ( false !== $head_pos ) {
+				$head_items[ $head_pos ] = $item;
+			} elseif ( false !== $tail_pos ) {
+				$tail_items[ $tail_pos ] = $item;
+			} else {
+				$rest[] = $item;
 			}
 		}
 
-		// Tournaments menu: ensure "Tournaments" is first.
-		$tournament_slug = 'edit.php?post_type=sl_tournament';
+		ksort( $head_items );
+		ksort( $tail_items );
 
-		if ( isset( $submenu[ $tournament_slug ] ) ) {
-			$tournament_title = esc_html__( 'Tournaments', 'sports-leagues' );
-			$tournament_item  = null;
-			$others           = [];
-
-			foreach ( $submenu[ $tournament_slug ] as $item ) {
-				// Match "All Tournaments" or "Tournaments".
-				if ( isset( $item[0] ) && ( $item[0] === $tournament_title || false !== strpos( $item[0], $tournament_title ) ) ) {
-					$tournament_item = $item;
-				} else {
-					$others[] = $item;
-				}
-			}
-
-			$new_order = $tournament_item ? array_merge( [ $tournament_item ], $others ) : $others;
-
-			$submenu[ $tournament_slug ] = [];
-			$pos                         = 5;
-
-			foreach ( $new_order as $item ) {
-				$submenu[ $tournament_slug ][ $pos ] = $item;
-				$pos                                += 5;
-			}
-		}
-
-		// Rename "Settings & Tools" submenu to "Sports Settings" for clarity.
-		if ( isset( $submenu['sports_leagues_settings'][0][0] ) ) {
-			$submenu['sports_leagues_settings'][0][0] = esc_html__( 'Sports Settings', 'sports-leagues' );
-		}
-
-		// Translations menu: ensure "Text Options" is first, remove "Translations" duplicate.
-		$translations_slug = 'anwp_sl_text';
-
-		if ( isset( $submenu[ $translations_slug ] ) ) {
-			$text_options_title = esc_html__( 'Text Options', 'sports-leagues' );
-			$text_options_item  = null;
-			$others             = [];
-
-			foreach ( $submenu[ $translations_slug ] as $item ) {
-				// Find the Text Options item (CMB2-created submenu).
-				if ( isset( $item[0] ) && $item[0] === $text_options_title ) {
-					$text_options_item = $item;
-				} elseif ( isset( $item[0] ) && $item[0] !== esc_html__( 'Translations', 'sports-leagues' ) ) {
-					// Keep other items but skip the auto-generated "Translations" duplicate.
-					$others[] = $item;
-				}
-			}
-
-			// Rebuild submenu with Text Options first.
-			if ( $text_options_item ) {
-				$new_order = array_merge( [ $text_options_item ], $others );
-
-				$submenu[ $translations_slug ] = [];
-				$pos                           = 5;
-
-				foreach ( $new_order as $item ) {
-					$submenu[ $translations_slug ][ $pos ] = $item;
-					$pos                                  += 5;
-				}
-			}
-		}
+		// phpcs:ignore WordPress.WP.GlobalVariablesOverride
+		$submenu[ $parent_slug ] = array_merge( array_values( $head_items ), $rest, array_values( $tail_items ) );
 	}
 
 	/**
@@ -1402,7 +1465,7 @@ final class Sports_Leagues { // phpcs:ignore
 	 * @return string Modified submenu file.
 	 */
 	public function fix_submenu_highlight( $submenu_file ) {
-		global $pagenow;
+		global $pagenow, $plugin_page;
 
 		// phpcs:ignore WordPress.Security.NonceVerification
 		$taxonomy = isset( $_GET['taxonomy'] ) ? sanitize_key( wp_unslash( $_GET['taxonomy'] ) ) : '';
@@ -1410,6 +1473,13 @@ final class Sports_Leagues { // phpcs:ignore
 		// Fix Tournaments submenu highlighting for League/Season taxonomy pages.
 		if ( 'edit-tags.php' === $pagenow && in_array( $taxonomy, [ 'sl_league', 'sl_season' ], true ) ) {
 			return 'edit-tags.php?taxonomy=' . $taxonomy . '&post_type=sl_tournament';
+		}
+
+		// A page behind a merged item highlights that item (Sport Setup, Settings).
+		foreach ( Sports_Leagues_Admin_UI::MENU_GROUPS as $lead_slug => $group_pages ) {
+			if ( in_array( (string) $plugin_page, $group_pages, true ) ) {
+				return $lead_slug;
+			}
 		}
 
 		return $submenu_file;
@@ -1449,14 +1519,6 @@ final class Sports_Leagues { // phpcs:ignore
 			return 'edit.php?post_type=sl_tournament';
 		}
 
-		// Fix highlighting for Translations menu pages.
-		// phpcs:ignore WordPress.Security.NonceVerification
-		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
-
-		if ( 'admin.php' === $pagenow && 'anwp_sl_text' === $page ) {
-			return 'anwp_sl_text';
-		}
-
 		return $parent_file;
 	}
 
@@ -1485,14 +1547,14 @@ final class Sports_Leagues { // phpcs:ignore
 		// phpcs:ignore WordPress.Security.NonceVerification
 		if ( isset( $_GET['page'] ) && 'redirect_sl_docs' === $_GET['page'] ) {
 			// phpcs:ignore WordPress.Security.SafeRedirect
-			wp_redirect( 'https://anwppro.userecho.com/communities/4-sports-leagues' );
+			wp_redirect( Sports_Leagues_Docs::url( 'root' ) );
 			die;
 		}
 
 		// phpcs:ignore WordPress.Security.NonceVerification
 		if ( isset( $_GET['page'] ) && 'redirect_sl_premium' === $_GET['page'] ) {
 			// phpcs:ignore WordPress.Security.SafeRedirect
-			wp_redirect( 'https://www.anwp.pro/sports-leagues-premium-addon/' );
+			wp_redirect( 'https://anwp.pro/sports-leagues-premium-addon/?utm_source=plugin-admin&utm_medium=referral&utm_campaign=sl-premium&utm_content=menu' );
 			die;
 		}
 	}
@@ -1573,129 +1635,6 @@ final class Sports_Leagues { // phpcs:ignore
 	}
 
 	/**
-	 * Get dashboard data for the admin dashboard page.
-	 *
-	 * @since 0.14.1
-	 *
-	 * @return array Dashboard data including entity counts, add permissions, and user status.
-	 */
-	public function get_dashboard_data(): array {
-		global $wpdb;
-
-		// Entity counts (WordPress caches these internally).
-		$counts = [
-			'leagues'     => absint( wp_count_terms( [ 'taxonomy' => 'sl_league', 'hide_empty' => false ] ) ),
-			'seasons'     => absint( wp_count_terms( [ 'taxonomy' => 'sl_season', 'hide_empty' => false ] ) ),
-			'teams'       => absint( wp_count_posts( 'sl_team' )->publish ?? 0 ),
-			'players'     => absint( wp_count_posts( 'sl_player' )->publish ?? 0 ),
-			'tournaments' => absint( wp_count_posts( 'sl_tournament' )->publish ?? 0 ),
-			'venues'      => absint( wp_count_posts( 'sl_venue' )->publish ?? 0 ),
-			'staff'       => absint( wp_count_posts( 'sl_staff' )->publish ?? 0 ),
-			'officials'   => absint( wp_count_posts( 'sl_official' )->publish ?? 0 ),
-			'standings'   => absint( wp_count_posts( 'sl_standing' )->publish ?? 0 ),
-			'games'       => absint( $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->prefix}sl_games" ) ?? 0 ),
-		];
-
-		// Dependency checks for conditional Add buttons.
-		$can_add = [
-			'tournaments' => ( $counts['leagues'] > 0 && $counts['seasons'] > 0 ),
-			'games'       => ( $counts['tournaments'] > 0 && $counts['teams'] >= 2 ),
-			'standings'   => ( $counts['tournaments'] > 0 ),
-		];
-
-		// New user detection (no games = new user).
-		$is_new_user = ( 0 === $counts['games'] );
-
-		// Premium API Import check.
-		$is_premium_new = false;
-
-		if ( function_exists( 'sports_leagues_premium' ) ) {
-			$api_config     = get_option( 'sl_api_import_config', [] );
-			$is_premium_new = empty( $api_config['key'] ?? '' ) && ! function_exists( 'anwp_hub' );
-		}
-
-		// Sport configuration status.
-		$sport_config = Sports_Leagues_Config::get_value( 'sport' );
-
-		return [
-			'counts'           => $counts,
-			'can_add'          => $can_add,
-			'is_new_user'      => $is_new_user,
-			'is_premium_new'   => $is_premium_new,
-			'has_sport_config' => ! empty( $sport_config ),
-			'current_sport'    => $sport_config,
-		];
-	}
-
-	/**
-	 * Parse changelog file and return structured data.
-	 *
-	 * @since 0.14.1
-	 *
-	 * @param string $file_path Path to changelog.txt file.
-	 * @param int    $limit     Maximum number of versions to return. Default 3.
-	 *
-	 * @return array Array of version data with version, date, and changes.
-	 */
-	public function parse_changelog( string $file_path, int $limit = 3 ): array {
-		if ( ! file_exists( $file_path ) ) {
-			return [];
-		}
-
-		// Emoji map for change type prefixes (supports both Title Case and lowercase).
-		$emoji_map = [
-			'add'         => '🟢',
-			'fix'         => '🟠',
-			'fixed'       => '🟠',
-			'performance' => '🟡',
-			'update'      => '🔵',
-			'improved'    => '🔵',
-			'tweak'       => '⚪',
-			'changed'     => '🔵',
-		];
-
-		$content  = file_get_contents( $file_path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
-		$versions = [];
-
-		// Match version blocks: = X.Y.Z - DATE = or = X.Y.Z - WIP =
-		preg_match_all( '/^= ([0-9.]+) - ([^=]+) =\s*\n((?:\* .+\n?)+)/m', $content, $matches, PREG_SET_ORDER );
-
-		foreach ( array_slice( $matches, 0, $limit ) as $match ) {
-			$version = $match[1];
-			$date    = trim( $match[2] );
-			$changes = array_filter( array_map( 'trim', explode( "\n", trim( $match[3] ) ) ) );
-
-			// Process each change line: remove "* ", add emoji based on prefix.
-			$changes = array_map(
-				function ( $line ) use ( $emoji_map ) {
-					$line = preg_replace( '/^\*\s*/', '', $line );
-
-					// Extract prefix (first word before " - " or ": ").
-					if ( preg_match( '/^(\w+)\s*[-:]\s*/', $line, $prefix_match ) ) {
-						$prefix = strtolower( $prefix_match[1] );
-						$emoji  = $emoji_map[ $prefix ] ?? '';
-
-						if ( $emoji ) {
-							$line = $emoji . ' ' . $line;
-						}
-					}
-
-					return $line;
-				},
-				$changes
-			);
-
-			$versions[] = [
-				'version' => $version,
-				'date'    => $date,
-				'changes' => array_values( $changes ),
-			];
-		}
-
-		return $versions;
-	}
-
-	/**
 	 * Rendering Tutorials page
 	 *
 	 * @since 0.1.0
@@ -1716,7 +1655,8 @@ final class Sports_Leagues { // phpcs:ignore
 	 * @since  0.1.0
 	 */
 	public function activate() {
-
+		// Setup wizard: the next admin page opens it while the site has no games (Sports_Leagues_Setup::get_redirect_url()).
+		Sports_Leagues_Setup::flag_redirect();
 	}
 
 	/**
@@ -1730,14 +1670,56 @@ final class Sports_Leagues { // phpcs:ignore
 	}
 
 	/**
+	 * Register the `sl-hidden` status when Premium doesn't: posts hidden with Premium keep their names in games,
+	 * lineups and tables after it is switched off or its licence expires (SL-BUG-173). Kept out of the admin
+	 * lists: their Quick Edit has no Hidden option here and would publish the post.
+	 *
+	 * @since 0.15.0
+	 */
+	public function register_hidden_post_status() {
+		register_post_status(
+			'sl-hidden',
+			[
+				'label'                     => __( 'Hidden', 'sports-leagues' ),
+				'exclude_from_search'       => true,
+				'public'                    => false,
+				'internal'                  => false,
+				'protected'                 => true,
+				'private'                   => false,
+				'publicly_queryable'        => false,
+				'show_in_admin_all_list'    => false,
+				'show_in_admin_status_list' => false,
+				'sl_core_fallback'          => true,
+			]
+		);
+	}
+
+	/**
+	 * Can posts be set to Hidden on this site? Only with Premium's version of the status.
+	 *
+	 * @since 0.15.0
+	 *
+	 * @return bool
+	 */
+	public static function can_hide_posts(): bool {
+		$status = get_post_status_object( 'sl-hidden' );
+
+		return $status && empty( $status->sl_core_fallback );
+	}
+
+	/**
 	 * Init hooks
 	 *
 	 * @since  0.1.0
 	 */
 	public function init() {
 
-		// Load translated strings for plugin.
-		load_plugin_textdomain( 'sports-leagues', false, dirname( $this->basename ) . '/languages/' );
+		/*
+		 * No load_plugin_textdomain(): WordPress loads the wp.org language pack just in time on the
+		 * first __() at or after init, and languages/ ships no .mo. On WP 6.7+ the call would also
+		 * replace the custom path Premium sets for this domain at plugins_loaded:15
+		 * ( Sports_Leagues_Premium_Translations ), so its bundled files would never load (SL-BUG-153).
+		 */
 
 		/*
 		|--------------------------------------------------------------------------
@@ -1752,80 +1734,6 @@ final class Sports_Leagues { // phpcs:ignore
 
 		// Initialize plugin classes.
 		$this->plugin_classes();
-
-		// Include Extra CMB2 fields.
-		$this->cmb2_init();
-	}
-
-	/**
-	 * Init CMB2 and extra fields
-	 *
-	 * @since  0.1.0
-	 */
-	public function cmb2_init() {
-
-		if ( ! is_admin() || wp_doing_ajax() ) {
-			return;
-		}
-
-		/*
-		|--------------------------------------------------------------------------
-		| CMB2 Fields
-		|--------------------------------------------------------------------------
-		*/
-		require_once self::dir( 'includes/cmb2-fields/cmb-field-map.php' );
-		require_once self::dir( 'includes/cmb2-fields/cmb-field-simple-trigger.php' );
-		require_once self::dir( 'includes/cmb2-fields/cmb-anwp-custom-fields.php' );
-		require_once self::dir( 'includes/cmb2-fields/cmb-anwp-repeated.php' );
-		require_once self::dir( 'includes/cmb2-fields/cmb-field-translated-text.php' );
-
-		/*
-		|--------------------------------------------------------------------------
-		| CMB2 Select2
-		|--------------------------------------------------------------------------
-		*/
-		require_once self::dir( 'includes/cmb2-fields/class-anwp-sl-cmb2-field-select2.php' );
-
-		add_action(
-			'admin_enqueue_scripts',
-			function () {
-				if ( wp_script_is( 'anwp-select2', 'enqueued' ) ) {
-					wp_enqueue_script( 'anwp-sl-cmb-select2-init', self::url( 'admin/js/cmb-select2.js' ), [ 'anwp-select2', 'jquery-ui-sortable' ], self::VERSION, false );
-				}
-			}
-		);
-	}
-
-	/**
-	 * Overrides CMB2 label layout.
-	 *
-	 * @param            $field_args
-	 * @param CMB2_Field $field
-	 *
-	 * @return string Label html markup.
-	 * @since  0.1.0
-	 */
-	public function cmb2_field_label( $field_args, $field ) {
-
-		if ( ! $field->args( 'name' ) ) {
-			return '';
-		}
-
-		$output = sprintf( "\n" . '<label class="anwp-cmb2-label" for="%1$s">%2$s', $field->id(), $field->args( 'name' ) );
-
-		// Check tooltip
-		if ( ! empty( $field->args( 'label_tooltip' ) ) ) {
-			$output .= '<span data-sl_tippy data-tippy-content="' . esc_attr( $field->args( 'label_tooltip' ) ) . '"><svg class="anwp-icon"><use xlink:href="#icon-info"></use></svg></span>';
-		}
-
-		$output .= '</label>' . "\n";
-
-		// Check helper text
-		if ( ! empty( $field->args( 'label_help' ) ) ) {
-			$output .= "\n" . '<span class="anwp-cmb2-label__helper">' . $field->args( 'label_help' ) . '</span>';
-		}
-
-		return $output;
 	}
 
 	/**
@@ -1876,10 +1784,14 @@ final class Sports_Leagues { // phpcs:ignore
 			case 'basename':
 			case 'cache':
 			case 'config':
+			case 'config_history':
 			case 'customizer':
 			case 'game':
 			case 'data':
+			case 'data_port':
+			case 'dashboard':
 			case 'event':
+			case 'health':
 			case 'helper':
 			case 'league':
 			case 'options':
@@ -1887,7 +1799,11 @@ final class Sports_Leagues { // phpcs:ignore
 			case 'player':
 			case 'player_stats':
 			case 'official':
+			case 'person_editor':
+			case 'games_list':
+			case 'sample_data':
 			case 'season':
+			case 'setup':
 			case 'standing':
 			case 'staff':
 			case 'team':
@@ -2057,6 +1973,16 @@ final class Sports_Leagues { // phpcs:ignore
 	 * @return array Capabilities array or empty array if admin-only access is disabled.
 	 */
 	public static function get_admin_only_capabilities(): array {
+		/**
+		 * Filters whether the plugin's post types are editable by administrators only.
+		 *
+		 * Returning false is not a supported setup. The post types then use the default "post"
+		 * capabilities, but the editors still call REST routes that need manage_options, and
+		 * the save handlers ( publish, clone, stage and standing saves ) are written for
+		 * administrators. To let other users edit games, use the premium User Roles.
+		 *
+		 * @param bool $admin_only Default true.
+		 */
 		if ( ! apply_filters( 'sports-leagues/config/cpt_only_admin_access', true ) ) {
 			return [];
 		}
@@ -2073,27 +1999,10 @@ final class Sports_Leagues { // phpcs:ignore
 	}
 
 	/**
-	 * Return localized menu prefix.
-	 *
-	 * @return string
-	 * @since 0.5.12
-	 */
-	public function get_l10n_menu_prefix() {
-		return sanitize_title( _x( 'Sports Leagues', 'admin menu title', 'sports-leagues' ) );
-	}
-
-	/**
-	 * Return localized settings menu prefix.
-	 *
-	 * @return string
-	 * @since 0.6.0
-	 */
-	public function get_l10n_menu_settings_prefix() {
-		return sanitize_title( _x( 'Settings & Tools', 'admin menu title', 'sports-leagues' ) );
-	}
-
-	/**
 	 * Get active season.
+	 *
+	 * The season a page opens on when the URL has no `?season=`. Since 0.15.0 a team / player page whose season
+	 * here has no games for that team / player opens on its latest season with games ( owner answer 2 ).
 	 *
 	 * @param int    $instance_id
 	 * @param string $instance_type
@@ -2108,7 +2017,7 @@ final class Sports_Leagues { // phpcs:ignore
 
 		if ( 'yes' !== Sports_Leagues_Options::get_value( 'hide_not_used_seasons' ) ) {
 
-			return absint( $season_id ? : sports_leagues()->season->get_max_season_id() );
+			$season_id = absint( $season_id ? : sports_leagues()->season->get_max_season_id() );
 
 		} elseif ( absint( $instance_id ) ) {
 
@@ -2119,17 +2028,111 @@ final class Sports_Leagues { // phpcs:ignore
 				$season_slug = sports_leagues()->season->get_season_slug_by_id( $season_id );
 
 				if ( in_array( $season_slug, $filtered_season_slugs, true ) ) {
-					return (int) $season_id;
+					return $this->get_played_season_fallback( (int) $season_id, absint( $instance_id ), (string) $instance_type );
 				}
 			}
 
 			if ( ! empty( $filtered_season_slugs ) ) {
-				rsort( $filtered_season_slugs, SORT_NUMERIC );
-				$season_id = sports_leagues()->season->get_season_id_by_slug( $filtered_season_slugs[0] );
+				$season_id = $this->get_latest_played_season_id( $filtered_season_slugs );
+
+				// No games in any of them (squad-only seasons): the old slug order.
+				if ( ! $season_id ) {
+					rsort( $filtered_season_slugs, SORT_NUMERIC );
+					$season_id = sports_leagues()->season->get_season_id_by_slug( $filtered_season_slugs[0] );
+				}
 			}
 		}
 
-		return (int) $season_id;
+		return $this->get_played_season_fallback( (int) $season_id, absint( $instance_id ), (string) $instance_type );
+	}
+
+	/**
+	 * The season a team / player page opens on: the given one when the team ( its subteams for a summary team ) or
+	 * the player has games in it, else the latest season with games ( owner answer 2 ), else the given one.
+	 *
+	 * Team games = what the team page lists ( owner pick, session 225 ): finished games and games from today on - a
+	 * season of past-dated games without a result would open on two empty lists. Player games = rows he played
+	 * ( `c_id__0`, as Sports_Leagues_Helper::get_filtered_seasons() ).
+	 *
+	 * @param int    $season_id     Season the page would open on.
+	 * @param int    $instance_id   Team or player ID.
+	 * @param string $instance_type team | player ( other types return $season_id ).
+	 *
+	 * @return int
+	 * @since 0.15.0
+	 */
+	private function get_played_season_fallback( int $season_id, int $instance_id, string $instance_type ): int {
+
+		global $wpdb;
+
+		if ( ! $instance_id || ! in_array( $instance_type, [ 'team', 'player' ], true ) ) {
+			return $season_id;
+		}
+
+		static $played = [];
+
+		$key = $instance_type . '|' . $instance_id;
+
+		if ( ! isset( $played[ $key ] ) ) {
+			if ( 'team' === $instance_type ) {
+				$team_ids     = array_values( array_filter( array_map( 'absint', (array) sports_leagues()->team->get_subteam_ids( $instance_id, true ) ) ) );
+				$placeholders = implode( ',', array_fill( 0, count( $team_ids ), '%d' ) );
+
+				// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- $placeholders is a list of %d.
+				$played[ $key ] = $team_ids ? $wpdb->get_col(
+					$wpdb->prepare(
+						"SELECT season_id FROM {$wpdb->prefix}sl_games WHERE season_id > 0 AND ( home_team IN ( {$placeholders} ) OR away_team IN ( {$placeholders} ) ) AND ( finished = 1 OR kickoff >= %s ) GROUP BY season_id ORDER BY MAX( kickoff ) DESC",
+						array_merge( $team_ids, $team_ids, [ current_time( 'Y-m-d' ) . ' 00:00:00' ] )
+					)
+				) : [];
+				// phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+			} else {
+				$played[ $key ] = $wpdb->get_col(
+					$wpdb->prepare(
+						"SELECT g.season_id FROM {$wpdb->prefix}sl_player_statistics s INNER JOIN {$wpdb->prefix}sl_games g ON g.game_id = s.game_id WHERE s.player_id = %d AND s.c_id__0 = 1 AND g.season_id > 0 GROUP BY g.season_id ORDER BY MAX( g.kickoff ) DESC",
+						$instance_id
+					)
+				);
+			}
+
+			$played[ $key ] = array_map( 'absint', $played[ $key ] );
+		}
+
+		if ( empty( $played[ $key ] ) || in_array( $season_id, $played[ $key ], true ) ) {
+			return $season_id;
+		}
+
+		return $played[ $key ][0];
+	}
+
+	/**
+	 * Of the given seasons, the one whose games run latest (slugs sort "spring-2024" or "2023-24" wrong).
+	 *
+	 * @param string[] $season_slugs Season term slugs.
+	 *
+	 * @return int Season ID, 0 when none of them has a game.
+	 * @since 0.15.0
+	 */
+	private function get_latest_played_season_id( array $season_slugs ): int {
+
+		global $wpdb;
+
+		$season_ids = array_filter( array_map( [ sports_leagues()->season, 'get_season_id_by_slug' ], $season_slugs ) );
+
+		if ( empty( $season_ids ) ) {
+			return 0;
+		}
+
+		$placeholders = implode( ',', array_fill( 0, count( $season_ids ), '%d' ) );
+
+		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- $placeholders is a list of %d.
+		return (int) $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT season_id FROM {$wpdb->prefix}sl_games WHERE season_id IN ( {$placeholders} ) ORDER BY kickoff DESC LIMIT 1",
+				array_values( $season_ids )
+			)
+		);
+		// phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
 	}
 
 	/**
@@ -2204,11 +2207,90 @@ final class Sports_Leagues { // phpcs:ignore
 				<h3>Important Notice: Data Migration Required</h3>
 				<p>v0.13.0 introduces new player statistics structure that enhances performance and add possibilities to make complex queries. Open the Database Updater tool to migrate your data to the new format.</p>
 				<p>
-					<a href="<?php echo esc_url( self_admin_url( 'admin.php?page=sl-toolbox' ) ); ?>" class="button button-primary"><?php echo esc_html__( 'Database Updater', 'sports-leagues' ); ?></a>
+					<a href="<?php echo esc_url( self_admin_url( 'admin.php?page=sl-toolbox&tab=database' ) ); ?>" class="button button-primary"><?php echo esc_html__( 'Database Updater', 'sports-leagues' ); ?></a>
 				</p>
 				<p class="anwp-notice-clear-both"></p>
 			</div>
 			<?php
 		}
+	}
+
+	/**
+	 * Whether a Premium of this version is too old to start on this core.
+	 *
+	 * @since 0.15.0
+	 *
+	 * @param string $premium_version Premium version ( Sports_Leagues_Premium::VERSION ).
+	 *
+	 * @return bool
+	 */
+	public static function is_premium_outdated( string $premium_version ): bool {
+		return version_compare( $premium_version, self::MIN_PREMIUM_VERSION, '<' );
+	}
+
+	/**
+	 * Keeps a Premium older than MIN_PREMIUM_VERSION from starting on this core.
+	 *
+	 * A customer often gets the free plugin's update from wordpress.org before the Premium one: Premium 0.14.x
+	 * only checks for core 0.13.4.1+, then fatals on a role user's game save and its API import cron
+	 * ( save_game_statistics() ) and runs its admin screens without scripts. Its hooks() is removed before
+	 * plugins_loaded:10 runs it, so nothing of it starts but its Freemius SDK - the Premium update still shows.
+	 *
+	 * Hooked at plugins_loaded:5. A Premium 0.15+ never matches: it carries a newer VERSION.
+	 *
+	 * @since 0.15.0
+	 *
+	 * @param string|null $premium_version Premium version to judge; empty = the active Premium's ( do_action( 'plugins_loaded' ) passes '' ).
+	 *
+	 * @return void
+	 */
+	public function stop_outdated_premium( $premium_version = null ) {
+
+		if ( ! is_string( $premium_version ) || '' === $premium_version ) {
+			if ( ! class_exists( 'Sports_Leagues_Premium', false ) || ! function_exists( 'sports_leagues_premium' ) ) {
+				return;
+			}
+
+			$premium_version = defined( 'Sports_Leagues_Premium::VERSION' ) ? (string) Sports_Leagues_Premium::VERSION : '0';
+		}
+
+		if ( ! self::is_premium_outdated( (string) $premium_version ) || ! function_exists( 'sports_leagues_premium' ) ) {
+			return;
+		}
+
+		$this->outdated_premium = (string) $premium_version;
+
+		remove_action( 'plugins_loaded', [ sports_leagues_premium(), 'hooks' ] );
+		add_action( 'admin_notices', [ $this, 'notice_outdated_premium' ] );
+	}
+
+	/**
+	 * Admin notice: the active Premium is too old for this core and doesn't run ( stop_outdated_premium() ).
+	 *
+	 * @since 0.15.0
+	 * @return void
+	 */
+	public function notice_outdated_premium() {
+
+		if ( '' === $this->outdated_premium || ! current_user_can( 'activate_plugins' ) ) {
+			return;
+		}
+
+		?>
+		<div class="notice notice-error">
+			<p>
+				<?php
+				printf(
+					/* translators: 1: installed Premium version, 2: this Sports Leagues version, 3: oldest Premium version that works with it */
+					esc_html__( 'Sports Leagues Premium %1$s doesn\'t work with Sports Leagues %2$s, so its features are turned off. Update Sports Leagues Premium to %3$s or newer.', 'sports-leagues' ),
+					esc_html( $this->outdated_premium ),
+					esc_html( self::VERSION ),
+					esc_html( self::MIN_PREMIUM_VERSION )
+				);
+				?>
+				<a href="<?php echo esc_url( self_admin_url( 'plugins.php' ) ); ?>"><?php esc_html_e( 'Go to Plugins', 'sports-leagues' ); ?></a>
+			</p>
+		</div>
+		<?php
 	}
 }

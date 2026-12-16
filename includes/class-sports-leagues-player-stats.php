@@ -34,29 +34,14 @@ class Sports_Leagues_Player_Stats {
 	public function hooks() {
 		add_action( 'sports-leagues/game/after_save', [ $this, 'save_player_stats_data' ], 10, 3 );
 		add_filter( 'sports-leagues/game/edit_form_data', [ $this, 'modify_edit_vue_data' ], 10, 2 );
-
-		add_action( 'rest_api_init', [ $this, 'add_rest_routes' ] );
+		add_filter( 'sports-leagues/game/editor_payload', [ $this, 'add_editor_payload' ], 10, 2 );
 	}
 
 	/**
-	 * Register REST routes.
-	 */
-	public function add_rest_routes() {
-		register_rest_route(
-			'sports-leagues/stats',
-			'/save_stat_config/',
-			[
-				'methods'             => 'POST',
-				'callback'            => [ $this, 'save_stat_config' ],
-				'permission_callback' => function () {
-					return current_user_can( 'manage_options' );
-				},
-			]
-		);
-	}
-
-	/**
-	 * Save Player Stats Game data.
+	 * Save Player Stats Game data ( `sports-leagues/game/after_save` and the roles editor ).
+	 *
+	 * Neither `_sl_player_stats_home` nor `_sl_player_stats_away` sent = nothing touched. One side sent =
+	 * that side replaced, the other kept as stored. Writes through replace_game_stats().
 	 *
 	 * @param WP_Post $post
 	 * @param array   $data - Game Data
@@ -66,110 +51,364 @@ class Sports_Leagues_Player_Stats {
 	 */
 	public function save_player_stats_data( WP_Post $post, array $data, array $post_data ) {
 
+		if ( ! isset( $post_data['_sl_player_stats_home'] ) && ! isset( $post_data['_sl_player_stats_away'] ) ) {
+			return;
+		}
+
+		$rows = [];
+
+		foreach ( [ 'home', 'away' ] as $side ) {
+
+			$team_id = absint( $data[ 'team_' . $side ] ?? 0 );
+
+			if ( ! $team_id ) {
+				continue;
+			}
+
+			// Side not sent: keep what is stored
+			if ( ! isset( $post_data[ '_sl_player_stats_' . $side ] ) ) {
+				foreach ( (array) $this->get_game_stats( $post->ID, $team_id ) as $player_id => $player_stats ) {
+					$rows[] = [
+						'team_id'   => $team_id,
+						'player_id' => $player_id,
+						'stats'     => $player_stats,
+					];
+				}
+
+				continue;
+			}
+
+			// Flat format: keys like "{player_id}-{stat_id}"
+			$player_stats = json_decode( (string) $post_data[ '_sl_player_stats_' . $side ], true );
+			$side_rows    = [];
+
+			foreach ( is_array( $player_stats ) ? $player_stats : [] as $key => $stat_value ) {
+				$parts = explode( '-', (string) $key, 2 );
+
+				if ( 2 !== count( $parts ) || ! is_numeric( $parts[1] ) || is_array( $stat_value ) ) {
+					continue;
+				}
+
+				// A broken key is skipped here, not refused by the writer ( it would drop the whole save )
+				if ( ! absint( $parts[0] ) && ! str_starts_with( $parts[0], 'temp__' ) ) {
+					continue;
+				}
+
+				$side_rows[ $parts[0] ]['team_id']   = $team_id;
+				$side_rows[ $parts[0] ]['player_id'] = $parts[0];
+
+				$side_rows[ $parts[0] ]['stats'][ $parts[1] ] = $stat_value;
+			}
+
+			$rows = array_merge( $rows, array_values( $side_rows ) );
+		}
+
+		$this->replace_game_stats( $post->ID, $rows, [ 'cache' => false ] );
+	}
+
+	/**
+	 * Replace all player stats of a game: the editor save and the importer.
+	 *
+	 * Every row is checked before anything is written ( one bad row = WP_Error, nothing written ). Then the
+	 * rows are upserted and only after that the game's rows not in the new set are removed - the table has
+	 * no ENGINE clause, so a transaction can't be relied on; this order never shows an empty game, and a
+	 * failed write keeps the old rows. A stat not passed is stored empty, played ( stat 0 ) as 0.
+	 * Temporary players ( 'temp__x' ) go to the `_sl_temp_player_stats` meta ( JSON, deleted when empty ).
+	 *
+	 * @param int   $game_id Game post ID.
+	 * @param array $rows    List of [ 'team_id' => int, 'player_id' => int|'temp__x', 'stats' => [ statId => value ] ].
+	 * @param array $opts    cache ( default true ) - flush the `sl_game` cache group; false when the caller's save does it.
+	 *
+	 * @return true|WP_Error
+	 * @since 0.15.0
+	 */
+	public function replace_game_stats( int $game_id, array $rows, array $opts = [] ) {
 		global $wpdb;
 
-		/*
-		|--------------------------------------------------------------------
-		| Game Players Stats
-		|--------------------------------------------------------------------
-		*/
-		$stats_table = $wpdb->prefix . 'sl_player_statistics';
+		$team_ids = $this->get_game_team_ids( $game_id );
 
-		// Fetch time type columns
-		$player_stats_columns = json_decode( get_option( 'sl_columns_game' ) );
-		$time_stats_columns   = [];
+		if ( is_wp_error( $team_ids ) ) {
+			return $team_ids;
+		}
 
-		if ( ! empty( $player_stats_columns ) ) {
-			foreach ( $player_stats_columns as $stat ) {
-				if ( 'time' === $stat->type ) {
-					$time_stats_columns[] = absint( $stat->id );
+		$columns    = $this->get_writable_stat_columns();
+		$table_rows = [];
+		$temp_stats = [];
+
+		foreach ( $rows as $row ) {
+			$team_id   = absint( $row['team_id'] ?? 0 );
+			$player_id = $row['player_id'] ?? '';
+
+			if ( ! in_array( $team_id, $team_ids, true ) ) {
+				return new WP_Error( 'sl_stats_invalid_team', 'Team is not in the game' );
+			}
+
+			$is_temp = is_string( $player_id ) && str_starts_with( $player_id, 'temp__' );
+
+			if ( ! $is_temp && ( ! is_numeric( $player_id ) || absint( $player_id ) < 1 ) ) {
+				return new WP_Error( 'sl_stats_invalid_player', 'Invalid player' );
+			}
+
+			$values = $this->sanitize_stat_values( is_array( $row['stats'] ?? null ) ? $row['stats'] : [], $columns );
+
+			if ( $is_temp ) {
+				foreach ( $values as $stat_id => $value ) {
+					$temp_stats[] = [
+						'player_id' => sanitize_key( $player_id ),
+						'stats_id'  => $stat_id,
+						'team_id'   => $team_id,
+						'value'     => $value,
+					];
 				}
+
+				continue;
+			}
+
+			$player_id = absint( $player_id );
+			$table_row = [
+				'game_id'   => $game_id,
+				'team_id'   => $team_id,
+				'player_id' => $player_id,
+				'c_id__0'   => absint( $values[0] ?? 0 ),
+			];
+
+			foreach ( array_keys( $columns ) as $stat_id ) {
+				$table_row[ 'c_id__' . $stat_id ] = $values[ $stat_id ] ?? '';
+			}
+
+			$table_rows[ $team_id . '-' . $player_id ] = $table_row;
+		}
+
+		if ( $table_rows && false === $this->upsert_stat_rows( array_values( $table_rows ), array_keys( reset( $table_rows ) ) ) ) {
+			return new WP_Error( 'sl_stats_write_failed', 'Player stats were not saved' );
+		}
+
+		// Remove the rows not in the new set
+		if ( $table_rows ) {
+			$keep = implode(
+				',',
+				array_map(
+					function ( $table_row ) {
+						return '(' . absint( $table_row['team_id'] ) . ',' . absint( $table_row['player_id'] ) . ')';
+					},
+					$table_rows
+				)
+			);
+
+			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $keep is built from absint() values
+			$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->sl_player_statistics} WHERE game_id = %d AND (team_id, player_id) NOT IN ({$keep})", $game_id ) );
+		} else {
+			$wpdb->delete( $wpdb->sl_player_statistics, [ 'game_id' => $game_id ] );
+		}
+
+		if ( $temp_stats ) {
+			update_post_meta( $game_id, '_sl_temp_player_stats', wp_slash( wp_json_encode( $temp_stats ) ) );
+		} else {
+			delete_post_meta( $game_id, '_sl_temp_player_stats' );
+		}
+
+		if ( false !== ( $opts['cache'] ?? true ) ) {
+			$this->plugin->cache->on_data_write( 'sl_game' );
+		}
+
+		return true;
+	}
+
+	/**
+	 * Merge stat values into one player's game row: the passed columns are written, every other column
+	 * keeps its value. A missing row is inserted ( columns not passed get the table defaults: played 1, stats empty ).
+	 *
+	 * @param int   $game_id   Game post ID.
+	 * @param int   $team_id   Team ID ( home or away of the game ).
+	 * @param int   $player_id Player ID.
+	 * @param array $values    [ statId => value ]; 0 = played.
+	 * @param array $opts      cache ( default true ) - flush the `sl_game` cache group.
+	 *
+	 * @return true|WP_Error
+	 * @since 0.15.0
+	 */
+	public function merge_player_stats( int $game_id, int $team_id, int $player_id, array $values, array $opts = [] ) {
+
+		$team_ids = $this->get_game_team_ids( $game_id );
+
+		if ( is_wp_error( $team_ids ) ) {
+			return $team_ids;
+		}
+
+		if ( ! in_array( $team_id, $team_ids, true ) ) {
+			return new WP_Error( 'sl_stats_invalid_team', 'Team is not in the game' );
+		}
+
+		if ( $player_id < 1 ) {
+			return new WP_Error( 'sl_stats_invalid_player', 'Invalid player' );
+		}
+
+		$values = $this->sanitize_stat_values( $values, $this->get_writable_stat_columns() );
+
+		if ( empty( $values ) ) {
+			return true;
+		}
+
+		$row = [
+			'game_id'   => $game_id,
+			'team_id'   => $team_id,
+			'player_id' => $player_id,
+		];
+
+		foreach ( $values as $stat_id => $value ) {
+			$row[ 'c_id__' . $stat_id ] = 0 === $stat_id ? absint( $value ) : $value;
+		}
+
+		$update_columns = array_diff( array_keys( $row ), [ 'game_id', 'team_id', 'player_id' ] );
+
+		if ( false === $this->upsert_stat_rows( [ $row ], $update_columns ) ) {
+			return new WP_Error( 'sl_stats_write_failed', 'Player stats were not saved' );
+		}
+
+		if ( false !== ( $opts['cache'] ?? true ) ) {
+			$this->plugin->cache->on_data_write( 'sl_game' );
+		}
+
+		return true;
+	}
+
+	/**
+	 * Home and away team IDs of a game.
+	 *
+	 * @param int $game_id Game post ID.
+	 *
+	 * @return int[]|WP_Error
+	 * @since 0.15.0
+	 */
+	private function get_game_team_ids( int $game_id ) {
+
+		if ( 'sl_game' !== get_post_type( $game_id ) ) {
+			return new WP_Error( 'sl_stats_invalid_game', 'Not a game' );
+		}
+
+		$team_ids = array_filter(
+			[
+				absint( get_post_meta( $game_id, '_sl_team_home', true ) ),
+				absint( get_post_meta( $game_id, '_sl_team_away', true ) ),
+			]
+		);
+
+		if ( empty( $team_ids ) ) {
+			return new WP_Error( 'sl_stats_invalid_game', 'The game has no teams' );
+		}
+
+		return array_values( $team_ids );
+	}
+
+	/**
+	 * Game stats a write can store: simple / time columns of the config that exist in the table.
+	 * The table column list is cached per request ( Sports_Leagues_DB ) - create_stat_column_in_players_table()
+	 * flushes it, so a column created earlier in the request is writable.
+	 *
+	 * @return array [ statId => type ]
+	 * @since 0.15.0
+	 */
+	private function get_writable_stat_columns(): array {
+		global $wpdb;
+
+		$table_columns = $this->plugin->game->get_columns( $wpdb->sl_player_statistics );
+		$config        = json_decode( (string) get_option( 'sl_columns_game' ), true );
+		$columns       = [];
+
+		foreach ( is_array( $config ) ? $config : [] as $column ) {
+			$stat_id = absint( $column['id'] ?? 0 );
+			$type    = $column['type'] ?? '';
+
+			if ( $stat_id && in_array( $type, [ 'simple', 'time' ], true ) && in_array( 'c_id__' . $stat_id, $table_columns, true ) ) {
+				$columns[ $stat_id ] = $type;
 			}
 		}
 
-		// Prepare data
-		$player_stats_home = json_decode( $post_data['_sl_player_stats_home'], true );
-		$player_stats_away = json_decode( $post_data['_sl_player_stats_away'], true );
+		return $columns;
+	}
 
-		// Remove old stats
-		$wpdb->delete( $stats_table, [ 'game_id' => $post->ID ] );
+	/**
+	 * Keep the stat values a write can store: known stat IDs ( and 0 = played ), scalar, not empty,
+	 * time values in the m:ss shape, text sanitized and cut to the column size.
+	 *
+	 * @param array $values  [ statId => value ].
+	 * @param array $columns get_writable_stat_columns().
+	 *
+	 * @return array [ statId ( int ) => value ]
+	 * @since 0.15.0
+	 */
+	private function sanitize_stat_values( array $values, array $columns ): array {
+		$clean = [];
 
-		$temporary_stats = [];
-
-		foreach ( [ $player_stats_home, $player_stats_away ] as $side_index => $player_stats ) {
-
-			$team_id     = $side_index ? $data['team_away'] : $data['team_home'];
-			$update_data = [];
-
-			// Handle NEW flat format: array with keys like "{player_id}-{stat_id}"
-			if ( ! empty( $player_stats ) && is_array( $player_stats ) ) {
-
-				$first_key = array_key_first( $player_stats );
-				if ( $first_key && strpos( $first_key, '-' ) !== false ) {
-					foreach ( $player_stats as $key => $stat_value ) {
-						// Parse key: "{player_id}-{stat_id}"
-						$parts = explode( '-', $key, 2 );
-						if ( count( $parts ) !== 2 ) {
-							continue;
-						}
-
-						list( $player_id, $stat_id ) = $parts;
-
-						// Validate player_id and stat_id
-						if ( empty( $player_id ) || ( ! absint( $player_id ) && mb_strpos( $player_id, 'temp__' ) === false ) ) {
-							continue;
-						}
-
-						if ( ! is_numeric( $stat_id ) ) {
-							continue;
-						}
-
-						// Skip empty values
-						if ( '' === $stat_value ) {
-							continue;
-						}
-
-						// Validate time format for time-type columns
-						if ( in_array( absint( $stat_id ), $time_stats_columns, true ) ) {
-							if ( mb_strlen( $stat_value ) && ':' !== mb_substr( $stat_value, - 3, 1 ) ) {
-								continue;
-							}
-
-							if ( mb_strlen( $stat_value ) < 4 ) {
-								continue;
-							}
-						}
-
-						// Initialize player array if needed
-						if ( ! isset( $update_data[ $player_id ] ) ) {
-							$update_data[ $player_id ] = [];
-						}
-
-						// Store stat value
-						if ( mb_strpos( $player_id, 'temp__' ) !== false ) {
-							$temporary_stats[] = [
-								'player_id' => $player_id,
-								'stats_id'  => $stat_id,
-								'team_id'   => $team_id,
-								'value'     => $stat_value,
-							];
-						} else {
-							$update_data[ $player_id ][ $stat_id ] = $stat_value;
-						}
-					}
-				}
+		foreach ( $values as $stat_id => $value ) {
+			if ( ! is_numeric( $stat_id ) || ! is_scalar( $value ) ) {
+				continue;
 			}
 
-			foreach ( $update_data as $player_id => $update_player_data ) {
-				if ( ! str_contains( $player_id, 'temp__' ) ) {
-					$this->update_player_advanced_game_stats( $post->ID, $player_id, $team_id, $update_player_data );
-				}
+			$stat_id = absint( $stat_id );
+			$value   = sanitize_text_field( (string) $value );
+
+			if ( '' === $value || ( $stat_id && ! isset( $columns[ $stat_id ] ) ) ) {
+				continue;
 			}
+
+			if ( 0 === $stat_id ) {
+				$clean[0] = absint( $value );
+				continue;
+			}
+
+			if ( 'time' === $columns[ $stat_id ] && ( mb_strlen( $value ) < 4 || ':' !== mb_substr( $value, -3, 1 ) ) ) {
+				continue;
+			}
+
+			$clean[ $stat_id ] = mb_substr( $value, 0, 100 );
 		}
 
-		if ( ! empty( $temporary_stats ) ) {
-			update_post_meta( $post->ID, '_sl_temp_player_stats', $temporary_stats );
+		return $clean;
+	}
+
+	/**
+	 * One multi-row INSERT ... ON DUPLICATE KEY UPDATE into sl_player_statistics.
+	 * Every row has the same columns; column names come from get_writable_stat_columns() only.
+	 *
+	 * @param array    $rows           Rows ( column => value ), same keys in each.
+	 * @param string[] $update_columns Columns a duplicate key overwrites.
+	 *
+	 * @return bool
+	 * @since 0.15.0
+	 */
+	private function upsert_stat_rows( array $rows, array $update_columns ): bool {
+		global $wpdb;
+
+		$columns      = array_keys( $rows[0] );
+		$placeholders = [];
+		$values       = [];
+
+		foreach ( $rows as $row ) {
+			$row_placeholders = [];
+
+			foreach ( $columns as $column ) {
+				$row_placeholders[] = is_int( $row[ $column ] ) ? '%d' : '%s';
+				$values[]           = $row[ $column ];
+			}
+
+			$placeholders[] = '(' . implode( ',', $row_placeholders ) . ')';
 		}
+
+		$update = implode(
+			',',
+			array_map(
+				function ( $column ) {
+					return "`{$column}` = VALUES(`{$column}`)";
+				},
+				array_diff( $update_columns, [ 'game_id', 'team_id', 'player_id' ] )
+			)
+		);
+
+		$sql = "INSERT INTO {$wpdb->sl_player_statistics} (`" . implode( '`,`', $columns ) . '`) VALUES ' . implode( ',', $placeholders ) . " ON DUPLICATE KEY UPDATE {$update}";
+
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- column names are whitelisted, values go through prepare()
+		return false !== $wpdb->query( $wpdb->prepare( $sql, $values ) );
 	}
 
 	/**
@@ -222,6 +461,38 @@ class Sports_Leagues_Player_Stats {
 		);
 
 		return $data;
+	}
+
+	/**
+	 * Player stats for the game editor payload (`sports-leagues/game/editor_payload`, 0.15.0 5b.5).
+	 *
+	 * @param array   $payload Editor data.
+	 * @param WP_Post $post    Game post.
+	 *
+	 * @return array Payload with `playerStats`: columns + groups (Sport Setup › Stats), home / away
+	 *               values as { "playerId-statId": value } (players and temp players).
+	 * @since 0.15.0
+	 */
+	public function add_editor_payload( array $payload, WP_Post $post ): array {
+
+		$columns = json_decode( (string) get_option( 'sl_columns_game' ), true );
+		$groups  = json_decode( (string) get_option( 'sl_stat_groups' ), true );
+		$values  = [];
+
+		foreach ( [ 'home', 'away' ] as $side ) {
+			$team_id = absint( $payload['teams'][ $side ]['id'] ?? 0 );
+
+			$values[ $side ] = (object) ( $team_id ? json_decode( $this->format_team_stats_for_vue( $this->get_game_stats( $post->ID, $team_id ) ), true ) : [] );
+		}
+
+		$payload['playerStats'] = [
+			'columns' => is_array( $columns ) ? $columns : [],
+			'groups'  => is_array( $groups ) ? $groups : [],
+			'home'    => $values['home'],
+			'away'    => $values['away'],
+		];
+
+		return $payload;
 	}
 
 	/**
@@ -288,7 +559,9 @@ class Sports_Leagues_Player_Stats {
 			}
 		}
 
+		// JSON since 0.15.0; anything else ( an old array, converted by the 0.15 upgrade ) reads as empty
 		$temp_stats = get_post_meta( $post_id, '_sl_temp_player_stats', true );
+		$temp_stats = is_string( $temp_stats ) ? json_decode( $temp_stats, true ) : [];
 		$temp_items = [];
 
 		if ( ! empty( $temp_stats ) && is_array( $temp_stats ) ) {
@@ -759,7 +1032,8 @@ class Sports_Leagues_Player_Stats {
 
 		$stats_column = sports_leagues()->player_stats->get_stats_player_game_column_by_id( $stats_id );
 
-		if ( empty( $stats_column ) ) {
+		// An unknown stat comes back as an empty object, which empty() never sees: its c_id__N column doesn't exist (SL-BUG-104)
+		if ( $stats_id && empty( (array) $stats_column ) ) {
 			return [];
 		}
 
@@ -796,11 +1070,11 @@ class Sports_Leagues_Player_Stats {
 					break;
 
 				case 'ratio':
-					$stat_query = "( $stat_query_1 / $stat_query_2 ) as qty";
+					$stat_query = "IFNULL( $stat_query_1 / NULLIF( $stat_query_2, 0 ), 0 ) as qty"; // 0, not NULL, for a zero divisor ( SL-BUG-065 )
 					break;
 
 				case 'ratio_pr':
-					$stat_query = "( $stat_query_1 / $stat_query_2 * 100 ) as qty";
+					$stat_query = "IFNULL( $stat_query_1 / NULLIF( $stat_query_2, 0 ) * 100, 0 ) as qty";
 					break;
 			}
 
@@ -932,9 +1206,9 @@ class Sports_Leagues_Player_Stats {
 
 		if ( absint( $options->soft_limit_qty ) ) {
 			if ( 'DESC' !== $ordering ) {
-				$having_query[] = $wpdb->prepare( ' HAVING qty <= %d ', $options->soft_limit_qty );
+				$having_query[] = $wpdb->prepare( ' qty <= %d ', $options->soft_limit_qty );
 			} else {
-				$having_query[] = $wpdb->prepare( ' HAVING qty >= %d ', $options->soft_limit_qty );
+				$having_query[] = $wpdb->prepare( ' qty >= %d ', $options->soft_limit_qty );
 			}
 		}
 
@@ -1608,11 +1882,8 @@ class Sports_Leagues_Player_Stats {
 				break;
 
 			case 'calculated':
-				$field_1 = ( isset( $column->field_1 ) && '' !== $column->field_1 ) ? $this->render_player_game_stats( $player_stats, $this->get_stats_player_game_column_by_id( $column->field_1 ), true ) : 0;
-				$field_2 = ( isset( $column->field_2 ) && '' !== $column->field_2 ) ? $this->render_player_game_stats( $player_stats, $this->get_stats_player_game_column_by_id( $column->field_2 ), true ) : 0;
-
-				$field_1 = is_numeric( $field_1 ) ? $field_1 : 0;
-				$field_2 = is_numeric( $field_2 ) ? $field_2 : 0;
+				$field_1 = ( isset( $column->field_1 ) && '' !== $column->field_1 ) ? $this->get_calculated_game_operand( $player_stats, $column->field_1 ) : 0.0;
+				$field_2 = ( isset( $column->field_2 ) && '' !== $column->field_2 ) ? $this->get_calculated_game_operand( $player_stats, $column->field_2 ) : 0.0;
 
 				switch ( $column->calc ) {
 					case 'sum':
@@ -1623,12 +1894,13 @@ class Sports_Leagues_Player_Stats {
 						$output = $field_1 - $field_2;
 						break;
 
+					// A numeric zero check: a formatted "0.0" is truthy and divided by zero ( SL-BUG-065 ).
 					case 'ratio':
-						$output = $field_2 ? ( $field_1 / $field_2 ) : 0;
+						$output = 0.0 !== $field_2 ? ( $field_1 / $field_2 ) : 0;
 						break;
 
 					case 'ratio_pr':
-						$output = $field_2 ? ( $field_1 / $field_2 * 100 ) : 0;
+						$output = 0.0 !== $field_2 ? ( $field_1 / $field_2 * 100 ) : 0;
 						break;
 				}
 
@@ -1668,6 +1940,28 @@ class Sports_Leagues_Player_Stats {
 		}
 
 		return $output;
+	}
+
+	/**
+	 * One operand of a calculated game stat, as a number. A time stat counts as minutes ( "12:30" = 12.5,
+	 * "1:02:30" = 62.5 ): it is stored as text, which used to read as 0 ( SL-BUG-066 ).
+	 *
+	 * @param array      $player_stats Player game stats, column ID => value.
+	 * @param int|string $field_id     Source game column ID.
+	 *
+	 * @return float
+	 * @since 0.15.0
+	 */
+	private function get_calculated_game_operand( $player_stats, $field_id ): float {
+
+		$operand_column = $this->get_stats_player_game_column_by_id( $field_id );
+		$value          = $this->render_player_game_stats( $player_stats, $operand_column, true );
+
+		if ( 'time' === ( $operand_column->type ?? '' ) && preg_match( '/^(?:(\d+):)?(\d+):([0-5]\d)$/', trim( $value ), $time_parts ) ) {
+			return (int) $time_parts[1] * 60 + (int) $time_parts[2] + (int) $time_parts[3] / 60;
+		}
+
+		return is_numeric( $value ) ? (float) $value : 0.0;
 	}
 
 	/**
@@ -1783,8 +2077,9 @@ class Sports_Leagues_Player_Stats {
 				$field_1 = ( isset( $column->field_1 ) && '' !== $column->field_1 ) ? $this->render_team_player_season_stats( $player_stats, $this->get_stats_season_player_game_column_by_id( $column->field_1 ), true ) : 0;
 				$field_2 = ( isset( $column->field_2 ) && '' !== $column->field_2 ) ? $this->render_team_player_season_stats( $player_stats, $this->get_stats_season_player_game_column_by_id( $column->field_2 ), true ) : 0;
 
-				$field_1 = is_numeric( $field_1 ) ? $field_1 : 0;
-				$field_2 = is_numeric( $field_2 ) ? $field_2 : 0;
+				// Numbers, not the formatted strings: "0.00" is truthy and divided by zero ( SL-BUG-065 ).
+				$field_1 = is_numeric( $field_1 ) ? (float) $field_1 : 0.0;
+				$field_2 = is_numeric( $field_2 ) ? (float) $field_2 : 0.0;
 
 				switch ( $column->calc ) {
 					case 'sum':
@@ -1796,11 +2091,11 @@ class Sports_Leagues_Player_Stats {
 						break;
 
 					case 'ratio':
-						$output = ( $field_2 && '0.0' !== $field_2 ) ? ( $field_1 / $field_2 ) : 0;
+						$output = 0.0 !== $field_2 ? ( $field_1 / $field_2 ) : 0;
 						break;
 
 					case 'ratio_pr':
-						$output = ( $field_2 && '0.0' !== $field_2 ) ? ( $field_1 / $field_2 * 100 ) : 0;
+						$output = 0.0 !== $field_2 ? ( $field_1 / $field_2 * 100 ) : 0;
 						break;
 				}
 
@@ -2103,7 +2398,12 @@ class Sports_Leagues_Player_Stats {
 			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 			if ( ! $wpdb->get_var( "SHOW COLUMNS FROM `{$wpdb->prefix}sl_player_statistics` LIKE '$column_slug';" ) ) {
 				// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-				return (bool) $wpdb->query( "ALTER TABLE {$wpdb->prefix}sl_player_statistics ADD COLUMN `{$column_slug}` varchar(100) NOT NULL DEFAULT '';" );
+				$created = (bool) $wpdb->query( "ALTER TABLE {$wpdb->prefix}sl_player_statistics ADD COLUMN `{$column_slug}` varchar(100) NOT NULL DEFAULT '';" );
+
+				// The writers read the column list cached per request
+				Sports_Leagues_DB::flush_schema_cache();
+
+				return $created;
 			}
 		} catch ( Exception $exception ) {
 			error_log( $exception ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
@@ -2137,8 +2437,9 @@ class Sports_Leagues_Player_Stats {
 			return false;
 		}
 
+		// The API importers send no played key: a row they write means the player played ( SL-BUG-107 )
 		$update_data_arr = [
-			'c_id__0' => absint( $st_data[0] ),
+			'c_id__0' => absint( $st_data[0] ?? 1 ),
 		];
 
 		foreach ( $columns as $column ) {
@@ -2179,26 +2480,470 @@ class Sports_Leagues_Player_Stats {
 	}
 
 	/**
-	 * Save statistic configuration
+	 * Stat types each player stat list takes.
 	 *
-	 * @param WP_REST_Request $request
-	 *
-	 * @return WP_Error|WP_HTTP_Response|WP_REST_Response
+	 * @since 0.15.0
 	 */
-	public function save_stat_config( WP_REST_Request $request ) {
-		$stat_options = $request->get_params();
+	const STAT_TYPES = [
+		'columns_game'   => [ 'simple', 'time', 'composed', 'calculated' ],
+		'columns_season' => [ 'simple', 'time', 'played', 'composed', 'calculated' ],
+	];
 
-		update_option( 'sl_stat_groups', wp_json_encode( $stat_options['stat_groups'] ?? [] ), false );
-		update_option( 'sl_columns_game', wp_json_encode( $stat_options['columns_game'] ?? [] ), false );
-		update_option( 'sl_columns_game_last_id', absint( $stat_options['columns_game_last_id'] ?? 0 ), false );
-		update_option( 'sl_columns_season', wp_json_encode( $stat_options['columns_season'] ?? [] ), true );
-		update_option( 'sl_columns_season_last_id', absint( $stat_options['columns_season_last_id'] ?? 0 ), false );
+	/**
+	 * Stored player stat options (Sport Setup > Stats), decoded.
+	 *
+	 * @since 0.15.0
+	 *
+	 * @return array stat_groups, columns_game, columns_season (lists) + columns_game_last_id, columns_season_last_id.
+	 */
+	public function get_stat_options(): array {
+
+		$decode = static function ( string $option_name ): array {
+			$raw = get_option( $option_name, '' );
+
+			// A non-string value is corrupt: plugin-owned options hold JSON strings.
+			$list = is_string( $raw ) ? json_decode( $raw, true ) : [];
+
+			return is_array( $list ) ? array_values( array_filter( $list, 'is_array' ) ) : [];
+		};
+
+		return [
+			'stat_groups'            => $decode( 'sl_stat_groups' ),
+			'columns_game'           => $decode( 'sl_columns_game' ),
+			'columns_season'         => $decode( 'sl_columns_season' ),
+			'columns_game_last_id'   => absint( get_option( 'sl_columns_game_last_id' ) ),
+			'columns_season_last_id' => absint( get_option( 'sl_columns_season_last_id' ) ),
+		];
+	}
+
+	/**
+	 * Check posted player stat options (Sport Setup > Stats) against the stored ones.
+	 *
+	 * Only the posted lists are returned. Rules:
+	 * - a stat keeps its numeric ID and type for good; a new stat posts a "new-…" ID and gets the next
+	 *   free one here (references to it inside the same post are rewritten), so a deleted stat's ID - and
+	 *   the game data in its column - is never reused. A numeric ID that isn't stored is refused;
+	 * - a game stat can be removed only while no other stat uses it and its column holds no game data;
+	 *   a season stat only while no other season stat uses it;
+	 * - a reference to a stat that doesn't exist (and wasn't removed now) is cleared;
+	 * - stat groups: a "custom" group's ticks are kept for current positions + "--no--" only.
+	 *
+	 * @since 0.15.0
+	 *
+	 * @param array $posted Posted `stat_groups`, `columns_game`, `columns_season` (any of them).
+	 *
+	 * @return array|WP_Error Option values to save.
+	 */
+	public function sanitize_stat_options( array $posted ) {
+
+		$stored = $this->get_stat_options();
+		$output = [];
+
+		/*
+		|--------------------------------------------------------------------
+		| Stat groups
+		|--------------------------------------------------------------------
+		*/
+		$groups = $stored['stat_groups'];
+
+		if ( isset( $posted['stat_groups'] ) && is_array( $posted['stat_groups'] ) ) {
+			$roles  = array_merge( wp_list_pluck( sports_leagues()->config->get_options( 'position' ), 'id' ), [ '--no--' ] );
+			$roles  = array_map( 'strval', $roles );
+			$groups = [];
+			$ids    = [];
+
+			foreach ( $posted['stat_groups'] as $group ) {
+				if ( ! is_array( $group ) ) {
+					continue;
+				}
+
+				$group_id = self::stat_text( $group['id'] ?? '' );
+
+				if ( '' === $group_id || isset( $ids[ $group_id ] ) ) {
+					continue;
+				}
+
+				$ids[ $group_id ] = true;
+				$type             = 'roster' === ( $group['type'] ?? '' ) ? 'roster' : 'custom';
+				$group_roles      = array_values(
+					array_unique(
+						array_filter(
+							array_map( [ __CLASS__, 'stat_text' ], (array) ( $group['roles'] ?? [] ) ),
+							static function ( string $role ): bool {
+								return '' !== $role;
+							}
+						)
+					)
+				);
+
+				// A roster group's "roles" are roster group IDs (get_team_season_player_stats_grouped_position()): kept as they are.
+				if ( 'custom' === $type ) {
+					$group_roles = array_values( array_intersect( $group_roles, $roles ) );
+				}
+
+				$groups[] = [
+					'id'    => $group_id,
+					'name'  => self::stat_text( $group['name'] ?? '' ),
+					'type'  => $type,
+					'roles' => $group_roles,
+				];
+			}
+
+			$output['stat_groups'] = $groups;
+		}
+
+		$group_ids = array_map( 'strval', wp_list_pluck( $groups, 'id' ) );
+
+		/*
+		|--------------------------------------------------------------------
+		| Game + season stats: fields, IDs and types
+		|--------------------------------------------------------------------
+		*/
+		$lists = [];
+
+		foreach ( self::STAT_TYPES as $list_key => $types ) {
+			if ( ! isset( $posted[ $list_key ] ) || ! is_array( $posted[ $list_key ] ) ) {
+				$lists[ $list_key ] = $stored[ $list_key ];
+				continue;
+			}
+
+			$stored_types = wp_list_pluck( $stored[ $list_key ], 'type', 'id' );
+			$items        = [];
+			$seen         = [];
+
+			foreach ( $posted[ $list_key ] as $item ) {
+				if ( ! is_array( $item ) ) {
+					continue;
+				}
+
+				$raw_id = is_scalar( $item['id'] ?? '' ) ? (string) $item['id'] : '';
+				$type   = self::stat_text( $item['type'] ?? '' );
+
+				if ( preg_match( '/^new-[a-z0-9-]+$/i', $raw_id ) ) {
+					$stat_id = $raw_id;
+
+					if ( ! in_array( $type, $types, true ) ) {
+						return new WP_Error( 'sl_stat_invalid_type', __( 'A new stat has an unknown type.', 'sports-leagues' ), [ 'status' => 400 ] );
+					}
+				} else {
+					$stat_id = absint( $raw_id );
+
+					if ( ! $stat_id || ! isset( $stored_types[ $stat_id ] ) ) {
+						return new WP_Error( 'sl_stat_unknown_id', __( 'A stat has an ID that isn\'t saved. Reload the page and try again.', 'sports-leagues' ), [ 'status' => 400 ] );
+					}
+
+					// The type decides how saved data is read: it can't change after a stat is added.
+					$type = (string) $stored_types[ $stat_id ];
+				}
+
+				if ( isset( $seen[ $stat_id ] ) ) {
+					return new WP_Error( 'sl_stat_duplicate_id', __( 'Two stats have the same ID. Reload the page and try again.', 'sports-leagues' ), [ 'status' => 400 ] );
+				}
+
+				$seen[ $stat_id ] = true;
+				$items[]          = self::sanitize_stat_item( $item, $stat_id, $type, $group_ids );
+			}
+
+			$lists[ $list_key ] = $items;
+		}
+
+		/*
+		|--------------------------------------------------------------------
+		| New IDs: the next free one, never lower than any ID ever given
+		|--------------------------------------------------------------------
+		*/
+		$id_maps  = [];
+		$last_ids = [];
+
+		foreach ( array_keys( self::STAT_TYPES ) as $list_key ) {
+			$last_id = max( array_merge( [ $stored[ $list_key . '_last_id' ] ], array_map( 'absint', wp_list_pluck( $stored[ $list_key ], 'id' ) ) ) );
+			$map     = [];
+
+			foreach ( $lists[ $list_key ] as $index => $item ) {
+				if ( is_string( $item['id'] ) ) {
+					$map[ $item['id'] ]                 = ++$last_id;
+					$lists[ $list_key ][ $index ]['id'] = $last_id;
+				}
+			}
+
+			$id_maps[ $list_key ]  = $map;
+			$last_ids[ $list_key ] = $last_id;
+		}
+
+		/*
+		|--------------------------------------------------------------------
+		| References + the delete rule
+		|--------------------------------------------------------------------
+		*/
+		$names   = [];
+		$final   = [];
+		$removed = [];
+
+		foreach ( array_keys( self::STAT_TYPES ) as $list_key ) {
+			$names[ $list_key ]   = wp_list_pluck( $stored[ $list_key ], 'name', 'id' );
+			$final[ $list_key ]   = array_map( 'absint', wp_list_pluck( $lists[ $list_key ], 'id' ) );
+			$removed[ $list_key ] = array_diff( array_map( 'absint', array_keys( $names[ $list_key ] ) ), $final[ $list_key ] );
+		}
+
+		// Reference field => the list it points into.
+		$ref_fields = [
+			'columns_game'   => [
+				'field_1' => 'columns_game',
+				'field_2' => 'columns_game',
+				'field_3' => 'columns_game',
+			],
+			'columns_season' => [
+				'game_field_id' => 'columns_game',
+				'field_1'       => 'columns_season',
+				'field_2'       => 'columns_season',
+				'field_3'       => 'columns_season',
+			],
+		];
+
+		foreach ( $ref_fields as $list_key => $fields ) {
+			foreach ( $lists[ $list_key ] as $index => $item ) {
+				foreach ( $fields as $field => $target ) {
+					if ( ! array_key_exists( $field, $item ) ) {
+						continue;
+					}
+
+					$ref = $item[ $field ];
+
+					if ( is_string( $ref ) && isset( $id_maps[ $target ][ $ref ] ) ) {
+						$ref = $id_maps[ $target ][ $ref ];
+					} else {
+						$ref = absint( $ref );
+					}
+
+					if ( $ref && in_array( $ref, $removed[ $target ], true ) ) {
+						return new WP_Error(
+							'sl_stat_in_use',
+							sprintf(
+								/* translators: 1: stat name, 2: name of the stat that uses it. */
+								__( '"%1$s" can\'t be deleted: "%2$s" uses it. Change or delete "%2$s" first.', 'sports-leagues' ),
+								$names[ $target ][ $ref ] ?? $ref,
+								$item['name']
+							),
+							[ 'status' => 400 ]
+						);
+					}
+
+					$lists[ $list_key ][ $index ][ $field ] = ( $ref && in_array( $ref, $final[ $target ], true ) ) ? $ref : '';
+				}
+			}
+		}
+
+		$stored_game_types = wp_list_pluck( $stored['columns_game'], 'type', 'id' );
+		$removed_entered   = array_filter(
+			$removed['columns_game'],
+			function ( $stat_id ) use ( $stored_game_types ) {
+				return in_array( $stored_game_types[ $stat_id ] ?? '', [ 'simple', 'time' ], true );
+			}
+		);
+
+		foreach ( $this->get_stat_ids_with_data( $removed_entered ) as $stat_id ) {
+			return new WP_Error(
+				'sl_stat_has_data',
+				sprintf(
+					/* translators: %s: stat name. */
+					__( '"%s" can\'t be deleted: games have data for it. Hide it instead.', 'sports-leagues' ),
+					$names['columns_game'][ $stat_id ] ?? $stat_id
+				),
+				[ 'status' => 400 ]
+			);
+		}
+
+		foreach ( array_keys( self::STAT_TYPES ) as $list_key ) {
+			if ( isset( $posted[ $list_key ] ) && is_array( $posted[ $list_key ] ) ) {
+				$output[ $list_key ]              = $lists[ $list_key ];
+				$output[ $list_key . '_last_id' ] = $last_ids[ $list_key ];
+			}
+		}
+
+		return $output;
+	}
+
+	/**
+	 * One posted game or season stat, sanitized. References stay raw here (resolved by the caller).
+	 *
+	 * @since 0.15.0
+	 *
+	 * @param array      $item      Posted stat.
+	 * @param int|string $stat_id   Stored ID, or the posted "new-…" ID.
+	 * @param string     $type      Stat type (stored type for a saved stat).
+	 * @param string[]   $group_ids Stat group IDs after this save.
+	 *
+	 * @return array
+	 */
+	private static function sanitize_stat_item( array $item, $stat_id, string $type, array $group_ids ): array {
+
+		$enum = static function ( $value, array $allowed ): string {
+			$value = is_scalar( $value ) ? (string) $value : '';
+
+			return in_array( $value, $allowed, true ) ? $value : '';
+		};
+
+		$ref = static function ( $value ) {
+			if ( is_string( $value ) && preg_match( '/^new-[a-z0-9-]+$/i', $value ) ) {
+				return $value;
+			}
+
+			return absint( is_scalar( $value ) ? $value : 0 );
+		};
+
+		$clean = [];
+
+		// Keys this screen doesn't know (a future or add-on field) are kept as plain text.
+		foreach ( $item as $key => $value ) {
+			if ( is_string( $key ) && is_scalar( $value ) ) {
+				$clean[ sanitize_key( $key ) ] = self::stat_text( $value );
+			}
+		}
+
+		$clean['type']       = $type;
+		$clean['name']       = self::stat_text( $item['name'] ?? '' );
+		$clean['abbr']       = self::stat_text( $item['abbr'] ?? '' );
+		$clean['visibility'] = 'hidden' === ( $item['visibility'] ?? '' ) ? 'hidden' : '';
+		$clean['groups']     = array_values( array_intersect( array_unique( array_map( [ __CLASS__, 'stat_text' ], (array) ( $item['groups'] ?? [] ) ) ), $group_ids ) );
+		$clean['id']         = $stat_id;
+
+		// Prefix, postfix and separator keep their spaces ("7 - 15", " %").
+		foreach ( [ 'prefix', 'postfix', 'separator' ] as $key ) {
+			if ( array_key_exists( $key, $item ) ) {
+				$clean[ $key ] = self::stat_affix( $item[ $key ] );
+			}
+		}
+
+		if ( array_key_exists( 'digits', $item ) ) {
+			$digits          = min( 4, absint( is_scalar( $item['digits'] ) ? $item['digits'] : 0 ) );
+			$clean['digits'] = $digits ? (string) $digits : '';
+		}
+
+		if ( array_key_exists( 'calc', $item ) ) {
+			$clean['calc'] = $enum( $item['calc'], [ 'sum', 'difference', 'ratio', 'ratio_pr' ] );
+		}
+
+		if ( array_key_exists( 'result', $item ) ) {
+			$clean['result'] = $enum( $item['result'], [ 'sum', 'average', 'min', 'max' ] );
+		}
+
+		foreach ( [ 'field_1', 'field_2', 'field_3', 'game_field_id' ] as $key ) {
+			if ( array_key_exists( $key, $item ) ) {
+				$clean[ $key ] = $ref( $item[ $key ] );
+			}
+		}
+
+		return $clean;
+	}
+
+	/**
+	 * Column header of a player stat on the site: its short name, or its name when it has none
+	 * (SL-BUG-064 - neither the Stats tab nor the old editor requires a short name).
+	 *
+	 * @since 0.15.0
+	 *
+	 * @param object|array $column Stat column (`columns_game` / `columns_season` item).
+	 *
+	 * @return string Unescaped label.
+	 */
+	public static function column_label( $column ): string {
+		$column = (array) $column;
+		$abbr   = trim( (string) ( $column['abbr'] ?? '' ) );
+
+		return '' !== $abbr ? $abbr : (string) ( $column['name'] ?? '' );
+	}
+
+	/**
+	 * Plain one-line text of a posted stat value.
+	 *
+	 * @since 0.15.0
+	 *
+	 * @param mixed $value Posted value.
+	 *
+	 * @return string
+	 */
+	public static function stat_text( $value ): string {
+		return is_scalar( $value ) ? trim( sanitize_text_field( (string) $value ) ) : '';
+	}
+
+	/**
+	 * Prefix / postfix / separator: tags and line breaks removed, spaces kept, 20 characters at most.
+	 *
+	 * @since 0.15.0
+	 *
+	 * @param mixed $value Posted value.
+	 *
+	 * @return string
+	 */
+	private static function stat_affix( $value ): string {
+		// wp_strip_all_tags() without its trim().
+		$value = is_scalar( $value ) ? preg_replace( '@<(script|style)[^>]*?>.*?</\\1>@si', '', (string) $value ) : '';
+		$value = wp_check_invalid_utf8( strip_tags( $value ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.strip_tags_strip_tags -- wp_strip_all_tags() trims; affixes keep their spaces.
+
+		return mb_substr( str_replace( [ "\r", "\n", "\t" ], ' ', $value ), 0, 20 );
+	}
+
+	/**
+	 * Save checked player stat options (from sanitize_stat_options()) and add the table
+	 * columns new entered stats need.
+	 *
+	 * @since 0.15.0
+	 *
+	 * @param array $options Option values.
+	 */
+	public function save_stat_options( array $options ): void {
+
+		// Autoload as before 0.15: season stats are read on most player pages.
+		$autoload = [
+			'stat_groups'            => false,
+			'columns_game'           => false,
+			'columns_game_last_id'   => false,
+			'columns_season'         => true,
+			'columns_season_last_id' => false,
+		];
+
+		foreach ( $autoload as $key => $autoload_option ) {
+			if ( ! array_key_exists( $key, $options ) ) {
+				continue;
+			}
+
+			$value = is_array( $options[ $key ] ) ? wp_json_encode( $options[ $key ] ) : absint( $options[ $key ] );
+
+			update_option( 'sl_' . $key, $value, $autoload_option );
+		}
 
 		foreach ( $this->check_player_stats_db_sync_needed() as $stat_column_to_create ) {
 			$this->create_stat_column_in_players_table( $stat_column_to_create );
 		}
+	}
 
-		return rest_ensure_response( [ 'result' => true ] );
+	/**
+	 * Game stats whose column in the player statistics table holds a value in any row.
+	 *
+	 * @since 0.15.0
+	 *
+	 * @param int[] $stat_ids Game stat IDs to check.
+	 *
+	 * @return int[]
+	 */
+	public function get_stat_ids_with_data( array $stat_ids ): array {
+		global $wpdb;
+
+		$columns = $this->get_player_db_stat_ids();
+		$output  = [];
+
+		foreach ( array_unique( array_map( 'absint', $stat_ids ) ) as $stat_id ) {
+			if ( ! $stat_id || ! in_array( $stat_id, $columns, true ) ) {
+				continue;
+			}
+
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			if ( $wpdb->get_var( $wpdb->prepare( 'SELECT 1 FROM %i WHERE %i <> %s LIMIT 1', $wpdb->prefix . 'sl_player_statistics', 'c_id__' . $stat_id, '' ) ) ) {
+				$output[] = $stat_id;
+			}
+		}
+
+		return $output;
 	}
 
 	/**

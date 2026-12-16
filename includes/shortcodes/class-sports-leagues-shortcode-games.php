@@ -93,7 +93,7 @@ class Sports_Leagues_Shortcode_Games extends Sports_Leagues_Shortcode_Base {
 	 * @since 0.14.1
 	 */
 	protected function get_docs_url(): string {
-		return 'https://anwppro.userecho.com/knowledge-bases/6/articles/152-games-shortcode';
+		return Sports_Leagues_Docs::url( 'games' );
 	}
 
 	/**

@@ -2502,7 +2502,7 @@
 }
 
 .anwp-sl-hover:hover, .anwp-sl-hover:hover .anwp-bg-light{
-  background-color:#f0f6f1;
+  background-color:var(--sl-bg-success-lightest, #f0f6f1);
 }
 
 .anwp-text-white{
@@ -2533,7 +2533,17 @@
 body.anwp-hide-titles.single-sl_tournament h1.entry-title,
 body.anwp-hide-titles.single-sl_tournament .entry-header,
 body.anwp-hide-titles.single-sl_game h1.entry-title,
-body.anwp-hide-titles.single-sl_game .entry-header{
+body.anwp-hide-titles.single-sl_game .entry-header,
+body.anwp-hide-titles.single-sl_team h1.entry-title,
+body.anwp-hide-titles.single-sl_team .entry-header,
+body.anwp-hide-titles.single-sl_player h1.entry-title,
+body.anwp-hide-titles.single-sl_player .entry-header,
+body.anwp-hide-titles.single-sl_venue h1.entry-title,
+body.anwp-hide-titles.single-sl_venue .entry-header,
+body.anwp-hide-titles.single-sl_tournament h1.wp-block-post-title,
+body.anwp-hide-titles.single-sl_team h1.wp-block-post-title,
+body.anwp-hide-titles.single-sl_player h1.wp-block-post-title,
+body.anwp-hide-titles.single-sl_venue h1.wp-block-post-title{
   display:none !important;
 }
 
@@ -2593,7 +2603,7 @@ body.anwp-hide-titles.single-sl_game .entry-header{
 
 .anwp-section-header{
   font-size:1.2rem;
-  background-color:#eaeaea;
+  background-color:var(--sl-bg-gray-light, #eaeaea);
   text-transform:uppercase;
   word-spacing:1px;
   line-height:1.2;
@@ -2629,7 +2639,7 @@ body.anwp-hide-titles.single-sl_game .entry-header{
 }
 
 .anwp-sub-block-header{
-  background-color:#e9ecef;
+  background-color:var(--sl-bg-gray-light, #e9ecef);
   padding:0.25rem 0.5rem;
   margin-bottom:0.25rem;
   line-height:1;
@@ -2651,19 +2661,19 @@ body.anwp-hide-titles.single-sl_game .entry-header{
 }
 
 .anwp-bg-light{
-  background-color:#f8f9fa;
+  background-color:var(--sl-bg-light, var(--fl-bg-light, #f8f9fa));
 }
 
 .anwp-bg-gray-light{
-  background-color:#e9ecef;
+  background-color:var(--sl-bg-gray-light, var(--fl-bg-gray-light, #e9ecef));
 }
 
 .anwp-bg-gray{
-  background-color:#dee2e6;
+  background-color:var(--sl-bg-gray, var(--fl-bg-gray, #dee2e6));
 }
 
 .anwp-bg-white{
-  background-color:#fff;
+  background-color:var(--sl-bg-white, #fff);
 }
 
 .anwp-bg-secondary{
@@ -2671,7 +2681,7 @@ body.anwp-hide-titles.single-sl_game .entry-header{
 }
 
 .anwp-bg-secondary-light{
-  background-color:#d6d8db;
+  background-color:var(--sl-bg-secondary-light, var(--fl-bg-secondary-light, #d6d8db));
 }
 
 .anwp-bg-primary{
@@ -2679,11 +2689,11 @@ body.anwp-hide-titles.single-sl_game .entry-header{
 }
 
 .anwp-bg-primary-light{
-  background-color:#b8daff;
+  background-color:var(--sl-bg-primary-light, var(--fl-bg-primary-light, #b8daff));
 }
 
 .anwp-bg-primary-lightest{
-  background-color:#e8f5ff;
+  background-color:var(--sl-bg-primary-lightest, #e8f5ff);
 }
 
 .anwp-bg-success{
@@ -2691,11 +2701,11 @@ body.anwp-hide-titles.single-sl_game .entry-header{
 }
 
 .anwp-bg-success-light{
-  background-color:#c3e6cb;
+  background-color:var(--sl-bg-success-light, var(--fl-bg-success-light, #c3e6cb));
 }
 
 .anwp-bg-success-lightest{
-  background-color:#e6f7ea;
+  background-color:var(--sl-bg-success-lightest, var(--fl-bg-success-lightest, #e6f7ea));
 }
 
 .anwp-bg-info{
@@ -2703,7 +2713,7 @@ body.anwp-hide-titles.single-sl_game .entry-header{
 }
 
 .anwp-bg-info-light{
-  background-color:#bee5eb;
+  background-color:var(--sl-bg-info-light, var(--fl-bg-info-light, #bee5eb));
 }
 
 .anwp-bg-warning{
@@ -2711,7 +2721,7 @@ body.anwp-hide-titles.single-sl_game .entry-header{
 }
 
 .anwp-bg-warning-light{
-  background-color:#ffeeba;
+  background-color:var(--sl-bg-warning-light, var(--fl-bg-warning-light, #ffeeba));
 }
 
 .anwp-bg-danger{
@@ -2719,7 +2729,7 @@ body.anwp-hide-titles.single-sl_game .entry-header{
 }
 
 .anwp-bg-danger-light{
-  background-color:#f5c6cb;
+  background-color:var(--sl-bg-danger-light, var(--fl-bg-danger-light, #f5c6cb));
 }
 
 .anwp-bg-dark{
@@ -2803,6 +2813,10 @@ body.anwp-hide-titles.single-sl_game .entry-header{
   min-width:auto;
   max-height:300px;
   overflow-y:auto;
+}
+
+img[src$="/public/img/empty_player.png"]{
+  filter:var(--sl-invert, none);
 }
 
 .anwp-b-wrap .form-control, .anwp-b-wrap input[type=email], .anwp-b-wrap input[type=number], .anwp-b-wrap input[type=password], .anwp-b-wrap input[type=search], .anwp-b-wrap input[type=tel], .anwp-b-wrap input[type=text], .anwp-b-wrap input[type=url], .anwp-b-wrap select, .anwp-b-wrap textarea{
@@ -3164,7 +3178,7 @@ body.theme--twentynineteen .club__squad--table .club__player-link{
   height:16px;
   stroke-width:2px;
   stroke:none;
-  fill:#495057;
+  fill:var(--sl-ink-muted, #495057);
   transition:stroke 0.15s ease-in-out;
 }
 .anwp-icon--trans{
@@ -3242,20 +3256,49 @@ body.theme--twentynineteen .club__squad--table .club__player-link{
   stroke:#fff;
 }
 
+.sl-event-icon{
+  display:block;
+  width:100%;
+  height:100%;
+  overflow:visible;
+  fill:none;
+  stroke:var(--sl-event-icon-color, currentColor);
+}
+.sl-event-icon path[fill=currentColor]{
+  fill:var(--sl-event-icon-color, currentColor);
+  stroke:none;
+}
+.sl-event-icon.sl-event-icon--own [fill=none]{
+  fill:none;
+}
+.sl-event-icon.sl-event-icon--own [fill=currentColor]{
+  fill:var(--sl-event-icon-color, currentColor);
+}
+.sl-event-icon.sl-event-icon--own [stroke=none]{
+  stroke:none;
+}
+.sl-event-icon.sl-event-icon--own [stroke=currentColor]{
+  stroke:var(--sl-event-icon-color, currentColor);
+}
+
+svg.anwp-icon:has(use[*|href="#icon-twitter"]){
+  filter:var(--sl-invert, none);
+}
+
 .anwp-sl-modal-full__container{
   position:fixed;
   inset:0;
-  background-color:#fff;
+  background-color:var(--sl-bg-white, #fff);
   z-index:100600;
-  padding:30px 70px 30px 30px !important;
+  padding:96px 70px 30px 30px !important;
   overflow-y:auto;
 }
 
 .anwp-sl-modal__container--full .anwp-sl-modal__close{
-  background-color:#f1f1f1;
+  background-color:var(--sl-bg-gray-light, #f1f1f1);
 }
 .anwp-sl-modal__container--full .anwp-sl-modal__close:hover, .anwp-sl-modal__container--full .anwp-sl-modal__close:focus, .anwp-sl-modal__container--full .anwp-sl-modal__close:active{
-  background-color:#f1f1f1 !important;
+  background-color:var(--sl-bg-gray-light, #f1f1f1) !important;
 }
 .anwp-sl-modal__container--full .anwp-sl-modal-full-open{
   display:none !important;
@@ -3285,7 +3328,7 @@ body.theme--twentynineteen .club__squad--table .club__player-link{
   max-height:90%;
   max-width:700px;
   width:100%;
-  background:#fff;
+  background:var(--sl-bg-white, #fff);
   box-shadow:0 4px 15px rgba(0, 0, 0, 0.2);
   padding:30px;
 }
@@ -3466,6 +3509,8 @@ body.theme--twentynineteen .club__squad--table .club__player-link{
 }
 
 .map--venue{
+  position:relative;
+  isolation:isolate;
   height:300px;
   width:100%;
   margin:5px 0;
@@ -3492,13 +3537,13 @@ body.theme--twentynineteen .club__squad--table .club__player-link{
   font-size:12px;
 }
 
-.staff-header, .player-header, .official-header{
+.staff-header, .official-header{
   padding:20px;
 }
-.staff-header__options, .player-header__options, .official-header__options{
+.staff-header__options, .official-header__options{
   grid-template-columns:minmax(120px, auto) 1fr;
 }
-.staff-header__option-title, .staff-header__option-value, .player-header__option-title, .player-header__option-value, .official-header__option-title, .official-header__option-value{
+.staff-header__option-title, .staff-header__option-value, .official-header__option-title, .official-header__option-value{
   align-items:center;
   border-bottom-color:inherit;
   border-bottom-style:solid;
@@ -3506,7 +3551,7 @@ body.theme--twentynineteen .club__squad--table .club__player-link{
   display:flex;
   padding:4px 10px 4px 0;
 }
-.staff-header__option-title, .player-header__option-title, .official-header__option-title{
+.staff-header__option-title, .official-header__option-title{
   opacity:0.8;
   font-size:13px;
 }
@@ -3588,58 +3633,11 @@ body.theme--twentynineteen .club__squad--table .club__player-link{
 
 .game-player-group{
   padding:2px 10px;
-  background-color:#f8f9fa;
+  background-color:var(--sl-bg-light, #f8f9fa);
   margin-top:5px;
 }
 .game-player + .game-player-group{
   margin-top:25px;
-}
-
-.team-stats__value span{
-  width:25px;
-  display:inline-block;
-}
-.team-stats__bar{
-  max-height:16px;
-  height:16px;
-}
-.team-stats__bar + .team-stats__bar{
-  margin-left:5px;
-}
-.team-stats__bar-empty{
-  background-color:#eee;
-}
-.team-stats__bar-separator-wrapper{
-  justify-content:space-evenly;
-  overflow:hidden;
-}
-.team-stats__bar-separator{
-  width:2px;
-  min-width:2px;
-  background-color:#fff;
-  opacity:0.5;
-}
-
-.player-block{
-  max-width:400px;
-}
-.player-block__photo{
-  max-width:40%;
-}
-.player-block__option-value{
-  text-align:center;
-  padding-top:3px;
-  padding-bottom:3px;
-  width:40px;
-  font-size:18px;
-}
-.player-block__option-value--wide{
-  width:auto;
-  white-space:nowrap;
-}
-.player-block__option-label{
-  font-size:14px;
-  padding-left:10px;
 }
 
 .standing--widget{
@@ -3650,49 +3648,6 @@ body.theme--twentynineteen .club__squad--table .club__player-link{
   max-width:100%;
 }
 
-.modaal-container .standing-table{
-  margin-top:40px;
-}
-.standing-table__logo{
-  height:24px;
-  width:auto;
-}
-.standing-table__logo-wrapper{
-  width:25px;
-  text-align:center;
-  margin-right:5px;
-}
-.standing-table__cell{
-  min-width:34px;
-  line-height:1.4;
-}
-.standing-table__cell-form{
-  min-width:16px;
-  margin-left:1px;
-  margin-right:1px;
-  font-size:10px;
-}
-.standing-table__cell-form span[data-anwp-sl-game-card-tooltip]{
-  opacity:0.8;
-}
-.standing-table__mini-cell-form{
-  width:10px;
-  height:3px;
-  margin-right:3px;
-  opacity:0.8;
-}
-.standing-table__notes{
-  font-size:12px;
-  line-height:14px;
-  color:#777;
-}
-.anwp-b-wrap .standing-table th, .anwp-b-wrap .standing-table td{
-  vertical-align:middle;
-}
-.standing-table .team-logo__cover{
-  margin:3px;
-}
-
 .tournament__tabs-item{
   border:1px solid #eee;
 }
@@ -3701,35 +3656,6 @@ body.theme--twentynineteen .club__squad--table .club__player-link{
 }
 .tournament__logo{
   max-height:80px;
-}
-.tournament .anwp-tournament-stage-title + .anwp-block-header{
-  margin-top:1rem !important;
-}
-
-.sl-tournament-header__wrapper{
-  margin-bottom:1.5rem;
-  padding:0.5rem;
-}
-.sl-tournament-header__logo-wrapper{
-  margin-right:1rem;
-}
-.sl-tournament-header__logo{
-  width:80px;
-  height:80px;
-}
-.sl-tournament-header__title{
-  margin-bottom:0;
-  font-size:32px;
-  line-height:1.2;
-}
-.sl-tournament-header__stage-title{
-  background-color:#6c757d;
-  font-size:0.875em;
-  color:#f8f9fa;
-}
-
-.sl-tournament-header__subtitle + .sl-tournament-header__date{
-  margin-top:10px;
 }
 
 .game-list{
@@ -3787,17 +3713,6 @@ body.theme--twentynineteen .club__squad--table .club__player-link{
 .game-list__scores{
   min-width:25px;
 }
-.game-list__tournament{
-  background-color:rgba(128, 128, 128, 0.05);
-  border:1px dotted #eee;
-  z-index:2;
-}
-.game-list__tournament-title{
-  font-size:12px;
-  line-height:14px;
-  padding:0 !important;
-  margin-bottom:2px;
-}
 .game-list__kickoff{
   min-width:100px;
   max-width:100px;
@@ -3836,75 +3751,13 @@ body.theme--twentynineteen .club__squad--table .club__player-link{
 .game-list.layout--modern .game-list__team{
   min-height:18px;
 }
-@media (min-width: 576px){
-  .game-list--slim:hover .game-list__kickoff{
-    background-color:transparent;
-  }
-}
 .widget-title + .game-list.game-list--widget > .list-group:first-child > .anwp-block-header:first-child{
   margin-top:0;
-}
-
-.game-list--modern .game-list__kickoff{
-  display:flex;
-  line-height:12px;
-}
-
-.game-list--modern .game-list__venue{
-  max-width:unset !important;
 }
 
 .list-group-item.game-list + .list-group-item.game-list, .list-group-item.game-list--classic + .list-group-item.game-list--classic{
   border-top-width:1px;
   margin-top:-1px;
-}
-
-.game-card{
-  width:200px;
-  min-width:200px;
-  display:flex;
-  flex-direction:column;
-  position:relative;
-  padding:5px 0;
-}
-.game-card__header{
-  font-size:11px;
-  line-height:1.2;
-}
-.game-card__footer{
-  font-size:11px;
-  line-height:1.2;
-  padding-top:2px;
-  padding-bottom:2px;
-}
-.game-card__scores span{
-  font-size:24px;
-  line-height:1.2;
-  color:#222222;
-}
-.game-card--a .team-logo__cover{
-  width:45px;
-  min-width:45px;
-  height:45px;
-}
-.game-card__team-title{
-  font-size:11px;
-  line-height:1.2;
-}
-.game-card--a .game-card__scores{
-  margin-top:10px;
-}
-.game-card__tournament{
-  font-size:14px;
-  line-height:18px;
-  margin-top:2px;
-}
-.game-card__venue{
-  font-size:12px;
-  line-height:14px;
-}
-.game-card__venue .anwp-icon{
-  margin-top:-2px;
 }
 
 .game-widget{
@@ -3935,29 +3788,6 @@ body.theme--twentynineteen .club__squad--table .club__player-link{
   margin-top:-2px;
 }
 
-.game-card--a{
-  transition:all 0.15s ease-in-out;
-}
-
-.team-header{
-  padding:20px;
-}
-.team-header__options{
-  grid-template-columns:minmax(120px, auto) 1fr;
-}
-.team-header__option-title, .team-header__option-value{
-  align-items:center;
-  border-bottom-color:inherit;
-  border-bottom-style:solid;
-  border-bottom-width:1px;
-  display:flex;
-  padding:4px 10px 4px 0;
-}
-.team-header__option-title{
-  opacity:0.8;
-  font-size:13px;
-}
-
 .roster .team-subteams__roster-item--hidden{
   display:none !important;
 }
@@ -3966,10 +3796,10 @@ body.theme--twentynineteen .club__squad--table .club__player-link{
   background-color:rgba(164, 164, 164, 0.2);
 }
 .team-subteams__item--active{
-  background-color:#fff;
+  background-color:var(--sl-bg-white, #fff);
 }
 .team-subteams__item--active:hover{
-  background-color:#fff;
+  background-color:var(--sl-bg-white, #fff);
   text-decoration:none;
 }
 
@@ -4043,7 +3873,7 @@ body.theme--twentynineteen .club__squad--table .club__player-link{
 .team__player-number{
   font-size:60px;
   white-space:nowrap;
-  color:#6c757d;
+  color:var(--sl-ink-muted, #6c757d);
   min-height:90px;
 }
 .team__player-photo{
@@ -4123,91 +3953,16 @@ body.theme--twentynineteen .club__squad--table .club__player-link{
 }
 .team__roster--table .team__player-role{
   font-size:85%;
-  color:#555;
+  color:var(--sl-ink-muted, #555);
 }
 .team__roster--table .team__player-photo-empty{
   height:80px;
   width:80px;
 }
 
-.game-header__top{
-  font-size:12px;
-  border-bottom:1px solid #e0e0e0;
-}
-.game-header__top-separator{
-  margin-left:5px;
-  margin-right:5px;
-}
-.game-header__kickoff{
-  font-size:0.85rem;
-}
-.game-header__kickoff .anwp-icon{
-  opacity:0.6;
-  margin-right:1px;
-}
-.game-header__scores-number{
-  font-size:48px;
-  line-height:48px;
-  font-weight:bold;
-  min-width:60px;
-  text-align:center;
-  font-family:monospace;
-  border:1px solid;
-  padding:5px;
-  white-space:nowrap;
-}
-.game-header__finished-label span{
-  background-color:#dee2e6;
-  text-transform:uppercase;
-  font-size:0.75rem;
-  word-spacing:3px;
-  border:1px solid #ccc;
-}
 .game-header__period_scores{
   font-family:monospace;
   white-space:nowrap;
-}
-.game-header__footer{
-  font-size:0.75rem;
-  border-top:1px solid #e0e0e0;
-}
-.game-header__footer span.anwp-words-separator{
-  opacity:0.5;
-  font-size:0.5rem;
-}
-.game-header__footer span.anwp-words-separator:first-child{
-  display:none;
-}
-.game-header__scores-number-wrapper{
-  white-space:nowrap;
-}
-.game-header__team{
-  font-size:18px;
-  line-height:20px;
-  font-weight:600;
-}
-.game-header__team-wrapper{
-  min-height:70px;
-}
-.game-header__events{
-  margin-top:20px;
-  font-size:14px;
-}
-.game-header__event-separator{
-  font-size:12px;
-}
-.game-header__scores-vs{
-  font-size:24px;
-}
-@media (max-width: 576px){
-  .game-header__team-logo{
-    width:50px !important;
-    height:50px !important;
-  }
-  .game-header__scores-number{
-    font-size:26px;
-    line-height:26px;
-  }
 }
 
 .team-logo{
@@ -4257,11 +4012,6 @@ body.theme--twentynineteen .club__squad--table .club__player-link{
   margin:0;
 }
 
-.teams--shortcode.teams__inner.layout--grid{
-  margin-right:-0.25rem !important;
-  margin-left:-0.25rem !important;
-}
-
 .anwp-team-logo--widget{
   background-size:contain;
   background-repeat:no-repeat;
@@ -4301,11 +4051,11 @@ body.theme--twentynineteen .club__squad--table .club__player-link{
 }
 
 .team-players-stats .table-secondary, .team-players-stats .table-secondary > th, .team-players-stats .table-secondary > td{
-  background-color:#fbfcfd;
+  background-color:var(--sl-bg-light, #fbfcfd);
 }
 
 .player_stats .table-secondary, .player_stats .table-secondary > th, .player_stats .table-secondary > td{
-  background-color:#fbfcfd;
+  background-color:var(--sl-bg-light, #fbfcfd);
 }
 
 #anwp-sl-modal-stat-players__players:empty{
@@ -4313,7 +4063,7 @@ body.theme--twentynineteen .club__squad--table .club__player-link{
 }
 
 .game__player-stats .table-secondary, .game__player-stats .table-secondary > th, .game__player-stats .table-secondary > td{
-  background-color:#fbfcfd;
+  background-color:var(--sl-bg-light, #fbfcfd);
 }
 
 .dataTables_empty{
@@ -4353,6 +4103,10 @@ table.cell-border th:first-child{
   padding-right:0 !important;
 }
 
+.anwp-b-wrap table.dataTable :is(thead, tbody, tfoot) tr > :is(.dtfc-fixed-left, .dtfc-fixed-right){
+  background-color:var(--sl-bg-white, white);
+}
+
 .player-birthday-card__photo{
   max-height:90px;
   width:auto;
@@ -4362,7 +4116,7 @@ table.cell-border th:first-child{
   font-size:16px;
 }
 .player-birthday-card__position, .player-birthday-card__team-wrapper, .player-birthday-card__date-wrapper{
-  color:#555555;
+  color:var(--sl-ink-muted, #555555);
   font-size:12px;
 }
 .player-birthday-card__age{
@@ -4407,15 +4161,6 @@ table.cell-border th:first-child{
   background-color:rgba(35, 35, 35, 0);
 }
 
-@media screen and (max-height: 900px){
-  .modaal-video-container{
-    max-height:507px;
-  }
-}
 .anwp-sl-videos-yt-modal{
   z-index:1000005 !important;
-}
-
-.editor-styles-wrapper .dummy-class{
-  font-size:1rem;
 }

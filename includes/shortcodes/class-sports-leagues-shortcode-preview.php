@@ -82,8 +82,8 @@ class Sports_Leagues_Shortcode_Preview {
 			);
 		}
 
-		// Validate shortcode format - must start with [sl-
-		if ( ! preg_match( '/^\[sl-[a-z-]+/', $shortcode ) ) {
+		// Validate shortcode format - one registered [sl-...] tag and nothing else ( SL-BUG-021 )
+		if ( ! is_string( $shortcode ) || ! $this->parse_single_shortcode( $shortcode ) ) {
 			return new WP_Error(
 				'invalid_shortcode',
 				__( 'Invalid shortcode format.', 'sports-leagues' ),
@@ -102,6 +102,53 @@ class Sports_Leagues_Shortcode_Preview {
 	}
 
 	/**
+	 * Parse a preview string that must be one registered `[sl-...]` shortcode and nothing else.
+	 *
+	 * The whole string is matched, so trailing HTML or a second shortcode is rejected, and the attributes
+	 * are parsed without do_shortcode(), so a `]` or `[` inside a value can't start another shortcode ( SL-BUG-021 ).
+	 *
+	 * @param string $shortcode Client string, e.g. `[sl-games tournament_id="12"]`.
+	 *
+	 * @return array|false `[ 'tag' => string, 'atts' => array|string ]`, false when the string isn't one SL shortcode.
+	 * @since 0.15.0
+	 */
+	public function parse_single_shortcode( string $shortcode ) {
+
+		if ( ! preg_match( '/^\[(sl-[a-z0-9-]+)(\s.*)?\]$/s', trim( $shortcode ), $matches ) ) {
+			return false;
+		}
+
+		if ( ! shortcode_exists( $matches[1] ) ) {
+			return false;
+		}
+
+		return [
+			'tag'  => $matches[1],
+			'atts' => shortcode_parse_atts( trim( $matches[2] ?? '' ) ),
+		];
+	}
+
+	/**
+	 * Render one SL shortcode through its own callback only.
+	 *
+	 * @param string $shortcode Client string, validated by parse_single_shortcode().
+	 *
+	 * @return string
+	 * @since 0.15.0
+	 */
+	protected function render_single_shortcode( string $shortcode ): string {
+		global $shortcode_tags;
+
+		$parsed = $this->parse_single_shortcode( $shortcode );
+
+		if ( ! $parsed || ! is_callable( $shortcode_tags[ $parsed['tag'] ] ?? null ) ) {
+			return '';
+		}
+
+		return (string) call_user_func( $shortcode_tags[ $parsed['tag'] ], $parsed['atts'], '', $parsed['tag'] );
+	}
+
+	/**
 	 * Build the preview HTML document.
 	 *
 	 * @param string $shortcode The shortcode to render.
@@ -113,7 +160,7 @@ class Sports_Leagues_Shortcode_Preview {
 		ob_start();
 
 		// Render shortcode content
-		$shortcode_output = do_shortcode( $shortcode );
+		$shortcode_output = $this->render_single_shortcode( $shortcode );
 
 		// Get styles
 		$styles = $this->get_preview_styles();
@@ -187,6 +234,13 @@ class Sports_Leagues_Shortcode_Preview {
 	 */
 	protected function get_preview_styles(): string {
 		$styles = [];
+
+		// Layout Builder 2 look ( tokens + shared blocks ), ahead of everything else as on the front end.
+		$styles[] = sprintf(
+			'<link rel="stylesheet" href="%s?ver=%s">',
+			esc_url( Sports_Leagues::url( is_rtl() ? 'public/css/lb-rtl.min.css' : 'public/css/lb.min.css' ) ),
+			esc_attr( Sports_Leagues::VERSION )
+		);
 
 		// Main public stylesheet
 		$public_css = Sports_Leagues::url( 'public/css/styles.css' );
@@ -269,14 +323,8 @@ class Sports_Leagues_Shortcode_Preview {
 			return '';
 		}
 
-		$css = '';
-
-		// Generate customizer CSS
-		if ( method_exists( sports_leagues()->customizer, 'generate_css' ) ) {
-			$css = sports_leagues()->customizer->generate_css();
-		}
-
-		return $css;
+		// The same colour rules the public pages print.
+		return sports_leagues()->customizer->get_customizer_css();
 	}
 
 	/**

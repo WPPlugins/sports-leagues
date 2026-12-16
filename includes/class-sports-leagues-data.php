@@ -303,7 +303,7 @@ class Sports_Leagues_Data {
 			$this->countries,
 			[
 				'_England'          => esc_html_x( 'England', 'country', 'sports-leagues' ),
-				'_Northern_Ireland' => esc_html_x( 'Northern_Ireland', 'country', 'sports-leagues' ),
+				'_Northern_Ireland' => esc_html_x( 'Northern Ireland', 'country', 'sports-leagues' ),
 				'_Scotland'         => esc_html_x( 'Scotland', 'country', 'sports-leagues' ),
 				'_Wales'            => esc_html_x( 'Wales', 'country', 'sports-leagues' ),
 			]
@@ -342,14 +342,12 @@ class Sports_Leagues_Data {
 	public function get_l10n_admin() {
 		return [
 			'add_color'                      => esc_html__( 'add color', 'sports-leagues' ),
-			'add_initial_points'             => esc_html__( 'Add initial points', 'sports-leagues' ),
 			'add_new_group_pair'             => esc_html__( 'Add New Group/Pair', 'sports-leagues' ),
 			'add_new_stage'                  => esc_html__( 'Add New Stage', 'sports-leagues' ),
 			'add_new_round'                  => esc_html__( 'Add New Round', 'sports-leagues' ),
 			'add_player_or_staff_to_roster'  => esc_html__( 'Add Player or Staff to Season Roster', 'sports-leagues' ),
 			'add_player'                     => esc_html__( 'Add Player', 'sports-leagues' ),
 			'add_official'                   => esc_html__( 'Add Official', 'sports-leagues' ),
-			'add_points'                     => esc_html__( 'add points', 'sports-leagues' ),
 			'add_table_color'                => esc_html__( 'Add table color', 'sports-leagues' ),
 			'agg_text'                       => esc_html__( 'Aggregate Text', 'sports-leagues' ),
 			'aggtext_hint'                   => esc_html__( 'For Example: "Agg: 2-2; Team A won on penalties (5-3)"', 'sports-leagues' ),
@@ -419,7 +417,6 @@ class Sports_Leagues_Data {
 			'points_awarded'                 => esc_html__( 'Standing Points', 'sports-leagues' ),
 			'points_awarded_hint'            => esc_html__( 'Change number of given points in the "Sport Configurator" in plugin settings', 'sports-leagues' ),
 			'points_for_match'               => esc_html__( 'points for match', 'sports-leagues' ),
-			'points_initial'                 => esc_html__( 'Points Initial', 'sports-leagues' ),
 			'position'                       => esc_html__( 'Position', 'sports-leagues' ),
 			'primary'                        => esc_html__( 'primary', 'sports-leagues' ),
 			'quickly_create_players_tip'     => esc_html__( 'Quickly create players with "Import Data" Tool', 'sports-leagues' ),
@@ -457,7 +454,6 @@ class Sports_Leagues_Data {
 			'team_away'                      => esc_html__( 'Team Away', 'sports-leagues' ),
 			'team_home'                      => esc_html__( 'Team Home', 'sports-leagues' ),
 			'team_roster'                    => esc_html__( 'Team Roster', 'sports-leagues' ),
-			'team_initial_points'            => esc_html__( 'Team Initial Points', 'sports-leagues' ),
 			'title'                          => esc_html__( 'Title', 'sports-leagues' ),
 			'tournament_settings'            => esc_html__( 'Tournament Settings', 'sports-leagues' ),
 			'tournament_stage'               => esc_html__( 'Tournament Stage', 'sports-leagues' ),
@@ -601,6 +597,32 @@ class Sports_Leagues_Data {
 	}
 
 	/**
+	 * Default day / month order for pasted dates like 03.04.2003 in the Batch Import grid,
+	 * from the site's date format: d / j first = "dmy", m / n first = "mdy", anything
+	 * else (a month name, the year first) = "auto" - convert only unambiguous dates.
+	 *
+	 * @param string|null $date_format Date format to read; null = the "date_format" option.
+	 *
+	 * @return string dmy|mdy|auto
+	 * @since 0.15.0
+	 */
+	public function get_import_date_order( ?string $date_format = null ): string {
+
+		$format = null === $date_format ? get_option( 'date_format' ) : $date_format;
+		$first  = is_string( $format ) ? substr( ltrim( $format ), 0, 1 ) : '';
+
+		if ( in_array( $first, [ 'd', 'j' ], true ) ) {
+			return 'dmy';
+		}
+
+		if ( in_array( $first, [ 'm', 'n' ], true ) ) {
+			return 'mdy';
+		}
+
+		return 'auto';
+	}
+
+	/**
 	 * Array of localization strings for Vue Datepicker.
 	 *
 	 * @return array
@@ -620,32 +642,6 @@ class Sports_Leagues_Data {
 				'weekdaysMin'    => array_values( $wp_locale->weekday_abbrev ),
 			],
 		];
-	}
-
-	/**
-	 * Array of localization strings for Events page.
-	 *
-	 * @return array
-	 * @since 0.11.0
-	 */
-	public function get_events_data() {
-
-		$events_data = [
-			'options'    => sports_leagues()->event->get_configurator_events(),
-			'icons'      => sports_leagues()->event->get_event_icons(),
-			'rest_root'  => esc_url_raw( rest_url() ),
-			'rest_nonce' => wp_create_nonce( 'wp_rest' ),
-			'tooltips'   => [
-				'game_header' => [
-					'img' => esc_url( Sports_Leagues::url( 'admin/img/tutorial/event-icon-game-header.png' ) ),
-				],
-				'player_list' => [
-					'img' => esc_url( Sports_Leagues::url( 'admin/img/tutorial/event-icon-player-list.png' ) ),
-				],
-			],
-		];
-
-		return apply_filters( 'sports-leagues/events-config/events-data', $events_data );
 	}
 
 	public function get_available_circle_flags() {

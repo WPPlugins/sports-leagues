@@ -67,7 +67,7 @@ class Sports_Leagues_Shortcode_Roster extends Sports_Leagues_Shortcode_Base {
 	 * @since 0.14.1
 	 */
 	protected function get_docs_url(): string {
-		return 'https://anwp.pro/docs/sports-leagues/3-display-shortcodes/roster/';
+		return Sports_Leagues_Docs::url( 'roster' );
 	}
 
 	/**
@@ -114,8 +114,9 @@ class Sports_Leagues_Shortcode_Roster extends Sports_Leagues_Shortcode_Base {
 				'label'   => __( 'Layout', 'sports-leagues' ),
 				'default' => '',
 				'options' => [
-					''     => __( 'default', 'sports-leagues' ),
-					'grid' => __( 'grid', 'sports-leagues' ),
+					''      => __( 'cards', 'sports-leagues' ),
+					'table' => __( 'table', 'sports-leagues' ),
+					'grid'  => __( 'grid', 'sports-leagues' ),
 				],
 			],
 		];

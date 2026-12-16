@@ -54,7 +54,7 @@ class Sports_Leagues_Widget_Next_Game extends Sports_Leagues_Widget {
 			[
 				'id'   => 'docs',
 				'type' => 'docs',
-				'url'  => 'https://anwppro.userecho.com/knowledge-bases/6/articles/92-next-game-widget',
+				'url'  => Sports_Leagues_Docs::url( 'widget-next-game' ),
 			],
 			[
 				'id'      => 'title',

@@ -10,7 +10,7 @@
  * @package       Sports-Leagues/Templates
  * @since         0.5.14
  *
- * @version       0.13.5
+ * @version       0.15.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -33,7 +33,7 @@ $data = (object) wp_parse_args(
 $staff                 = (object) [];
 $staff->photo_id       = get_post_meta( $data->staff_id, '_thumbnail_id', true );
 $staff->place_of_birth = get_post_meta( $data->staff_id, '_sl_place_of_birth', true );
-$staff->nationality    = maybe_unserialize( get_post_meta( $data->staff_id, '_sl_nationality', true ) );
+$staff->nationality    = get_post_meta( $data->staff_id, '_sl_nationality', true );
 $staff->birth_date     = get_post_meta( $data->staff_id, '_sl_date_of_birth', true );
 $staff->job            = get_post_meta( $data->staff_id, '_sl_job_title', true );
 

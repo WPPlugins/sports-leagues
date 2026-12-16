@@ -81,10 +81,11 @@ class Sports_Leagues_Block_Tournament_Header {
 			'title_as_link'   => Sports_Leagues::string_to_bool( $attr['title_as_link'] ),
 			'title_field'     => $attr['title_field'],
 			'title'           => $attr['title'],
+			'class'           => $attr['className'] ?? '', // SL-BUG-060: "Additional CSS class" was dropped.
 		];
 
 		if ( Sports_Leagues::is_editing_block_on_backend() ) {
-			$tournament_shortcode_attr['class'] = ' anwp-sl-disable-link ';
+			$tournament_shortcode_attr['class'] .= ' anwp-sl-disable-link ';
 		}
 
 		return sports_leagues()->template->shortcode_loader( 'tournament-header', $tournament_shortcode_attr );

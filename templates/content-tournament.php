@@ -9,7 +9,7 @@
  * @package       Sports-Leagues/Templates
  * @since         0.1.0
  *
- * @version       0.12.0
+ * @version       0.15.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -17,6 +17,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $post_obj = get_post();
+
+// A hidden tournament ( Premium registers the `sl-hidden` status ) has no public page.
+if ( 'sl-hidden' === $post_obj->post_status ) {
+	return;
+}
 
 /*
 |--------------------------------------------------------------------
@@ -61,13 +66,15 @@ do_action( 'sports-leagues/tmpl-tournament/before_wrapper', $tournament_id );
 	 */
 	if ( apply_filters( 'sports-leagues/tmpl-tournament/render_header', true, $tournament_id ) ) {
 
-		$shortcode_attr = [
-			'tournament_id'   => $tournament_id,
-			'season_selector' => 'hide' === Sports_Leagues_Customizer::get_value( 'tournament', 'show_selector' ) ? 0 : 1,
-		];
-
-		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		echo sports_leagues()->template->shortcode_loader( 'tournament-header', $shortcode_attr );
+		// The LB2 band ( board 23 ), was the Tournament Header shortcode.
+		sports_leagues()->load_partial(
+			[
+				'tournament_id' => $tournament_id,
+				'stage_id'      => $stage_id,
+				'show_selector' => 'hide' !== Sports_Leagues_Customizer::get_value( 'tournament', 'show_selector' ),
+			],
+			'tournament/tournament-header'
+		);
 	}
 
 	/**
@@ -104,6 +111,20 @@ do_action( 'sports-leagues/tmpl-tournament/before_wrapper', $tournament_id );
 		],
 		'tournament/tournament-standings'
 	);
+
+	if ( $stage_id ) {
+		/**
+		 * Hook: sports-leagues/tmpl-tournament-stage/after_wrapper
+		 *
+		 * Under a stage page's sections: core prints the stage's Page text here ( the editor's "Shown below the
+		 * stage on its page" - before 0.15.0 only the v1 layout fired it ).
+		 *
+		 * @since 0.1.0
+		 *
+		 * @param int $stage_id Stage post ID
+		 */
+		do_action( 'sports-leagues/tmpl-tournament-stage/after_wrapper', $stage_id );
+	}
 	?>
 </div>
 <?php

@@ -73,7 +73,7 @@ class Sports_Leagues_Shortcode_Standing extends Sports_Leagues_Shortcode_Base {
 	 * @since 0.14.1
 	 */
 	protected function get_docs_url(): string {
-		return 'https://anwppro.userecho.com/knowledge-bases/6/articles/149-standing-table-shortcode';
+		return Sports_Leagues_Docs::url( 'standing' );
 	}
 
 	/**

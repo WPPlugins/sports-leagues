@@ -2,6 +2,9 @@
 /**
  * The Template for displaying Player >> Played Games Section.
  *
+ * Not in the default player sections since 0.15.0 ( the Game Log in player/player-stats.php lists the same games );
+ * printed only when the `sports-leagues/tmpl-player/sections` filter or a theme still lists "games".
+ *
  * This template can be overridden by copying it to yourtheme/sports-leagues/player/player-games.php.
  *
  * @var object $data - Object with args.
@@ -10,7 +13,7 @@
  * @package       Sports-Leagues/Templates
  * @since         0.9.3
  *
- * @version       0.12.4
+ * @version       0.15.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -43,7 +46,7 @@ if ( empty( $game_ids ) ) {
 	if ( Sports_Leagues::string_to_bool( $data->header ) ) {
 		sports_leagues()->load_partial(
 			[
-				'text' => Sports_Leagues_Text::get_value( 'player__player_games__played_games', __( 'Played Games', 'sports-leagues' ) ),
+				'text' => __( 'Played Games', 'sports-leagues' ),
 			],
 			'general/header'
 		);

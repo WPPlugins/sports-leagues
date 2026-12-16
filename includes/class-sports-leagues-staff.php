@@ -49,7 +49,7 @@ class Sports_Leagues_Staff {
 
 		// Register this CPT.
 		$labels = [
-			'name'                  => _x( 'Staffs', 'Post type general name', 'sports-leagues' ),
+			'name'                  => _x( 'Staff', 'Post type general name', 'sports-leagues' ),
 			'singular_name'         => _x( 'Staff', 'Post type singular name', 'sports-leagues' ),
 			'name_admin_bar'        => _x( 'Staff', 'Add New on Toolbar', 'sports-leagues' ),
 			'add_new'               => __( 'Add New Staff', 'sports-leagues' ),
@@ -57,7 +57,7 @@ class Sports_Leagues_Staff {
 			'new_item'              => __( 'New Staff', 'sports-leagues' ),
 			'edit_item'             => __( 'Edit Staff', 'sports-leagues' ),
 			'view_item'             => __( 'View Staff', 'sports-leagues' ),
-			'all_items'             => __( 'Staffs', 'sports-leagues' ),
+			'all_items'             => __( 'Staff', 'sports-leagues' ),
 			'search_items'          => __( 'Search Staffs', 'sports-leagues' ),
 			'not_found'             => __( 'No Staffs found.', 'sports-leagues' ),
 			'not_found_in_trash'    => __( 'No Staffs found in Trash.', 'sports-leagues' ),
@@ -95,13 +95,6 @@ class Sports_Leagues_Staff {
 	 * @since  0.5.14
 	 */
 	public function hooks() {
-
-		// Create CMB2 metabox
-		add_action( 'cmb2_admin_init', [ $this, 'init_cmb2_metaboxes' ] );
-
-		// Add tabs functionality for metabox
-		add_action( 'cmb2_before_post_form_sl_staff_metabox', [ $this, 'cmb2_before_metabox' ] );
-		add_action( 'cmb2_after_post_form_sl_staff_metabox', [ $this, 'cmb2_after_metabox' ] );
 
 		// Filters the title field placeholder text.
 		add_filter( 'enter_title_here', [ $this, 'title' ], 10, 2 );
@@ -197,297 +190,6 @@ class Sports_Leagues_Staff {
 	}
 
 	/**
-	 * Create CMB2 metaboxes
-	 *
-	 * @since 0.5.14
-	 */
-	public function init_cmb2_metaboxes() {
-
-		// Start with an underscore to hide fields from custom fields list
-		$prefix = '_sl_';
-
-		/**
-		 * Initiate the metabox
-		 */
-		$cmb = new_cmb2_box(
-			[
-				'id'           => 'sl_staff_metabox',
-				'title'        => esc_html__( 'Staff Data', 'sports-leagues' ),
-				'object_types' => [ 'sl_staff' ],
-				'context'      => 'normal',
-				'classes'      => [ 'anwp-b-wrap' ],
-				'priority'     => 'high',
-				'show_names'   => true,
-			]
-		);
-
-		// Short Name
-		$cmb->add_field(
-			[
-				'name'       => esc_html__( 'Short Name', 'sports-leagues' ),
-				'id'         => $prefix . 'short_name',
-				'type'       => 'text',
-				'before_row' => '<div id="anwp-tabs-general-sl_staff_metabox" class="anwp-metabox-tabs__content-item">',
-			]
-		);
-
-		// Current Team
-		$cmb->add_field(
-			[
-				'name'             => esc_html__( 'Current Team', 'sports-leagues' ),
-				'id'               => $prefix . 'current_team',
-				'type'             => 'select',
-				'show_option_none' => esc_html__( '- not selected -', 'sports-leagues' ),
-				'options_cb'       => [ $this->plugin->team, 'get_team_options' ],
-			]
-		);
-
-		// Job Title
-		$cmb->add_field(
-			[
-				'name' => esc_html__( 'Job Title', 'sports-leagues' ),
-				'id'   => $prefix . 'job_title',
-				'type' => 'text',
-			]
-		);
-
-		// Place of Birth
-		$cmb->add_field(
-			[
-				'name' => esc_html__( 'Place of Birth', 'sports-leagues' ),
-				'id'   => $prefix . 'place_of_birth',
-				'type' => 'text',
-			]
-		);
-
-		// Date of Birth
-		$cmb->add_field(
-			[
-				'name'        => esc_html__( 'Date of Birth', 'sports-leagues' ),
-				'id'          => $prefix . 'date_of_birth',
-				'type'        => 'text_date',
-				'date_format' => 'Y-m-d',
-			]
-		);
-
-		// Nationality
-		$cmb->add_field(
-			[
-				'name'       => esc_html__( 'Nationality', 'sports-leagues' ),
-				'id'         => $prefix . 'nationality',
-				'type'       => 'anwp_sl_multiselect',
-				'options_cb' => [ $this->plugin->data, 'get_countries' ],
-			]
-		);
-
-		$cmb->add_field(
-			[
-				'name'        => esc_html__( 'External ID', 'sports-leagues' ),
-				'id'          => $prefix . 'staff_external_id',
-				'type'        => 'text',
-				'description' => esc_html__( 'Used on Data Import', 'sports-leagues' ),
-				'after_row'   => '</div><div id="anwp-tabs-history-sl_staff_metabox" class="anwp-metabox-tabs__content-item d-none">',
-			]
-		);
-
-		/*
-		|--------------------------------------------------------------------------
-		| History
-		|--------------------------------------------------------------------------
-		*/
-		$group_field_id = $cmb->add_field(
-			[
-				'id'      => $prefix . 'staff_history_metabox_group',
-				'type'    => 'group',
-				'options' => [
-					'group_title'   => __( 'Entry {#}', 'sports-leagues' ),
-					'add_button'    => __( 'Add Another Entry', 'sports-leagues' ),
-					'remove_button' => __( 'Remove Entry', 'sports-leagues' ),
-					'sortable'      => true,
-				],
-			]
-		);
-
-		$cmb->add_group_field(
-			$group_field_id,
-			[
-				'name' => esc_html__( 'Job Title', 'sports-leagues' ),
-				'id'   => 'job',
-				'type' => 'text',
-			]
-		);
-
-		$cmb->add_group_field(
-			$group_field_id,
-			[
-				'name'        => esc_html__( 'From', 'sports-leagues' ),
-				'id'          => 'from',
-				'type'        => 'text_date',
-				'date_format' => 'Y-m-d',
-			]
-		);
-
-		$cmb->add_group_field(
-			$group_field_id,
-			[
-				'name'        => esc_html__( 'To', 'sports-leagues' ),
-				'id'          => 'to',
-				'type'        => 'text_date',
-				'date_format' => 'Y-m-d',
-			]
-		);
-
-		$cmb->add_group_field(
-			$group_field_id,
-			[
-				'name'             => esc_html__( 'Team', 'sports-leagues' ),
-				'id'               => 'team',
-				'type'             => 'select',
-				'show_option_none' => esc_html__( '- not selected -', 'sports-leagues' ),
-				'options_cb'       => [ $this->plugin->team, 'get_team_options' ],
-			]
-		);
-
-		/*
-		|--------------------------------------------------------------------------
-		| Staff BIO
-		|--------------------------------------------------------------------------
-		*/
-		$cmb->add_field(
-			[
-				'name'       => esc_html__( 'Bio', 'sports-leagues' ),
-				'id'         => $prefix . 'bio',
-				'type'       => 'wysiwyg',
-				'options'    => [
-					'wpautop'       => true,
-					'media_buttons' => true,
-					'textarea_name' => 'sl_staff_bio_input',
-					'textarea_rows' => 10,
-					'teeny'         => false,
-					'dfw'           => false,
-					'tinymce'       => true,
-					'quicktags'     => true,
-				],
-				'show_names' => false,
-				'after_row'  => '</div>',
-				'before_row' => '</div><div id="anwp-tabs-bio-sl_staff_metabox" class="anwp-metabox-tabs__content-item d-none">',
-			]
-		);
-
-		// Custom Fields
-		$cmb->add_field(
-			[
-				'name'        => esc_html__( 'Custom Fields', 'sports-leagues' ),
-				'id'          => $prefix . 'custom_fields',
-				'type'        => 'anwp_custom_fields',
-				'option_slug' => 'staff_custom_fields',
-				'after_row'   => '</div>',
-				'before_row'  => '<div id="anwp-tabs-custom_fields-sl_staff_metabox" class="anwp-metabox-tabs__content-item d-none">',
-			]
-		);
-
-		$cmb->add_field(
-			[
-				'name'       => esc_html__( 'Content', 'sports-leagues' ),
-				'id'         => $prefix . 'bottom_content',
-				'type'       => 'wysiwyg',
-				'options'    => [
-					'wpautop'       => true,
-					'media_buttons' => true,
-					'textarea_name' => 'sl_bottom_post_content',
-					'textarea_rows' => 5,
-					'teeny'         => false,
-					'dfw'           => false,
-					'tinymce'       => true,
-					'quicktags'     => true,
-				],
-				'show_names' => false,
-				'after_row'  => '</div>',
-				'before_row' => '<div id="anwp-tabs-bottom_content-sl_staff_metabox" class="anwp-metabox-tabs__content-item d-none">',
-			]
-		);
-
-		/**
-		 * Adds extra fields to the metabox.
-		 *
-		 * @since 0.5.14
-		 */
-		$extra_fields = apply_filters( 'sports-leagues/cmb2_tabs_content/staff', [] );
-
-		if ( ! empty( $extra_fields ) && is_array( $extra_fields ) ) {
-			foreach ( $extra_fields as $field ) {
-				$cmb->add_field( $field );
-			}
-		}
-	}
-
-	/**
-	 * Renders tabs for metabox. Helper HTML before.
-	 *
-	 * @since 0.5.14
-	 */
-	public function cmb2_before_metabox() {
-		// @formatter:off
-		ob_start();
-		?>
-		<div class="anwp-b-wrap">
-			<div class="anwp-metabox-tabs d-sm-flex">
-				<div class="anwp-metabox-tabs__controls d-flex flex-sm-column">
-					<div class="p-3 anwp-metabox-tabs__control-item" data-target="#anwp-tabs-general-sl_staff_metabox">
-						<svg class="anwp-icon d-inline-block"><use xlink:href="#icon-person"></use></svg>
-						<span class="d-block"><?php echo esc_html__( 'General', 'sports-leagues' ); ?></span>
-					</div>
-					<div class="p-3 anwp-metabox-tabs__control-item" data-target="#anwp-tabs-history-sl_staff_metabox">
-						<svg class="anwp-icon d-inline-block"><use xlink:href="#icon-history"></use></svg>
-						<span class="d-block"><?php echo esc_html__( 'Job History', 'sports-leagues' ); ?></span>
-					</div>
-					<div class="p-3 anwp-metabox-tabs__control-item" data-target="#anwp-tabs-bio-sl_staff_metabox">
-						<svg class="anwp-icon d-inline-block"><use xlink:href="#icon-note"></use></svg>
-						<span class="d-block"><?php echo esc_html__( 'Bio', 'sports-leagues' ); ?></span>
-					</div>
-					<div class="p-3 anwp-metabox-tabs__control-item" data-target="#anwp-tabs-custom_fields-sl_staff_metabox">
-						<svg class="anwp-icon d-inline-block"><use xlink:href="#icon-server"></use></svg>
-						<span class="d-block"><?php echo esc_html__( 'Custom Fields', 'sports-leagues' ); ?></span>
-					</div>
-					<div class="p-3 anwp-metabox-tabs__control-item" data-target="#anwp-tabs-bottom_content-sl_staff_metabox">
-						<svg class="anwp-icon d-inline-block"><use xlink:href="#icon-repo-push"></use></svg>
-						<span class="d-block"><?php echo esc_html__( 'Bottom Content', 'sports-leagues' ); ?></span>
-					</div>
-					<?php
-					/**
-					 * Fires in the bottom of staff tabs.
-					 *
-					 * @since 0.5.14
-					 */
-					do_action( 'sports-leagues/cmb2_tabs_control/staff' );
-					?>
-				</div>
-				<div class="anwp-metabox-tabs__content pl-4 pb-4">
-		<?php
-		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		echo ob_get_clean();
-		// @formatter:on
-	}
-
-	/**
-	 * Renders tabs for metabox. Helper HTML after.
-	 *
-	 * @since 0.5.14
-	 */
-	public function cmb2_after_metabox() {
-		// @formatter:off
-		ob_start();
-		?>
-				</div>
-			</div>
-		</div>
-		<?php
-		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		echo ob_get_clean();
-		// @formatter:on
-	}
-
-	/**
 	 * Filters CPT title entry placeholder text
 	 *
 	 * @param string  $title Placeholder text. Default 'Enter title here'.
@@ -573,7 +275,7 @@ class Sports_Leagues_Staff {
 		switch ( $column_name ) {
 
 			case 'sl_staff_job':
-				echo esc_html( get_post_meta( $post_id, '_sl_job', true ) );
+				echo esc_html( get_post_meta( $post_id, '_sl_job_title', true ) );
 				break;
 
 			case 'sl_staff_photo':

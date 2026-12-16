@@ -3,10 +3,11 @@
 /**
  * TinyMCE Shortcode Plugin
  *
- * Uses shared Alpine.js shortcodeBuilder component.
+ * Uses shared Alpine.js shortcodeBuilder component in a native <dialog>.
  *
  * @since 0.5.11
  * @since 0.14.1 Refactored to use Alpine.js shortcodeBuilder component
+ * @since 0.15.0 Native <dialog> instead of Modaal, no jQuery
  */
 
 // Initialize plugin object
@@ -15,111 +16,75 @@ window.SportsLeaguesShortcodeButton = window.SportsLeaguesShortcodeButton || {};
 // Localization vars
 window._sl_shortcodes_l10n = window._sl_shortcodes_l10n || {};
 
-( function( window, document, $, plugin ) {
+( function( window, document, plugin ) {
 	'use strict';
 
-	var $c = {};
+	var dialog = null;
+	var backdrop = null;
 
 	plugin.init = function() {
-		plugin.cache();
-		plugin.bindEvents();
-
 		tinymce.create( 'tinymce.plugins.sports_leagues', {
 			init: function( editor ) {
 				editor.addButton( 'sports_leagues_button', {
 					title: _sl_shortcodes_l10n.sports_leagues,
 					icon: 'icon sl-shortcode-button-icon',
-					classes: 'anwp-sl-shortcode-modal-bump',
 					onclick: function() {
-						if ( $.fn.modaal && $c.body.hasClass( 'block-editor-page' ) ) {
-							$c.modal.modaal( 'open' );
-						}
-					}
+						plugin.openDialog();
+					},
 				} );
 			},
 			createControl: function() {
 				return null;
-			}
+			},
 		} );
 
 		tinymce.PluginManager.add( 'sports_leagues', tinymce.plugins.sports_leagues );
 	};
 
-	plugin.cache = function() {
-		$c.window = $( window );
-		$c.body = $( document.body );
-		$c.xhr = null;
+	/*
+	 * The dialog opens with show(), not showModal(): its ID pickers open the Alpine selector (.sl-x-modal,
+	 * z-index 100910) and Tom Select appends its dropdown to body - a top-layer dialog would cover both.
+	 * So it keeps a z-index (.anwp-sl-dialog--layer), brings its own backdrop and handles Esc.
+	 * Built on every open and removed on close:
+	 * - the Alpine instance of the admin global bundle starts the sl-x-data markup through its MutationObserver
+	 *   (window.Alpine isn't that instance), and its destroy() drops the Tom Select instances on removal,
+	 *   so every open starts empty;
+	 * - a WP modal ( the block editor's Classic block edits in one ) sets aria-hidden on the body's other
+	 *   children while it's open - a dialog kept in the DOM would be hidden from screen readers next time.
+	 */
+	plugin.createDialog = function() {
+		// Localization data for the Alpine component
+		window._sl_shortcode_builder_l10n = window._sl_shortcode_builder_l10n || {
+			nonce: _sl_shortcodes_l10n.nonce,
+			copied_to_clipboard: _sl_shortcodes_l10n.copied_to_clipboard || 'Copied to Clipboard',
+		};
+
+		backdrop = document.createElement( 'div' );
+		backdrop.id = 'anwp-sl-shortcode-modal-backdrop';
+		backdrop.className = 'anwp-sl-dialog-backdrop';
+		backdrop.hidden = true;
+		backdrop.addEventListener( 'click', function() {
+			window.closeShortcodeModal();
+		} );
+
+		dialog = document.createElement( 'dialog' );
+		dialog.id = 'anwp-sl-shortcode-modal';
+		dialog.className = 'anwp-sl-dialog anwp-sl-dialog--layer';
+		dialog.setAttribute( 'aria-label', _sl_shortcodes_l10n.sports_leagues || 'Sports Leagues' );
+		dialog.innerHTML = plugin.getDialogHtml();
+
+		document.body.appendChild( backdrop );
+		document.body.appendChild( dialog );
 	};
 
-	plugin.bindEvents = function() {
-		if ( document.readyState === 'complete' ) {
-			plugin.onPageReady();
-		} else {
-			window.onload = plugin.onPageReady;
-		}
-	};
-
-	plugin.onPageReady = function() {
-		if ( ! $.fn.modaal ) {
-			return;
-		}
-
-		var modalOptions = {};
-
-		if ( $c.body.hasClass( 'block-editor-page' ) ) {
-			$c.body.append( '<a href="#anwp-sl-shortcode-modal" id="anwp-sl-shortcode-modal-bump"></a><div id="anwp-sl-shortcode-modal"></div>' );
-			$c.modal = $( '#anwp-sl-shortcode-modal-bump' );
-			$c.modalWrapper = $( '#anwp-sl-shortcode-modal' );
-
-			modalOptions = {
-				custom_class: 'anwp-sl-shortcode-modal',
-				hide_close: true,
-				animation: 'none',
-				after_open: function() {
-					plugin.initAlpineComponent();
-				},
-				after_close: function() {
-					tinymce.activeEditor.focus();
-					plugin.cleanupAlpineComponent();
-				}
-			};
-		} else {
-			$c.body.append( '<div id="anwp-sl-shortcode-modal"></div>' );
-			$c.modal = $( '.mce-anwp-sl-shortcode-modal-bump' );
-			$c.modalWrapper = $( '#anwp-sl-shortcode-modal' );
-
-			modalOptions = {
-				content_source: '#anwp-sl-shortcode-modal',
-				custom_class: 'anwp-sl-shortcode-modal',
-				hide_close: true,
-				animation: 'none',
-				after_open: function() {
-					plugin.initAlpineComponent();
-				},
-				after_close: function() {
-					tinymce.activeEditor.focus();
-					plugin.cleanupAlpineComponent();
-				}
-			};
-		}
-
-		// Init modal
-		$c.modal.modaal( modalOptions );
-
-		// Create modal structure with Alpine component
-		plugin.createModalContent();
-	};
-
-	plugin.createModalContent = function() {
-		var shortcodeOptions = plugin.getShortcodeOptionsHtml();
-
-		var modalHtml = `
+	plugin.getDialogHtml = function() {
+		return `
 			<div
 				class="anwp-sl-shortcode-modal-content"
 				sl-x-data="shortcodeBuilder({ isModal: true })"
 				sl-x-on:shortcode-inserted.window="closeShortcodeModal()"
 			>
-				<div class="anwp-sl-shortcode-modal__header d-flex align-items-center p-3 border-bottom">
+				<div class="anwp-sl-dialog__header d-flex align-items-center">
 					<label for="anwp-sl-shortcode-modal__selector" class="mr-2">${ _sl_shortcodes_l10n.shortcode || 'Shortcode' }</label>
 					<select
 						id="anwp-sl-shortcode-modal__selector"
@@ -128,14 +93,13 @@ window._sl_shortcodes_l10n = window._sl_shortcodes_l10n || {};
 						sl-x-on:change="loadForm()"
 					>
 						<option value="">- ${ _sl_shortcodes_l10n.select || 'select' } -</option>
-						${ shortcodeOptions }
+						${ plugin.getShortcodeOptionsHtml() }
 					</select>
 					<span class="spinner ml-2" sl-x-bind:class="{ 'is-active': loading }"></span>
 				</div>
 
 				<div
-					class="anwp-sl-shortcode-modal__content p-3"
-					style="max-height: 400px; overflow-y: auto;"
+					class="anwp-sl-dialog__content"
 					sl-x-ref="formWrap"
 					sl-x-html="formHtml"
 					sl-x-on:input.debounce.150ms="buildShortcode()"
@@ -143,10 +107,10 @@ window._sl_shortcodes_l10n = window._sl_shortcodes_l10n || {};
 					sl-x-on:update-x-sl-outer-wrapper.window="buildShortcode()"
 				></div>
 
-				<div class="anwp-sl-shortcode-modal__footer p-3 border-top">
+				<div class="anwp-sl-dialog__footer">
 					<button
 						type="button"
-						class="button mr-2"
+						class="button"
 						onclick="window.closeShortcodeModal()"
 					>${ _sl_shortcodes_l10n.cancel || 'Close' }</button>
 					<button
@@ -158,14 +122,6 @@ window._sl_shortcodes_l10n = window._sl_shortcodes_l10n || {};
 				</div>
 			</div>
 		`;
-
-		$c.modalWrapper.html( modalHtml );
-
-		// Store localization data for Alpine component
-		window._sl_shortcode_builder_l10n = window._sl_shortcode_builder_l10n || {
-			nonce: _sl_shortcodes_l10n.nonce,
-			copied_to_clipboard: _sl_shortcodes_l10n.copied_to_clipboard || 'Copied to Clipboard'
-		};
 	};
 
 	plugin.getShortcodeOptionsHtml = function() {
@@ -194,39 +150,54 @@ window._sl_shortcodes_l10n = window._sl_shortcodes_l10n || {};
 		return html;
 	};
 
-	plugin.initAlpineComponent = function() {
-		// Initialize Alpine on modal content if Alpine is available
-		if ( typeof Alpine !== 'undefined' && $c.modalWrapper.length ) {
-			var el = $c.modalWrapper.find( '.anwp-sl-shortcode-modal-content' )[ 0 ];
-			if ( el && ! el._x_dataStack ) {
-				Alpine.initTree( el );
-			}
-		}
+	// The Alpine ID selector opened from the dialog ( x-show = display: none when closed )
+	plugin.selectorOpen = function() {
+		var selector = document.querySelector( '.sl-x-modal' );
+
+		return selector && 'none' !== window.getComputedStyle( selector ).display;
 	};
 
-	plugin.cleanupAlpineComponent = function() {
-		// Reset the component state
-		if ( typeof Alpine !== 'undefined' && $c.modalWrapper.length ) {
-			var el = $c.modalWrapper.find( '.anwp-sl-shortcode-modal-content' )[ 0 ];
-			if ( el && el._x_dataStack ) {
-				// Get the component data and reset it
-				var data = Alpine.$data( el );
-				if ( data ) {
-					data.destroy();
-					data.selectedShortcode = '';
-					data.formHtml = '';
-					data.shortcodeString = '';
-				}
-			}
+	plugin.onKeydown = function( e ) {
+		// Esc belongs to the open selector, or to an open Tom Select dropdown
+		if ( 'Escape' !== e.key || plugin.selectorOpen() || ( e.target.closest && e.target.closest( '.ts-wrapper.dropdown-active' ) ) ) {
+			return;
 		}
+
+		// Capture phase + stopPropagation: no document / window shortcut handler acts on this Esc as well
+		// ( Post Grid lost Esc to Elementor's ). The Classic block modal's own Esc sits on its frame, outside the dialog.
+		e.preventDefault();
+		e.stopPropagation();
+		window.closeShortcodeModal();
 	};
 
-	// Global close function
+	plugin.openDialog = function() {
+		if ( dialog ) {
+			return;
+		}
+
+		plugin.createDialog();
+		backdrop.hidden = false;
+		dialog.show();
+		document.addEventListener( 'keydown', plugin.onKeydown, true );
+	};
+
+	// Global close function: the Close button and the `shortcode-inserted` event call it
 	window.closeShortcodeModal = function() {
-		if ( $c.modal && $.fn.modaal ) {
-			$c.modal.modaal( 'close' );
+		if ( ! dialog ) {
+			return;
+		}
+
+		document.removeEventListener( 'keydown', plugin.onKeydown, true );
+		dialog.close();
+		dialog.remove();
+		backdrop.remove();
+		dialog = null;
+		backdrop = null;
+
+		if ( typeof tinymce !== 'undefined' && tinymce.activeEditor ) {
+			tinymce.activeEditor.focus();
 		}
 	};
 
 	plugin.init();
-}( window, document, jQuery, window.SportsLeaguesShortcodeButton ) );
+}( window, document, window.SportsLeaguesShortcodeButton ) );

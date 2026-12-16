@@ -50,7 +50,27 @@ class Sports_Leagues_Blocks {
 	 */
 	public function hooks() {
 		add_action( 'enqueue_block_editor_assets', [ $this, 'add_block_editor_assets' ] ); // add_editor_style
+		add_action( 'enqueue_block_assets', [ $this, 'add_editor_content_styles' ] );
 		add_filter( 'block_categories_all', [ $this, 'add_block_category' ] );
+	}
+
+	/**
+	 * Editor-only block styles, in both editor documents ( parent + WP 7.1 iframed canvas ).
+	 *
+	 * @since 0.15.0
+	 */
+	public function add_editor_content_styles() {
+
+		if ( ! is_admin() ) {
+			return;
+		}
+
+		wp_enqueue_style(
+			'anwp-sl-blocks-editor',
+			Sports_Leagues::url( 'admin/css/editor-styles.css' ),
+			[],
+			Sports_Leagues::VERSION
+		);
 	}
 
 	/**
@@ -77,7 +97,7 @@ class Sports_Leagues_Blocks {
 
 		wp_enqueue_script(
 			'anwp-sl-blocks',
-			Sports_Leagues::url( 'gutenberg/blocks.js' ),
+			Sports_Leagues::url( 'gutenberg/blocks.min.js' ),
 			$assets['dependencies'],
 			$assets['version'],
 			true
@@ -89,19 +109,6 @@ class Sports_Leagues_Blocks {
 			[],
 			$assets['version']
 		);
-
-		wp_enqueue_style(
-			'anwp-sl-blocks-editor',
-			Sports_Leagues::url( 'admin/css/editor-styles.css' ),
-			[],
-			Sports_Leagues::VERSION
-		);
-
-		sports_leagues()->assets->public_enqueue_scripts();
-
-		if ( method_exists( 'Sports_Leagues_Premium', 'public_enqueue_scripts' ) ) {
-			sports_leagues_premium()->public_enqueue_scripts();
-		}
 
 		wp_localize_script(
 			'anwp-sl-blocks',

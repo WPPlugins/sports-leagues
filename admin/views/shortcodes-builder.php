@@ -50,20 +50,7 @@ if ( function_exists( 'sports_leagues_premium' ) && method_exists( sports_league
 	window._sl_shortcodes_l10n.shortcode_options_premium = <?php echo wp_json_encode( $available_premium_shortcodes ); ?>;
 </script>
 
-<div class="anwp-b-wrap">
-	<div class="anwp-mb-2 anwp-pb-1">
-		<h1 class="anwp-mb-0 anwp-d-flex anwp-items-center">
-			<?php echo esc_html__( 'Shortcode Builder', 'sports-leagues' ); ?>
-			<a
-				href="https://anwp.pro/docs/sports-leagues/3-display-shortcodes/shortcode-builder/"
-				target="_blank"
-				title="<?php echo esc_attr__( 'Click to view documentation', 'sports-leagues' ); ?>"
-				class="anwp-sl-help-header-link anwp-ml-2">?</a>
-		</h1>
-	</div>
-
-	<hr class="anwp-mb-3">
-
+<div>
 	<div sl-x-data="shortcodeBuilder()">
 		<!-- Shortcode Selector (full width) -->
 		<div id="anwp-shortcode-builder__header" class="anwp-d-flex anwp-items-center anwp-mb-3">
@@ -118,6 +105,7 @@ if ( function_exists( 'sports_leagues_premium' ) && method_exists( sports_league
 					<div class="anwp-border-top anwp-border-gray-500 anwp-px-3 anwp-py-2 anwp-d-flex anwp-align-items-center">
 						<button
 							type="button"
+							id="anwp-shortcode-builder__copy"
 							class="button button-primary anwp-d-inline-flex anwp-items-center"
 							sl-x-on:click="copyToClipboard()"
 							sl-x-bind:disabled="copiedRecently"

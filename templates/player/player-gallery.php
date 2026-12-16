@@ -1,6 +1,8 @@
 <?php
 /**
- * The Template for displaying Player >> Gallery Section.
+ * The Template for displaying Player >> Gallery Section ( board 22: the team gallery's grid by photo count ).
+ *
+ * Data from Sports_Leagues_Team_Sections::get_gallery_output(); the grid is team/team-gallery-grid.php.
  *
  * This template can be overridden by copying it to yourtheme/sports-leagues/player/player-gallery.php.
  *
@@ -10,7 +12,7 @@
  * @package       Sports-Leagues/Templates
  * @since         0.7.0
  *
- * @version       0.12.0
+ * @version       0.15.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -26,41 +28,23 @@ $data = (object) wp_parse_args(
 	]
 );
 
-if ( empty( $data->player_id ) ) {
+$sl_gallery = Sports_Leagues_Team_Sections::get_gallery_output( absint( $data->player_id ), 'sl_player' );
+
+if ( empty( $sl_gallery ) ) {
 	return;
 }
 
-// Get Gallery Data
-$gallery = get_post_meta( $data->player_id, '_sl_gallery', true );
-
-if ( empty( $gallery ) || ! is_array( $gallery ) ) {
-	return;
-}
-
-$gallery_notes = get_post_meta( $data->player_id, '_sl_gallery_notes', true );
-
-wp_enqueue_script( 'anwp-sl-justified-gallery' );
+// The lightbox ( baguetteBox ); modules-core/lbGallery.js binds it.
 wp_enqueue_script( 'anwp-sl-justified-gallery-modal' );
 ?>
-<div class="anwp-section">
-	<?php
-	if ( Sports_Leagues::string_to_bool( $data->header ) ) {
-		sports_leagues()->load_partial(
-			[
-				'text' => Sports_Leagues_Text::get_value( 'player__player_gallery', __( 'Gallery', 'sports-leagues' ) ),
-			],
-			'general/header'
-		);
-	}
-	?>
+<div class="anwp-section anwp-sl-lb__block anwp-sl-lb__block--player_gallery player-gallery">
 
-	<div class="sl-not-ready player-gallery anwp-sl-justified-gallery" id="player__gallery">
-		<?php foreach ( $gallery as $image ) : ?>
-			<a class="anwp-sl-justified-gallery-item" href="<?php echo esc_attr( $image ); ?>"><img width="200" height="200" src="<?php echo esc_url( $image ); ?>" alt=""></a>
-		<?php endforeach; ?>
-	</div>
-
-	<?php if ( $gallery_notes ) : ?>
-		<p class="mt-1 anwp-opacity-70 player-gallery__notes"><?php echo wp_kses_post( $gallery_notes ); ?></p>
+	<?php if ( Sports_Leagues::string_to_bool( $data->header ) ) : ?>
+		<div class="anwp-sl-lb__header">
+			<span class="anwp-sl-lb__header-text"><?php echo esc_html( Sports_Leagues_Text::get_value( 'player__player_gallery', __( 'Gallery', 'sports-leagues' ) ) ); ?></span>
+			<span class="anwp-sl-lb__header-meta"><?php echo esc_html( $sl_gallery['count'] ); ?></span>
+		</div>
 	<?php endif; ?>
+
+	<?php sports_leagues()->load_partial( $sl_gallery, 'team/team-gallery-grid' ); ?>
 </div>
